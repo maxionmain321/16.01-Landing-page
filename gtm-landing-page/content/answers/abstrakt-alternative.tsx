@@ -418,7 +418,7 @@ export const CONTENT: AnswerPageProps = {
     },
     {
       q: 'Are there Abstrakt Marketing Group reviews on Reddit?',
-      a: 'We found none we could open and stand behind. The profiles we did open on 2026-11-16 are Clutch, BBB and Trustpilot, linked above.',
+      a: 'We found none we could stand behind. The profiles we opened on 2026-11-16 are Clutch, BBB and Trustpilot, linked above.',
     },
   ],
   /** Third-party and public-record sources. The abstraktmg.com pages are listed in the last section with nofollow (see file comment). */

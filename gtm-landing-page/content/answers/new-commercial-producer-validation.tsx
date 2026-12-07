@@ -26,7 +26,7 @@ export const UPDATED = '2026-11-30'
 
 export const PAGE: SitePage = {
   path: '/new-commercial-producer-validation',
-  title: 'New commercial producer validation: how long, and how to protect the agency',
+  title: 'New commercial producer validation: how long it takes',
   description:
     'How long a new commercial insurance producer takes to validate, a month-by-month scorecard, and how to protect the agency while the draw runs.',
   kind: 'answer',

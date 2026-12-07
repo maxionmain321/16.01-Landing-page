@@ -153,7 +153,13 @@ export function AnswerPage({
               {h1}
             </h1>
             <p className={`mt-6 text-lg md:text-xl ${MUTED} leading-relaxed`}>{lede}</p>
-            <p className={`mt-4 text-xs ${MUTED}`}>Updated {updated}</p>
+            <p className={`mt-4 text-xs ${MUTED}`}>
+              By{' '}
+              <a href="/about" rel="author" className="text-accent hover:underline underline-offset-4">
+                Max Pidvalnyi
+              </a>
+              . Updated {updated}
+            </p>
 
             {toc && (
               <nav aria-label="Contents" className={`mt-8 rounded-card border ${LINE} bg-white px-5 py-4`}>
