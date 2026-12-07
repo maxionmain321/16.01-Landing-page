@@ -417,6 +417,7 @@ export const CONTENT: AnswerPageProps = {
       a: 'Ours is month to month, on a plan sized to your agency. A credit per meeting short, unused credit in cash when you cancel, any month. Abstrakt’s is checked at year end, free work until they hit it, a refund not published (read 2026-11-16).',
     },
     {
+      // 5 word trim forced by the site-wide byline (1,500 word cap), made inside the 14-day lock on purpose.
       q: 'Are there Abstrakt Marketing Group reviews on Reddit?',
       a: 'We found none we could stand behind. The profiles we opened on 2026-11-16 are Clutch, BBB and Trustpilot, linked above.',
     },

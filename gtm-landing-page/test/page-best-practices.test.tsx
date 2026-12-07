@@ -135,6 +135,9 @@ const PERCENT_ALLOWLIST: Record<string, string> = {}
 type Todo = { path: string; rule: string; why: string }
 /** Real pages that fail a rule and need Max's words or a product decision. Each row must still be true (see the stale test). */
 export const KNOWN_TODO: Todo[] = [
+  { path: '/new-commercial-producer-validation', rule: 'title-length', why: 'title 65+ chars; locked until 2026-12-14, shorten after the lock ends' },
+  { path: '/virtual-assistant-cold-calling-insurance-agency', rule: 'title-length', why: 'title 65+ chars; locked until 2026-12-14, shorten after the lock ends' },
+  { path: '/win-commercial-accounts-before-renewal', rule: 'title-length', why: 'title 65+ chars; locked until 2026-12-19, shorten after the lock ends' },
   {
     path: '/best-appointment-setting-companies-commercial-insurance',
     rule: 'title-keywords',

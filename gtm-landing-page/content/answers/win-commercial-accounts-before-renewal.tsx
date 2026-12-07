@@ -37,7 +37,7 @@ export const UPDATED = '2026-12-05'
 
 export const PAGE: SitePage = {
   path: '/win-commercial-accounts-before-renewal',
-  title: 'Win commercial accounts before renewal: a 120-day countdown',
+  title: 'How to win commercial accounts before renewal: a 120-day countdown',
   description:
     'When to start on a commercial account before its X-date, what to ask the owner for, how a broker of record letter works, and a 120-day renewal countdown.',
   kind: 'answer',

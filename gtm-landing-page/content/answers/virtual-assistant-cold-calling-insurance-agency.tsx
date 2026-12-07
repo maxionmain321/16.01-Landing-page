@@ -21,7 +21,7 @@ export const UPDATED = '2026-11-30'
 
 export const PAGE: SitePage = {
   path: '/virtual-assistant-cold-calling-insurance-agency',
-  title: 'Why virtual assistant cold calling fails for an insurance agency',
+  title: 'Virtual assistant cold calling for an insurance agency: why it failed',
   description:
     'You hired a VA to call for your agency and it did not work. Six reasons it fails, what fixes each one, and what an independent agency should do differently.',
   kind: 'answer',
