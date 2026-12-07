@@ -1,0 +1,6 @@
+{
+  "scheme": "sha256 of lowercase 'first last' (single space) per adjacent word pair; names never stored. First entry is a synthetic fixture name used by the mutation test.",
+  "hashes": [
+    "d9f49dc2543e201aba6e19310f685f05e371687b72e997a38a154042d4f56076"
+  ]
+}

@@ -2,7 +2,7 @@
  * Deterministic best-practice gate for every answer page (MAX-738).
  *
  * Every page in ANSWER_PAGES is rendered to its final server HTML (react-dom/server, no client effects) and run through
- * CHECKS below: 22 classic SEO rules and 9 AI-search (AEO) rules. A new page cannot ship, and an old one cannot drift,
+ * CHECKS below: 24 classic SEO rules and 12 AI-search (AEO) rules. A new page cannot ship, and an old one cannot drift,
  * without passing all of them. Nobody has to remember the list.
  *
  * Shape: each check is a pure function of `Facts` (strings in, violations out). That is what makes the mutation proof
@@ -28,6 +28,7 @@
 import { describe, it, expect, vi, beforeAll } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { createHash } from 'node:crypto'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { ANSWER_PAGES } from '@/lib/site-pages'
 import sitemap from '@/app/sitemap'
@@ -58,6 +59,8 @@ export type Facts = {
   html: string
   markdown: string | null
   sitemapUrls: string[]
+  /** Sitemap lastmod per full URL (G1). */
+  sitemapLastmod: Record<string, string>
   llmsTxt: string
 }
 
@@ -131,6 +134,94 @@ const SOURCES_ALLOWLIST: Record<string, string> = {
 }
 /** Pages whose percentages are the reader's own inputs or our own definitions, not claims about the world. */
 const PERCENT_ALLOWLIST: Record<string, string> = {}
+
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Round-1 gate helpers (MAX-738, 2026-12-08): G1 to G7 of knowledge_base/maxionlabs-acquisition/seo-bulletproof-round1-2026-12-08.md
+// ---------------------------------------------------------------------------------------------------------------------
+
+/** G2: hosts a page may load a script or iframe from. Relative URLs (our own bundle) are always fine. */
+const EMBED_ALLOWLIST = ['cal.com', 'posthog.com']
+const hostOk = (host: string) => EMBED_ALLOWLIST.some((d) => host === d || host.endsWith(`.${d}`))
+
+/** G3: a page may say "owners on our calls / tell us / say" only on an element carrying data-calls="N" with N of 3 or more. */
+const CALL_WORDING = /\bowners (on our calls|tell us|say (on|in) (our |the )?calls)\b/i
+/**
+ * Real pages that carry the wording today without data-calls, on pages still locked (changes.csv). Not KNOWN_TODO rows: the
+ * G7 cap forbids new ones. Each entry EXPIRES: after `until` the check fails again, so the fix cannot be forgotten.
+ * Remove the entry the day the page gets data-calls (the stale test below fails if the page already passes).
+ */
+export const CALL_WORDING_PENDING: Record<string, { until: string; why: string }> = {
+  '/win-commercial-accounts-before-renewal': {
+    until: '2026-12-19',
+    why: 'two "owners tell us" lines (table caption, December paragraph); page locked until 2026-12-19; add data-calls with the real call count then',
+  },
+}
+
+/** G4: an -alternative or best- page marks each rival fact with data-rival, and each must carry a data-read date. */
+const RIVAL_READ_MAX_DAYS = 45
+const isRivalPage = (path: string) => path.endsWith('-alternative') || path.startsWith('/best-')
+const dayNum = (iso: string) => Date.parse(`${iso}T00:00:00Z`) / 86_400_000
+
+/** G5: sha256 of a lowercase "first last" bigram. The names themselves never live in the repo, only hashes. */
+const bigramHash = (a: string, b: string) => createHash('sha256').update(`${a} ${b}`).digest('hex')
+type NameHashFile = { scheme: string; hashes: string[] }
+const NAME_HASHES = new Set(
+  (JSON.parse(readFileSync(join(process.cwd(), 'test/fixtures/name-hashes.json'), 'utf8')) as NameHashFile).hashes,
+)
+function nameBigramHits(text: string, hashes: Set<string>): number {
+  const toks = text.toLowerCase().split(/[^a-z']+/).filter(Boolean)
+  let n = 0
+  for (let i = 0; i + 1 < toks.length; i++) if (hashes.has(bigramHash(toks[i], toks[i + 1]))) n++
+  return n
+}
+
+/** G6 (suite level): every answer page is linked from the BODY of at least one other answer page. */
+export const INBOUND_PENDING_UNTIL = '2026-12-19'
+/**
+ * Pages with no body inbound link today (measured 2026-12-08). Fixing one means editing ANOTHER page, and every page with
+ * impressions is locked (changes.csv), so the links batch after the last lock on 2026-12-19. Not KNOWN_TODO rows (G7 cap).
+ * The exception EXPIRES on INBOUND_PENDING_UNTIL; a page that gains a link must be dropped (stale test).
+ */
+export const INBOUND_PENDING = new Set([
+  '/getinsureleads-alternative',
+  '/appointment-setting-pilot-insurance-agency',
+  '/employee-benefits-prospecting-switch-brokers',
+  '/owner-top-producer-add-outbound',
+  '/lead-orchard-alternative',
+  '/aptix-technology-alternative',
+  '/commercial-insurance-producer-pay-structure',
+  '/win-commercial-accounts-before-renewal',
+  '/cold-email-commercial-insurance-agency',
+  '/sets-and-shows-alternative',
+])
+export function inboundViolations(
+  bodyHrefs: Record<string, string[]>,
+  pending: Set<string> = new Set(),
+  today = new Date().toISOString().slice(0, 10),
+): string[] {
+  const out: string[] = []
+  const waived = today <= INBOUND_PENDING_UNTIL ? pending : new Set<string>()
+  for (const path of Object.keys(bodyHrefs)) {
+    if (waived.has(path)) continue
+    const linkedBy = Object.entries(bodyHrefs).filter(([from, hrefs]) => from !== path && hrefs.includes(path))
+    if (!linkedBy.length) out.push(`${path} is not linked from any other page's article body`)
+  }
+  return out
+}
+
+/** G7 (suite level): the known-failure list may only shrink, and a page published after the cutoff may not have a row. */
+export const TODO_CAP = 53
+export const TODO_NEW_PAGE_CUTOFF = '2026-12-07'
+export function todoRatchetViolations(todos: { path: string }[], published: Record<string, string>, cap = TODO_CAP): string[] {
+  const out: string[] = []
+  if (todos.length > cap) out.push(`KNOWN_TODO has ${todos.length} rows, cap is ${cap}; fix a page instead of adding a row`)
+  for (const t of todos) {
+    const d = published[t.path]
+    if (d && d > TODO_NEW_PAGE_CUTOFF) out.push(`${t.path} was published ${d}, after ${TODO_NEW_PAGE_CUTOFF}, so it may not have a KNOWN_TODO row`)
+  }
+  return out
+}
 
 type Todo = { path: string; rule: string; why: string }
 /** Real pages that fail a rule and need Max's words or a product decision. Each row must still be true (see the stale test). */
@@ -441,6 +532,42 @@ export const CHECKS: Check[] = [
       return n <= MAX_READER_WORDS ? [] : [`${n} reader words, cap ${MAX_READER_WORDS}`]
     },
   },
+  {
+    id: 'sitemap-lastmod',
+    kind: 'seo',
+    rule: 'sitemap lastmod equals the registry `updated` date',
+    run: (c) => {
+      const lm = c.sitemapLastmod[`${SITE}${c.path}`]
+      if (!c.site.updated) return ['registry row has no `updated`']
+      if (!lm) return [`${SITE}${c.path} has no lastmod in the sitemap`]
+      return lm === c.site.updated ? [] : [`sitemap lastmod ${lm} vs registry updated ${c.site.updated}`]
+    },
+  },
+  {
+    id: 'no-foreign-embeds',
+    kind: 'seo',
+    rule: 'no <script src> or <iframe> loads from outside the allowlist (cal.com, posthog)',
+    run: (c) => {
+      const out: string[] = []
+      for (const el of c.doc.querySelectorAll('script[src], iframe')) {
+        const src = el.getAttribute('src')
+        if (!src) {
+          if (el.tagName === 'IFRAME') out.push('<iframe> with no src')
+          continue
+        }
+        if (src.startsWith('/') && !src.startsWith('//')) continue
+        let host = ''
+        try {
+          host = new URL(src.startsWith('//') ? `https:${src}` : src).hostname
+        } catch {
+          out.push(`${el.tagName.toLowerCase()} src "${src}" does not parse`)
+          continue
+        }
+        if (!hostOk(host)) out.push(`${el.tagName.toLowerCase()} loads from ${host}`)
+      }
+      return out
+    },
+  },
 
   // ---- AI search (AEO) ----
   {
@@ -551,6 +678,56 @@ export const CHECKS: Check[] = [
       return out
     },
   },
+
+  {
+    id: 'call-count-wording',
+    kind: 'aeo',
+    rule: '"owners on our calls / tell us / say" sits on an element with data-calls of 3 or more',
+    run: (c) => {
+      const out: string[] = []
+      const pending = CALL_WORDING_PENDING[c.path]
+      if (pending && new Date().toISOString().slice(0, 10) <= pending.until) return []
+      for (const el of c.article?.querySelectorAll('*') ?? []) {
+        const t = (el.textContent ?? '').replace(/\s+/g, ' ')
+        if (!CALL_WORDING.test(t)) continue
+        // Only the deepest element that holds the phrase, not every ancestor.
+        if ([...el.children].some((k) => CALL_WORDING.test((k.textContent ?? '').replace(/\s+/g, ' ')))) continue
+        const n = Number(el.closest('[data-calls]')?.getAttribute('data-calls'))
+        if (!(n >= 3)) out.push(`"${t.match(CALL_WORDING)![0]}" without data-calls of 3+ (got ${Number.isNaN(n) ? 'none' : n})`)
+      }
+      return out
+    },
+  },
+  {
+    id: 'rival-claims-dated',
+    kind: 'aeo',
+    rule: `rival facts (data-rival) on -alternative and best- pages carry a data-read date within ${RIVAL_READ_MAX_DAYS} days of \`updated\``,
+    run: (c) => {
+      if (!isRivalPage(c.path)) return []
+      const out: string[] = []
+      for (const el of c.article?.querySelectorAll('[data-rival]') ?? []) {
+        const read = el.getAttribute('data-read') ?? ''
+        const label = (el.textContent ?? '').trim().slice(0, 30)
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(read)) {
+          out.push(`rival cell "${label}" has no data-read date`)
+          continue
+        }
+        if (!c.site.updated) continue
+        const age = dayNum(c.site.updated) - dayNum(read)
+        if (age > RIVAL_READ_MAX_DAYS || age < 0) out.push(`rival cell "${label}" read ${read} is ${age} days from updated ${c.site.updated} (want 0 to ${RIVAL_READ_MAX_DAYS})`)
+      }
+      return out
+    },
+  },
+  {
+    id: 'no-prospect-names',
+    kind: 'aeo',
+    rule: 'no two-word bigram of page text hashes into test/fixtures/name-hashes.json (prospect names stay off pages)',
+    run: (c) => {
+      const n = nameBigramHits(`${readerCopy(c.article ?? c.doc.body)} ${c.meta.title} ${c.meta.description}`, NAME_HASHES)
+      return n ? [`${n} word pair(s) match a hashed prospect name`] : []
+    },
+  },
 ]
 
 export function violationsFor(f: Facts): Record<string, string[]> {
@@ -564,6 +741,21 @@ export function violationsFor(f: Facts): Record<string, string[]> {
 
 const loaders = import.meta.glob('../app/*/page.tsx') as Record<string, () => Promise<any>>
 const realFacts = new Map<string, Facts>()
+/** G6: the hrefs inside each real page's <article> (header, footer and nav are outside it). */
+function realBodyHrefs(): Record<string, string[]> {
+  return Object.fromEntries(
+    [...realFacts].map(([path, f]) => [
+      path,
+      [...(ctxOf(f).article?.querySelectorAll('a[href^="/"]') ?? [])].map((a) => (a.getAttribute('href') ?? '').split('#')[0]),
+    ]),
+  )
+}
+/** G7: each real page's Article datePublished. */
+function realPublished(): Record<string, string> {
+  return Object.fromEntries(
+    [...realFacts].map(([path, f]) => [path, String(ldNodes(ctxOf(f).doc).find((n) => n['@type'] === 'Article')?.datePublished ?? '').slice(0, 10)]),
+  )
+}
 
 function metaTitle(t: unknown): string {
   if (typeof t === 'string') return t
@@ -574,6 +766,7 @@ function metaTitle(t: unknown): string {
 beforeAll(async () => {
   const llmsTxt = readFileSync(join(process.cwd(), 'public/llms.txt'), 'utf8')
   const sitemapUrls = sitemap().map((s) => s.url)
+  const sitemapLastmod = Object.fromEntries(sitemap().map((s) => [s.url, String(s.lastModified ?? '').slice(0, 10)]))
   for (const p of ANSWER_PAGES) {
     const load = loaders[`../app${p.path}/page.tsx`]
     if (!load) throw new Error(`no app route for ${p.path}`)
@@ -592,6 +785,7 @@ beforeAll(async () => {
       html: renderToStaticMarkup(<Page />),
       markdown: markdownFor(p.path) ?? null,
       sitemapUrls,
+      sitemapLastmod,
       llmsTxt,
     })
   }
@@ -599,10 +793,10 @@ beforeAll(async () => {
 
 describe('every answer page passes the best-practice checklist', () => {
   it('has the checks it says it has', () => {
-    expect(CHECKS.length).toBe(31)
+    expect(CHECKS.length).toBe(36)
     expect(new Set(CHECKS.map((c) => c.id)).size).toBe(CHECKS.length)
-    expect(CHECKS.filter((c) => c.kind === 'seo').length).toBe(22)
-    expect(CHECKS.filter((c) => c.kind === 'aeo').length).toBe(9)
+    expect(CHECKS.filter((c) => c.kind === 'seo').length).toBe(24)
+    expect(CHECKS.filter((c) => c.kind === 'aeo').length).toBe(12)
   })
 
   describe.each(ANSWER_PAGES.map((p) => [p.path] as const))('%s', (path) => {
@@ -630,6 +824,29 @@ describe('every answer page passes the best-practice checklist', () => {
         expect(paths, `${name} allowlist ${p}`).toContain(p)
         expect(why.length).toBeGreaterThan(15)
       }
+  })
+
+  it('G6 in-body-inbound: every answer page is linked from another answer page body', () => {
+    expect(inboundViolations(realBodyHrefs(), INBOUND_PENDING)).toEqual([])
+    const raw = new Set(inboundViolations(realBodyHrefs()).map((v) => v.split(' ')[0]))
+    for (const p of INBOUND_PENDING) expect(raw.has(p), `${p} now has a body inbound link, drop it from INBOUND_PENDING`).toBe(true)
+  })
+
+  it('G7 todo-ratchet: KNOWN_TODO is at or under the cap and no page published after the cutoff has a row', () => {
+    expect(todoRatchetViolations(KNOWN_TODO, realPublished())).toEqual([])
+  })
+
+  it('G3 pending entries name real pages, still need the exception, and are not past their date', () => {
+    for (const [p, e] of Object.entries(CALL_WORDING_PENDING)) {
+      expect(ANSWER_PAGES.map((x) => x.path), p).toContain(p)
+      expect(e.why.length).toBeGreaterThan(15)
+      const raw = CHECKS.find((c) => c.id === 'call-count-wording')!
+      const pending = CALL_WORDING_PENDING[p]
+      delete CALL_WORDING_PENDING[p]
+      const found = raw.run(ctxOf(realFacts.get(p)!))
+      CALL_WORDING_PENDING[p] = pending
+      expect(found.length, `${p} now passes call-count-wording, drop it from CALL_WORDING_PENDING`).toBeGreaterThan(0)
+    }
   })
 
   it('allowlisted pages still need the allowlist (a page that passes the rule is removed from it)', () => {
@@ -710,6 +927,7 @@ const good = (): Facts => ({
   html: GOOD_BODY + ld(),
   markdown: '# How to hire a commercial insurance producer\n\n' + FILLER,
   sitemapUrls: [`${SITE}${GOOD_PATH}`],
+  sitemapLastmod: { [`${SITE}${GOOD_PATH}`]: '2026-12-01' },
   llmsTxt: `- Guide: ${SITE}${GOOD_PATH}`,
 })
 
@@ -753,10 +971,17 @@ export const MUTATIONS: Record<string, (f: Facts) => Facts> = {
   'no-retired-terms': (f) => swap(f, '<li>Base pay</li>', '<li>Pay per meeting</li>'),
   'no-dashes': (f) => swap(f, '<li>Split</li>', `<li>Split ${EM_DASH} base</li>`),
   'sourced-percentages': (f) => swap(f, /<p>Roughly 40%.*?<\/p>/, '<p>Roughly 40% of a new producer first year is ramp.</p>'),
+  'sitemap-lastmod': (f) => ({ ...f, sitemapLastmod: { [`${SITE}${GOOD_PATH}`]: '2026-11-01' } }),
+  'no-foreign-embeds': (f) => swap(f, '<header>', '<script src="https://evil.example.net/x.js"></script><header>'),
+  'call-count-wording': (f) => swap(f, '<p>Pay a base plus a split.</p>', '<p data-calls="2">Owners on our calls say pay a base plus a split.</p>'),
+  'rival-claims-dated': (f) => ({
+    ...swap({ ...f, path: '/good-alternative' }, '<p>Pay a base plus a split.</p>', '<p><span data-rival="price">Rival charges more</span></p>'),
+  }),
+  'no-prospect-names': (f) => swap(f, '<p>Pay a base plus a split.</p>', '<p>Pay a base plus a split, says Zzfixture Person.</p>'),
 }
 
 describe('mutation proof: every check fails on a deliberately broken page', () => {
-  it('the clean fixture passes all 31 checks (so each broken fixture fails for its own reason)', () => {
+  it('the clean fixture passes all 36 checks (so each broken fixture fails for its own reason)', () => {
     const v = violationsFor(good())
     expect(Object.fromEntries(Object.entries(v).filter(([, x]) => x.length))).toEqual({})
   })
@@ -768,5 +993,39 @@ describe('mutation proof: every check fails on a deliberately broken page', () =
   it.each(CHECKS.map((c) => [c.id, c] as const))('%s fails on its broken fixture', (id, check) => {
     const broken = MUTATIONS[id](good())
     expect(check.run(ctxOf(broken)).length, `${id} did not fail on its broken fixture`).toBeGreaterThan(0)
+  })
+
+  it('G6 in-body-inbound fails when the only body link to a page is deleted', () => {
+    const ok = { '/a': ['/b'], '/b': ['/a'], '/c': ['/a'] }
+    expect(inboundViolations(ok)).toEqual(["/c is not linked from any other page's article body"])
+    expect(inboundViolations({ '/a': ['/b'], '/b': ['/a'] })).toEqual([])
+    // a self-link does not count
+    expect(inboundViolations({ '/a': ['/a'], '/b': ['/a'] }).length).toBe(1)
+  })
+
+  it('G6 pending exception expires', () => {
+    const h = { '/a': ['/b'], '/b': ['/a'], '/c': ['/a'] }
+    expect(inboundViolations(h, new Set(['/c']), '2026-12-10')).toEqual([])
+    expect(inboundViolations(h, new Set(['/c']), '2026-12-20').length).toBe(1)
+  })
+
+  it('G7 todo-ratchet fails on a row over the cap, and on a row for a page published after 2026-12-07', () => {
+    const rows = Array.from({ length: TODO_CAP }, (_, i) => ({ path: `/p${i}` }))
+    expect(todoRatchetViolations(rows, {})).toEqual([])
+    expect(todoRatchetViolations([...rows, { path: '/extra' }], {}).length).toBe(1)
+    expect(todoRatchetViolations([{ path: '/new' }], { '/new': '2026-12-08' }).length).toBe(1)
+    expect(todoRatchetViolations([{ path: '/old' }], { '/old': '2026-12-07' })).toEqual([])
+  })
+
+  it('G3 pending exception expires', () => {
+    const f = realFacts.get('/win-commercial-accounts-before-renewal')!
+    const check = CHECKS.find((c) => c.id === 'call-count-wording')!
+    const was = CALL_WORDING_PENDING['/win-commercial-accounts-before-renewal']
+    CALL_WORDING_PENDING['/win-commercial-accounts-before-renewal'] = { ...was, until: '2026-01-01' }
+    try {
+      expect(check.run(ctxOf(f)).length).toBeGreaterThan(0)
+    } finally {
+      CALL_WORDING_PENDING['/win-commercial-accounts-before-renewal'] = was
+    }
   })
 })
