@@ -302,7 +302,7 @@ export function caseStudyProps(study: CaseStudy): AnswerPageProps {
       '@type': 'VideoObject',
       '@id': `${SITE_URL}${path}#video`,
       name: `${t.name}, ${t.role}: recorded interview`,
-      description: `${t.name} of ${study.client.label} on working with Maxionlabs, (${t.said}).`,
+      description: `${t.name} of ${study.client.label} on working with Maxionlabs (${t.said}).`,
       thumbnailUrl: `https://i.ytimg.com/vi/${vid}/hqdefault.jpg`,
       embedUrl: `https://www.youtube-nocookie.com/embed/${vid}`,
       contentUrl: t.url,
