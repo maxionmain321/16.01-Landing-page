@@ -39,4 +39,6 @@ next-env.d.ts
 
 # generated Markdown copies of the money pages (scripts/build-markdown.mjs, prebuild)
 /public/*.md
+!/public/roi.md
+/public/llms-full.txt
 /public/results/*.md

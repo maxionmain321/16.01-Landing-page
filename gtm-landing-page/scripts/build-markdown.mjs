@@ -5,7 +5,7 @@
  * Bundled with esbuild because the app router refuses to import react-dom/server inside the Next build.
  */
 import { build } from 'esbuild'
-import { mkdirSync, writeFileSync, rmSync } from 'node:fs'
+import { mkdirSync, writeFileSync, rmSync, readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -33,11 +33,20 @@ await build({
 const { markdownFor, MD_PATHS, mdUrlPath } = createRequire(import.meta.url)(out)
 rmSync(out, { force: true })
 
+const SITE = 'https://www.maxionlabs.com'
+// /llms-full.txt: every Markdown copy in MD_PATHS order, then the committed public/roi.md, each under a URL header line.
+const full = []
 for (const p of MD_PATHS) {
   const md = markdownFor(p)
   if (!md) throw new Error(`no Markdown for ${p}`)
   const file = join(root, 'public', mdUrlPath(p))
   mkdirSync(dirname(file), { recursive: true })
   writeFileSync(file, md)
+  full.push(`===== ${SITE}${mdUrlPath(p)} =====\n\n${md.trim()}\n`)
 }
-console.log(`markdown copies: wrote ${MD_PATHS.length} files to public/`)
+full.push(`===== ${SITE}/roi.md =====\n\n${readFileSync(join(root, 'public', 'roi.md'), 'utf8').trim()}\n`)
+writeFileSync(
+  join(root, 'public', 'llms-full.txt'),
+  `# Maxionlabs, full text\n\nEvery Markdown copy of maxionlabs.com in one file, generated at build time from the same content as the pages. Index: ${SITE}/llms.txt\n\n${full.join('\n')}`,
+)
+console.log(`markdown copies: wrote ${MD_PATHS.length} files and llms-full.txt (${full.length} sections) to public/`)
