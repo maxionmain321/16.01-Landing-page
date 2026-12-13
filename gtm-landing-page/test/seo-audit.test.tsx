@@ -620,3 +620,40 @@ describe('8. the /results hub', () => {
     expect(container.querySelector('a[href="/case-studies"]')).not.toBeNull()
   })
 })
+
+describe('7b. case-study video embed (MAX-901)', () => {
+  const bluesteps = CASE_STUDIES.find((c) => c.slug === 'executive-career-services')!
+
+  it('embeds the client video lazily from youtube-nocookie.com with a title, inside "In their words"', () => {
+    const { container } = render(<CaseStudyPage study={bluesteps} />)
+    const frame = container.querySelector('iframe[data-testid="case-video"]') as HTMLIFrameElement
+    expect(frame).not.toBeNull()
+    expect(frame.getAttribute('src')).toBe('https://www.youtube-nocookie.com/embed/-4Dox4xc49o')
+    expect(frame.getAttribute('loading')).toBe('lazy')
+    expect(frame.getAttribute('title')).toMatch(/BlueSteps/)
+    expect(container.querySelector('#in-their-words')?.contains(frame)).toBe(true)
+  })
+
+  it('adds a VideoObject to the JSON-LD graph', () => {
+    const { container } = render(<CaseStudyPage study={bluesteps} />)
+    const nodes = [...container.querySelectorAll('script[type="application/ld+json"]')].flatMap(
+      (s) => (JSON.parse(s.textContent ?? '{}')['@graph'] ?? []) as Record<string, unknown>[],
+    )
+    const v = nodes.find((n) => n['@type'] === 'VideoObject')!
+    expect(v).toBeDefined()
+    expect(v.name).toBeTruthy()
+    expect(v.description).toBeTruthy()
+    expect(v.thumbnailUrl).toBe('https://i.ytimg.com/vi/-4Dox4xc49o/hqdefault.jpg')
+    expect(v.embedUrl).toBe('https://www.youtube-nocookie.com/embed/-4Dox4xc49o')
+    expect(v.uploadDate).toBe('2026-08-28T10:39:04-07:00')
+  })
+
+  it('other cases without a YouTube testimonial get no iframe', () => {
+    for (const c of CASE_STUDIES.filter((x) => x.slug !== bluesteps.slug)) {
+      if (c.testimonial?.url?.includes('youtube.com')) continue
+      const { container, unmount } = render(<CaseStudyPage study={c} />)
+      expect(container.querySelector('iframe')).toBeNull()
+      unmount()
+    }
+  })
+})

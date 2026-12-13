@@ -106,6 +106,8 @@ PS. Can't guarantee a role, but this personalized 1:1 paid add-on help from our 
     source: 'video',
     said: 'Recorded interview, 28 August 2026',
     url: 'https://www.youtube.com/watch?v=-4Dox4xc49o',
+    // Read live from the video's YouTube page 2026-12-13.
+    videoUploadDate: '2026-08-28T10:39:04-07:00',
     screenshot: {
       src: '/images/proof/bluesteps-first-deal.jpg',
       alt: 'WhatsApp, September 2026. The client: Our guy closed his first deal. Max: 9 days since we launched and 9 meetings held. The client: INCREDIBLE, 3k, your highest paying tier.',
