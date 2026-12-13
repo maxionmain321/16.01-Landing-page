@@ -1,3 +1,20 @@
+/**
+ * Example -> packet map (MAX-738, Max 2026-12-13: rough anonymised specifics allowed). PRIVATE: call ids live here and
+ * on MAX-738 only, never in rendered text. Each example below traces to exactly one of the 25 qualifying packets in
+ * OPS _system/data/call-quality/insurance/packets/, and that packet is in the recount list for the example's finding.
+ * Role, line and a rounded size band only; no names, cities, states, carriers or vendors; paraphrased, never quoted.
+ *   referrals-1 -> 020
+ *   paid-before-1 -> 047
+ *   setters-1 -> 029
+ *   not-warm-1 -> 031
+ *   ads-agencies-1 -> 040
+ *   proof-first-1 -> 023
+ *   no-lock-in-1 -> 043
+ *   how-meeting-1 -> 049
+ *   peer-proof-1 -> 036
+ *   shared-1 -> 034
+ *   pitched-1 -> 035
+ */
 import type { SitePage } from '@/lib/site-pages'
 import type { AnswerPageProps } from '@/components/answer/AnswerPage'
 
@@ -55,6 +72,34 @@ const n = (id: FindingId) => FINDINGS.find((f) => f.id === id)!.calls
 const of = (id: FindingId) => `${n(id)} of ${CALLS}`
 const F = (id: FindingId) => ({ 'data-finding': id, 'data-calls': n(id) })
 
+/**
+ * One described example per finding (Max 2026-12-13). Examples only illustrate a finding that already meets the
+ * 3-call rule; they add no finding and no count. Packet ids: the map at the top of this file.
+ */
+export const EXAMPLES: { id: string; finding: FindingId; text: string }[] = [
+  { id: 'referrals-1', finding: 'referrals', text: 'A group health owner gets every small group client by referral. The ads he pays for only feed his other lines.' },
+  { id: 'paid-before-1', finding: 'paid-before', text: 'A small agency owner, the only one there writing commercial, used to spend thousands a month on leads.' },
+  { id: 'setters-1', finding: 'setters', text: 'A group health owner paid a marketing company for about six months. It set phone calls with strangers instead of sit-downs. Cases opened, none closed.' },
+  { id: 'not-warm-1', finding: 'not-warm', text: 'A commercial P&C owner, under 10 people, got warm transfers through his aggregator. Most were businesses renewing that same day.' },
+  { id: 'ads-agencies-1', finding: 'ads-agencies', text: 'A commercial producer tried an agency that uses AI to post on social every day. It helped a bit, nowhere near enough.' },
+  { id: 'proof-first-1', finding: 'proof-first', text: 'A group health owner, under 10 people, kept asking for a smaller trial, or a free one, even after the offer was cut in half.' },
+  { id: 'no-lock-in-1', finding: 'no-lock-in', text: 'A group health producer would not pay for three months up front. He took one month, with nothing renewing after it.' },
+  { id: 'how-meeting-1', finding: 'how-meeting', text: 'A benefits owner, about forty years in health insurance, asked where our list of employers comes from before he asked the price.' },
+  { id: 'peer-proof-1', finding: 'peer-proof', text: 'A senior leader at a commercial P&C agency said his biggest worry was not being able to call one of our agency clients first.' },
+  { id: 'shared-1', finding: 'shared', text: 'A commercial principal who writes mostly workers comp said he would never buy shared leads, because then it is just a race to call first.' },
+  { id: 'pitched-1', finding: 'pitched', text: 'A benefits managing partner, three decades in, said he gets pitched this stuff constantly and has watched marketing get worse the whole time.' },
+]
+
+const Ex = ({ finding }: { finding: FindingId }) => (
+  <ul className="mt-2 flex flex-col gap-1 border-l-2 border-accent/30 pl-3 text-sm opacity-80" data-examples={finding}>
+    {EXAMPLES.filter((e) => e.finding === finding).map((e) => (
+      <li key={e.id} data-example={e.id}>
+        {e.text}
+      </li>
+    ))}
+  </ul>
+)
+
 const LINK = 'text-accent hover:underline underline-offset-4'
 const BASE = 'https://www.maxionlabs.com'
 
@@ -87,6 +132,7 @@ export function buildContent(): AnswerPageProps {
             Referrals, mostly. {of('referrals')} said referrals or word of mouth bring in most of their new business. When referrals slow down, so does the
             agency (more on that in <a href="/why-insurance-agency-stopped-growing" className={LINK}>why an insurance agency stops growing</a>).
           </p>
+          <Ex finding="referrals" />
           <p>
             Nobody complained about referrals. The problem is you can't turn them up when you want more. So owners go looking for something they can turn up, and that's where the stories below start.
           </p>
@@ -101,17 +147,21 @@ export function buildContent(): AnswerPageProps {
           <p {...F('paid-before')}>
             Not well. {of('paid-before')} described paying for, or trying, an outside source of new business and getting little or nothing back. A lead vendor, an appointment setter, ads, a marketing agency. Some had tried more than one.
           </p>
+          <Ex finding="paid-before" />
           <p>Three ways it went wrong came up on 3 or more calls each. Some calls told more than one of these stories.</p>
           <ol className="list-decimal pl-5 flex flex-col gap-3">
             <li {...F('setters')}>
               <strong>Appointment setters whose meetings didn't hold up ({of('setters')}).</strong> The meeting got set, but it wasn't a real meeting. The
-              prospect didn't show, or didn't know why the agent was calling, or got a phone call instead of the sit-down the owner paid for. One owner paid a setter for months and it never worked.
+              prospect didn't show, or didn't know why the agent was calling, or got a phone call instead of the sit-down the owner paid for.
+              <Ex finding="setters" />
             </li>
             <li {...F('not-warm')}>
               <strong>Leads sold as warm or exclusive that weren't ({of('not-warm')}).</strong> The pitch was that the prospect expects your call. Then nobody picked up, or the same lead went to a pile of other agents, or the account renewed that same day so there was no time to quote it properly. One owner felt he was just buying X-dates with a promise attached.
+              <Ex finding="not-warm" />
             </li>
             <li {...F('ads-agencies')}>
               <strong>Ads and marketing agencies ({of('ads-agencies')}).</strong> Paid ads that never converted, an agency posting on social that helped a little but nowhere near what they wanted, LinkedIn outreach that brought in three leads for a lot of money.
+              <Ex finding="ads-agencies" />
             </li>
           </ol>
           <p>
@@ -128,9 +178,11 @@ export function buildContent(): AnswerPageProps {
           <p {...F('proof-first')}>
             Because they already paid for nothing once. {of('proof-first')} asked for some version of proof before the full amount. A trial month, a smaller first batch, money back if it doesn't deliver, or paying only when results show up. A few just said send me a couple first and if they're good I'll pay for more.
           </p>
+          <Ex finding="proof-first" />
           <p {...F('no-lock-in')}>
             {of('no-lock-in')} asked straight up whether they'd be locked into a long contract. They all wanted to be able to walk.
           </p>
+          <Ex finding="no-lock-in" />
           <p>Honestly I get it. If you've paid for nothing before, the only thing that changes your mind is seeing it work on your own calendar.</p>
         </>
       ),
@@ -144,15 +196,19 @@ export function buildContent(): AnswerPageProps {
           <ul className="list-disc pl-5 flex flex-col gap-2">
             <li {...F('how-meeting')}>
               <strong>How do you actually get the meeting? ({of('how-meeting')})</strong> Who reaches out, by what channel, who calls, and why a busy business owner would agree to talk.
+              <Ex finding="how-meeting" />
             </li>
             <li {...F('peer-proof')}>
               <strong>Who else like me have you done this for? ({of('peer-proof')})</strong> They wanted to hear from an agency like theirs, not a case study from another industry.
+              <Ex finding="peer-proof" />
             </li>
             <li {...F('pitched')}>
               <strong>Why are you different from everyone else pitching me? ({of('pitched')})</strong> They said lead and marketing companies pitch them constantly, so a new one starts from zero trust.
+              <Ex finding="pitched" />
             </li>
             <li {...F('shared')}>
               <strong>Who else gets this lead? ({of('shared')})</strong> For them a shared lead is a dealbreaker, or it's exactly how they got burned before.
+              <Ex finding="shared" />
             </li>
           </ul>
           <p>
