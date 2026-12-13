@@ -146,6 +146,10 @@ export const CONTENT: AnswerPageProps = {
             <a href="/workers-comp-appointment-setting" className={LINK}>
               workers comp page
             </a>
+            . If you would rather hire a calling company than another VA, we compare{' '}
+            <a href="/best/cold-calling-companies-for-insurance-agencies" className={LINK}>
+              cold calling companies for insurance agencies
+            </a>
             .
           </p>
         </>

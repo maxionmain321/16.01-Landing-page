@@ -185,13 +185,10 @@ export const INBOUND_PENDING_UNTIL = '2026-12-19'
  */
 export const INBOUND_PENDING = new Set([
   '/getinsureleads-alternative',
-  '/appointment-setting-pilot-insurance-agency',
-  '/employee-benefits-prospecting-switch-brokers',
   '/owner-top-producer-add-outbound',
   '/aptix-technology-alternative',
   '/commercial-insurance-producer-pay-structure',
   '/win-commercial-accounts-before-renewal',
-  '/cold-email-commercial-insurance-agency',
   '/sets-and-shows-alternative',
 ])
 export function inboundViolations(
@@ -732,7 +729,7 @@ export function violationsFor(f: Facts): Record<string, string[]> {
 // Real pages
 // ---------------------------------------------------------------------------------------------------------------------
 
-const loaders = import.meta.glob('../app/*/page.tsx') as Record<string, () => Promise<any>>
+const loaders = { ...import.meta.glob('../app/*/page.tsx'), ...import.meta.glob('../app/best/*/page.tsx') } as Record<string, () => Promise<any>>
 const realFacts = new Map<string, Facts>()
 /** G6: the hrefs inside each real page's <article> (header, footer and nav are outside it). */
 function realBodyHrefs(): Record<string, string[]> {

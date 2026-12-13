@@ -63,6 +63,8 @@ import { CONTENT as costPerMeetingContent } from '@/content/answers/cost-per-qua
 import HireProducerPage from '@/app/hire-producer-or-book-meetings/page'
 import StoppedGrowingPage from '@/app/why-insurance-agency-stopped-growing/page'
 import AbstraktPage from '@/app/abstrakt-alternative/page'
+import { BEST_PAGES } from '@/content/answers/best-pages'
+import { AnswerPage } from '@/components/answer/AnswerPage'
 import BestCompaniesPage from '@/app/best-appointment-setting-companies-commercial-insurance/page'
 import PricingPage from '@/app/pricing/page'
 import { CONTENT as appointmentSetting } from '@/content/answers/commercial-insurance-appointment-setting'
@@ -103,6 +105,7 @@ type Guide = {
 }
 
 const GUIDES: Guide[] = [
+  ...BEST_PAGES.map((b) => ({ path: b.path, make: () => <AnswerPage {...b.CONTENT} />, content: b.CONTENT, firstCommitted: '2026-12-13' })),
   { path: '/commercial-insurance-appointment-setting', make: () => <AppointmentSettingPage />, content: appointmentSetting, firstCommitted: '2026-11-15' },
   { path: '/commercial-insurance-leads', make: () => <LeadsPage />, content: leads, firstCommitted: '2026-11-15' },
   { path: '/hire-producer-or-book-meetings', make: () => <HireProducerPage />, content: hireProducer, firstCommitted: '2026-11-15' },

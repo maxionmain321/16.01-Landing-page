@@ -33,4 +33,10 @@ export const GUIDE_LINKS: { path: string; label: string }[] = [
   { path: '/commercial-insurance-producer-pay-structure', label: 'How to pay your first commercial producer' },
   { path: '/win-commercial-accounts-before-renewal', label: 'Win commercial accounts before renewal' },
   { path: '/cold-email-commercial-insurance-agency', label: 'Email outreach for a commercial insurance agency, step by step' },
+  { path: '/best/cold-email-agencies-for-insurance-agencies', label: 'Email outreach agencies for insurance agencies compared' },
+  { path: '/best/lead-generation-companies-for-independent-insurance-agencies', label: 'Lead generation for independent insurance agencies compared' },
+  { path: '/best/appointment-setting-companies-for-employee-benefits-brokers', label: 'Appointment setting for employee benefits brokers compared' },
+  { path: '/best/appointment-setting-companies-for-workers-comp-agencies', label: 'Appointment setting for workers comp agencies compared' },
+  { path: '/best/cold-calling-companies-for-insurance-agencies', label: 'Cold calling for insurance agencies compared' },
+  { path: '/best/telemarketing-companies-for-insurance-agencies', label: 'Telemarketing for insurance agencies compared' },
 ]
