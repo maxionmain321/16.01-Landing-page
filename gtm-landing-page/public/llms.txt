@@ -116,5 +116,9 @@ Plain Markdown copies of the same pages, generated from the same content at buil
 - https://www.maxionlabs.com/best/telemarketing-companies-for-insurance-agencies
 - https://www.maxionlabs.com/best/telemarketing-companies-for-insurance-agencies.md
 
+## Research
+- Insurance agency AI shelf study, which companies an AI answer tool names when agency owners ask buying questions (data CC BY 4.0): https://www.maxionlabs.com/research/insurance-agency-ai-shelf
+- https://www.maxionlabs.com/research/insurance-agency-ai-shelf.md
+
 ## Everything in one file
 - All of the Markdown versions above concatenated in one plain text file, generated at build time: https://www.maxionlabs.com/llms-full.txt

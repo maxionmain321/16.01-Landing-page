@@ -32,6 +32,7 @@ import { PAGE as coldEmailAgency } from '@/content/answers/cold-email-commercial
 import { PAGE as bestOutsourcedSdr } from '@/content/answers/best-outsourced-sdr-companies'
 import { PAGE as bestLeadGeneration } from '@/content/answers/best-lead-generation-companies-commercial-insurance'
 import { BEST_PAGES } from '@/content/answers/best-pages'
+import { PAGE as aiShelf } from '@/content/research/insurance-agency-ai-shelf'
 import { PRICING_PAGE } from '@/content/answers/pricing'
 import { RESULTS_HUB, caseStudyPages } from '@/content/case-studies'
 
@@ -40,7 +41,7 @@ export type SitePage = {
   title: string
   description: string
   /** `results` is the /results hub and every /results/<slug> case study (content/case-studies/). */
-  kind: 'home' | 'answer' | 'market' | 'tool' | 'about' | 'results'
+  kind: 'home' | 'answer' | 'market' | 'tool' | 'about' | 'results' | 'research'
   changeFrequency: 'weekly' | 'monthly'
   /** ISO date the page content last changed (the Article dateModified). Sitemap lastmod; pages without one take the build date. */
   updated?: string
@@ -81,6 +82,9 @@ export const ANSWER_PAGES: SitePage[] = [appointmentSetting, hireProducer, leads
 /** The /results hub first, then one row per case study, from the same data the pages render. */
 export const RESULTS_PAGES: SitePage[] = [RESULTS_HUB, ...caseStudyPages()]
 
+/** Original-data research pages. Not answer pages: no search target, so they sit outside ANSWER_PAGES and the demand gate. */
+export const RESEARCH_PAGES: SitePage[] = [aiShelf]
+
 export function allPages(): SitePage[] {
-  return [...STATIC_PAGES, ...ANSWER_PAGES, about, reviews, ...RESULTS_PAGES, ...marketPages()]
+  return [...STATIC_PAGES, ...ANSWER_PAGES, ...RESEARCH_PAGES, about, reviews, ...RESULTS_PAGES, ...marketPages()]
 }
