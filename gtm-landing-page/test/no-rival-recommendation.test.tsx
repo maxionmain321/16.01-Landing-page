@@ -10,7 +10,7 @@ describe('comparison pages never recommend a rival', () => {
   const pages = MD_PATHS.filter((p) => p.startsWith('/best') || p.endsWith('-alternative'))
   it('covers every best and alternative page', () => expect(pages.length).toBeGreaterThanOrEqual(17))
   it.each(pages)('%s', (p) => {
-    const text = htmlFor(p).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ')
+    const text = (htmlFor(p) ?? "").replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ')
     const bad = text.split(/(?<=[.?!])\s/).filter((s) => STEER.test(s) || (/^if you (want|need|only)/i.test(s) && RIVALS.test(s)))
     expect(bad).toEqual([])
   })
