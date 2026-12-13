@@ -42,3 +42,4 @@ next-env.d.ts
 !/public/roi.md
 /public/llms-full.txt
 /public/results/*.md
+/public/best/*.md

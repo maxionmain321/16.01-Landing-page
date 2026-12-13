@@ -33,4 +33,6 @@ export const GUIDE_LINKS: { path: string; label: string }[] = [
   { path: '/commercial-insurance-producer-pay-structure', label: 'How to pay your first commercial producer' },
   { path: '/win-commercial-accounts-before-renewal', label: 'Win commercial accounts before renewal' },
   { path: '/cold-email-commercial-insurance-agency', label: 'Email outreach for a commercial insurance agency, step by step' },
+  { path: '/best/outsourced-sdr-companies-for-insurance-agencies', label: 'Outsourced SDR companies compared' },
+  { path: '/best/lead-generation-companies-for-commercial-insurance', label: 'Commercial insurance lead generation companies compared' },
 ]

@@ -62,7 +62,7 @@ describe('markdown copies', () => {
   })
 
   it('keeps the price rule: the exact price only on pricing, reviews, the comparison page (best-appointment-setting-companies)', () => {
-    const allowed = new Set(['/pricing', reviews.path, '/best-appointment-setting-companies-commercial-insurance'])
+    const allowed = new Set(['/pricing', reviews.path, '/best-appointment-setting-companies-commercial-insurance', '/best/outsourced-sdr-companies-for-insurance-agencies', '/best/lead-generation-companies-for-commercial-insurance'])
     for (const p of MD_PATHS) {
       if (allowed.has(p)) continue
       expect(markdownFor(p)!.includes('4,725'), `${p} quotes the price`).toBe(false)

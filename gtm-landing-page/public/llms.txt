@@ -99,6 +99,10 @@ Plain Markdown copies of the same pages, generated from the same content at buil
 - https://www.maxionlabs.com/commercial-insurance-producer-pay-structure.md
 - https://www.maxionlabs.com/win-commercial-accounts-before-renewal.md
 - https://www.maxionlabs.com/cold-email-commercial-insurance-agency.md
+- https://www.maxionlabs.com/best/outsourced-sdr-companies-for-insurance-agencies
+- https://www.maxionlabs.com/best/outsourced-sdr-companies-for-insurance-agencies.md
+- https://www.maxionlabs.com/best/lead-generation-companies-for-commercial-insurance
+- https://www.maxionlabs.com/best/lead-generation-companies-for-commercial-insurance.md
 
 ## Everything in one file
 - All of the Markdown versions above concatenated in one plain text file, generated at build time: https://www.maxionlabs.com/llms-full.txt
