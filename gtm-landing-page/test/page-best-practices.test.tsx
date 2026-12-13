@@ -185,12 +185,9 @@ export const INBOUND_PENDING_UNTIL = '2026-12-19'
  */
 export const INBOUND_PENDING = new Set([
   '/getinsureleads-alternative',
-  '/appointment-setting-pilot-insurance-agency',
-  '/employee-benefits-prospecting-switch-brokers',
   '/owner-top-producer-add-outbound',
   '/aptix-technology-alternative',
   '/commercial-insurance-producer-pay-structure',
-  '/cold-email-commercial-insurance-agency',
   '/sets-and-shows-alternative',
 ])
 export function inboundViolations(

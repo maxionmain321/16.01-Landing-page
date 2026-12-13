@@ -49,6 +49,8 @@ import ColdEmailAgencyPage from '@/app/cold-email-commercial-insurance-agency/pa
 import BestOutsourcedSdrPage from '@/app/best/outsourced-sdr-companies-for-insurance-agencies/page'
 import BestLeadGenerationPage from '@/app/best/lead-generation-companies-for-commercial-insurance/page'
 import AbstraktPage from '@/app/abstrakt-alternative/page'
+import { BEST_PAGES } from '@/content/answers/best-pages'
+import { AnswerPage } from '@/components/answer/AnswerPage'
 import BestCompaniesPage from '@/app/best-appointment-setting-companies-commercial-insurance/page'
 
 // The cal.com embed on the homepage is a client-only widget. Mock it so the server-rendered copy is what we test.
@@ -77,6 +79,7 @@ const byQuery = new Map(SEARCH_TARGETS.map((t) => [t.query, t]))
 
 /** Answer pages by route, so the ICP gate can render the page its registry row points at. */
 const ANSWER_ROUTES: Record<string, () => React.ReactElement> = {
+  ...Object.fromEntries(BEST_PAGES.map((b) => [b.path, () => <AnswerPage {...b.CONTENT} />])),
   '/commercial-insurance-appointment-setting': () => <AppointmentSettingPage />,
   '/commercial-insurance-leads': () => <LeadsPage />,
   '/why-insurance-agency-stopped-growing': () => <StoppedGrowingPage />,
@@ -241,6 +244,7 @@ describe('owner-language guard', () => {
   })
 
   const pages: [string, () => React.ReactElement][] = [
+    ...BEST_PAGES.map((b): [string, () => React.ReactElement] => [b.path, () => <AnswerPage {...b.CONTENT} />]),
     ['/pricing', () => <PricingPage />],
     ['/commercial-insurance-appointment-setting', () => <AppointmentSettingPage />],
     ['/commercial-insurance-leads', () => <LeadsPage />],

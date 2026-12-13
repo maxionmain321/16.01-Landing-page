@@ -144,9 +144,17 @@ export const CONTENT: AnswerPageProps = {
             <a href="/hire-producer-or-book-meetings" className={LINK}>
               what a producer costs against more meetings
             </a>
-            . Comparing SDR firms by name?{' '}
+            . Comparing vendors by name? See{' '}
             <a href="/best/outsourced-sdr-companies-for-insurance-agencies" className={LINK}>
-              Outsourced SDR companies for insurance agencies
+              SDR companies
+            </a>
+            ,{' '}
+            <a href="/best/cold-email-agencies-for-insurance-agencies" className={LINK}>
+              cold email agencies
+            </a>{' '}
+            and{' '}
+            <a href="/best/telemarketing-companies-for-insurance-agencies" className={LINK}>
+              telemarketing companies
             </a>
             .
           </p>

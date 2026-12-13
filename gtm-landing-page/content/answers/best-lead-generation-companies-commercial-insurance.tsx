@@ -224,6 +224,8 @@ export const CONTENT: AnswerPageProps = {
           <a href="/best/outsourced-sdr-companies-for-insurance-agencies" className={LINK}>outsourced SDR companies for insurance agencies</a>
           {' '}and the{' '}
           <a href="/best-appointment-setting-companies-commercial-insurance" className={LINK}>appointment setting companies comparison</a>.
+          For agencies that write personal lines too, see{' '}
+          <a href="/best/lead-generation-companies-for-independent-insurance-agencies" className={LINK}>lead generation companies for independent agencies</a>.
         </p>
       ),
     },

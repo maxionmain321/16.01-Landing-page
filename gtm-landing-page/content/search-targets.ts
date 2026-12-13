@@ -821,6 +821,120 @@ export const SEARCH_TARGETS: SearchTarget[] = [
     },
     page: '/best/lead-generation-companies-for-commercial-insurance',
   },
+  {
+    query: 'best cold email agencies for insurance agencies',
+    side: 'owner',
+    evidence: {
+      autocomplete: [],
+      other:
+        'AI-answer and comparison-list target, not measured Google demand (Max approved 2026-12-13, MAX-738, SEO Desk brief C7). Search intent was read from the SERP on 2026-12-13 as recorded in the brief. Google autocomplete and Serpstat volume not measured.',
+    },
+    checked: '2026-12-13',
+    volumeUS: null,
+    volumeSource: VOL,
+    icp: {
+      audience: 'mixed',
+      basis:
+        'Brief C7 row 1 (2026-12-13) records vendor listicles from worqd.com, saleshive and quarrly in the results. A web search the same day for cold email agencies for insurance agencies returned vendor blogs and product pages (moderninbound.com, leadhaste.com, callingagency.com, saleshive.com), no independent review.',
+      checked: '2026-12-13',
+    },
+    page: '/best/cold-email-agencies-for-insurance-agencies',
+  },
+  {
+    query: 'best lead generation companies for independent insurance agencies',
+    side: 'owner',
+    evidence: {
+      autocomplete: [],
+      other:
+        'AI-answer and comparison-list target, not measured Google demand (Max approved 2026-12-13, MAX-738, SEO Desk brief C7). Search intent was read from the SERP on 2026-12-13 as recorded in the brief. Google autocomplete and Serpstat volume not measured.',
+    },
+    checked: '2026-12-13',
+    volumeUS: null,
+    volumeSource: VOL,
+    icp: {
+      audience: 'mixed',
+      basis:
+        'Brief C7 row 2 (2026-12-13) records vendor listicles from maverickmarketingllc, leadsnow and cufinder. The results are vendor-written lists for agents and agencies, mixed with consumer lead sellers.',
+      checked: '2026-12-13',
+    },
+    page: '/best/lead-generation-companies-for-independent-insurance-agencies',
+  },
+  {
+    query: 'best appointment setting companies for employee benefits brokers',
+    side: 'owner',
+    evidence: {
+      autocomplete: [],
+      other:
+        'AI-answer and comparison-list target, not measured Google demand (Max approved 2026-12-13, MAX-738, SEO Desk brief C7). Search intent was read from the SERP on 2026-12-13 as recorded in the brief. Google autocomplete and Serpstat volume not measured.',
+    },
+    checked: '2026-12-13',
+    volumeUS: null,
+    volumeSource: VOL,
+    icp: {
+      audience: 'mixed',
+      basis:
+        'Brief C7 row 3 (2026-12-13) records a cfemarketingservices.com /best/ page, toplead and ninetyout in the results. Vendor-written lists, plus trade press on appointment setting for benefits brokers.',
+      checked: '2026-12-13',
+    },
+    page: '/best/appointment-setting-companies-for-employee-benefits-brokers',
+  },
+  {
+    query: 'best appointment setting companies for workers comp agencies',
+    side: 'owner',
+    evidence: {
+      autocomplete: [],
+      other:
+        'AI-answer and comparison-list target, not measured Google demand (Max approved 2026-12-13, MAX-738, SEO Desk brief C7). Search intent was read from the SERP on 2026-12-13 as recorded in the brief. Google autocomplete and Serpstat volume not measured.',
+    },
+    checked: '2026-12-13',
+    volumeUS: null,
+    volumeSource: VOL,
+    icp: {
+      audience: 'mixed',
+      basis:
+        'Brief C7 row 4 (2026-12-13) records that cfemarketingservices.com has a /best/ page for workers compensation insurance agencies. Vendor-written lists.',
+      checked: '2026-12-13',
+    },
+    page: '/best/appointment-setting-companies-for-workers-comp-agencies',
+  },
+  {
+    query: 'best cold calling companies for insurance agencies',
+    side: 'owner',
+    evidence: {
+      autocomplete: [],
+      other:
+        'AI-answer and comparison-list target, not measured Google demand (Max approved 2026-12-13, MAX-738, SEO Desk brief C7). Search intent was read from the SERP on 2026-12-13 as recorded in the brief. Google autocomplete and Serpstat volume not measured.',
+    },
+    checked: '2026-12-13',
+    volumeUS: null,
+    volumeSource: VOL,
+    icp: {
+      audience: 'mixed',
+      basis:
+        'Brief C7 row 6 (2026-12-13) records a callsavvys comparison and a cfemarketingservices.com /best/ page in the results. Vendor-written lists.',
+      checked: '2026-12-13',
+    },
+    page: '/best/cold-calling-companies-for-insurance-agencies',
+  },
+  {
+    query: 'best telemarketing companies for insurance agencies',
+    side: 'owner',
+    evidence: {
+      autocomplete: [],
+      other:
+        'AI-answer and comparison-list target, not measured Google demand (Max approved 2026-12-13, MAX-738, SEO Desk brief C7). Search intent was read from the SERP on 2026-12-13 as recorded in the brief. Google autocomplete and Serpstat volume not measured.',
+    },
+    checked: '2026-12-13',
+    volumeUS: null,
+    volumeSource: VOL,
+    icp: {
+      audience: 'mixed',
+      basis:
+        'Brief C7 row 13 (2026-12-13) records callsavvys "9 Best Insurance Telemarketing Companies" and a cfemarketingservices.com /best/ page. Vendor-written lists.',
+      checked: '2026-12-13',
+    },
+    page: '/best/telemarketing-companies-for-insurance-agencies',
+  },
 ]
 
 /** A query has evidence when Google autocomplete returned it (or an extension of it) or Ahrefs puts it in a bucket. */
@@ -883,6 +997,13 @@ export const PAGES_WITHOUT_EVIDENCE: string[] = [
   // /best/ batch 1b, Max approved 2026-12-13 (brief C7): AI-answer targets. Autocomplete empty, no volume measured.
   '/best/outsourced-sdr-companies-for-insurance-agencies',
   '/best/lead-generation-companies-for-commercial-insurance',
+  // /best/ comparison pages, batch 1a (MAX-738, SEO Desk brief C7, Max approved 2026-12-13): AI-answer and comparison-list targets, no autocomplete or volume measured.
+  '/best/cold-email-agencies-for-insurance-agencies',
+  '/best/lead-generation-companies-for-independent-insurance-agencies',
+  '/best/appointment-setting-companies-for-employee-benefits-brokers',
+  '/best/appointment-setting-companies-for-workers-comp-agencies',
+  '/best/cold-calling-companies-for-insurance-agencies',
+  '/best/telemarketing-companies-for-insurance-agencies',
 ]
 
 /**

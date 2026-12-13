@@ -38,6 +38,8 @@ import WinBeforeRenewalPage from '@/app/win-commercial-accounts-before-renewal/p
 import ColdEmailAgencyPage from '@/app/cold-email-commercial-insurance-agency/page'
 import BestOutsourcedSdrPage from '@/app/best/outsourced-sdr-companies-for-insurance-agencies/page'
 import BestLeadGenerationPage from '@/app/best/lead-generation-companies-for-commercial-insurance/page'
+import { BEST_PAGES } from '@/content/answers/best-pages'
+import { AnswerPage } from '@/components/answer/AnswerPage'
 
 /**
  * Path to the element the live page renders: the same components and content objects, so the Markdown copy cannot
@@ -79,6 +81,7 @@ const ELEMENTS: Record<string, () => ReactElement> = {
   '/cold-email-commercial-insurance-agency': () => <ColdEmailAgencyPage />,
   '/best/outsourced-sdr-companies-for-insurance-agencies': () => <BestOutsourcedSdrPage />,
   '/best/lead-generation-companies-for-commercial-insurance': () => <BestLeadGenerationPage />,
+  ...Object.fromEntries(BEST_PAGES.map((b) => [b.path, () => <AnswerPage {...b.CONTENT} />])),
   ...Object.fromEntries(CASE_STUDIES.map((c) => [`${RESULTS_PATH}/${c.slug}`, () => <CaseStudyPage study={c} />])),
 }
 

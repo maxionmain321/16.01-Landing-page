@@ -10,6 +10,7 @@ import { PAGE as reviews } from '@/content/reviews'
 import { CASE_STUDIES } from '@/content/case-studies'
 import { EM_DASH, EN_DASH } from './helpers/copy-guards'
 import robots from '@/app/robots'
+import { BEST_PAGES } from '@/content/answers/best-pages'
 
 /** Plain Markdown copies of the money pages (MAX-738), generated from the same components the pages render. */
 
@@ -62,7 +63,7 @@ describe('markdown copies', () => {
   })
 
   it('keeps the price rule: the exact price only on pricing, reviews, the comparison page (best-appointment-setting-companies)', () => {
-    const allowed = new Set(['/pricing', reviews.path, '/best-appointment-setting-companies-commercial-insurance', '/best/outsourced-sdr-companies-for-insurance-agencies', '/best/lead-generation-companies-for-commercial-insurance'])
+    const allowed = new Set(['/pricing', reviews.path, '/best-appointment-setting-companies-commercial-insurance', '/best/outsourced-sdr-companies-for-insurance-agencies', '/best/lead-generation-companies-for-commercial-insurance', ...BEST_PAGES.map((b) => b.path)])
     for (const p of MD_PATHS) {
       if (allowed.has(p)) continue
       expect(markdownFor(p)!.includes('4,725'), `${p} quotes the price`).toBe(false)
@@ -119,6 +120,12 @@ describe('roi.md and llms-full.txt', () => {
 describe('alternate link', () => {
   it('every md page declares <link rel="alternate" type="text/markdown"> in its metadata', async () => {
     const mods: Record<string, () => Promise<{ metadata?: any; generateMetadata?: any }>> = {
+      '/best/cold-email-agencies-for-insurance-agencies': () => import('@/app/best/cold-email-agencies-for-insurance-agencies/page'),
+      '/best/lead-generation-companies-for-independent-insurance-agencies': () => import('@/app/best/lead-generation-companies-for-independent-insurance-agencies/page'),
+      '/best/appointment-setting-companies-for-employee-benefits-brokers': () => import('@/app/best/appointment-setting-companies-for-employee-benefits-brokers/page'),
+      '/best/appointment-setting-companies-for-workers-comp-agencies': () => import('@/app/best/appointment-setting-companies-for-workers-comp-agencies/page'),
+      '/best/cold-calling-companies-for-insurance-agencies': () => import('@/app/best/cold-calling-companies-for-insurance-agencies/page'),
+      '/best/telemarketing-companies-for-insurance-agencies': () => import('@/app/best/telemarketing-companies-for-insurance-agencies/page'),
       '/': () => import('@/app/page'),
       '/pricing': () => import('@/app/pricing/page'),
       '/about': () => import('@/app/about/page'),

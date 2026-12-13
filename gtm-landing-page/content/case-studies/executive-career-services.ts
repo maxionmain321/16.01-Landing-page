@@ -142,7 +142,7 @@ PS. Can't guarantee a role, but this personalized 1:1 paid add-on help from our 
   ],
   // 'cold-email' skips a site route (href="/cold-email-...", the footer link to the cold email guide since 2026-12-05):
   // a link to another page is not a claim that this case was cold. Any other "cold-email" (an image path, a slug) still fails.
-  forbidden: ['cold email', '(?<!href="/)cold-email', 'from cold', 'cold outreach', '\\$73,300', '\\b24 paid', '8\\.7x', '\\$46,700'],
+  forbidden: ['cold email', '(?<!href="/)(?<!href="/best/)cold-email', 'from cold', 'cold outreach', '\\$73,300', '\\b24 paid', '8\\.7x', '\\$46,700'],
   published: '2026-11-19',
   updated: '2026-11-19',
   verified: '2026-11-19',

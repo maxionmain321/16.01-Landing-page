@@ -31,6 +31,7 @@ import { PAGE as winBeforeRenewal } from '@/content/answers/win-commercial-accou
 import { PAGE as coldEmailAgency } from '@/content/answers/cold-email-commercial-insurance-agency'
 import { PAGE as bestOutsourcedSdr } from '@/content/answers/best-outsourced-sdr-companies'
 import { PAGE as bestLeadGeneration } from '@/content/answers/best-lead-generation-companies-commercial-insurance'
+import { BEST_PAGES } from '@/content/answers/best-pages'
 import { PRICING_PAGE } from '@/content/answers/pricing'
 import { RESULTS_HUB, caseStudyPages } from '@/content/case-studies'
 
@@ -75,7 +76,7 @@ export const STATIC_PAGES: SitePage[] = [
 ]
 
 /** Answer pages own their metadata in content/answers/<route>.tsx; listed here in priority order. */
-export const ANSWER_PAGES: SitePage[] = [appointmentSetting, hireProducer, leads, stoppedGrowing, abstrakt, bestCompanies, valuation, outsourcedSdr, cfeAlternative, leadsurexAlternative, getInsureLeadsAlternative, workersComp, producerValidation, costPerMeeting, appointmentGlossary, targetList, pilot, vaCalling, benefitsProspecting, prospectingIncumbent, ownerTopProducer, leadOrchardAlternative, qcsAlternative, aptixAlternative, producerPay, winBeforeRenewal, coldEmailAgency, setsAndShowsAlternative, bestOutsourcedSdr, bestLeadGeneration]
+export const ANSWER_PAGES: SitePage[] = [appointmentSetting, hireProducer, leads, stoppedGrowing, abstrakt, bestCompanies, valuation, outsourcedSdr, cfeAlternative, leadsurexAlternative, getInsureLeadsAlternative, workersComp, producerValidation, costPerMeeting, appointmentGlossary, targetList, pilot, vaCalling, benefitsProspecting, prospectingIncumbent, ownerTopProducer, leadOrchardAlternative, qcsAlternative, aptixAlternative, producerPay, winBeforeRenewal, coldEmailAgency, setsAndShowsAlternative, bestOutsourcedSdr, bestLeadGeneration, ...BEST_PAGES.map((b) => b.PAGE)]
 
 /** The /results hub first, then one row per case study, from the same data the pages render. */
 export const RESULTS_PAGES: SitePage[] = [RESULTS_HUB, ...caseStudyPages()]
