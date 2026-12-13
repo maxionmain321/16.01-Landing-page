@@ -3,9 +3,12 @@ import nextConfig from '../next.config'
 import robots from '../app/robots'
 import sitemap from '../app/sitemap'
 import { proxyToConsole } from '@/lib/ops-proxy'
+import { signSession } from '@/lib/ops-auth'
 import { GET } from '../app/ops/[[...path]]/route'
 
 // MAX-738: the internal console at /ops, because *.workers.dev is blocked from Spain on match days.
+process.env.OPS_COOKIE_KEY = 'test-key'
+const ck = () => ({ cookie: `ops_session=${signSession('maksym@maxionlabs.com', 'test-key')}` })
 afterEach(() => vi.restoreAllMocks())
 
 describe('/ops proxy', () => {
@@ -15,7 +18,7 @@ describe('/ops proxy', () => {
       seen.push({ url, init })
       return new Response('Authentication required.', { status: 401, headers: { 'WWW-Authenticate': 'Basic realm="Maxionlabs internal"', 'Content-Encoding': 'gzip' } })
     })
-    const r = await proxyToConsole(new Request('https://www.maxionlabs.com/ops/seo?client=x', { headers: { authorization: 'Basic abc', host: 'www.maxionlabs.com' } }), 'https://up.test')
+    const r = await proxyToConsole(new Request('https://www.maxionlabs.com/ops/seo?client=x', { headers: { ...ck(), authorization: 'Basic abc', host: 'www.maxionlabs.com' } }), 'https://up.test')
     expect(seen[0].url).toBe('https://up.test/seo?client=x')
     const h = seen[0].init.headers as Headers
     expect(h.get('authorization')).toBe('Basic abc')
@@ -30,13 +33,28 @@ describe('/ops proxy', () => {
   it('maps /ops to the console root and passes a POST body and a redirect through', async () => {
     const seen: { url: string; init: RequestInit }[] = []
     vi.stubGlobal('fetch', async (url: string, init: RequestInit) => { seen.push({ url, init }); return new Response(null, { status: 303, headers: { Location: '/ops/scaling' } }) })
-    const r = await proxyToConsole(new Request('https://www.maxionlabs.com/ops', { method: 'POST', body: 'a=1' }), 'https://up.test')
+    const r = await proxyToConsole(new Request('https://www.maxionlabs.com/ops', { method: 'POST', body: 'a=1', headers: ck() }), 'https://up.test')
     expect(seen[0].url).toBe('https://up.test/')
     expect(seen[0].init.method).toBe('POST')
     expect(new TextDecoder().decode(seen[0].init.body as ArrayBuffer)).toBe('a=1')
     expect(seen[0].init.redirect).toBe('manual')
     expect(r.status).toBe(303)
     expect(r.headers.get('location')).toBe('/ops/scaling')
+  })
+  it('redirects to /ops/login with next when the session cookie is missing or bad, never calling upstream', async () => {
+    const f = vi.fn(); vi.stubGlobal('fetch', f)
+    for (const headers of [{}, { cookie: 'ops_session=garbage' }]) {
+      const r = await proxyToConsole(new Request('https://www.maxionlabs.com/ops/seo?a=1', { headers }), 'https://up.test')
+      expect(r.status).toBe(307)
+      expect(r.headers.get('location')).toBe('https://www.maxionlabs.com/ops/login?next=%2Fops%2Fseo%3Fa%3D1')
+    }
+    expect(f).not.toHaveBeenCalled()
+  })
+  it('strips our session cookie before forwarding upstream', async () => {
+    const seen: RequestInit[] = []
+    vi.stubGlobal('fetch', async (_u: string, init: RequestInit) => { seen.push(init); return new Response('ok') })
+    await proxyToConsole(new Request('https://www.maxionlabs.com/ops/seo', { headers: { cookie: `${ck().cookie}; other=1` } }), 'https://up.test')
+    expect((seen[0].headers as Headers).get('cookie')).toBe('other=1')
   })
   it('the route file exports the handlers', () => { expect(typeof GET).toBe('function') })
   it('sends noindex + no-store headers on /ops/:path*', async () => {
