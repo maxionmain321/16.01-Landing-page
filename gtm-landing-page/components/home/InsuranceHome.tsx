@@ -306,6 +306,21 @@ function Hero() {
               it&apos;s a fit.
             </a>
           </p>
+          <p data-testid="hero-proof-links" className={`mt-3 text-sm ${MUTED}`}>
+            Want proof first?{' '}
+            <a href="/case-studies" className="text-accent hover:underline underline-offset-4">
+              Read the case studies
+            </a>
+            ,{' '}
+            <a href="/reviews" className="text-accent hover:underline underline-offset-4">
+              see what clients say
+            </a>
+            , or{' '}
+            <a href="/commercial-insurance-appointment-setting" className="text-accent hover:underline underline-offset-4">
+              see how we book meetings for commercial insurance agencies
+            </a>
+            .
+          </p>
           <div
             data-testid="hero-guarantee"
             className="mt-6 inline-flex items-center gap-3 rounded-card border border-[#3B82F6]/40 bg-[#3B82F6]/[0.06] px-4 py-3 max-w-xl"

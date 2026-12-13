@@ -53,6 +53,17 @@ describe('Homepage v2, the short insurance page', () => {
     expect(price?.querySelector('a[href="/pricing"]')).not.toBeNull()
   })
 
+  it('links the brand proof row to the case studies, reviews and the money page (MAX-914)', () => {
+    const { container } = renderHome()
+    const row = container.querySelector('[data-testid="hero-proof-links"]')
+    expect(row).not.toBeNull()
+    for (const href of ['/case-studies', '/reviews', '/commercial-insurance-appointment-setting']) {
+      expect(row!.querySelector(`a[href="${href}"]`), href).not.toBeNull()
+    }
+    expect(row!.querySelector('a[href="/results"]')).toBeNull()
+    expect(container.querySelector('[data-testid="hero-not-ready"]')).not.toBeNull()
+  })
+
   it('is short: the main copy stays under 1,700 words, proof captions included', () => {
     // v2 sat under 900 with four on-camera cards. v3 adds the magnitude row, two insurance receipts, two written
     // testimonials and six screenshot cards; the sections around them keep v2's length.
