@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest'
 import { render } from '@testing-library/react'
 import sitemap from '@/app/sitemap'
 import robots from '@/app/robots'
-import { allPages, STATIC_PAGES, ANSWER_PAGES, RESULTS_PAGES, DATA_PAGES } from '@/lib/site-pages'
+import { allPages, STATIC_PAGES, ANSWER_PAGES, RESEARCH_PAGES, RESULTS_PAGES, DATA_PAGES } from '@/lib/site-pages'
 import { CASE_STUDIES } from '@/content/case-studies'
 import { marketPages } from '@/lib/markets'
 import { AnswerPage } from '@/components/answer/AnswerPage'
@@ -38,7 +38,7 @@ describe('page registry', () => {
     expect(STATIC_PAGES.map((p) => p.path)).toEqual(expect.arrayContaining(['/', '/roi']))
     expect(marketPages()).toEqual([])
     // + /about + /reviews + /results + one page per case study
-    expect(allPages().length).toBe(STATIC_PAGES.length + ANSWER_PAGES.length + 2 + RESULTS_PAGES.length + DATA_PAGES.length)
+    expect(allPages().length).toBe(STATIC_PAGES.length + ANSWER_PAGES.length + RESEARCH_PAGES.length + 2 + RESULTS_PAGES.length + DATA_PAGES.length)
     expect(allPages().map((p) => p.path)).toContain('/reviews')
     expect(RESULTS_PAGES.length).toBe(CASE_STUDIES.length + 1)
     expect(allPages().map((p) => p.path)).toContain('/about')
@@ -48,7 +48,7 @@ describe('page registry', () => {
   })
 
   it('accepts the about kind and every page has a title, a description and a path', () => {
-    const kinds: string[] = ['home', 'answer', 'market', 'tool', 'about', 'results', 'data']
+    const kinds: string[] = ['home', 'answer', 'market', 'tool', 'about', 'results', 'data', 'research']
     for (const p of allPages()) {
       expect(kinds).toContain(p.kind)
       expect(p.path.startsWith('/')).toBe(true)

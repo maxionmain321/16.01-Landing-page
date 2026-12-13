@@ -45,3 +45,4 @@ next-env.d.ts
 /public/best/*.md
 /public/data/trucking/
 /public/data/trucking.md
+/public/research/*.md

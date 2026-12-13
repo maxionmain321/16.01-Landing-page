@@ -1,4 +1,4 @@
-import { ANSWER_PAGES, DATA_PAGES } from '@/lib/site-pages'
+import { ANSWER_PAGES, DATA_PAGES, RESEARCH_PAGES } from '@/lib/site-pages'
 import { CASE_STUDIES, RESULTS_PATH } from '@/content/case-studies'
 
 /** The pages that get a plain Markdown copy at <path>.md (home is /index.md). Answer pages and cases come from the same lists the sitemap uses. */
@@ -11,6 +11,7 @@ export const MD_PATHS: string[] = [
   ...CASE_STUDIES.map((c) => `${RESULTS_PATH}/${c.slug}`),
   ...ANSWER_PAGES.map((p) => p.path),
   ...DATA_PAGES.map((p) => p.path),
+  ...RESEARCH_PAGES.map((p) => p.path),
 ]
 
 export function mdUrlPath(path: string): string {
