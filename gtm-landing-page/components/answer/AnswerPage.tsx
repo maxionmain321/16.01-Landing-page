@@ -18,6 +18,8 @@ export type AnswerPageProps = {
   published?: string
   /** ISO date the content last changed. Article dateModified and the sitemap lastmod. */
   updated: string
+  /** Optional role shown after the author name in the visible byline, e.g. 'founder'. */
+  authorRole?: string
   /** The page path, e.g. '/pricing'. When given, a BreadcrumbList joins the JSON-LD graph. */
   path?: string
   /**
@@ -97,6 +99,7 @@ export function AnswerPage({
   sources,
   published,
   updated,
+  authorRole,
   path,
   breadcrumbs,
   extraGraph,
@@ -158,7 +161,7 @@ export function AnswerPage({
               <a href="/about" rel="author" className="text-accent hover:underline underline-offset-4">
                 Max Pidvalnyi
               </a>
-              . Updated {updated}
+              {authorRole ? `, ${authorRole}` : ''}. Updated {updated}
             </p>
 
             {toc && (
