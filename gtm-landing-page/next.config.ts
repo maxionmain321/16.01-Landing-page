@@ -45,6 +45,14 @@ const nextConfig: NextConfig = {
           { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
         ],
       },
+      // The internal console is reached at /ops (MAX-738): never indexed, never cached.
+      {
+        source: '/ops/:path*',
+        headers: [
+          { key: 'X-Robots-Tag', value: 'noindex, nofollow' },
+          { key: 'Cache-Control', value: 'no-store' },
+        ],
+      },
       ...markdownLinkHeaders(),
     ]
   },
