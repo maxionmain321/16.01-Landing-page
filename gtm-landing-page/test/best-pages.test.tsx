@@ -137,11 +137,10 @@ describe('/best/ batch 1a', () => {
         expect(container.querySelector('article')!.innerHTML).not.toMatch(/landscaping/i)
       })
 
-      it('carries 3 to 5 FAQ items and the booking CTA', () => {
+      it('carries 9 or more FAQ items and the booking CTA', () => {
         const { container } = render(<AnswerPage {...b.CONTENT} />)
         const n = container.querySelectorAll('[data-testid="faq-item"]').length
-        expect(n).toBeGreaterThanOrEqual(3)
-        expect(n).toBeLessThanOrEqual(5)
+        expect(n).toBeGreaterThanOrEqual(9)
         expect(container.querySelector('a[href="/#book-call"]')).not.toBeNull()
       })
     })
@@ -150,7 +149,7 @@ describe('/best/ batch 1a', () => {
   it('shares no audience section, FAQ answer or question between any two /best/ pages', () => {
     const audience = BEST_PAGES.map((b) => {
       const { container } = render(<AnswerPage {...b.CONTENT} />)
-      return container.querySelector(`section#${b.CONTENT.sections.find((s) => !['fit', 'compare', 'publishes', 'how-we-compared'].includes(s.id))!.id}`)!.textContent ?? ''
+      return container.querySelector(`section#${b.CONTENT.sections.find((s) => !['fit', 'providers', 'compare', 'publishes', 'confirm', 'how-we-compared'].includes(s.id))!.id}`)!.textContent ?? ''
     })
     for (let i = 0; i < BEST_PAGES.length; i++) {
       for (let j = i + 1; j < BEST_PAGES.length; j++) {

@@ -47,6 +47,12 @@ const GATED_PAGES = [...ANSWER_PAGES, ...DATA_PAGES]
 const isDataStatePage = (path: string) => /^\/data\/trucking\/[a-z]{2}$/.test(path)
 /** The site's reader-copy cap (plain-book band, seo-guide gate 4 and the per-page tests: 900 to 1,500 words). */
 const MAX_READER_WORDS = 1500
+/**
+ * Max, 2026-12-13 (MAX-738): the pages AI answers cite for these queries run 1,900 to 2,700 words, so the /best/ pages and the
+ * best-companies page may run to 2,700. Every other page keeps the 1,500 cap.
+ */
+const MAX_READER_WORDS_BEST = 2700
+const capFor = (path: string) => (path.startsWith('/best/') || path === '/best-appointment-setting-companies-commercial-insurance' ? MAX_READER_WORDS_BEST : MAX_READER_WORDS)
 const MONEY_PAGES = ['/pricing', '/insurance', '/commercial-insurance-appointment-setting']
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -194,11 +200,8 @@ export const INBOUND_PENDING_UNTIL = '2026-12-19'
  * The exception EXPIRES on INBOUND_PENDING_UNTIL; a page that gains a link must be dropped (stale test).
  */
 export const INBOUND_PENDING = new Set([
-  '/getinsureleads-alternative',
   '/owner-top-producer-add-outbound',
-  '/aptix-technology-alternative',
   '/commercial-insurance-producer-pay-structure',
-  '/sets-and-shows-alternative',
 ])
 export function inboundViolations(
   bodyHrefs: Record<string, string[]>,
@@ -216,7 +219,7 @@ export function inboundViolations(
 }
 
 /** G7 (suite level): the known-failure list may only shrink, and a page published after the cutoff may not have a row. */
-export const TODO_CAP = 53
+export const TODO_CAP = 49
 export const TODO_NEW_PAGE_CUTOFF = '2026-12-07'
 export function todoRatchetViolations(todos: { path: string }[], published: Record<string, string>, cap = TODO_CAP): string[] {
   const out: string[] = []
@@ -262,11 +265,9 @@ export const KNOWN_TODO: Todo[] = [
   { path: '/cfe-marketing-alternative', rule: 'question-h2s', why: "section H2s are statements; rephrasing them as the owner's question changes Max's headings and the search target, so it needs his call" },
   { path: '/commercial-insurance-leads', rule: 'question-h2s', why: "section H2s are statements; rephrasing them as the owner's question changes Max's headings and the search target, so it needs his call" },
   { path: '/employee-benefits-prospecting-switch-brokers', rule: 'question-h2s', why: "section H2s are statements; rephrasing them as the owner's question changes Max's headings and the search target, so it needs his call" },
-  { path: '/getinsureleads-alternative', rule: 'question-h2s', why: "section H2s are statements; rephrasing them as the owner's question changes Max's headings and the search target, so it needs his call" },
   { path: '/lead-orchard-alternative', rule: 'question-h2s', why: "section H2s are statements; rephrasing them as the owner's question changes Max's headings and the search target, so it needs his call" },
   { path: '/leadsurex-alternative', rule: 'question-h2s', why: "section H2s are statements; rephrasing them as the owner's question changes Max's headings and the search target, so it needs his call" },
   { path: '/quality-contact-solutions-alternative', rule: 'question-h2s', why: "section H2s are statements; rephrasing them as the owner's question changes Max's headings and the search target, so it needs his call" },
-  { path: '/sets-and-shows-alternative', rule: 'question-h2s', why: "section H2s are statements; rephrasing them as the owner's question changes Max's headings and the search target, so it needs his call" },
   { path: '/why-insurance-agency-stopped-growing', rule: 'question-h2s', why: "section H2s are statements; rephrasing them as the owner's question changes Max's headings and the search target, so it needs his call" },
   { path: '/win-commercial-accounts-before-renewal', rule: 'question-h2s', why: "section H2s are statements; rephrasing them as the owner's question changes Max's headings and the search target, so it needs his call" },
   { path: '/appointment-setting-pilot-insurance-agency', rule: 'sourced-percentages', why: "a percentage sits in a section with no source label; each needs an opened source link or the number cut (seo-guide gate 5), so it needs Max or a fact check" },
@@ -524,11 +525,12 @@ export const CHECKS: Check[] = [
   {
     id: 'word-cap',
     kind: 'seo',
-    rule: `reader word count is at or under ${MAX_READER_WORDS}`,
+    rule: `reader word count is at or under ${MAX_READER_WORDS} (${MAX_READER_WORDS_BEST} on /best/ pages and the best-companies page)`,
     run: (c) => {
       if (!c.article) return ['no <article>']
       const n = words(readerCopy(c.article)).length
-      return n <= MAX_READER_WORDS ? [] : [`${n} reader words, cap ${MAX_READER_WORDS}`]
+      const cap = capFor(c.path)
+      return n <= cap ? [] : [`${n} reader words, cap ${cap}`]
     },
   },
   {

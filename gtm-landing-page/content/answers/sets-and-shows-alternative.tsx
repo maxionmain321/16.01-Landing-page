@@ -1,4 +1,5 @@
 import type { SitePage } from '@/lib/site-pages'
+import { confirmSection } from '@/content/answers/best-template'
 import { ComparisonTable, type AnswerPageProps } from '@/components/answer/AnswerPage'
 import { RivalLink } from '@/components/answer/RivalLink'
 
@@ -76,6 +77,8 @@ export const CONTENT: AnswerPageProps = {
     'Sets and Shows sells a phone setter team that dials the leads you provide and sets appointments for insurance agents, on a one-week agreement with weekly plans of 11 to 40 appointments. No page we read names commercial lines, P&C or benefits, and the clues on its site point to life insurance agencies. Maxionlabs wrote this page, and our pick is Maxionlabs, which works only with commercial P&C and benefits agencies, finds the owners off a public record and sells qualified sales meetings held live, on plans sized to your agency. Every Sets and Shows fact below is from its own site, read in December 2026 (2026-12-13) and linked each time. Solo agent or personal lines shop, neither of us is built for you.',
   published: PUBLISHED,
   updated: UPDATED,
+  sourcesReviewed: '2026-12-13',
+  path: PAGE.path,
   sections: [
     {
       id: 'what-sets-and-shows-is',
@@ -119,10 +122,6 @@ export const CONTENT: AnswerPageProps = {
             life and supplemental health insurance (<R href="https://www.ailife.com/">ailife.com</R>). The Call Authorization form asks for your agency name, with the example &ldquo;AIL / SGA name&rdquo; (
             <R href={SAS.pricing}>pricing page</R>).
           </p>
-          <p>
-            If you run a commercial P&amp;C or benefits agency, ask them in writing who they have set meetings for. They work the
-            leads you hand them, and we find the business owners and only work commercial.
-          </p>
         </>
       ),
     },
@@ -150,11 +149,7 @@ export const CONTENT: AnswerPageProps = {
             <R href={SAS.agency}>agency plans page</R>).
           </p>
           <p>
-            Ours is a monthly plan sized to your agency, paid upfront, no setup fee and no cut of your commission (
-            <a href="/commercial-insurance-appointment-setting" className={LINK}>
-              what you get
-            </a>
-            ). The plans and terms are on <a href="/pricing" className={LINK}>the pricing page</a>.
+            Ours is on <a href="/pricing" className={LINK}>the pricing page</a>.
           </p>
         </>
       ),
@@ -193,20 +188,12 @@ export const CONTENT: AnswerPageProps = {
                 cells: ['All payments are non-refundable, no refunds under any circumstances', 'Every meeting short is a credit on the next invoice, paid back in cash when you cancel'],
               },
               {
-                label: 'When the number is short',
-                cells: ['Dialing restarts the next Monday until the order is filled', 'A credit per meeting short of the monthly number'],
-              },
-              {
                 label: 'Show rate and no-shows',
                 cells: ['Guarantees a 15% minimum show ratio, and charges you $50 in a week it is 15% or lower', "A no-show doesn't count, we replace it"],
               },
               {
                 label: 'What counts',
                 cells: ['"Real, qualified appointments", no definition published. Terms say setting does not guarantee sales, presentations or attendance', 'Above your floor of $25,000 in premium or 20 enrolled lives, the owner in the room'],
-              },
-              {
-                label: 'Exclusivity',
-                cells: ['Not published', 'Your counties locked'],
               },
             ]}
           />
@@ -221,30 +208,21 @@ export const CONTENT: AnswerPageProps = {
         </>
       ),
     },
-    {
-      id: 'ask-sets-and-shows',
-      heading: 'Five questions to ask Sets and Shows in writing before you pay',
-      body: (
-        <>
-          <p>These come from gaps in what Sets and Shows published. Get the answers by email.</p>
-          <ol className="list-decimal pl-5 flex flex-col gap-2">
-            <li>Have you set meetings for a commercial P&amp;C or benefits agency, and can I talk to one?</li>
-            <li>What does my plan cost a week, and do I need a Call Authorization for the rate you quote?</li>
-            <li>If I have no lead list of business owners, what do your setters call?</li>
-            <li>What counts as an appointment, and is a business below my premium floor one?</li>
-            <li>Since payments are non-refundable, what do I get back if a week produces no qualified meeting?</li>
-          </ol>
-          <p>
-            Ask us the same list. If you already have a list and nobody to call it, read{' '}
+    confirmSection(
+      'Since payments are non-refundable, what do you get back if a week produces no qualified meeting?',
+      'What to confirm with either provider',
+      'Ask Sets and Shows and Maxionlabs the same five things, and get the answers by email, not on the call.',
+      (
+        <p>
+            Ask us the same five. If you already have a list and nobody to call it, read{' '}
             <a href="/target-list-nobody-to-call" className={LINK}>
               a target list and nobody to call
             </a>
             . The <a href="/quality-contact-solutions-alternative" className={LINK}>Quality Contact Solutions comparison</a> runs the
             same test on a call center.
           </p>
-        </>
       ),
-    },
+    ),
     {
       id: 'choose',
       heading: 'Maxionlabs is our pick, with the four checks laid out',
@@ -294,6 +272,14 @@ export const CONTENT: AnswerPageProps = {
     {
       q: 'How is Maxionlabs different from Sets and Shows?',
       a: 'We work only with commercial P&C and benefits agencies, find the owners off a public record instead of calling leads you provide, and sell qualified sales meetings held live, month to month, with a credit per meeting short.',
+    },
+    {
+      q: 'What are the alternatives to Sets and Shows for commercial insurance agencies?',
+      a: 'Our pick is Maxionlabs, which wrote this page, so weigh that. Sets and Shows dials the leads you provide and names no commercial lines. We find the owners off a public record and work commercial P&C and benefits agencies only.',
+    },
+    {
+      q: 'What plans does Sets and Shows sell to insurance agents?',
+      a: 'Weekly plans of 11 to 40 appointments with no setup fees, plus agency dial packages from $1,999.99, three of them marked Coming Soon. All payments are non-refundable (read 2026-12-13).',
     },
   ],
   sources: [

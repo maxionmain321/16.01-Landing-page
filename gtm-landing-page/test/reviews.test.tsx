@@ -4,7 +4,7 @@ import { render } from '@testing-library/react'
 import Page from '@/app/reviews/page'
 import sitemap from '@/app/sitemap'
 import { HomeFooter } from '@/components/home/HomeFooter'
-import { PAGE, ANSWER, QUOTES, FAQ, PRICE_LINE } from '@/content/reviews'
+import { PAGE, ANSWER, QUOTES, FAQ, PRICE_LINE, REVIEWS_CHECKED, REVIEW_TABLE } from '@/content/reviews'
 import { PROFILES } from '@/content/profiles'
 import { CASE_STUDIES } from '@/content/case-studies'
 import { assertCleanCopy, assertOwnerLanguage, LABEL_OPENER } from './helpers/copy-guards'
@@ -43,7 +43,8 @@ describe('/reviews: a direct, checkable answer to "Maxionlabs reviews" and "is M
     expect(first?.tagName).toBe('P')
     expect(first?.textContent).toBe(ANSWER)
     expect(ANSWER.split(/(?<=\.)\s+/)).toHaveLength(1)
-    for (const site of ['Clutch', 'G2', 'Crunchbase', 'Sortlist']) expect(ANSWER).toContain(site)
+    for (const site of ['Clutch', 'G2', 'Crunchbase']) expect(ANSWER).toContain(site)
+    expect(ANSWER).not.toContain('Sortlist')
   })
 
   it('links all four third-party profiles', () => {
@@ -52,9 +53,17 @@ describe('/reviews: a direct, checkable answer to "Maxionlabs reviews" and "is M
     expect(PROFILES.map((p) => p.url)).toEqual(PROFILE_URLS)
   })
 
-  it('says plainly that the first Clutch reviews are being collected, and shows no rating, stars or review schema', () => {
+  it('shows the dated review-count table (Clutch 1 review 5.0, G2 0), says one review plainly, no stars or review schema (MAX-916)', () => {
     const { mainText, markup, container } = renderPage()
-    expect(mainText).toContain('The first Clutch reviews are being collected now')
+    expect(mainText).toContain('one review on Clutch')
+    expect(mainText).toContain(`Counts last checked ${REVIEWS_CHECKED}`)
+    expect(mainText).toContain('References on request.')
+    expect(mainText).not.toMatch(/being collected|no rating yet\./i)
+    const rows = [...container.querySelectorAll('[data-testid="review-table"] tbody tr')].map((r) => r.textContent ?? '')
+    expect(rows).toHaveLength(REVIEW_TABLE.length)
+    expect(rows[0]).toContain('Clutch')
+    expect(rows[0]).toContain('5.0')
+    expect(rows[1]).toMatch(/G2\s*0/)
     expect(mainText).not.toMatch(/\d(\.\d)?\s*(out of|\/)\s*5|stars?\b|★/i)
     expect(markup).not.toContain('AggregateRating')
     expect(graph(container).some((n) => n['@type'] === 'Review')).toBe(false)

@@ -100,14 +100,14 @@ export function bestPageAcceptance(opts: {
       expect(JSON.stringify(ld)).not.toMatch(/AggregateRating|ratingValue/)
     })
 
-    it('shows the byline, Updated 2026-12-13, 3 to 5 FAQ items and the booking CTA', () => {
+    it('shows the byline, Updated 2026-12-13, Sources reviewed 2026-12-13, 9 or more FAQ items and the booking CTA', () => {
       const { container } = render(<Page />)
       const t = article(container).textContent ?? ''
       expect(t).toMatch(/Updated 2026-12-13/)
+      expect(t).toMatch(/Sources reviewed 2026-12-13/)
       expect(t).toMatch(/Max Pidvalnyi/)
       const faq = container.querySelectorAll('[data-testid="faq-item"]').length
-      expect(faq).toBeGreaterThanOrEqual(3)
-      expect(faq).toBeLessThanOrEqual(5)
+      expect(faq).toBeGreaterThanOrEqual(9)
       expect(container.querySelector('a[href="/#book-call"]')).not.toBeNull()
     })
   })

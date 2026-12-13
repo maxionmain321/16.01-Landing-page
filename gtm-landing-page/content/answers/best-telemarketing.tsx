@@ -23,36 +23,35 @@ export const BEST = buildBest({
   listName: 'Telemarketing companies for insurance agencies',
   fit: (
     <>
-      Maxionlabs fits an agency that wants a result priced as a monthly plan, not hours on a phone. If you want to buy call center hours
-      for a program you design yourself, Quality Contact Solutions prices that way and the table shows what it does and does not put in
-      writing.
+      Maxionlabs fits an agency that wants a result priced as a monthly plan, not hours on a phone. It does not sell call center hours for a program you design yourself.
     </>
   ),
   rivals: [
     {
       key: 'qcs',
-      note: 'A call center with an insurance page. Its pricing page prices outbound by the hour, adds setup and training fees, and recommends a 500 hour test. Its FAQ names a monthly management fee and says it audits for TCPA and TSR.',
+      note: 'Quality Contact Solutions describes a call center with an insurance page that prices outbound by the hour at $25 to $35, adds setup and monthly management fees, recommends a 500 hour test, and says it audits for TCPA and TSR.',
     },
     {
       key: 'cfe',
       focus: 'Partly. A telemarketing page for commercial insurance among general B2B audiences',
-      note: 'Has a telemarketing page for insurance agencies that describes an outbound call center program with cold email alongside the calls, live in a week, with a one month pilot.',
+      note: 'CFE Marketing describes a telemarketing page for insurance agencies with an outbound call center program, cold email alongside the calls, a launch in a week, and a one month pilot before month to month.',
       source: 'https://cfemarketingservices.com/best/telemarketing-companies-for-insurance-agencies',
     },
     {
       key: 'leadsurex',
-      note: 'Names TCPA compliance, DNC screening and recorded calls on its homepage, and prices each appointment rather than hours or a team.',
+      note: 'LeadSureX describes TCPA compliance, DNC screening and recorded calls on its homepage, and prices each appointment on premium, employee count and complexity rather than by the hour or by a team.',
     },
     {
       key: 'superhuman',
-      note: 'Publishes two plan starting prices a month for its calling team, and says no long-term commitments.',
+      note: 'Superhuman Prospecting describes a U.S.-based cold calling team on plans starting at $1,998 and $4,995 a month, with no long-term commitments and a custom script, and shows a 2020 commercial insurance appointment setting project.',
     },
     {
       key: 'abstrakt',
-      note: 'Sells a monthly outbound team that calls, emails and messages for you, with a stated starting price and a term you choose in your agreement.',
+      note: 'Abstrakt Marketing Group describes a monthly outbound team that calls, emails and messages for you, from $5,000 a month on Outbound BDR, with a 13-month, 7-month or 45-day-out term set in your agreement.',
       source: 'https://www.abstraktmg.com/outbound-bdr/',
     },
   ],
+  confirm: 'Who is liable if a call breaks a Do Not Call or TCPA rule, and is that written in the contract?',
   audience: {
     id: 'pricing-models',
     heading: 'Three ways telemarketing is priced, and what each leaves you holding',
@@ -102,6 +101,26 @@ export const BEST = buildBest({
     {
       q: 'Should I start with an hourly test?',
       a: 'Quality Contact Solutions recommends at least 500 hours to test a new program, which is a real cost before you know the result. A one month pilot, as CFE Marketing describes, or a month to month plan caps what you can lose.',
+    },
+    {
+      q: 'Who is the best telemarketing company for insurance agencies?',
+      a: 'We are the author and the pick, Maxionlabs. Our unit is a monthly plan, where Quality Contact Solutions bills hours and LeadSureX bills each appointment. All five providers are in the list above and the table shows what each publishes.',
+    },
+    {
+      q: 'Do telemarketing companies guarantee appointments for insurance agencies?',
+      a: 'Seldom. Quality Contact Solutions and Superhuman Prospecting publish no guarantee, and hourly billing pays for dials whatever they produce. LeadSureX offers 5 more free when fewer than 7 of your first 10 show. Maxionlabs credits a missed appointment.',
+    },
+    {
+      q: 'What contract terms do insurance telemarketing companies ask for?',
+      a: 'Superhuman Prospecting offers no long-term commitments. CFE Marketing begins with a one month pilot, then month to month on 30 days notice. Abstrakt sets 13-month, 7-month or 45-day-out terms in the agreement, and Quality Contact Solutions lets contract length move its hourly rate.',
+    },
+    {
+      q: 'Do insurance telemarketing companies replace no-shows?',
+      a: 'CFE Marketing rebooks no-shows free and Maxionlabs replaces them. LeadSureX adds 5 free when under 7 of your first 10 show. Quality Contact Solutions, Superhuman Prospecting and Abstrakt publish nothing on no-shows.',
+    },
+    {
+      q: 'What should an insurance agency confirm before hiring a telemarketing company?',
+      a: 'Run the four checks on every provider, then put the compliance question to each. If a call breaks a Do Not Call rule, who is liable, and where does the contract say so?',
     },
   ],
   guide: { path: '/outsourced-sdr-insurance-agency', label: 'an outsourced SDR for an insurance agency' },

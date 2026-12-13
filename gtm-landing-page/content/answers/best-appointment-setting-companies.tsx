@@ -1,6 +1,7 @@
 import type { SitePage } from '@/lib/site-pages'
 import { PRICE_FLEX_LINE } from '@/lib/pricing-copy'
 import { ComparisonTable, type AnswerPageProps } from '@/components/answer/AnswerPage'
+import { providerListSection, confirmSection } from '@/content/answers/best-template'
 import { WhatEachPutsInWriting } from '@/components/drawings'
 
 /**
@@ -213,6 +214,8 @@ export const CONTENT: AnswerPageProps = {
   lede: `${ANSWER_LINE} ${PRICE_FLEX_LINE}`,
   published: PUBLISHED,
   updated: UPDATED,
+  sourcesReviewed: READ,
+  keepReading: [{ path: '/commercial-insurance-appointment-setting', label: 'How commercial insurance appointment setting works' }],
   path: PAGE.path,
   toc: false,
   extraGraph: [
@@ -225,6 +228,18 @@ export const CONTENT: AnswerPageProps = {
     },
   ],
   sections: [
+    providerListSection(
+      [
+          { name: 'Abstrakt Marketing Group', text: 'Abstrakt Marketing Group describes a phone BDR team plus website and content, from $5,000 a month on Outbound BDR and $6,500 bundled with inbound and content, with a written appointment guarantee and a 13-month, 7-month or 45-day term.', source: SRC.abPricing },
+          { name: 'CFE Marketing', text: 'CFE Marketing describes a phone and email SDR team with a commercial insurance page, a price that is custom per project, no-shows rebooked at no extra cost, and a one month pilot, then month to month on 30 days notice.', source: SRC.cfeInsurance },
+          { name: 'LeadSureX', text: 'LeadSureX describes a commercial lines phone setting team that confirms a decision maker and verifies the renewal window, prices each appointment on premium, headcount and complexity, and adds 5 free when fewer than 7 of your first 10 show.', source: SRC.lsxAgencies },
+          { name: 'InsureLeads (getinsureleads.com)', text: 'InsureLeads describes leads, live transfers, preset appointments and setter seats, with seats from $2,500 a month and presets from $150 to $575 by line, mostly for personal lines, Medicare and annuity, plus a small-business P&C program.', source: SRC.gilAppointments },
+          { name: 'EverQuote', text: 'EverQuote describes consumer insurance shopper leads and calls, with each lead going to up to three agents. It sells leads and calls, not meetings, and publishes no price or contract term.', source: SRC.eqAgents },
+          { name: 'Lead Orchard', text: 'Lead Orchard describes a phone appointment setting team for commercial P&C with classes chosen by SIC code, a supervisor call to verify, a replacement guarantee, no long term contract on its homepage, and prices by quote request.', source: SRC.loHome },
+        ],
+      READ,
+      'Which appointment setting companies are compared, and who is #1?',
+    ),
     {
       id: 'compare',
       heading: 'Seven providers, six things you can check',
@@ -301,6 +316,7 @@ export const CONTENT: AnswerPageProps = {
         </>
       ),
     },
+    confirmSection('Can you call a reference client in a line close to yours, and see held-meeting counts for one client in one month?'),
     {
       id: 'how-we-scored',
       heading: 'How we scored this',
@@ -343,6 +359,26 @@ export const CONTENT: AnswerPageProps = {
     {
       q: 'Do I have to sign a long contract?',
       a: 'Maxionlabs, InsureLeads and CFE Marketing run month to month, CFE after a one month pilot with 30 days notice. Lead Orchard says no long term contract. Abstrakt names 13-month, 7-month and 45-day terms set in the agreement. LeadSureX and EverQuote do not publish their term, so ask before you sign.',
+    },
+    {
+      q: 'Who is the best appointment setting company for commercial insurance agencies?',
+      a: 'Maxionlabs is our pick as the author of this page. It is the one provider here that puts commercial insurance focus, a price, a meeting definition and a no-show policy in writing, and the numbered list covers the six others.',
+    },
+    {
+      q: 'Do appointment setting companies for commercial insurance guarantee meetings?',
+      a: 'Not the same way. Abstrakt agrees an appointment number in writing and keeps working free if it is missed by year end. LeadSureX guarantees a show rate and no count, and Lead Orchard replaces a wrong class, a wrong territory or a cancellation. CFE Marketing publishes none, and Maxionlabs credits a missed appointment.',
+    },
+    {
+      q: 'Does an appointment setting company have commercial insurance results I can check?',
+      a: 'Not yet as a published commercial insurance case study on our side, and the page says so plainly. What we can show is the same work in another line. Ask every provider for a reference call with a client in a line close to yours, and held-meeting counts for one client in one month.',
+    },
+    {
+      q: 'What is the difference between lead sellers and appointment setting companies?',
+      a: 'A lead seller delivers a name or a quote request your team still has to call. InsureLeads and EverQuote sell that side. An appointment setting company puts a meeting on your calendar, so ask for the written definition of what counts.',
+    },
+    {
+      q: 'What should a commercial insurance agency confirm before choosing an appointment setting company?',
+      a: 'Ask each provider for the four checks in writing, then for a reference call with a client in a line close to yours.',
     },
   ],
   sources: [

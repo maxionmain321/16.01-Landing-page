@@ -23,29 +23,30 @@ export const BEST = buildBest({
   fit: (
     <>
       Maxionlabs fits an agency owner who wants the email sent, every yes phoned, and a meeting that a producer holds, with the four
-      checks in writing. It is month to month and email first. If you only want replies forwarded to your inbox, or you want a general
-      B2B agency, two of the four rivals below sell exactly that.
+      checks in writing. It is month to month and email first. It does not forward raw replies to your inbox, and it does not run general B2B campaigns.
     </>
   ),
   rivals: [
     {
       key: 'cfe',
       what: 'Phone and email SDR team',
-      note: 'Sells cold email next to cold calling, from US-based SDRs. Its pricing page says the price is custom, and its programs start with a one month pilot, then run month to month.',
+      note: 'CFE Marketing describes US based SDRs who run cold email alongside cold calling, with a price that is custom per project, a one month pilot to start, then month to month on 30 days notice.',
+      source: 'https://cfemarketingservices.com/outsourced-sdr-pricing',
     },
     {
       key: 'abstrakt',
-      note: 'Describes a U.S.-based BDR that calls, emails and messages your target accounts under your name. Starts at a monthly price and sets the term in your agreement.',
+      note: 'Abstrakt Marketing Group describes a U.S.-based BDR team that calls, emails and messages your target accounts under your name, from $5,000 a month on Outbound BDR, with a 13-month, 7-month or 45-day-out term set in your agreement.',
     },
     {
       key: 'leadhaste',
-      note: 'A cold email and outbound agency for B2B companies in general. Publishes one monthly price with a one-time setup fee and a meeting floor that pauses payments when missed.',
+      note: 'LeadHaste describes managed cold email, LinkedIn and calling for B2B companies in general, at $4,500 a month plus a $1,000 one-time setup, with a meeting floor agreed with you and a 3-month start, then month to month.',
     },
     {
       key: 'moderninbound',
-      note: 'Runs managed B2B cold email and hands you interested replies. Offers a complimentary test first and says on its FAQ that it does not guarantee results.',
+      note: 'Modern Inbound describes managed B2B cold email that sends interested replies to your inbox, starting with a complimentary test. Its FAQ says it does not guarantee results, and it publishes no price.',
     },
   ],
+  confirm: 'Who owns the sending domains and mailboxes, who answers the yes, and what happens to both if you cancel?',
   audience: {
     id: 'what-to-ask',
     heading: 'What separates a cold email agency from one that knows insurance',
@@ -89,6 +90,26 @@ export const BEST = buildBest({
     {
       q: 'Who owns the sending domains?',
       a: 'LeadHaste says on its homepage that you own every domain, mailbox and record. We did not find the same statement on the other pages we read. Ask for it in writing, and ask what happens to the domains when you cancel.',
+    },
+    {
+      q: 'Who is the best cold email agency for insurance agencies?',
+      a: 'Our pick is Maxionlabs. We wrote this page and are one of the five providers on it, so weigh that. Of the five, we are the one that publishes commercial insurance focus, a price, a meeting definition and a no-show policy. CFE Marketing, Abstrakt, LeadHaste and Modern Inbound are described in the numbered list.',
+    },
+    {
+      q: 'How much do cold email agencies for insurance agencies cost?',
+      a: 'As of 2026-12-13, Abstrakt starts at $5,000 a month for Outbound BDR and LeadHaste charges $4,500 a month plus a $1,000 one-time setup. CFE Marketing is custom per project and Modern Inbound publishes no price. Maxionlabs shows its price on the pricing page.',
+    },
+    {
+      q: 'Do cold email agencies guarantee meetings?',
+      a: 'Not the same way. LeadHaste agrees a meeting floor with you and pauses payments if it is missed. Abstrakt sets an appointment guarantee by industry. Modern Inbound says on its FAQ it does not guarantee results, and CFE Marketing publishes none. Maxionlabs credits each missed appointment.',
+    },
+    {
+      q: 'Do cold email agencies replace a no-show?',
+      a: 'Only two say so in writing. CFE Marketing rebooks no-shows at no extra cost, and at Maxionlabs a no-show does not count and is replaced. LeadHaste, Abstrakt and Modern Inbound publish no no-show policy, so ask before you sign.',
+    },
+    {
+      q: 'What should an insurance agency ask a cold email agency before signing?',
+      a: 'Five things, in writing. Does it work commercial insurance only, is the price published, what counts as a qualified meeting, and what happens on a no-show. Then who owns the sending domains and mailboxes and who answers the yes.',
     },
   ],
   guide: { path: '/cold-email-commercial-insurance-agency', label: 'cold email for a commercial insurance agency, step by step' },

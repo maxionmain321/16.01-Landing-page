@@ -32,25 +32,26 @@ export const BEST = buildBest({
       key: 'cfe',
       focus: 'Yes, on a page for employee benefits brokers. Elsewhere on the site, a general B2B audience list',
       source: 'https://cfemarketingservices.com/best/appointment-setting-companies-for-employee-benefits-brokers',
-      note: 'Has a page for employee benefits brokers. It names business owners, CFOs and HR leaders as the people it calls, with renewal timing asked during qualification and BANT as the test.',
+      note: 'CFE Marketing describes a page for employee benefits brokers that names business owners, CFOs and HR leaders as the people it calls, asks for renewal timing during qualification, and uses BANT as the test for a meeting.',
     },
     {
       key: 'leadsurex',
       focus: 'Yes for commercial lines. Its pages name workers comp and group health',
       source: 'https://www.leadsurex.com/success',
-      note: 'Names group health with workers comp on its agency page, and a success page describes outbound prospecting for group health and hospitality package accounts.',
+      note: 'LeadSureX describes workers comp and group health prospecting for agencies, and a success page covers outbound prospecting for group health and hospitality package accounts, with appointments priced on premium, employee count and complexity.',
     },
     {
       key: 'abstrakt',
       focus: 'Partly. Its commercial insurance page names employee benefits once, as something an HR director controls',
-      note: 'Has a commercial insurance page that lists the HR director among the buyers it targets. It does not have a page for benefits brokers.',
+      note: 'Abstrakt Marketing Group describes a commercial insurance page that lists the HR director among the buyers it targets and names employee benefits once. It has no page written for benefits brokers.',
     },
     {
       key: 'insureleads',
       focus: 'No. Group health insurance leads are one row on its price list, next to Medicare, life and auto',
-      note: 'Sells leads by line, including group health on its health row, plus preset appointments and setter seats. It is not a benefits specialist.',
+      note: 'InsureLeads describes leads sold by line, with group health on its health row next to Medicare, life and auto, plus preset appointments and setter seats from $2,500 a month. It is not a benefits specialist.',
     },
   ],
+  confirm: 'What group size does it call into, who on the group does it speak to, and does the meeting definition include the plan renewal?',
   audience: {
     id: 'group-size',
     heading: 'What a benefits broker needs from outbound that a P&C agency does not',
@@ -95,6 +96,26 @@ export const BEST = buildBest({
     {
       q: 'Do I need a separate vendor for benefits and for P&C?',
       a: 'Not if the provider writes the target list from your appetite for both. Check that the meeting definition names the group size floor for benefits and the premium floor for P&C, so one calendar does not mix them.',
+    },
+    {
+      q: 'Who is the best appointment setting company for employee benefits brokers?',
+      a: 'We are Maxionlabs, the author of this page and #1 on it as our pick. We serve commercial P&C and benefits agencies only. Of the other four, only CFE Marketing has a page written for benefits brokers, and the list above has one sentence on each.',
+    },
+    {
+      q: 'How much does appointment setting cost for employee benefits brokers?',
+      a: 'Few publish a price. Abstrakt starts at $5,000 a month, InsureLeads sells a setter seat from $2,500 a month and preset appointments from $150 to $575 by line, and LeadSureX prices each appointment. CFE Marketing is custom. Maxionlabs shows its plan on the pricing page.',
+    },
+    {
+      q: 'Do appointment setters guarantee meetings with benefits groups?',
+      a: 'The pages we read do not promise group meetings by name. InsureLeads gives no count on a setter seat, the LeadSureX terms page gives none, Abstrakt agrees a number in writing, and Maxionlabs credits a missed appointment.',
+    },
+    {
+      q: 'What happens when a benefits meeting is a no-show?',
+      a: 'A no-show at Maxionlabs is not counted and a replacement is owed. CFE Marketing rebooks the meeting for free. LeadSureX gives 5 more appointments if under 7 of your first 10 show. Abstrakt says nothing on no-shows.',
+    },
+    {
+      q: 'Is appointment setting worth it for a benefits broker with a small team?',
+      a: 'It fits a broker with two or more producers who want meetings with owners and HR leaders at groups above a lives floor. It is not for a solo agent or a personal lines shop, so a one-producer broker should read the table with that in mind.',
     },
   ],
   guide: { path: '/employee-benefits-prospecting-switch-brokers', label: 'employee benefits prospecting for groups ready to switch brokers' },

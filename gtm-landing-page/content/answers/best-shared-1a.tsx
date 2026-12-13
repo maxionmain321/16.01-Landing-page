@@ -1,6 +1,7 @@
 import type { SitePage } from '@/lib/site-pages'
 import { PRICE_FLEX_LINE } from '@/lib/pricing-copy'
 import { ComparisonTable, type AnswerPageProps } from '@/components/answer/AnswerPage'
+import { providerListSection, confirmSection } from '@/content/answers/best-template'
 import { PROVIDERS as BEST_COMPANIES_PROVIDERS, type Provider } from '@/content/answers/best-appointment-setting-companies'
 
 /**
@@ -192,6 +193,7 @@ export const RIVALS: Record<string, Rival> = {
   },
 }
 
+/** `note` is the numbered-list sentence: opens with "<Rival> describes", 25 to 40 words, from facts read on READ. */
 export type PickedRival = { key: keyof typeof RIVALS; focus?: string; what?: string; note: string; source?: string }
 
 export type BestSpec = {
@@ -210,6 +212,8 @@ export type BestSpec = {
   rivals: PickedRival[]
   /** The audience section, unique to this page. */
   audience: { id: string; heading: string; body: React.ReactNode }
+  /** The fifth "What to confirm" bullet, a question already raised on this page. */
+  confirm: string
   /** What this page's comparison covers, one sentence for the how-we-compared section. */
   scope: string
   faq: { q: string; a: string }[]
@@ -286,6 +290,8 @@ export function buildBest(spec: BestSpec) {
     lede: `${ANSWER_LINE} ${PRICE_FLEX_LINE}`,
     published: PUBLISHED,
     updated: UPDATED,
+    sourcesReviewed: READ,
+    keepReading: [{ path: spec.guide.path, label: spec.guide.label[0].toUpperCase() + spec.guide.label.slice(1) }],
     path,
     toc: false,
     extraGraph: [
@@ -303,6 +309,10 @@ export function buildBest(spec: BestSpec) {
         heading: 'Who #1 fits',
         body: <p>{spec.fit}</p>,
       },
+      providerListSection(
+        rivals.map((r) => ({ name: r.name, text: r.note, source: r.source })),
+        READ,
+      ),
       {
         id: 'compare',
         heading: `${providers.length} providers, six things you can check`,
@@ -315,24 +325,8 @@ export function buildBest(spec: BestSpec) {
           />
         ),
       },
-      {
-        id: 'publishes',
-        heading: 'What each rival publishes',
-        body: (
-          <ul className="list-disc pl-5 flex flex-col gap-3">
-            {rivals.map((r) => (
-              <li key={r.name}>
-                <strong>{r.name}.</strong> {r.note}{' '}
-                <a href={r.source} target="_blank" rel="nofollow noopener noreferrer" className={LINK}>
-                  Source, read {READ}
-                </a>
-                .
-              </li>
-            ))}
-          </ul>
-        ),
-      },
       { ...spec.audience },
+      confirmSection(spec.confirm),
       {
         id: 'how-we-compared',
         heading: 'How we compared',

@@ -22,33 +22,34 @@ export const BEST = buildBest({
   fit: (
     <>
       Maxionlabs sells a held meeting with a business owner, not a lead, so it fits an independent agency that has producers with
-      room on the calendar and no one to find the owners. If your producers want a name to call, or you write personal lines, three of
-      the rivals below sell leads and are the better match.
+      room on the calendar and no one to find the owners. If your producers want a name to call, or you write personal lines, we are not built for you.
     </>
   ),
   rivals: [
     {
       key: 'insureleads',
       focus: 'No. Mostly personal lines, Medicare and annuity, plus a small-business P&C lead program',
-      note: 'Sells exclusive web leads, contact-verified leads and interest-verified transfers, a fresh campaign launch, preset appointments and setter seats. Its commercial leads page lists general liability, BOP, workers comp and commercial property.',
+      note: 'InsureLeads describes exclusive web leads, contact-verified leads and live transfers for small-business lines, plus preset appointments and setter seats, with commercial leads sold to one agency and a setter seat from $2,500 a month.',
+      source: 'https://www.getinsureleads.com/commercial-insurance-leads',
     },
     {
       key: 'everquote',
-      note: 'A consumer marketplace. Its agent page says each lead goes to a maximum of three agents, and it sells shopper leads and calls rather than meetings.',
+      note: 'EverQuote describes a consumer marketplace that sells insurance shopper leads and calls to agents, with each lead going to a maximum of three agents. It publishes no price, no meeting definition and no term.',
     },
     {
       key: 'leadsurex',
-      note: 'A commercial-lines calling team for agencies. Its pages describe workers comp and group health prospecting by renewal, with calls recorded and an appointment priced per premium and complexity.',
+      note: 'LeadSureX describes a commercial lines calling team that books appointments with decision makers near a workers comp or group health renewal, prices each appointment on premium, employee count and complexity, and records every call.',
     },
     {
       key: 'abstrakt',
-      note: 'A BDR team that calls, emails and messages target accounts. It sells meetings for businesses in many industries and keeps a commercial insurance page.',
+      note: 'Abstrakt Marketing Group describes a BDR team that calls, emails and messages target accounts for businesses in many industries. It sells meetings rather than leads, keeps a commercial insurance page, and starts at $5,000 a month.',
     },
     {
       key: 'cfe',
-      note: 'An SDR team that sells appointments, not leads. Its commercial insurance page and pricing page describe a custom price and month to month terms after a pilot.',
+      note: 'CFE Marketing describes an SDR team that sells appointments, not leads, with a commercial insurance page, a price that is custom per project, and month to month terms after a one month pilot.',
     },
   ],
+  confirm: 'Is it a lead your producer must call today or a meeting already held, and who works it after you pay?',
   audience: {
     id: 'three-products',
     heading: 'Three products share the name lead generation',
@@ -100,6 +101,26 @@ export const BEST = buildBest({
     {
       q: 'What if I write mostly personal lines?',
       a: 'Then most of this page is not for you. Maxionlabs and LeadSureX work commercial lines only. InsureLeads and EverQuote sell to personal lines and consumer markets as well, so start with their own pages.',
+    },
+    {
+      q: 'Who is the best lead generation company for independent insurance agencies?',
+      a: 'Maxionlabs is our pick, and we wrote this page, so treat that as a disclosure and not a verdict. We sell a held meeting rather than a lead, and we put four checks in writing. EverQuote, InsureLeads, LeadSureX, Abstrakt and CFE Marketing are in the list above, with the table showing what each publishes.',
+    },
+    {
+      q: 'How much does lead generation cost for an independent insurance agency?',
+      a: 'The unit changes the number. InsureLeads publishes a setter seat from $2,500 a month, Abstrakt starts at $5,000 a month for a team, and LeadSureX prices each appointment. EverQuote and CFE Marketing publish no price. Maxionlabs shows its monthly plan on the pricing page.',
+    },
+    {
+      q: 'Do lead generation companies guarantee appointments?',
+      a: 'Mostly not. InsureLeads promises no count on a setter seat. LeadSureX offers 5 extra appointments below 7 shows from the first 10 and says its terms guarantee no count. Abstrakt writes a number into the agreement. Maxionlabs credits a miss.',
+    },
+    {
+      q: 'What happens when a lead generation appointment does not show?',
+      a: 'InsureLeads rebooks a confirmed preset once for free and CFE Marketing rebooks no-shows free. Maxionlabs replaces a no-show. EverQuote and Abstrakt publish no policy.',
+    },
+    {
+      q: 'What should an independent agency confirm before buying lead generation?',
+      a: 'Begin with the four checks, a commercial insurance focus, a published price, a written meeting definition and a no-show policy. The fifth question is whether you are buying a lead your producer must call or a meeting already held.',
     },
   ],
   guide: { path: '/commercial-insurance-leads', label: 'why bought commercial leads disappoint' },
