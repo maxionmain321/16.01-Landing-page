@@ -49,17 +49,22 @@ import { AppointmentSettingRecordToCalendar } from '@/components/drawings/Appoin
  *  at the owner who typed it and tells him what the search returns. No new numbers. To stay inside the 1,500-word band
  *  the lede's last sentence, two quote attributions, three table cells, the territory repeat in the FAQ and a few
  *  restatements were trimmed. Every number, source, drawing and FAQ question kept.
+ *
+ * v6, 2026-12-14 (MAX-738, money-page push, Max "yes to all" 2026-12-12): description opens on the searched phrase "commercial
+ *  insurance appointment setting services", description likewise, /results and /reviews added to sources (word cap leaves no room in the body),
+ *  visible byline reads "founder" (/about: "Max Pidvalnyi founded it and runs it"), updated date 2026-12-14. No price, rate or
+ *  term added.
  */
 
 /** First commit of this file (git log --diff-filter=A) and the last content change. Article datePublished / dateModified, sitemap lastmod. */
 export const PUBLISHED = '2026-11-15'
-export const UPDATED = '2026-11-16'
+export const UPDATED = '2026-12-14'
 
 export const PAGE: SitePage = {
   path: '/commercial-insurance-appointment-setting',
   title: 'Commercial insurance appointment setting services: what you get, and what to check first',
   description:
-    'Appointment setting services for commercial insurance agencies: what a qualified meeting is, the four jobs a vendor must do, and where pricing sits.',
+    'Commercial insurance appointment setting services: what a qualified meeting is, the four jobs a vendor must do, and where pricing sits.',
   kind: 'answer',
   changeFrequency: 'monthly',
   updated: UPDATED,
@@ -120,6 +125,7 @@ export const CONTENT: AnswerPageProps = {
     "Commercial insurance appointment setting is a service that gets your producers qualified sales meetings with owners of accounts above your floor, and ours are held live, on plans sized to your agency (pricing page). Qualified means premium above your floor, need inside 3 months, your counties and carriers, the decider in the room. Every owner asking me got burned already, a telemarketer, a lead company, somebody's cousin at home. Any service does four jobs, find the businesses, get the owner to say yes, check that yes against your rules, hand the meeting to your producer, most vendors skip job three. Solo agent or personal lines shop, this page isn't for you.",
   published: PUBLISHED,
   updated: UPDATED,
+  authorRole: 'founder',
   sections: [
     {
       id: 'four-jobs',
@@ -365,6 +371,8 @@ export const CONTENT: AnswerPageProps = {
     },
   ],
   sources: [
+    { label: 'Maxionlabs results, client outcomes with their sources', url: 'https://www.maxionlabs.com/results' },
+    { label: 'Maxionlabs reviews from clients', url: 'https://www.maxionlabs.com/reviews' },
     {
       label: 'Insurance Journal, Randy Schwantz, "Should You Hire an Appointment Setter?" (December 17, 2018): "If you can close 50 percent of the time, the cost of a sale becomes $1,000 each"',
       url: 'https://www.insurancejournal.com/magazines/mag-ideaexchange/2018/12/17/511777.htm',

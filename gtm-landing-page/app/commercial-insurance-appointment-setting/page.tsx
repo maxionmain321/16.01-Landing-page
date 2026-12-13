@@ -5,7 +5,7 @@ import { CONTENT, PAGE } from '@/content/answers/commercial-insurance-appointmen
 
 const TITLE = 'Commercial Insurance Appointment Setting Services and Cost'
 const DESCRIPTION =
-  'Appointment setting services for commercial insurance agencies: what a qualified meeting is, the four jobs a vendor must do, and where pricing sits.'
+  'Commercial insurance appointment setting services: what a qualified meeting is, the four jobs a vendor must do, and where pricing sits.'
 
 export const metadata: Metadata = {
   title: TITLE,
