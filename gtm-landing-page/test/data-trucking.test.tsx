@@ -80,7 +80,7 @@ describe('the data pages are registered', () => {
     // Count-agnostic: pages arrive one at a time (seo_drip_publish.py), so assert consistency, never a total.
     expect(states.length).toBeGreaterThanOrEqual(1)
     expect(new Set(states.map((s) => s.state)).size).toBe(states.length)
-    const trucking = DATA_PAGES.filter((p) => p.path.startsWith('/data/trucking'))
+    const trucking = DATA_PAGES.filter((p) => p.path === '/data/trucking' || p.path.startsWith('/data/trucking/'))
     expect(trucking.length).toBe(states.length + 1)
     expect(trucking[0].path).toBe('/data/trucking')
     for (const p of trucking) {

@@ -1,0 +1,258 @@
+{
+ "slug": "national-interstate-insurance-company",
+ "insurer": "National Interstate Insurance Company",
+ "legal_names": [
+  "NATIONAL INTERSTATE INSURANCE COMPANY",
+  "National Interstate Insurance Company"
+ ],
+ "pulled_at": "2026-12-13T20:18:57Z",
+ "last_full_month": "2026-11",
+ "rank_by_carriers": 19,
+ "insurers_ranked": 643,
+ "metrics": {
+  "carriers_insured": {
+   "value": 1830,
+   "us_filings": 165097,
+   "share_of_us_pct": 1.1,
+   "distinct_insurers": 643,
+   "datasets": [
+    "c5y8-a4uz",
+    "az4n-8mr2"
+   ],
+   "query": "active filings ins_type_code='1' AND ins_form_code in (BMC-91,BMC-91X), excess class E dropped, one row per carrier and legal-entity insurer name, carriers with a US census state",
+   "pulled_at": "2026-12-13T20:18:57Z"
+  },
+  "states": {
+   "total_states": 48,
+   "top": [
+    {
+     "state": "CA",
+     "state_name": "California",
+     "carriers": 67,
+     "state_filings": 25380,
+     "pct": 0.3
+    },
+    {
+     "state": "OH",
+     "state_name": "Ohio",
+     "carriers": 59,
+     "state_filings": 8079,
+     "pct": 0.7
+    },
+    {
+     "state": "TX",
+     "state_name": "Texas",
+     "carriers": 40,
+     "state_filings": 17945,
+     "pct": 0.2
+    },
+    {
+     "state": "PA",
+     "state_name": "Pennsylvania",
+     "carriers": 38,
+     "state_filings": 7789,
+     "pct": 0.5
+    },
+    {
+     "state": "MO",
+     "state_name": "Missouri",
+     "carriers": 37,
+     "state_filings": 2656,
+     "pct": 1.4
+    },
+    {
+     "state": "NY",
+     "state_name": "New York",
+     "carriers": 33,
+     "state_filings": 2266,
+     "pct": 1.5
+    },
+    {
+     "state": "IN",
+     "state_name": "Indiana",
+     "carriers": 31,
+     "state_filings": 4626,
+     "pct": 0.7
+    },
+    {
+     "state": "IL",
+     "state_name": "Illinois",
+     "carriers": 30,
+     "state_filings": 11003,
+     "pct": 0.3
+    },
+    {
+     "state": "NC",
+     "state_name": "North Carolina",
+     "carriers": 27,
+     "state_filings": 5233,
+     "pct": 0.5
+    },
+    {
+     "state": "FL",
+     "state_name": "Florida",
+     "carriers": 25,
+     "state_filings": 9400,
+     "pct": 0.3
+    }
+   ],
+   "top3_carriers": 166,
+   "top3_pct": 22.9,
+   "datasets": [
+    "c5y8-a4uz",
+    "az4n-8mr2"
+   ],
+   "query": "same filings, grouped by census phy_state on USDOT; share = insurer carriers in the state over all active liability filings in the state",
+   "pulled_at": "2026-12-13T20:18:57Z"
+  },
+  "fleet_mix": {
+   "total": 1538,
+   "bands": [
+    {
+     "band": "1",
+     "count": 224,
+     "pct": 14.6
+    },
+    {
+     "band": "2-5",
+     "count": 277,
+     "pct": 18.0
+    },
+    {
+     "band": "6-20",
+     "count": 411,
+     "pct": 26.7
+    },
+    {
+     "band": "21-100",
+     "count": 478,
+     "pct": 31.1
+    },
+    {
+     "band": "101+",
+     "count": 147,
+     "pct": 9.6
+    },
+    {
+     "band": "not reported",
+     "count": 1,
+     "pct": 0.1
+    }
+   ],
+   "datasets": [
+    "az4n-8mr2",
+    "6eyk-hxee",
+    "c5y8-a4uz"
+   ],
+   "query": "power_units bands over this insurer's carriers that are in the active carrier set (census active MC plus authority common or contract active)",
+   "pulled_at": "2026-12-13T20:18:57Z"
+  },
+  "ended_filings": {
+   "month": "2026-11",
+   "ended": 42,
+   "cancelled": 15,
+   "replaced": 27,
+   "name_change": 0,
+   "replaced_same_insurer": 21,
+   "replaced_other_insurer": 6,
+   "replaced_no_active_filing": 0,
+   "cancelled_insured_elsewhere": 7,
+   "cancelled_no_active_filing": 8,
+   "destinations": [
+    {
+     "insurer": "AIG Insurance Company of Canada",
+     "count": 1
+    },
+    {
+     "insurer": "Atlantic Specialty Insurance Company",
+     "count": 1
+    },
+    {
+     "insurer": "Fenchurch General Insurance Company",
+     "count": 1
+    },
+    {
+     "insurer": "Great West Casualty Co",
+     "count": 1
+    },
+    {
+     "insurer": "Incline Casualty Company",
+     "count": 1
+    }
+   ],
+   "destinations_multiple": 0,
+   "won": {
+    "total": 51,
+    "sources": [
+     {
+      "insurer": "Atlantic Specialty Insurance Company",
+      "count": 21
+     },
+     {
+      "insurer": "Fenchurch General Insurance Company",
+      "count": 4
+     },
+     {
+      "insurer": "Northbridge General Insurance Corporation",
+      "count": 4
+     },
+     {
+      "insurer": "Old Republic Insurance Company",
+      "count": 4
+     },
+     {
+      "insurer": "Sentry Select Insurance Company",
+      "count": 3
+     }
+    ]
+   },
+   "datasets": [
+    "3uet-3z4i",
+    "c5y8-a4uz"
+   ],
+   "query": "history liability filings with cancl_effective_date in 2026-11; stayed or moved compares with the carrier's current active filings in c5y8-a4uz",
+   "pulled_at": "2026-12-13T20:18:57Z"
+  },
+  "trend": {
+   "months": [
+    {
+     "month": "2026-07",
+     "ended": 44,
+     "cancelled": 39,
+     "replaced": 5
+    },
+    {
+     "month": "2026-08",
+     "ended": 32,
+     "cancelled": 12,
+     "replaced": 20
+    },
+    {
+     "month": "2026-09",
+     "ended": 38,
+     "cancelled": 9,
+     "replaced": 29
+    },
+    {
+     "month": "2026-10",
+     "ended": 32,
+     "cancelled": 2,
+     "replaced": 30
+    },
+    {
+     "month": "2026-11",
+     "ended": 42,
+     "cancelled": 15,
+     "replaced": 27
+    }
+   ],
+   "total": 188,
+   "dense_from": "2026-07",
+   "datasets": [
+    "3uet-3z4i"
+   ],
+   "query": "history liability filings by cancl_effective_date month, 2026-07 to 2026-11, CANCEL plus TERM/REPL, excess dropped; the file is dense only from about May 2026",
+   "pulled_at": "2026-12-13T20:18:57Z"
+  }
+ }
+}

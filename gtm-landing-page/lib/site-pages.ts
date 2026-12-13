@@ -40,6 +40,7 @@ import { BEST_HUB } from '@/content/best-hub'
 import { PRIVACY_PAGE, TERMS_PAGE } from '@/content/legal'
 import { dataPages as truckingDataPages } from '@/content/data/trucking'
 import { dataPages as benefitsDataPages } from '@/content/data/employee-benefits'
+import { dataPages as insurerDataPages } from '@/content/data/trucking-insurers'
 
 export type SitePage = {
   path: string
@@ -89,7 +90,7 @@ export const ANSWER_PAGES: SitePage[] = [appointmentSetting, hireProducer, leads
 export const RESULTS_PAGES: SitePage[] = [RESULTS_HUB, ...caseStudyPages()]
 
 /** The programmatic data pages (MAX-738): the trucking hub and its state pages, then the employee-benefits hub and its state pages (one page per state JSON file). Not answer pages: no search-targets row, no guide-link per state. */
-export const DATA_PAGES: SitePage[] = [...truckingDataPages(), ...benefitsDataPages()].map((p) => p.PAGE)
+export const DATA_PAGES: SitePage[] = [...truckingDataPages(), ...benefitsDataPages(), ...insurerDataPages()].map((p) => p.PAGE)
 
 /** Original-data research pages. Not answer pages: no search target, so they sit outside ANSWER_PAGES and the demand gate. */
 export const RESEARCH_PAGES: SitePage[] = [aiShelf, triedBefore]
