@@ -340,7 +340,11 @@ export const CONTENT: AnswerPageProps = {
             <a href="/abstrakt-alternative" className={A}>
               Maxionlabs and Abstrakt compared
             </a>{" "}
-            does.
+            does, and{" "}
+            <a href="/best/lead-generation-companies-for-commercial-insurance" className={A}>
+              six providers ranked
+            </a>
+            .
           </p>
         </>
       ),
