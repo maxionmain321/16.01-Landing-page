@@ -36,6 +36,8 @@ export type CaseTestimonial = {
   said: string
   /** Public URL of the source where one exists (a YouTube testimonial, a review page). */
   url?: string
+  /** ISO upload date of the YouTube video at `url`, read from YouTube's own page. Omit when unknown; the VideoObject then has no uploadDate. */
+  videoUploadDate?: string
   /** A masked screenshot already published under public/images/proof/, with its alt text. */
   screenshot?: { src: string; alt: string }
 }

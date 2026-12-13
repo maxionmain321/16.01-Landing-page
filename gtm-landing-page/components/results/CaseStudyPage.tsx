@@ -65,12 +65,31 @@ function ResultsGrid({ study }: { study: CaseStudy }) {
   )
 }
 
+/** The 11-character id of a YouTube watch URL, or null for any other source. */
+function youtubeId(url?: string): string | null {
+  const m = url?.match(/^https:\/\/www\.youtube\.com\/watch\?v=([\w-]{11})$/)
+  return m ? m[1] : null
+}
+
 function Testimonial({ t }: { t: NonNullable<CaseStudy['testimonial']> }) {
+  const vid = t.source === 'video' ? youtubeId(t.url) : null
   return (
     <figure data-testid="case-testimonial" className={`rounded-card border ${LINE} bg-white p-6 flex flex-col gap-4`}>
       <blockquote className={`${SERIF} text-xl md:text-2xl ${INK} leading-snug border-l-2 border-accent/60 pl-4`}>
         &ldquo;{t.quote}&rdquo;
       </blockquote>
+      {vid && (
+        <iframe
+          data-testid="case-video"
+          src={`https://www.youtube-nocookie.com/embed/${vid}`}
+          title={`${t.name}, ${t.role}: recorded interview`}
+          loading="lazy"
+          allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"
+          allowFullScreen
+          referrerPolicy="strict-origin-when-cross-origin"
+          className={`rounded-card border ${LINE} w-full aspect-video`}
+        />
+      )}
       <figcaption className={`text-sm ${MUTED}`}>
         <span className={`font-semibold ${INK}`}>{t.name}</span>, {t.role}. {t.said}.
         {t.url && (
@@ -275,6 +294,21 @@ export function caseStudyProps(study: CaseStudy): AnswerPageProps {
       })),
     },
   ]
+
+  const vid = study.testimonial?.source === 'video' ? youtubeId(study.testimonial.url) : null
+  if (vid && study.testimonial) {
+    const t = study.testimonial
+    extraGraph.push({
+      '@type': 'VideoObject',
+      '@id': `${SITE_URL}${path}#video`,
+      name: `${t.name}, ${t.role}: recorded interview`,
+      description: `${t.name} of ${study.client.label} on working with Maxionlabs, from the ${t.said.toLowerCase()}.`,
+      thumbnailUrl: `https://i.ytimg.com/vi/${vid}/hqdefault.jpg`,
+      embedUrl: `https://www.youtube-nocookie.com/embed/${vid}`,
+      contentUrl: t.url,
+      ...(t.videoUploadDate ? { uploadDate: t.videoUploadDate } : {}),
+    })
+  }
 
   return {
     path,
