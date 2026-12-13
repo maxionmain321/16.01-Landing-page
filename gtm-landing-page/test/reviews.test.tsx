@@ -130,7 +130,11 @@ describe('/reviews: a direct, checkable answer to "Maxionlabs reviews" and "is M
   })
 
   it('keeps location words out of the body; the footer carries the entity line', () => {
-    const { mainText, text } = renderPage()
+    const { container, text } = renderPage()
+    const main = container.querySelector('main')!.cloneNode(true) as Element
+    expect(main.querySelector('[data-testid="company-facts"]')!.textContent).toContain('Madrid, Spain')
+    main.querySelector('[data-testid="company-facts"]')!.remove()
+    const mainText = main.textContent ?? ''
     for (const w of ['Ukraine', 'Kiev', 'Kyiv', 'Alicante', 'Spain', 'Benidorm']) expect(mainText).not.toContain(w)
     expect(text).toContain('Madrid, Spain. Payments processed through Stripe.')
   })

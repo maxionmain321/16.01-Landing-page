@@ -3,7 +3,8 @@ import { PRICE_FLEX_LINE, PRICE_STANDARD_LINE } from '@/lib/pricing-copy'
 import type { AnswerPageProps } from '@/components/answer/AnswerPage'
 import { INK, LINE, MUTED, SERIF } from '@/components/home/InsuranceHome'
 import { CASE_STUDIES, RESULTS_PATH } from '@/content/case-studies'
-import { PROFILES, FOUNDED } from '@/content/profiles'
+import { PROFILES, FOUNDED, CLUTCH_REVIEW } from '@/content/profiles'
+import { CompanyFacts } from '@/components/home/CompanyFacts'
 import { LINKEDIN_URL } from '@/content/about'
 
 /**
@@ -27,7 +28,7 @@ export const UPDATED_LABEL = 'December 2026'
 /** Third-party review counts, read live in the browser on this date (MAX-916). Re-read and re-date on every change. */
 export const REVIEWS_CHECKED = '2026-12-13'
 export const REVIEW_TABLE = [
-  { site: 'Clutch', reviews: '1', rating: '5.0', detail: 'Anisa Ahmed, Growth & Revenue Strategy Manager, BlueSteps, 24 November 2026', url: 'https://clutch.co/profile/maxionlabs' },
+  { site: 'Clutch', reviews: CLUTCH_REVIEW.reviews, rating: CLUTCH_REVIEW.rating, detail: `${CLUTCH_REVIEW.reviewer}, ${CLUTCH_REVIEW.date}`, url: 'https://clutch.co/profile/maxionlabs' },
   { site: 'G2', reviews: '0', rating: 'No rating yet', detail: 'Profile claimed', url: 'https://www.g2.com/products/maxionlabs/reviews' },
   { site: 'Crunchbase', reviews: 'Not a review site', rating: '', detail: 'Company listed', url: 'https://www.crunchbase.com/organization/maxionlabs' },
 ]
@@ -210,6 +211,11 @@ export const CONTENT: AnswerPageProps = {
           </p>
         </>
       ),
+    },
+    {
+      id: 'company-facts',
+      heading: 'Company facts',
+      body: <CompanyFacts />,
     },
   ],
   faq: FAQ,
