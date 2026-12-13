@@ -43,8 +43,8 @@ vi.mock('@calcom/embed-react', () => ({
 const SITE = 'https://www.maxionlabs.com'
 /** Answer pages plus the programmatic /data/trucking pages (hub and one per state): the same 36 checks run on all of them. */
 const GATED_PAGES = [...ANSWER_PAGES, ...DATA_PAGES]
-/** A /data/trucking/<state> page: reached through the hub (test/data-trucking.test.tsx asserts the hub links every one), not the footer. */
-const isDataStatePage = (path: string) => /^\/data\/trucking\/[a-z]{2}$/.test(path)
+/** A /data/<family>/<state> page: reached through its hub (test/data-trucking.test.tsx and test/data-employee-benefits.test.tsx assert the hub links every one), not the footer. */
+const isDataStatePage = (path: string) => /^\/data\/(trucking|employee-benefits)\/[a-z]{2}$/.test(path)
 /** The site's reader-copy cap (plain-book band, seo-guide gate 4 and the per-page tests: 900 to 1,500 words). */
 const MAX_READER_WORDS = 1500
 /**
@@ -768,9 +768,9 @@ beforeAll(async () => {
   const sitemapUrls = sitemap().map((s) => s.url)
   const sitemapLastmod = Object.fromEntries(sitemap().map((s) => [s.url, String(s.lastModified ?? '').slice(0, 10)]))
   for (const p of GATED_PAGES) {
-    // Dynamic data routes: app/data/trucking/[state]/page.tsx with params { state }.
+    // Dynamic data routes: app/data/<family>/[state]/page.tsx with params { state }.
     const state = isDataStatePage(p.path) ? p.path.split('/').pop() : undefined
-    const load = loaders[state ? '../app/data/trucking/[state]/page.tsx' : `../app${p.path}/page.tsx`]
+    const load = loaders[state ? `../app/data/${p.path.split('/')[2]}/[state]/page.tsx` : `../app${p.path}/page.tsx`]
     if (!load) throw new Error(`no app route for ${p.path}`)
     const mod = await load()
     const params = state ? Promise.resolve({ state }) : undefined

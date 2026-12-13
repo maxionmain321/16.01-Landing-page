@@ -1,3 +1,5 @@
+import liveFamilies from '@/content/data/live-families.json'
+
 /**
  * Footer "Guides" links. Kept separate from lib/site-pages.ts because the answer content files import the
  * homepage, which renders the footer (a circular import). test/site-pages.test.tsx asserts this list matches
@@ -43,4 +45,6 @@ export const GUIDE_LINKS: { path: string; label: string }[] = [
   { path: '/data/trucking', label: 'Trucking insurer and carrier data by state' },
   { path: '/best/cold-calling-companies-for-insurance-agencies', label: 'Cold calling for insurance agencies compared' },
   { path: '/best/telemarketing-companies-for-insurance-agencies', label: 'Telemarketing for insurance agencies compared' },
+  // The benefits hub exists only once its first state JSON file does (drip publisher), so its footer link appears with it, never as a dead link. content/data/live-families.json is written by scripts/build-markdown.mjs (no node:fs here: the footer ships in client bundles).
+  ...(liveFamilies['employee-benefits'] > 0 ? [{ path: '/data/employee-benefits', label: 'Employee benefits plan data by state, from Form 5500' }] : []),
 ]

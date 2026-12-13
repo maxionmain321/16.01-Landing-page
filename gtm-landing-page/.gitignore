@@ -45,4 +45,6 @@ next-env.d.ts
 /public/best/*.md
 /public/data/trucking/
 /public/data/trucking.md
+/public/data/employee-benefits/
+/public/data/employee-benefits.md
 /public/research/*.md

@@ -77,10 +77,13 @@ export function unexplainedNumbers(page: string, doc: unknown, claims: Claim[]):
 
 describe('the data pages are registered', () => {
   it('has a hub plus one page per state JSON file, in the sitemap list and the Markdown list', () => {
-    expect(states.length).toBe(20)
-    expect(DATA_PAGES.length).toBe(states.length + 1)
-    expect(DATA_PAGES[0].path).toBe('/data/trucking')
-    for (const p of DATA_PAGES) {
+    // Count-agnostic: pages arrive one at a time (seo_drip_publish.py), so assert consistency, never a total.
+    expect(states.length).toBeGreaterThanOrEqual(1)
+    expect(new Set(states.map((s) => s.state)).size).toBe(states.length)
+    const trucking = DATA_PAGES.filter((p) => p.path.startsWith('/data/trucking'))
+    expect(trucking.length).toBe(states.length + 1)
+    expect(trucking[0].path).toBe('/data/trucking')
+    for (const p of trucking) {
       expect(allPages().map((x) => x.path)).toContain(p.path)
       expect(MD_PATHS).toContain(p.path)
       expect(p.kind).toBe('data')

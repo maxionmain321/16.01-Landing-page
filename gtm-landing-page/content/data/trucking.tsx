@@ -236,7 +236,8 @@ export function statePage(d: TruckingState): DataPage {
     },
   ]
 
-  const title = `${name} trucking insurers and new carriers, FMCSA data`
+  const fullTitle = `${name} trucking insurers and new carriers, FMCSA data`
+  const title = fullTitle.length > 65 ? `${name} trucking insurers and new carriers` : fullTitle
   const description = `${fi(d.metrics.active_carriers.value)} active ${name} trucking carriers, who insures them, new carriers and filings that ended in ${mo}. FMCSA data.`
 
   const PAGE: SitePage = {
