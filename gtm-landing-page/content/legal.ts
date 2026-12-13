@@ -73,7 +73,7 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
     paragraphs: [
       'We send B2B cold email, for ourselves and for clients, to owners and decision makers at businesses. The data we use is business contact information: name, work email, role, company and company website. We source it from public business sources such as company websites, business directories and professional profiles, and from data and email verification providers.',
       'Our lawful basis is legitimate interest (Article 6(1)(f) GDPR): contacting a business about a service relevant to its trade. We keep the email relevant to the recipient, identify who we are, and make opting out easy.',
-      'If you explicitly ask to be removed or opted out, click the unsubscribe link in one of our emails, or ask us to delete your data (reply to the email or write to ' + CONTACT_EMAIL + '), we stop emailing you permanently. We block that address in our sending platform (EmailBison) so it is not emailed again. If you ask us to delete your data, we delete your contact data and keep only the address on the suppression list.',
+      'If you explicitly ask to be removed or opted out, click the unsubscribe link in one of our emails, or ask us to delete your data (reply to the email or write to ' + CONTACT_EMAIL + '), we stop emailing you permanently. We block that address in our sending platform (EmailBison) so it is not emailed again. Your address stays on our do-not-contact list for good, so that if your details turn up again in a new list we still know never to email you.',
     ],
   },
   {
