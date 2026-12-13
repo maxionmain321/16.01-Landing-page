@@ -26,9 +26,6 @@ export function HomeFooter() {
             ))}
           </nav>
           <nav aria-label="Footer" className="flex flex-col gap-2 text-sm">
-            <a href="https://landscaping.maxionlabs.com" className="text-text-secondary hover:text-text-primary">
-              Landscaping
-            </a>
             <a href="/results" className="text-text-secondary hover:text-text-primary">
               Results
             </a>

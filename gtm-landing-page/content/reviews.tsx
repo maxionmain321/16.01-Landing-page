@@ -89,7 +89,7 @@ export const NAMED_LINE = `${WORDS[NAMED.length]} clients put their names to the
 export const FAQ = [
   {
     q: 'Is Maxionlabs legit?',
-    a: `Yes. Maxionlabs is an outsourced outbound agency founded in ${FOUNDED} by Max Pidvalnyi. The registered company and address are in the footer of every page, payments go through Stripe, and ${NAMED_LINE}. Maxionlabs has no connection to Maxion Research or any other company with a similar name.`,
+    a: `Yes. Maxionlabs is an outsourced outbound agency founded in ${FOUNDED} by Max Pidvalnyi. Where we are is in the footer of every page, payments go through Stripe, and ${NAMED_LINE}. Maxionlabs has no connection to Maxion Research or any other company with a similar name.`,
   },
   {
     q: 'Where can I see independent reviews of Maxionlabs?',

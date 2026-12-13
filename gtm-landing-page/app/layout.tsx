@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import { GeistSans } from 'geist/font/sans'
 import './globals.css'
-import { FOUNDING_DATE, ORG_ADDRESS, PROFILE_URLS } from '@/content/profiles'
+import { FOUNDING_DATE, ORG_ADDRESS, ORG_SAME_AS } from '@/content/profiles'
 import { PostHogInit } from '@/components/analytics/PostHogInit'
 
 export const metadata: Metadata = {
@@ -35,7 +35,7 @@ const jsonLd = {
       email: 'maksym@maxionlabs.com',
       foundingDate: FOUNDING_DATE,
       address: ORG_ADDRESS,
-      sameAs: ['https://landscaping.maxionlabs.com', ...PROFILE_URLS],
+      sameAs: ORG_SAME_AS,
     },
     {
       '@type': 'Service',

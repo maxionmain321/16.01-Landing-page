@@ -95,7 +95,7 @@ describe('AnswerPage', () => {
     expect(article?.dateModified).toBe('2026-11-15')
     expect(article?.datePublished).toBe('2026-11-14')
     expect(article?.author?.url).toBe('https://www.maxionlabs.com/about')
-    expect(article?.author?.sameAs).toEqual(['https://www.linkedin.com/in/maxpidvalnyi'])
+    expect(article?.author?.sameAs).toEqual(['https://www.linkedin.com/in/maxpidvalnyi', 'https://x.com/maxmaxionlabs'])
     expect(graph.find((g) => g['@type'] === 'FAQPage')?.mainEntity).toHaveLength(3)
   })
 

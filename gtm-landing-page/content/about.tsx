@@ -1,5 +1,5 @@
 import type { SitePage } from '@/lib/site-pages'
-import { BASED_IN, FOUNDED, FOUNDING_DATE, ORG_ADDRESS, PROFILE_URLS } from '@/content/profiles'
+import { BASED_IN, FOUNDED, FOUNDING_DATE, ORG_ADDRESS, ORG_SAME_AS, X_URL } from '@/content/profiles'
 
 /**
  * /about. Written in Max's first person so a buyer, Google or an AI engine can check a real person and a real
@@ -153,7 +153,7 @@ export const SECTIONS: AboutSection[] = [
         <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className="text-accent hover:underline underline-offset-4">
           LinkedIn
         </a>
-        . The fastest route is a 20 minute call, book it on the homepage. The registered company and address are in the
+        . The fastest route is a 20 minute call, book it on the homepage. Where we are is in the
         footer of every page, and payments go through Stripe. Maxionlabs has no connection to Maxion Research or
         any other company with a similar name.
       </>,
@@ -187,7 +187,7 @@ export const KNOWS_ABOUT = [
 /**
  * Organization plus Person plus AboutPage. The Organization @id matches app/layout.tsx (`/#org`) so the two nodes
  * merge into one entity. sameAs holds only URLs the site already links: Max's LinkedIn (HomeFooter, this page).
- * Organization sameAs: the four third-party profiles in content/profiles.ts (Clutch, G2, Crunchbase, Sortlist), MAX-738.
+ * Organization sameAs: the four third-party profiles in content/profiles.ts (Clutch, G2, Crunchbase) plus X, MAX-738; Sortlist dropped 2026-12-13 (404).
  */
 export const JSON_LD = {
   '@context': 'https://schema.org',
@@ -204,7 +204,7 @@ export const JSON_LD = {
       founder: { '@id': PERSON_ID, '@type': 'Person', name: 'Max Pidvalnyi' },
       foundingDate: FOUNDING_DATE,
       address: ORG_ADDRESS,
-      sameAs: PROFILE_URLS,
+      sameAs: ORG_SAME_AS,
       knowsAbout: KNOWS_ABOUT,
     },
     {
@@ -215,7 +215,7 @@ export const JSON_LD = {
       url: `${SITE_URL}/about`,
       email: EMAIL,
       worksFor: { '@id': ORG_ID, '@type': 'Organization', name: 'Maxionlabs' },
-      sameAs: [LINKEDIN_URL],
+      sameAs: [LINKEDIN_URL, X_URL],
       knowsAbout: KNOWS_ABOUT,
     },
     {

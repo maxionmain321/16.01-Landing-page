@@ -69,7 +69,7 @@ describe('about page: a real, checkable person and company behind the site', () 
     expect(t).toContain('February 2026')
     expect(t).toContain('Madrid, Spain')
     expect(t).not.toContain('Registered in Ukraine')
-    for (const host of ['clutch.co/profile/maxionlabs', 'g2.com/products/maxionlabs', 'crunchbase.com/organization/maxionlabs', 'sortlist.com/agency/maxionlabs']) {
+    for (const host of ['clutch.co/profile/maxionlabs', 'g2.com/products/maxionlabs', 'crunchbase.com/organization/maxionlabs']) {
       expect(verify.querySelector(`a[href*="${host}"]`), host).not.toBeNull()
     }
     expect(verify.querySelector('a[href="/reviews"]')).not.toBeNull()
@@ -140,7 +140,7 @@ describe('about page: a real, checkable person and company behind the site', () 
       'https://clutch.co/profile/maxionlabs',
       'https://www.g2.com/products/maxionlabs/reviews',
       'https://www.crunchbase.com/organization/maxionlabs',
-      'https://www.sortlist.com/agency/maxionlabs',
+      'https://x.com/maxmaxionlabs',
     ])
     expect(org!.foundingDate).toBe('2026-02')
     expect(org!.address).toEqual({ '@type': 'PostalAddress', addressLocality: 'Madrid', addressCountry: 'ES' })
@@ -150,7 +150,7 @@ describe('about page: a real, checkable person and company behind the site', () 
     expect(person!.name).toBe('Max Pidvalnyi')
     expect(person!.jobTitle).toBe('Founder')
     expect(person!.url).toBe('https://www.maxionlabs.com/about')
-    expect(person!.sameAs).toEqual([LINKEDIN])
+    expect(person!.sameAs).toEqual([LINKEDIN, 'https://x.com/maxmaxionlabs'])
     expect((person!.worksFor as Record<string, unknown>)['@id']).toBe(ORG_ID)
     expect((person!.worksFor as Record<string, unknown>).name).toBe('Maxionlabs')
     expect(person!.knowsAbout).toEqual(KNOWS_ABOUT)
@@ -228,7 +228,7 @@ describe('about page: a real, checkable person and company behind the site', () 
       expect(main.textContent ?? '').not.toContain(w)
     }
     // The footer still carries the registered-entity line, byte for byte as HomeFooter renders it.
-    expect(text).toContain('Registered in Ukraine, Vinytska 15, Kiev, 08130. Payments processed through Stripe.')
+    expect(text).toContain('Madrid, Spain. Payments processed through Stripe.')
   })
 
   it('offers both ways to reach us: the booking section and the email', () => {
@@ -251,5 +251,13 @@ describe('about page: a real, checkable person and company behind the site', () 
     expect(mainText).not.toMatch(/we (sell|deliver|book|provide|send) (you )?leads/i)
     expect(mainText).not.toMatch(/our (leads|appointment setting)/i)
     expect(mainText).not.toMatch(/appointment setting/i)
+  })
+})
+
+describe('sitewide entity cleanup (Max 2026-12-13, MAX-738)', () => {
+  it('no Kiev/Ukraine, no landscaping subdomain, no Sortlist anywhere in rendered /about', () => {
+    const { container } = render(<Page />)
+    const html = container.innerHTML + JSON.stringify(PAGE)
+    for (const w of ['Kiev', 'Kyiv', 'Ukraine', 'Vinytska', 'landscaping.maxionlabs.com', 'sortlist.com']) expect(html).not.toContain(w)
   })
 })

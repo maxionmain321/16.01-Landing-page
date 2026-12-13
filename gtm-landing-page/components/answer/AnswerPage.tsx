@@ -1,6 +1,7 @@
 import { HomeHeader, CONTAINER, SERIF, INK, MUTED, LINE, PAPER, CTA, Mono, H2 } from '@/components/home/InsuranceHome'
 import { HomeFooter } from '@/components/home/HomeFooter'
 import { LINKEDIN_URL, SITE_URL } from '@/content/about'
+import { X_URL } from '@/content/profiles'
 
 export type AnswerPageProps = {
   eyebrow: string
@@ -115,7 +116,7 @@ export function AnswerPage({
       ...(published ? { datePublished: published } : {}),
       dateModified: updated,
       // Same Person as content/about.tsx JSON_LD: url and sameAs resolve the author to one entity.
-      author: { '@type': 'Person', '@id': `${SITE_URL}/about#max`, name: 'Max Pidvalnyi', url: `${SITE_URL}/about`, sameAs: [LINKEDIN_URL] },
+      author: { '@type': 'Person', '@id': `${SITE_URL}/about#max`, name: 'Max Pidvalnyi', url: `${SITE_URL}/about`, sameAs: [LINKEDIN_URL, X_URL] },
       publisher: { '@type': 'Organization', '@id': `${SITE_URL}/#org`, name: 'Maxionlabs', url: SITE_URL },
       ...(path ? { mainEntityOfPage: `${SITE_URL}${path}` } : {}),
       ...(article ?? {}),

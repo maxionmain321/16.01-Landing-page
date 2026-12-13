@@ -13,6 +13,7 @@ import { render } from '@testing-library/react'
 import sitemap from '@/app/sitemap'
 import { allPages, ANSWER_PAGES, STATIC_PAGES } from '@/lib/site-pages'
 import { LINKEDIN_URL } from '@/content/about'
+import { X_URL } from '@/content/profiles'
 import { metadata as homeMetadata } from '@/app/page'
 import { metadata as layoutMetadata } from '@/app/layout'
 import AppointmentSettingPage from '@/app/commercial-insurance-appointment-setting/page'
@@ -193,7 +194,7 @@ describe('3. author Person on every guide', () => {
     const author = articleGraph(g.make)?.author
     expect(author?.name).toBe('Max Pidvalnyi')
     expect(author?.url).toBe('https://www.maxionlabs.com/about')
-    expect(author?.sameAs).toEqual([LINKEDIN_URL])
+    expect(author?.sameAs).toEqual([LINKEDIN_URL, X_URL])
     expect(LINKEDIN_URL).toMatch(/^https:\/\/www\.linkedin\.com\/in\//)
   })
 })
@@ -313,7 +314,7 @@ describe('7. case-study pages, every case in content/case-studies', () => {
     expect(article.datePublished! <= article.dateModified!).toBe(true)
     expect(article.author?.name).toBe('Max Pidvalnyi')
     expect(article.author?.url).toBe('https://www.maxionlabs.com/about')
-    expect(article.author?.sameAs).toEqual([LINKEDIN_URL])
+    expect(article.author?.sameAs).toEqual([LINKEDIN_URL, X_URL])
     const crumbs = g.find((n) => n['@type'] === 'BreadcrumbList') as { itemListElement: { name: string; item: string }[] }
     expect(crumbs.itemListElement.map((i) => i.item)).toEqual(['https://www.maxionlabs.com/', RESULTS_BASE, `${RESULTS_BASE}/${c.slug}`])
     const results = g.find((n) => n['@type'] === 'ItemList') as { itemListElement: { name: string }[] }

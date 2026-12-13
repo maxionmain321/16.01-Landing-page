@@ -92,7 +92,7 @@ export default function InsurancePage() {
         </section>
         {calendar && <section aria-label="Booking" className="rounded-2xl border border-[#d9e3f1] bg-white p-6 sm:p-8"><h2 className="mb-4 text-2xl font-semibold">Choose a time</h2><iframe title="Book your intro call" src={calendar} className="min-h-[720px] w-full border-0" /><a className="text-sm text-[#235be8] underline" href={calendar}>Open the calendar in a new page</a></section>}
       </div>
-      <footer className="border-t border-[#d9e3f1] px-6 py-6 text-center text-xs text-[#52647b]">Maxionlabs · Commercial insurance appointment setting<br />Registered in Ukraine, Vinytska 15, Kiev, 08130. Payments processed through Stripe.</footer>
+      <footer className="border-t border-[#d9e3f1] px-6 py-6 text-center text-xs text-[#52647b]">Maxionlabs · Commercial insurance appointment setting<br />Madrid, Spain. Payments processed through Stripe.</footer>
     </main>
   )
 }

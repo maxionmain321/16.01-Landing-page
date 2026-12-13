@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import { HomeHeader, CONTAINER, SERIF, INK, MUTED, LINE, PAPER, CTA, Mono, H2 } from '@/components/home/InsuranceHome'
 import { HomeFooter } from '@/components/home/HomeFooter'
 import { LINKEDIN_URL, SITE_URL } from '@/content/about'
+import { X_URL } from '@/content/profiles'
 import { AGGREGATE, CASE_STUDIES, RESULTS_HUB, RESULTS_PATH, RESULTS_UPDATED } from '@/content/case-studies'
 import type { CaseStudy } from '@/content/case-studies'
 import { publicImageSize } from '@/lib/image-size'
@@ -27,7 +28,7 @@ export const RESULTS_JSON_LD = {
       description: RESULTS_HUB.description,
       inLanguage: 'en',
       dateModified: RESULTS_UPDATED,
-      author: { '@type': 'Person', '@id': `${SITE_URL}/about#max`, name: 'Max Pidvalnyi', url: `${SITE_URL}/about`, sameAs: [LINKEDIN_URL] },
+      author: { '@type': 'Person', '@id': `${SITE_URL}/about#max`, name: 'Max Pidvalnyi', url: `${SITE_URL}/about`, sameAs: [LINKEDIN_URL, X_URL] },
       publisher: { '@type': 'Organization', '@id': `${SITE_URL}/#org`, name: 'Maxionlabs', url: SITE_URL },
       mainEntity: { '@id': `${HUB_URL}#cases` },
     },

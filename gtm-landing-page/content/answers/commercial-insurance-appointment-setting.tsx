@@ -50,15 +50,15 @@ import { AppointmentSettingRecordToCalendar } from '@/components/drawings/Appoin
  *  the lede's last sentence, two quote attributions, three table cells, the territory repeat in the FAQ and a few
  *  restatements were trimmed. Every number, source, drawing and FAQ question kept.
  *
- * v6, 2026-12-14 (MAX-738, money-page push, Max "yes to all" 2026-12-12): description opens on the searched phrase "commercial
+ * v6, 2026-12-13 (MAX-738, money-page push, Max "yes to all" 2026-12-12): description opens on the searched phrase "commercial
  *  insurance appointment setting services", description likewise, /results and /reviews added to sources (word cap leaves no room in the body),
- *  visible byline reads "founder" (/about: "Max Pidvalnyi founded it and runs it"), updated date 2026-12-14. No price, rate or
+ *  visible byline reads "founder" (/about: "Max Pidvalnyi founded it and runs it"), updated date 2026-12-13. No price, rate or
  *  term added.
  */
 
 /** First commit of this file (git log --diff-filter=A) and the last content change. Article datePublished / dateModified, sitemap lastmod. */
 export const PUBLISHED = '2026-11-15'
-export const UPDATED = '2026-12-14'
+export const UPDATED = '2026-12-13'
 
 export const PAGE: SitePage = {
   path: '/commercial-insurance-appointment-setting',

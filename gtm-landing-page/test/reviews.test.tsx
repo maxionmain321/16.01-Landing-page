@@ -13,7 +13,6 @@ const PROFILE_URLS = [
   'https://clutch.co/profile/maxionlabs',
   'https://www.g2.com/products/maxionlabs/reviews',
   'https://www.crunchbase.com/organization/maxionlabs',
-  'https://www.sortlist.com/agency/maxionlabs',
 ]
 
 function renderPage() {
@@ -124,7 +123,7 @@ describe('/reviews: a direct, checkable answer to "Maxionlabs reviews" and "is M
   it('keeps location words out of the body; the footer carries the entity line', () => {
     const { mainText, text } = renderPage()
     for (const w of ['Ukraine', 'Kiev', 'Kyiv', 'Alicante', 'Spain', 'Benidorm']) expect(mainText).not.toContain(w)
-    expect(text).toContain('Registered in Ukraine, Vinytska 15, Kiev, 08130. Payments processed through Stripe.')
+    expect(text).toContain('Madrid, Spain. Payments processed through Stripe.')
   })
 
   it('is linked from the shared footer', () => {
