@@ -8,7 +8,7 @@ import { ComparisonTable, type AnswerPageProps } from '@/components/answer/Answe
  * No Google autocomplete or volume measured, so it sits in PAGES_WITHOUT_EVIDENCE.
  *
  * Facts, each with its tier:
- *  - No external number is used. The 90 to 30 days before renewal window is OUR OWN ESTIMATE (it matches the table on
+ *  - No external number is used. The 120-day start and quote-later windows are OUR OWN ESTIMATE (it matches the table on
  *    /workers-comp-appointment-setting), no study behind it, and the page says so.
  *  - The say / do not say table and the timing table are OUR VIEW, labelled as such. They are not scripts.
  *  - Non-solicitation: no legal advice. The page only says to ask a lawyer in your state.
@@ -43,7 +43,7 @@ export const CONTENT: AnswerPageProps = {
   eyebrow: 'For owners of commercial P&C and benefits agencies with 2 or more producers. Not for solo agents or personal lines shops.',
   h1: 'How to get a meeting with a business owner when the incumbent agent will find out',
   lede:
-    "To get a meeting with a business owner when the incumbent agent will find out, reach out 90 to 30 days before renewal (our estimate, no study behind it), ask for a look at their numbers and not for the account, and never name or run down the incumbent. Say plainly who you are and let the owner decide who hears about it. Solo agent or personal lines shop, this page isn't for you, and any non-solicitation question is for a lawyer in your state.",
+    "Start the conversation about 120 days before renewal and quote later, inside the 60 days or so a quote holds (our estimate, no study behind it). Ask for a look at their numbers, not the account, never name or run down the incumbent, and let the owner decide who hears about it. Not for solo agents or personal lines shops.",
   published: PUBLISHED,
   updated: UPDATED,
   sections: [
@@ -141,7 +141,7 @@ export const CONTENT: AnswerPageProps = {
               {
                 label: '60 to 30 days before renewal',
                 cells: [
-                  'Has the renewal in hand, or is annoyed by it. The best window.',
+                  'Has the renewal in hand, or is annoyed by it. The best window to quote.',
                   'The owner already expects other agents. The incumbent hears from the owner, or not at all.',
                 ],
               },
@@ -152,7 +152,7 @@ export const CONTENT: AnswerPageProps = {
             ]}
           />
           <p className={MUTED}>
-            The same windows, with payroll and audit timing, are on the{' '}
+            The later windows, with payroll and audit timing, are on the{' '}
             <a href="/workers-comp-appointment-setting" className={LINK}>
               workers comp page
             </a>
@@ -257,7 +257,7 @@ export const CONTENT: AnswerPageProps = {
   faq: [
     {
       q: 'How do I get a meeting with a business owner when the incumbent agent will find out?',
-      a: 'Reach out 90 to 30 days before renewal (our estimate), ask for a look at their numbers and not for the account, and never name or run down the incumbent. The owner decides who hears about it.',
+      a: 'Start talking about 120 days before renewal and quote later, inside the 60 days or so a quote holds (our estimate). Ask for a look at their numbers and not for the account, and never name or run down the incumbent. The owner decides who hears about it.',
     },
     {
       q: 'Can I contact a business owner who already has an agent?',
@@ -265,7 +265,7 @@ export const CONTENT: AnswerPageProps = {
     },
     {
       q: 'When is the best time to contact an owner who has an incumbent?',
-      a: 'Our estimate is 60 to 30 days before renewal, when the owner has the renewal in hand and is already comparing. Under 30 days, only follow up a reply that already asked to talk.',
+      a: 'Our estimate is to start the conversation about 120 days before renewal and quote later. The quote comes later, once the owner has the renewal in hand and is comparing, because a quote holds for about 60 days. Under 30 days, only follow up a reply that already asked to talk.',
     },
     {
       q: 'What should I never say in the first message?',

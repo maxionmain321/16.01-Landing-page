@@ -46,7 +46,7 @@ describe('/prospecting-when-incumbent-agent-finds-out (AI-check zero-citation qu
     const { article } = renderPage()
     const first = words(firstScreen(article))
     const first100 = first.slice(0, 100).join(' ')
-    expect(first100).toMatch(/90 to 30/)
+    expect(first100).toMatch(/120 days before renewal and quote later/)
     expect(first100.toLowerCase()).toMatch(/our estimate|our view/)
     expect(first100.toLowerCase()).toContain('incumbent')
     expect(first.slice(0, 200).join(' ').toLowerCase()).toMatch(/solo agent|personal lines/)

@@ -253,7 +253,6 @@ export const KNOWN_TODO: Todo[] = [
   { path: '/leadsurex-alternative', rule: 'first-paragraph-answer', why: "lede is over 70 words; cutting it rewrites Max's opening line, so it needs his words" },
   { path: '/new-commercial-producer-validation', rule: 'first-paragraph-answer', why: "lede is over 70 words; cutting it rewrites Max's opening line, so it needs his words" },
   { path: '/outsourced-sdr-insurance-agency', rule: 'first-paragraph-answer', why: "lede is over 70 words; cutting it rewrites Max's opening line, so it needs his words" },
-  { path: '/prospecting-when-incumbent-agent-finds-out', rule: 'first-paragraph-answer', why: "lede is over 70 words; cutting it rewrites Max's opening line, so it needs his words" },
   { path: '/quality-contact-solutions-alternative', rule: 'first-paragraph-answer', why: "lede is over 70 words; cutting it rewrites Max's opening line, so it needs his words" },
   { path: '/sets-and-shows-alternative', rule: 'first-paragraph-answer', why: "lede is over 70 words; cutting it rewrites Max's opening line, so it needs his words" },
   { path: '/target-list-nobody-to-call', rule: 'first-paragraph-answer', why: "lede is over 70 words; cutting it rewrites Max's opening line, so it needs his words" },
