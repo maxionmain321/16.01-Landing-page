@@ -1,9 +1,41 @@
 import type { NextConfig } from 'next'
+import { readdirSync, existsSync } from 'node:fs'
+import { join, relative } from 'node:path'
+
+/** Every Markdown copy in public/ (written by scripts/build-markdown.mjs in prebuild), as site paths, for Link headers (MAX-898). */
+function markdownCopies(): string[] {
+  const root = join(process.cwd(), 'public')
+  const out: string[] = []
+  const walk = (dir: string) => {
+    if (!existsSync(dir)) return
+    for (const e of readdirSync(dir, { withFileTypes: true })) {
+      const full = join(dir, e.name)
+      if (e.isDirectory()) walk(full)
+      else if (e.name.endsWith('.md')) out.push('/' + relative(root, full).split('\\').join('/'))
+    }
+  }
+  walk(root)
+  return out
+}
+
+/** One header rule per page with a .md copy: Link: <https://www.maxionlabs.com/x.md>; rel="alternate"; type="text/markdown". */
+export function markdownLinkHeaders() {
+  return markdownCopies().map((md) => {
+    const page = md === '/index.md' ? '/' : md.replace(/\.md$/, '')
+    return {
+      source: page,
+      headers: [{ key: 'Link', value: `<https://www.maxionlabs.com${md}>; rel="alternate"; type="text/markdown"` }],
+    }
+  })
+}
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   // /roi serves the static meeting-economics calculator from public/roi.html.
   // Static file, no React, so it is deliberately outside the app router.
+  async headers() {
+    return markdownLinkHeaders()
+  },
   async rewrites() {
     return [{ source: '/roi', destination: '/roi.html' }]
   },
