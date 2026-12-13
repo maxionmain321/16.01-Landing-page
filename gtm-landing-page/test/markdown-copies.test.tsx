@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest'
-import { readFileSync } from 'node:fs'
+import { readFileSync, existsSync } from 'node:fs'
+import { execFileSync } from 'node:child_process'
 import { join } from 'node:path'
 import { PRICE_STANDARD_LINE } from '@/lib/pricing-copy'
 import { MD_PATHS, mdUrlPath } from '@/lib/markdown/paths'
@@ -87,6 +88,32 @@ describe('robots and llms.txt', () => {
     expect(txt).toContain('## Markdown versions')
     for (const p of MD_PATHS) expect(txt).toContain(`https://www.maxionlabs.com${mdUrlPath(p)}`)
   })
+})
+
+describe('roi.md and llms-full.txt', () => {
+  const pub = (f: string) => readFileSync(join(process.cwd(), 'public', f), 'utf8')
+  it('/roi.md is Markdown, listed in llms.txt and linked from roi.html', () => {
+    const md = pub('roi.md')
+    expect(md.startsWith('# ')).toBe(true)
+    for (const f of [EM_DASH, EN_DASH, ';']) expect(md.includes(f)).toBe(false)
+    expect(pub('llms.txt')).toContain('https://www.maxionlabs.com/roi.md')
+    expect(pub('roi.html')).toContain('<link rel="alternate" type="text/markdown" href="https://www.maxionlabs.com/roi.md">')
+  })
+  it('llms-full.txt (written by the build-markdown step) has a URL header and the text of every .md copy, in order', () => {
+    // Written by `npm run prebuild`; run it here when a fresh checkout has not built yet.
+    if (!existsSync(join(process.cwd(), 'public/llms-full.txt'))) execFileSync('node', ['scripts/build-markdown.mjs'], { cwd: process.cwd() })
+    const full = pub('llms-full.txt')
+    expect(pub('llms.txt')).toContain('https://www.maxionlabs.com/llms-full.txt')
+    let at = 0
+    for (const p of [...MD_PATHS.map(mdUrlPath), '/roi.md']) {
+      const header = `===== https://www.maxionlabs.com${p} =====`
+      const i = full.indexOf(header, at)
+      expect(i, `missing or out of order: ${header}`).toBeGreaterThanOrEqual(0)
+      at = i
+    }
+    for (const p of MD_PATHS) expect(full, p).toContain(markdownFor(p)!.trim())
+    expect(full).toContain(pub('roi.md').trim())
+  }, 60000)
 })
 
 describe('alternate link', () => {

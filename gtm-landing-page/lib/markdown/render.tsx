@@ -78,6 +78,12 @@ const ELEMENTS: Record<string, () => ReactElement> = {
   ...Object.fromEntries(CASE_STUDIES.map((c) => [`${RESULTS_PATH}/${c.slug}`, () => <CaseStudyPage study={c} />])),
 }
 
+/** The static HTML the live page renders for this path (JSON-LD included); the Markdown copy is derived from it. */
+export function htmlFor(path: string): string | undefined {
+  const el = ELEMENTS[path]
+  return el ? renderToStaticMarkup(el()) : undefined
+}
+
 export function markdownFor(path: string): string | undefined {
   const el = ELEMENTS[path]
   return el ? htmlToMarkdown(renderToStaticMarkup(el())) : undefined

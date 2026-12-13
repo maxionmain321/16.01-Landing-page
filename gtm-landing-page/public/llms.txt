@@ -63,6 +63,7 @@ Plain Markdown copies of the same pages, generated from the same content at buil
 - https://www.maxionlabs.com/pricing.md
 - https://www.maxionlabs.com/about.md
 - https://www.maxionlabs.com/reviews.md
+- https://www.maxionlabs.com/roi.md
 - https://www.maxionlabs.com/results.md
 - https://www.maxionlabs.com/results/construction-software.md
 - https://www.maxionlabs.com/results/eu-tender-software.md
@@ -98,3 +99,6 @@ Plain Markdown copies of the same pages, generated from the same content at buil
 - https://www.maxionlabs.com/commercial-insurance-producer-pay-structure.md
 - https://www.maxionlabs.com/win-commercial-accounts-before-renewal.md
 - https://www.maxionlabs.com/cold-email-commercial-insurance-agency.md
+
+## Everything in one file
+- All of the Markdown versions above concatenated in one plain text file, generated at build time: https://www.maxionlabs.com/llms-full.txt
