@@ -36,6 +36,8 @@ import OwnerTopProducerPage from '@/app/owner-top-producer-add-outbound/page'
 import ProducerPayPage from '@/app/commercial-insurance-producer-pay-structure/page'
 import WinBeforeRenewalPage from '@/app/win-commercial-accounts-before-renewal/page'
 import ColdEmailAgencyPage from '@/app/cold-email-commercial-insurance-agency/page'
+import BestOutsourcedSdrPage from '@/app/best/outsourced-sdr-companies-for-insurance-agencies/page'
+import BestLeadGenerationPage from '@/app/best/lead-generation-companies-for-commercial-insurance/page'
 
 /**
  * Path to the element the live page renders: the same components and content objects, so the Markdown copy cannot
@@ -75,6 +77,8 @@ const ELEMENTS: Record<string, () => ReactElement> = {
   '/commercial-insurance-producer-pay-structure': () => <ProducerPayPage />,
   '/win-commercial-accounts-before-renewal': () => <WinBeforeRenewalPage />,
   '/cold-email-commercial-insurance-agency': () => <ColdEmailAgencyPage />,
+  '/best/outsourced-sdr-companies-for-insurance-agencies': () => <BestOutsourcedSdrPage />,
+  '/best/lead-generation-companies-for-commercial-insurance': () => <BestLeadGenerationPage />,
   ...Object.fromEntries(CASE_STUDIES.map((c) => [`${RESULTS_PATH}/${c.slug}`, () => <CaseStudyPage study={c} />])),
 }
 

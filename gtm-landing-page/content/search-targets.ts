@@ -783,6 +783,44 @@ export const SEARCH_TARGETS: SearchTarget[] = [
     },
     page: '/employee-benefits-prospecting-switch-brokers',
   },
+  {
+    query: 'best outsourced SDR companies for insurance agencies',
+    side: 'owner',
+    evidence: {
+      autocomplete: [],
+      other:
+        'AI-answer target, not Google demand (Max approved batch 1b 2026-12-13, brief C7, MAX-738). Google autocomplete returned nothing for the query or its shorter wording (2026-12-13). Buyer question taken from the brief intent table, where CFE Marketing publishes best-of pages for the same topic. Serpstat volume not measured.',
+    },
+    checked: '2026-12-13',
+    volumeUS: null,
+    volumeSource: VOL,
+    icp: {
+      audience: 'owner',
+      basis:
+        'Not a live Google SERP read. The buyer is an agency owner choosing a provider, and the page names the audience in its first line. Max approved the page for this audience on 2026-12-13.',
+      checked: '2026-12-13',
+    },
+    page: '/best/outsourced-sdr-companies-for-insurance-agencies',
+  },
+  {
+    query: 'best lead generation companies for commercial insurance',
+    side: 'owner',
+    evidence: {
+      autocomplete: [],
+      other:
+        'AI-answer target, not Google demand (Max approved batch 1b 2026-12-13, brief C7, MAX-738). Google autocomplete returned nothing for the query or its shorter wording (2026-12-13). CFE Marketing publishes a /best/ page for the same topic (read 2026-12-13). Serpstat volume not measured.',
+    },
+    checked: '2026-12-13',
+    volumeUS: null,
+    volumeSource: VOL,
+    icp: {
+      audience: 'owner',
+      basis:
+        'Not a live Google SERP read. The buyer is an agency owner choosing a provider, and the page names the audience in its first line. Max approved the page for this audience on 2026-12-13.',
+      checked: '2026-12-13',
+    },
+    page: '/best/lead-generation-companies-for-commercial-insurance',
+  },
 ]
 
 /** A query has evidence when Google autocomplete returned it (or an extension of it) or Ahrefs puts it in a bucket. */
@@ -842,6 +880,9 @@ export const PAGES_WITHOUT_EVIDENCE: string[] = [
   '/win-commercial-accounts-before-renewal',
   // AI-check zero-citation question 2026-12-05: 0 of 7 answers cited us. Google autocomplete empty for three wordings.
   '/cold-email-commercial-insurance-agency',
+  // /best/ batch 1b, Max approved 2026-12-13 (brief C7): AI-answer targets. Autocomplete empty, no volume measured.
+  '/best/outsourced-sdr-companies-for-insurance-agencies',
+  '/best/lead-generation-companies-for-commercial-insurance',
 ]
 
 /**

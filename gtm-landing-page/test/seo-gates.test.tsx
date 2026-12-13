@@ -46,6 +46,8 @@ import OwnerTopProducerPage from '@/app/owner-top-producer-add-outbound/page'
 import ProducerPayPage from '@/app/commercial-insurance-producer-pay-structure/page'
 import WinBeforeRenewalPage from '@/app/win-commercial-accounts-before-renewal/page'
 import ColdEmailAgencyPage from '@/app/cold-email-commercial-insurance-agency/page'
+import BestOutsourcedSdrPage from '@/app/best/outsourced-sdr-companies-for-insurance-agencies/page'
+import BestLeadGenerationPage from '@/app/best/lead-generation-companies-for-commercial-insurance/page'
 import AbstraktPage from '@/app/abstrakt-alternative/page'
 import BestCompaniesPage from '@/app/best-appointment-setting-companies-commercial-insurance/page'
 
@@ -103,6 +105,8 @@ const ANSWER_ROUTES: Record<string, () => React.ReactElement> = {
   '/commercial-insurance-producer-pay-structure': () => <ProducerPayPage />,
   '/win-commercial-accounts-before-renewal': () => <WinBeforeRenewalPage />,
   '/cold-email-commercial-insurance-agency': () => <ColdEmailAgencyPage />,
+  '/best/outsourced-sdr-companies-for-insurance-agencies': () => <BestOutsourcedSdrPage />,
+  '/best/lead-generation-companies-for-commercial-insurance': () => <BestLeadGenerationPage />,
 }
 
 /** The first N words a reader meets on an answer page: eyebrow, h1 and lede, down to the table of contents. */
@@ -266,6 +270,8 @@ describe('owner-language guard', () => {
     ['/commercial-insurance-producer-pay-structure', () => <ProducerPayPage />],
     ['/win-commercial-accounts-before-renewal', () => <WinBeforeRenewalPage />],
     ['/cold-email-commercial-insurance-agency', () => <ColdEmailAgencyPage />],
+    ['/best/outsourced-sdr-companies-for-insurance-agencies', () => <BestOutsourcedSdrPage />],
+    ['/best/lead-generation-companies-for-commercial-insurance', () => <BestLeadGenerationPage />],
   ]
 
   it('covers every answer page', () => {

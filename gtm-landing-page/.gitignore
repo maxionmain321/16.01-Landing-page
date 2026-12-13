@@ -40,3 +40,4 @@ next-env.d.ts
 # generated Markdown copies of the money pages (scripts/build-markdown.mjs, prebuild)
 /public/*.md
 /public/results/*.md
+/public/best/*.md
