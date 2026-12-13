@@ -203,6 +203,7 @@ export const CONTENT: AnswerPageProps = {
       heading: 'Cause two is nobody owns new business',
       body: (
         <>
+          <Idea>Real revenue, none of it repeatable on purpose.</Idea>
           <p>
             Yours when producers have open calendars and the few sales meetings you hold close well, they&apos;re
             warm. The fix is a seat that owns new business, you, a caller you hire, or an outside firm.
@@ -244,7 +245,7 @@ export const CONTENT: AnswerPageProps = {
                 'Last quarter’s new accounts were referrals and inbound, nobody owns new business',
                 'Nobody owns new business',
                 'A seat that owns new business, you, an in-house caller, or an outside firm',
-                'Your hours, a caller’s pay plus data, or a monthly fee. Maxionlabs plans are sized to your agency',
+                'Your hours, a caller’s pay plus data, or a monthly fee',
               ],
               [
                 'Account count grew faster than revenue, commission per account falling, service team maxed',
@@ -260,18 +261,18 @@ export const CONTENT: AnswerPageProps = {
               ],
             ]}
           />
+          <p>Hiring is one row. Even Reagan&apos;s Kevin Stipe says so.</p>
           <Quote
             text="You hire a new salesperson today, you're not going to see significant results for two or three years."
             who="Kevin Stipe, Reagan Consulting, in Insurance Journal, November 2025"
           />
           <p>
-            The{' '}
             <a href="/hire-producer-or-book-meetings" className="text-accent hover:underline underline-offset-4">
-              producer-or-meetings page
+              Producer-or-meetings page
             </a>{' '}
             has the 12 and 36 month costs,{' '}
             <a href="/pricing" className="text-accent hover:underline underline-offset-4">
-              the pricing page
+              pricing page
             </a>{' '}
             has bought leads against a $25,000 floor, and{' '}
             <a href="/commercial-insurance-leads" className="text-accent hover:underline underline-offset-4">
@@ -306,18 +307,18 @@ export const CONTENT: AnswerPageProps = {
       body: (
         <>
           <p>
-            An illustration. 12 + 15 + 15 is 42 qualified sales meetings, close 1 in 5, about 8 bound accounts, about
+            12 + 15 + 15 is 42 qualified sales meetings, close 1 in 5, about 8 bound accounts, about
             $25,000 of gross commission a year before producer pay, against 3 months of plan fees. Agencies keep about 84% of accounts, Liberty Mutual&apos;s figure, so year two on the same book is about $21,000.
           </p>
           <MeetingsFunnel paid={null} />
           <p>
-            We reach every owner in your territory above your floor, confirm fit and timing, and the meeting lands on
+            We reach every owner above your floor, confirm fit and timing, and the meeting lands on
             your producer&apos;s calendar with a brief.
-            Qualified means inside your appetite, a need inside 3 months, the decider in the room.
+            Qualified means inside your appetite, a need inside 3 months, the decider present.
           </p>
           <p>
             Cancel any month, no share of your commission, held live, no-shows replaced.
-            Plans are sized to your agency: the standard is 15 qualified appointments a month, with smaller starting plans and plans built around fewer, larger accounts. Credit for
+            Plans are sized to your agency: the standard is 15 qualified appointments a month, with smaller starting plans and plans for fewer, larger accounts. Credit for
             every meeting we miss, your counties never resold.
           </p>
           <p>
