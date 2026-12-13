@@ -239,6 +239,19 @@ describe('about page: a real, checkable person and company behind the site', () 
     expect(container.querySelector('main a[href="mailto:maksym@maxionlabs.com"]')).not.toBeNull()
   })
 
+  it('links booking, case studies and the money page in the first screen (MAX-914)', () => {
+    const { container } = renderPage()
+    const row = container.querySelector('[data-testid="about-first-links"]')
+    expect(row).not.toBeNull()
+    expect(row!.querySelector('a[href="/#book-call"]')).not.toBeNull()
+    expect(row!.querySelector('a[href="/case-studies"]')).not.toBeNull()
+    expect(row!.querySelector('a[href="/commercial-insurance-appointment-setting"]')).not.toBeNull()
+    const h1 = container.querySelector('h1')!
+    const sections = container.querySelector('section')!
+    expect(h1.compareDocumentPosition(row!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(row!.compareDocumentPosition(sections) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+  })
+
   it('stays short and human: 400 to 800 words in the body', () => {
     const { mainText } = renderPage()
     const n = words(mainText).length

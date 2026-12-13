@@ -139,6 +139,13 @@ describe('/reviews: a direct, checkable answer to "Maxionlabs reviews" and "is M
     expect(text).toContain('Madrid, Spain. Payments processed through Stripe.')
   })
 
+  it('links the money page and the case studies index (MAX-914)', () => {
+    const { container } = renderPage()
+    expect(container.querySelector('main a[href="/commercial-insurance-appointment-setting"]')).not.toBeNull()
+    expect(container.querySelector('main a[href="/case-studies"]')).not.toBeNull()
+    expect(container.querySelector('main a[href="/#book-call"]')).not.toBeNull()
+  })
+
   it('is linked from the shared footer', () => {
     const { container } = render(<HomeFooter />)
     expect(container.querySelector('a[href="/reviews"]')).not.toBeNull()

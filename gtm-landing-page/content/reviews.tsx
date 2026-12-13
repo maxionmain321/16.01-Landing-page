@@ -158,6 +158,10 @@ export const CONTENT: AnswerPageProps = {
   path: PAGE.path,
   toc: false,
   faqHeading: 'Questions people ask before they trust us',
+  seeAlso: [
+    { path: '/commercial-insurance-appointment-setting', label: 'How commercial insurance appointment setting works' },
+    { path: '/case-studies', label: 'All case studies' },
+  ],
   sections: [
     {
       id: 'in-their-words',

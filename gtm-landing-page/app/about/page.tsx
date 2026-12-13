@@ -30,6 +30,21 @@ export default function AboutPage() {
               {LEDE}
             </p>
 
+            <p data-testid="about-first-links" className={`mt-5 text-base ${INK} leading-relaxed`}>
+              <a data-cta="about_top" href="/#book-call" className="text-accent font-semibold hover:underline underline-offset-4">
+                Book a 20 minute call with Max
+              </a>
+              , read the{' '}
+              <a href="/case-studies" className="text-accent hover:underline underline-offset-4">
+                case studies
+              </a>
+              {' '}or{' '}
+              <a href="/commercial-insurance-appointment-setting" className="text-accent hover:underline underline-offset-4">
+                see how it works
+              </a>
+              .
+            </p>
+
             {SECTIONS.map((s) => (
               <section key={s.id} id={s.id} className="mt-12 scroll-mt-20">
                 <H2 className="!text-[28px] md:!text-[34px] lg:!text-[34px]">{s.heading}</H2>
