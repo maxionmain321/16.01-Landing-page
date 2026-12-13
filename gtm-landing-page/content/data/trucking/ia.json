@@ -1,0 +1,303 @@
+{
+ "state": "IA",
+ "state_name": "Iowa",
+ "pulled_at": "2026-12-13T15:11:02Z",
+ "last_full_month": "2026-11",
+ "rank_by_active_carriers": 20,
+ "states_ranked": 51,
+ "metrics": {
+  "active_carriers": {
+   "value": 5403,
+   "share_of_us_pct": 1.7,
+   "us_total": 308806,
+   "census_mc_active_server_count": 9462,
+   "datasets": [
+    "az4n-8mr2",
+    "6eyk-hxee"
+   ],
+   "query": "census status_code='A' AND docket1prefix='MC' (phy_state, dot_number) joined on USDOT to authority file common_stat='A' OR contract_stat='A'",
+   "pulled_at": "2026-12-13T15:11:02Z"
+  },
+  "new_carriers": {
+   "months": [
+    {
+     "month": "2025-12",
+     "count": 98
+    },
+    {
+     "month": "2026-01",
+     "count": 124
+    },
+    {
+     "month": "2026-02",
+     "count": 119
+    },
+    {
+     "month": "2026-03",
+     "count": 132
+    },
+    {
+     "month": "2026-04",
+     "count": 110
+    },
+    {
+     "month": "2026-05",
+     "count": 128
+    },
+    {
+     "month": "2026-06",
+     "count": 123
+    },
+    {
+     "month": "2026-07",
+     "count": 116
+    },
+    {
+     "month": "2026-08",
+     "count": 114
+    },
+    {
+     "month": "2026-09",
+     "count": 104
+    },
+    {
+     "month": "2026-10",
+     "count": 91
+    },
+    {
+     "month": "2026-11",
+     "count": 98
+    }
+   ],
+   "last_full_month": {
+    "month": "2026-11",
+    "count": 98
+   },
+   "total": 1357,
+   "with_mc_docket": {
+    "months": [
+     {
+      "month": "2025-12",
+      "count": 50
+     },
+     {
+      "month": "2026-01",
+      "count": 51
+     },
+     {
+      "month": "2026-02",
+      "count": 61
+     },
+     {
+      "month": "2026-03",
+      "count": 58
+     },
+     {
+      "month": "2026-04",
+      "count": 48
+     },
+     {
+      "month": "2026-05",
+      "count": 37
+     },
+     {
+      "month": "2026-06",
+      "count": 37
+     },
+     {
+      "month": "2026-07",
+      "count": 52
+     },
+     {
+      "month": "2026-08",
+      "count": 53
+     },
+     {
+      "month": "2026-09",
+      "count": 36
+     },
+     {
+      "month": "2026-10",
+      "count": 34
+     },
+     {
+      "month": "2026-11",
+      "count": 16
+     }
+    ],
+    "last_full_month": {
+     "month": "2026-11",
+     "count": 16
+    },
+    "total": 533
+   },
+   "datasets": [
+    "az4n-8mr2"
+   ],
+   "query": "server-side: count(*) group by phy_state, substring(add_date,1,6) where status_code='A' AND add_date in [20251201,20261201); with_mc_docket adds docket1prefix='MC' (understates recent months: the MC docket is assigned weeks after the USDOT record)",
+   "pulled_at": "2026-12-13T15:11:02Z"
+  },
+  "insurer_share": {
+   "total_filings": 1874,
+   "carriers": 1862,
+   "distinct_insurers": 136,
+   "top": [
+    {
+     "insurer": "Progressive (all Progressive-named entities)",
+     "filings": 463,
+     "pct": 24.7
+    },
+    {
+     "insurer": "Great West Casualty Co",
+     "filings": 299,
+     "pct": 16.0
+    },
+    {
+     "insurer": "GEICO (all GEICO-named entities)",
+     "filings": 227,
+     "pct": 12.1
+    },
+    {
+     "insurer": "ACUITY, A MUTUAL INSURANCE COMPANY",
+     "filings": 145,
+     "pct": 7.7
+    },
+    {
+     "insurer": "Auto-Owners Insurance Company",
+     "filings": 72,
+     "pct": 3.8
+    },
+    {
+     "insurer": "Northland Insurance Company",
+     "filings": 72,
+     "pct": 3.8
+    },
+    {
+     "insurer": "Farm Bureau Property and Casualty Insurance Company",
+     "filings": 31,
+     "pct": 1.7
+    },
+    {
+     "insurer": "Canal Insurance Company",
+     "filings": 26,
+     "pct": 1.4
+    },
+    {
+     "insurer": "Sentry Select Insurance Company",
+     "filings": 23,
+     "pct": 1.2
+    },
+    {
+     "insurer": "Midwest Family Mutual Insurance Company",
+     "filings": 22,
+     "pct": 1.2
+    }
+   ],
+   "unmatched_state": 308,
+   "datasets": [
+    "c5y8-a4uz",
+    "az4n-8mr2"
+   ],
+   "query": "active filings ins_type_code='1' AND ins_form_code in (BMC-91,BMC-91X), excess class E dropped, one row per carrier+insurer, state via census phy_state on USDOT",
+   "pulled_at": "2026-12-13T15:11:02Z"
+  },
+  "ended_filings": {
+   "cancelled": 30,
+   "replaced": 87,
+   "name_change": 0,
+   "replaced_same_insurer": 43,
+   "replaced_other_insurer": 44,
+   "cancelled_insured_elsewhere": 9,
+   "cancelled_no_active_filing": 21,
+   "left_insurer": 70,
+   "ended": 117,
+   "top_losing": [
+    {
+     "insurer": "Progressive (all Progressive-named entities)",
+     "ended": 35,
+     "left": 23
+    },
+    {
+     "insurer": "GEICO (all GEICO-named entities)",
+     "ended": 17,
+     "left": 11
+    },
+    {
+     "insurer": "Great West Casualty Co",
+     "ended": 11,
+     "left": 10
+    },
+    {
+     "insurer": "Berkshire Hathaway Homestate Insurance Company",
+     "ended": 4,
+     "left": 3
+    },
+    {
+     "insurer": "MS Transverse Insurance Company",
+     "ended": 3,
+     "left": 3
+    }
+   ],
+   "month": "2026-11",
+   "datasets": [
+    "3uet-3z4i",
+    "c5y8-a4uz",
+    "az4n-8mr2"
+   ],
+   "query": "history liability filings with cancl_effective_date in 2026-11; 'stayed' = insurer still on carrier's active filing in c5y8-a4uz",
+   "pulled_at": "2026-12-13T15:11:02Z"
+  },
+  "suspensions": {
+   "carriers": 63,
+   "month": "2026-11",
+   "datasets": [
+    "wb4f-neki",
+    "e67p-xyd5",
+    "az4n-8mr2"
+   ],
+   "query": "distinct carriers with an Involuntary Suspension Notice, motor-carrier authority types, order1_effective_date in 2026-11",
+   "pulled_at": "2026-12-13T15:11:02Z"
+  },
+  "fleet_mix": {
+   "total": 5403,
+   "bands": [
+    {
+     "band": "1",
+     "count": 2317,
+     "pct": 42.9
+    },
+    {
+     "band": "2-5",
+     "count": 1890,
+     "pct": 35.0
+    },
+    {
+     "band": "6-20",
+     "count": 794,
+     "pct": 14.7
+    },
+    {
+     "band": "21-100",
+     "count": 312,
+     "pct": 5.8
+    },
+    {
+     "band": "101+",
+     "count": 58,
+     "pct": 1.1
+    },
+    {
+     "band": "not reported",
+     "count": 32,
+     "pct": 0.6
+    }
+   ],
+   "datasets": [
+    "az4n-8mr2",
+    "6eyk-hxee"
+   ],
+   "query": "power_units bands over the active_carriers set",
+   "pulled_at": "2026-12-13T15:11:02Z"
+  }
+ }
+}

@@ -1,0 +1,73 @@
+{
+ "pulled_at": "2026-12-13T15:11:02Z",
+ "last_full_month": "2026-11",
+ "states": [
+  "CA",
+  "TX",
+  "IL",
+  "PA",
+  "FL",
+  "OH",
+  "GA",
+  "NC",
+  "IN",
+  "NJ",
+  "WA",
+  "MN",
+  "VA",
+  "MI",
+  "MO",
+  "TN",
+  "MD",
+  "NY",
+  "WI",
+  "IA"
+ ],
+ "compute_seconds_per_state": {
+  "CA": 0.398,
+  "TX": 0.326,
+  "IL": 0.261,
+  "PA": 0.234,
+  "FL": 0.252,
+  "OH": 0.24,
+  "GA": 0.254,
+  "NC": 0.42,
+  "IN": 0.208,
+  "NJ": 0.187,
+  "WA": 0.182,
+  "MN": 0.183,
+  "VA": 0.172,
+  "MI": 0.177,
+  "MO": 0.185,
+  "TN": 0.177,
+  "MD": 0.168,
+  "NY": 0.192,
+  "WI": 0.381,
+  "IA": 0.164
+ },
+ "global_pull_seconds": {
+  "history_month": 2.5,
+  "suspensions_month": 4.0,
+  "new_carriers_mc_server_group": 0.7,
+  "new_carriers_all_server_group": 0.8,
+  "authority": 9.4,
+  "census_mc_active_server_group": 2.0,
+  "liability_filings": 13.0,
+  "census_mc_active": 21.8,
+  "resolve_missing_states": 5.2
+ },
+ "total_seconds": 38.6,
+ "rows": {
+  "authority_active": 379783,
+  "census_mc_active": 708173,
+  "liability_filings": 174029,
+  "history_month": 15730,
+  "suspensions_month": 10660
+ },
+ "authority_active_dots_not_in_census_mc_active": 62090,
+ "state_resolver": {
+  "dots_needed_beyond_active_census": 6758,
+  "resolved": 6449
+ },
+ "us_active_carriers": 308806
+}

@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest'
 import { render } from '@testing-library/react'
 import sitemap from '@/app/sitemap'
 import robots from '@/app/robots'
-import { allPages, STATIC_PAGES, ANSWER_PAGES, RESULTS_PAGES } from '@/lib/site-pages'
+import { allPages, STATIC_PAGES, ANSWER_PAGES, RESULTS_PAGES, DATA_PAGES } from '@/lib/site-pages'
 import { CASE_STUDIES } from '@/content/case-studies'
 import { marketPages } from '@/lib/markets'
 import { AnswerPage } from '@/components/answer/AnswerPage'
@@ -38,7 +38,7 @@ describe('page registry', () => {
     expect(STATIC_PAGES.map((p) => p.path)).toEqual(expect.arrayContaining(['/', '/roi']))
     expect(marketPages()).toEqual([])
     // + /about + /reviews + /results + one page per case study
-    expect(allPages().length).toBe(STATIC_PAGES.length + ANSWER_PAGES.length + 2 + RESULTS_PAGES.length)
+    expect(allPages().length).toBe(STATIC_PAGES.length + ANSWER_PAGES.length + 2 + RESULTS_PAGES.length + DATA_PAGES.length)
     expect(allPages().map((p) => p.path)).toContain('/reviews')
     expect(RESULTS_PAGES.length).toBe(CASE_STUDIES.length + 1)
     expect(allPages().map((p) => p.path)).toContain('/about')
@@ -48,7 +48,7 @@ describe('page registry', () => {
   })
 
   it('accepts the about kind and every page has a title, a description and a path', () => {
-    const kinds: string[] = ['home', 'answer', 'market', 'tool', 'about', 'results']
+    const kinds: string[] = ['home', 'answer', 'market', 'tool', 'about', 'results', 'data']
     for (const p of allPages()) {
       expect(kinds).toContain(p.kind)
       expect(p.path.startsWith('/')).toBe(true)
@@ -161,7 +161,8 @@ describe('assertCleanCopy', () => {
   it('links every answer page from the shared footer, and nothing else under Guides', async () => {
     const { GUIDE_LINKS } = await import('@/lib/guide-links')
     const { HomeFooter } = await import('@/components/home/HomeFooter')
-    const answerPaths = allPages().filter((p) => p.kind === 'answer').map((p) => p.path).sort()
+    // The /data/trucking hub is the one data page in the footer; its state pages are reached through the hub (test/data-trucking.test.tsx).
+    const answerPaths = [...allPages().filter((p) => p.kind === 'answer').map((p) => p.path), '/data/trucking'].sort()
     expect(GUIDE_LINKS.map((g) => g.path).sort()).toEqual(answerPaths)
     const { container } = render(<HomeFooter />)
     const hrefs = [...container.querySelectorAll('[data-testid="footer-guides"] a')].map((a) => a.getAttribute('href'))

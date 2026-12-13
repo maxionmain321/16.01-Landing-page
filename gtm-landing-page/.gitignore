@@ -43,3 +43,5 @@ next-env.d.ts
 /public/llms-full.txt
 /public/results/*.md
 /public/best/*.md
+/public/data/trucking/
+/public/data/trucking.md

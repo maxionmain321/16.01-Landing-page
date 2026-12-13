@@ -30,7 +30,7 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { createHash } from 'node:crypto'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { ANSWER_PAGES } from '@/lib/site-pages'
+import { ANSWER_PAGES, DATA_PAGES } from '@/lib/site-pages'
 import sitemap from '@/app/sitemap'
 import { markdownFor } from '@/lib/markdown/render'
 import { BANNED_TERMS, EM_DASH, EN_DASH } from './helpers/copy-guards'
@@ -41,6 +41,10 @@ vi.mock('@calcom/embed-react', () => ({
 }))
 
 const SITE = 'https://www.maxionlabs.com'
+/** Answer pages plus the programmatic /data/trucking pages (hub and one per state): the same 36 checks run on all of them. */
+const GATED_PAGES = [...ANSWER_PAGES, ...DATA_PAGES]
+/** A /data/trucking/<state> page: reached through the hub (test/data-trucking.test.tsx asserts the hub links every one), not the footer. */
+const isDataStatePage = (path: string) => /^\/data\/trucking\/[a-z]{2}$/.test(path)
 /** The site's reader-copy cap (plain-book band, seo-guide gate 4 and the per-page tests: 900 to 1,500 words). */
 const MAX_READER_WORDS = 1500
 const MONEY_PAGES = ['/pricing', '/insurance', '/commercial-insurance-appointment-setting']
@@ -79,9 +83,15 @@ function keyStems(query: string): string[] {
 }
 
 const words = (s: string) => s.split(/\s+/).filter(Boolean)
+// One parsed document per Facts object (checks only read it): with ~60 pages x 36 checks, re-parsing per check ran the worker out of memory.
+const ctxCache = new WeakMap<Facts, Ctx>()
 const ctxOf = (f: Facts): Ctx => {
+  const hit = ctxCache.get(f)
+  if (hit) return hit
   const doc = new DOMParser().parseFromString(f.html, 'text/html')
-  return { ...f, doc, article: doc.querySelector('article') }
+  const ctx = { ...f, doc, article: doc.querySelector('article') }
+  ctxCache.set(f, ctx)
+  return ctx
 }
 
 /** The copy a reader reads: h1, lede, sections with captions, FAQ. No SVG internals, no sources, no contents nav. */
@@ -482,7 +492,7 @@ export const CHECKS: Check[] = [
     kind: 'seo',
     rule: 'page is linked from the footer guide links',
     run: (c) =>
-      c.doc.querySelector(`[data-testid="footer-guides"] a[href="${c.path}"]`) ? [] : [`no footer-guides link to ${c.path} (add it to lib/guide-links.ts)`],
+      isDataStatePage(c.path) || c.doc.querySelector(`[data-testid="footer-guides"] a[href="${c.path}"]`) ? [] : [`no footer-guides link to ${c.path} (add it to lib/guide-links.ts)`],
   },
   {
     id: 'markdown-copy',
@@ -756,12 +766,16 @@ beforeAll(async () => {
   const llmsTxt = readFileSync(join(process.cwd(), 'public/llms.txt'), 'utf8')
   const sitemapUrls = sitemap().map((s) => s.url)
   const sitemapLastmod = Object.fromEntries(sitemap().map((s) => [s.url, String(s.lastModified ?? '').slice(0, 10)]))
-  for (const p of ANSWER_PAGES) {
-    const load = loaders[`../app${p.path}/page.tsx`]
+  for (const p of GATED_PAGES) {
+    // Dynamic data routes: app/data/trucking/[state]/page.tsx with params { state }.
+    const state = isDataStatePage(p.path) ? p.path.split('/').pop() : undefined
+    const load = loaders[state ? '../app/data/trucking/[state]/page.tsx' : `../app${p.path}/page.tsx`]
     if (!load) throw new Error(`no app route for ${p.path}`)
     const mod = await load()
-    const m = mod.metadata ?? (await mod.generateMetadata?.({}))
-    const Page = mod.default as () => React.ReactElement
+    const params = state ? Promise.resolve({ state }) : undefined
+    const m = mod.metadata ?? (await mod.generateMetadata?.({ params }))
+    const Page = mod.default as (props?: { params?: Promise<{ state: string }> }) => React.ReactElement | Promise<React.ReactElement>
+    const element = state ? await Page({ params }) : <Page />
     realFacts.set(p.path, {
       path: p.path,
       site: { title: p.title, description: p.description, updated: p.updated, targetQuery: p.targetQuery },
@@ -771,7 +785,7 @@ beforeAll(async () => {
         canonical: String(m.alternates?.canonical ?? ''),
         robots: m.robots,
       },
-      html: renderToStaticMarkup(<Page />),
+      html: renderToStaticMarkup(element),
       markdown: markdownFor(p.path) ?? null,
       sitemapUrls,
       sitemapLastmod,
@@ -788,7 +802,7 @@ describe('every answer page passes the best-practice checklist', () => {
     expect(CHECKS.filter((c) => c.kind === 'aeo').length).toBe(12)
   })
 
-  describe.each(ANSWER_PAGES.map((p) => [p.path] as const))('%s', (path) => {
+  describe.each(GATED_PAGES.map((p) => [p.path] as const))('%s', (path) => {
     it.each(CHECKS.map((c) => [c.id, c] as const))('%s', (_id, check) => {
       const f = realFacts.get(path)!
       const found = check.run(ctxOf(f))
@@ -802,7 +816,7 @@ describe('every answer page passes the best-practice checklist', () => {
   })
 
   it('KNOWN_TODO and the allowlists only name real pages and real rules, with a reason', () => {
-    const paths = ANSWER_PAGES.map((p) => p.path)
+    const paths = GATED_PAGES.map((p) => p.path)
     for (const t of KNOWN_TODO) {
       expect(paths, t.path).toContain(t.path)
       expect(CHECKS.map((c) => c.id), t.rule).toContain(t.rule)
@@ -827,7 +841,7 @@ describe('every answer page passes the best-practice checklist', () => {
 
   it('G3 pending entries name real pages, still need the exception, and are not past their date', () => {
     for (const [p, e] of Object.entries(CALL_WORDING_PENDING)) {
-      expect(ANSWER_PAGES.map((x) => x.path), p).toContain(p)
+      expect(GATED_PAGES.map((x) => x.path), p).toContain(p)
       expect(e.why.length).toBeGreaterThan(15)
       const raw = CHECKS.find((c) => c.id === 'call-count-wording')!
       const pending = CALL_WORDING_PENDING[p]

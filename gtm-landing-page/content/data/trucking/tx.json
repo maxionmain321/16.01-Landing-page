@@ -1,0 +1,303 @@
+{
+ "state": "TX",
+ "state_name": "Texas",
+ "pulled_at": "2026-12-13T15:11:02Z",
+ "last_full_month": "2026-11",
+ "rank_by_active_carriers": 2,
+ "states_ranked": 51,
+ "metrics": {
+  "active_carriers": {
+   "value": 29496,
+   "share_of_us_pct": 9.6,
+   "us_total": 308806,
+   "census_mc_active_server_count": 78665,
+   "datasets": [
+    "az4n-8mr2",
+    "6eyk-hxee"
+   ],
+   "query": "census status_code='A' AND docket1prefix='MC' (phy_state, dot_number) joined on USDOT to authority file common_stat='A' OR contract_stat='A'",
+   "pulled_at": "2026-12-13T15:11:02Z"
+  },
+  "new_carriers": {
+   "months": [
+    {
+     "month": "2025-12",
+     "count": 1151
+    },
+    {
+     "month": "2026-01",
+     "count": 1551
+    },
+    {
+     "month": "2026-02",
+     "count": 1556
+    },
+    {
+     "month": "2026-03",
+     "count": 1817
+    },
+    {
+     "month": "2026-04",
+     "count": 1788
+    },
+    {
+     "month": "2026-05",
+     "count": 1754
+    },
+    {
+     "month": "2026-06",
+     "count": 1752
+    },
+    {
+     "month": "2026-07",
+     "count": 1725
+    },
+    {
+     "month": "2026-08",
+     "count": 1630
+    },
+    {
+     "month": "2026-09",
+     "count": 1748
+    },
+    {
+     "month": "2026-10",
+     "count": 1500
+    },
+    {
+     "month": "2026-11",
+     "count": 1388
+    }
+   ],
+   "last_full_month": {
+    "month": "2026-11",
+    "count": 1388
+   },
+   "total": 19360,
+   "with_mc_docket": {
+    "months": [
+     {
+      "month": "2025-12",
+      "count": 541
+     },
+     {
+      "month": "2026-01",
+      "count": 757
+     },
+     {
+      "month": "2026-02",
+      "count": 738
+     },
+     {
+      "month": "2026-03",
+      "count": 865
+     },
+     {
+      "month": "2026-04",
+      "count": 903
+     },
+     {
+      "month": "2026-05",
+      "count": 593
+     },
+     {
+      "month": "2026-06",
+      "count": 592
+     },
+     {
+      "month": "2026-07",
+      "count": 807
+     },
+     {
+      "month": "2026-08",
+      "count": 642
+     },
+     {
+      "month": "2026-09",
+      "count": 482
+     },
+     {
+      "month": "2026-10",
+      "count": 319
+     },
+     {
+      "month": "2026-11",
+      "count": 156
+     }
+    ],
+    "last_full_month": {
+     "month": "2026-11",
+     "count": 156
+    },
+    "total": 7395
+   },
+   "datasets": [
+    "az4n-8mr2"
+   ],
+   "query": "server-side: count(*) group by phy_state, substring(add_date,1,6) where status_code='A' AND add_date in [20251201,20261201); with_mc_docket adds docket1prefix='MC' (understates recent months: the MC docket is assigned weeks after the USDOT record)",
+   "pulled_at": "2026-12-13T15:11:02Z"
+  },
+  "insurer_share": {
+   "total_filings": 17946,
+   "carriers": 17849,
+   "distinct_insurers": 255,
+   "top": [
+    {
+     "insurer": "Progressive (all Progressive-named entities)",
+     "filings": 3520,
+     "pct": 19.6
+    },
+    {
+     "insurer": "GEICO (all GEICO-named entities)",
+     "filings": 3174,
+     "pct": 17.7
+    },
+    {
+     "insurer": "Highlander Specialty Insurance Company",
+     "filings": 1432,
+     "pct": 8.0
+    },
+    {
+     "insurer": "Great West Casualty Co",
+     "filings": 894,
+     "pct": 5.0
+    },
+    {
+     "insurer": "Universal Casualty Risk Retention Group, Inc",
+     "filings": 522,
+     "pct": 2.9
+    },
+    {
+     "insurer": "Northland Insurance Company",
+     "filings": 384,
+     "pct": 2.1
+    },
+    {
+     "insurer": "Canal Insurance Company",
+     "filings": 373,
+     "pct": 2.1
+    },
+    {
+     "insurer": "Cimarron Insurance Company, Inc.",
+     "filings": 358,
+     "pct": 2.0
+    },
+    {
+     "insurer": "Worth Insurance Company",
+     "filings": 312,
+     "pct": 1.7
+    },
+    {
+     "insurer": "Clear Blue Insurance Company",
+     "filings": 311,
+     "pct": 1.7
+    }
+   ],
+   "unmatched_state": 308,
+   "datasets": [
+    "c5y8-a4uz",
+    "az4n-8mr2"
+   ],
+   "query": "active filings ins_type_code='1' AND ins_form_code in (BMC-91,BMC-91X), excess class E dropped, one row per carrier+insurer, state via census phy_state on USDOT",
+   "pulled_at": "2026-12-13T15:11:02Z"
+  },
+  "ended_filings": {
+   "cancelled": 529,
+   "replaced": 1370,
+   "name_change": 0,
+   "replaced_same_insurer": 807,
+   "replaced_other_insurer": 563,
+   "cancelled_insured_elsewhere": 210,
+   "cancelled_no_active_filing": 319,
+   "left_insurer": 1000,
+   "ended": 1899,
+   "top_losing": [
+    {
+     "insurer": "Progressive (all Progressive-named entities)",
+     "ended": 395,
+     "left": 213
+    },
+    {
+     "insurer": "GEICO (all GEICO-named entities)",
+     "ended": 268,
+     "left": 149
+    },
+    {
+     "insurer": "Highlander Specialty Insurance Company",
+     "ended": 185,
+     "left": 98
+    },
+    {
+     "insurer": "Trisura Specialty Insurance Company",
+     "ended": 40,
+     "left": 36
+    },
+    {
+     "insurer": "Clear Blue Insurance Company",
+     "ended": 48,
+     "left": 29
+    }
+   ],
+   "month": "2026-11",
+   "datasets": [
+    "3uet-3z4i",
+    "c5y8-a4uz",
+    "az4n-8mr2"
+   ],
+   "query": "history liability filings with cancl_effective_date in 2026-11; 'stayed' = insurer still on carrier's active filing in c5y8-a4uz",
+   "pulled_at": "2026-12-13T15:11:02Z"
+  },
+  "suspensions": {
+   "carriers": 1342,
+   "month": "2026-11",
+   "datasets": [
+    "wb4f-neki",
+    "e67p-xyd5",
+    "az4n-8mr2"
+   ],
+   "query": "distinct carriers with an Involuntary Suspension Notice, motor-carrier authority types, order1_effective_date in 2026-11",
+   "pulled_at": "2026-12-13T15:11:02Z"
+  },
+  "fleet_mix": {
+   "total": 29496,
+   "bands": [
+    {
+     "band": "1",
+     "count": 13877,
+     "pct": 47.0
+    },
+    {
+     "band": "2-5",
+     "count": 9638,
+     "pct": 32.7
+    },
+    {
+     "band": "6-20",
+     "count": 3792,
+     "pct": 12.9
+    },
+    {
+     "band": "21-100",
+     "count": 1451,
+     "pct": 4.9
+    },
+    {
+     "band": "101+",
+     "count": 338,
+     "pct": 1.1
+    },
+    {
+     "band": "not reported",
+     "count": 400,
+     "pct": 1.4
+    }
+   ],
+   "datasets": [
+    "az4n-8mr2",
+    "6eyk-hxee"
+   ],
+   "query": "power_units bands over the active_carriers set",
+   "pulled_at": "2026-12-13T15:11:02Z"
+  }
+ }
+}

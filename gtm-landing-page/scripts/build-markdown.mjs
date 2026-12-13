@@ -16,7 +16,7 @@ const out = join(tmpdir(), `md-bundle-${process.pid}.cjs`)
 
 await build({
   stdin: {
-    contents: `export { markdownFor } from './lib/markdown/render'\nexport { MD_PATHS, mdUrlPath } from './lib/markdown/paths'`,
+    contents: `export { markdownFor } from './lib/markdown/render'\nexport { MD_PATHS, mdUrlPath } from './lib/markdown/paths'\nexport { truckingStates, csvFor, hubCsv } from './lib/trucking-data'`,
     resolveDir: root,
     loader: 'ts',
   },
@@ -30,7 +30,7 @@ await build({
   define: { 'process.env.NODE_ENV': '"production"' },
 })
 
-const { markdownFor, MD_PATHS, mdUrlPath } = createRequire(import.meta.url)(out)
+const { markdownFor, MD_PATHS, mdUrlPath, truckingStates, csvFor, hubCsv } = createRequire(import.meta.url)(out)
 rmSync(out, { force: true })
 
 const SITE = 'https://www.maxionlabs.com'
@@ -49,4 +49,11 @@ writeFileSync(
   join(root, 'public', 'llms-full.txt'),
   `# Maxionlabs, full text\n\nEvery Markdown copy of maxionlabs.com in one file, generated at build time from the same content as the pages. Index: ${SITE}/llms.txt\n\n${full.join('\n')}`,
 )
+// /data/trucking/<st>.csv: every number on a state page (lib/trucking-data.ts csvFor), plus states.csv for the hub. Generated, gitignored.
+const csvDir = join(root, 'public', 'data', 'trucking')
+mkdirSync(csvDir, { recursive: true })
+const states = truckingStates()
+for (const d of states) writeFileSync(join(csvDir, `${d.state.toLowerCase()}.csv`), csvFor(d))
+writeFileSync(join(csvDir, 'states.csv'), hubCsv(states))
+console.log(`trucking data: wrote ${states.length} state CSVs and states.csv to public/data/trucking/`)
 console.log(`markdown copies: wrote ${MD_PATHS.length} files and llms-full.txt (${full.length} sections) to public/`)

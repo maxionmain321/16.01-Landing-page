@@ -34,13 +34,15 @@ import { PAGE as bestLeadGeneration } from '@/content/answers/best-lead-generati
 import { BEST_PAGES } from '@/content/answers/best-pages'
 import { PRICING_PAGE } from '@/content/answers/pricing'
 import { RESULTS_HUB, caseStudyPages } from '@/content/case-studies'
+import { dataPages } from '@/content/data/trucking'
 
 export type SitePage = {
   path: string
   title: string
   description: string
+  /** `data` is the /data/trucking hub and every /data/trucking/<state> page (content/data/trucking.tsx), built from JSON. */
   /** `results` is the /results hub and every /results/<slug> case study (content/case-studies/). */
-  kind: 'home' | 'answer' | 'market' | 'tool' | 'about' | 'results'
+  kind: 'home' | 'answer' | 'market' | 'tool' | 'about' | 'results' | 'data'
   changeFrequency: 'weekly' | 'monthly'
   /** ISO date the page content last changed (the Article dateModified). Sitemap lastmod; pages without one take the build date. */
   updated?: string
@@ -81,6 +83,9 @@ export const ANSWER_PAGES: SitePage[] = [appointmentSetting, hireProducer, leads
 /** The /results hub first, then one row per case study, from the same data the pages render. */
 export const RESULTS_PAGES: SitePage[] = [RESULTS_HUB, ...caseStudyPages()]
 
+/** The programmatic data pages (MAX-738): the trucking hub, then one page per state JSON file. Not answer pages: no search-targets row, no guide-link per state. */
+export const DATA_PAGES: SitePage[] = dataPages().map((p) => p.PAGE)
+
 export function allPages(): SitePage[] {
-  return [...STATIC_PAGES, ...ANSWER_PAGES, about, reviews, ...RESULTS_PAGES, ...marketPages()]
+  return [...STATIC_PAGES, ...ANSWER_PAGES, about, reviews, ...RESULTS_PAGES, ...DATA_PAGES, ...marketPages()]
 }
