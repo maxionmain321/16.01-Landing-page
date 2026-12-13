@@ -1,6 +1,7 @@
 import type { SitePage } from '@/lib/site-pages'
 import { INK, MUTED, SERIF } from '@/components/home/InsuranceHome'
 import type { AnswerPageProps } from '@/components/answer/AnswerPage'
+import { CallDataBox } from '@/components/answer/CallDataBox'
 
 /**
  * Glossary for "commercial insurance appointment" terms (SEO backlog item 11, 2026-11-30).
@@ -15,10 +16,12 @@ import type { AnswerPageProps } from '@/components/answer/AnswerPage'
  *  - X-date, live transfer, shared and exclusive: the definitions on /commercial-insurance-leads, sourced there.
  *  - Never our price (Max 2026-11-21): the glossary links /pricing instead.
  *  - Structure is a plain dl/dt/dd. The repo has no DefinedTermSet pattern, so none is added.
+ *  - Call data box (MAX-738, 2026-12-13, Max lifted the page locks): size floor, headcount a bad proxy, decision maker in the meeting, why the prospect is talking, in person within driving distance with its counter example. Counts, examples and the methodology line come
+ *    from content/research/call-findings.tsx, recounted from the 25 qualifying packets; call ids only there and on MAX-738.
  */
 
 export const PUBLISHED = '2026-11-30'
-export const UPDATED = '2026-11-30'
+export const UPDATED = '2026-12-13'
 
 export const PAGE: SitePage = {
   path: '/commercial-insurance-appointment-glossary',
@@ -202,6 +205,7 @@ export const CONTENT: AnswerPageProps = {
             .
           </p>
           <Terms items={MEETING_TERMS} />
+          <CallDataBox findings={['size-floor', 'headcount-proxy', 'decision-maker', 'why-talking', 'in-person']} />
         </>
       ),
     },

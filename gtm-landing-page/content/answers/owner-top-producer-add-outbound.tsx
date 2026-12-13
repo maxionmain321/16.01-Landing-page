@@ -1,6 +1,7 @@
 import type { SitePage } from '@/lib/site-pages'
 import { INK, MUTED, SERIF } from '@/components/home/InsuranceHome'
 import { ComparisonTable, type AnswerPageProps } from '@/components/answer/AnswerPage'
+import { CallDataBox } from '@/components/answer/CallDataBox'
 
 /**
  * Answer page for "the owner is the top producer and growth stops when I step out, how do I add outbound without
@@ -15,10 +16,12 @@ import { ComparisonTable, type AnswerPageProps } from '@/components/answer/Answe
  *  - Offer facts (12 then 15 qualified sales meetings, four tests, domains we own, client list blocked first, a miss is
  *    replaced) match /workers-comp-appointment-setting and 00_foundation/offer-v3.md. No price.
  *  - Proof: none. No insurance row in funnel-tracker.md is QUOTABLE (read 2026-11-30), so none is quoted.
+ *  - Call data box (MAX-738, 2026-12-13, Max lifted the page locks): more meetings than they can work. Counts, examples and the methodology line come
+ *    from content/research/call-findings.tsx, recounted from the 25 qualifying packets; call ids only there and on MAX-738.
  */
 
 export const PUBLISHED = '2026-11-30'
-export const UPDATED = '2026-11-30'
+export const UPDATED = '2026-12-13'
 
 export const PAGE: SitePage = {
   path: '/owner-top-producer-add-outbound',
@@ -138,6 +141,7 @@ export const CONTENT: AnswerPageProps = {
             </a>{' '}
             has the math.
           </p>
+          <CallDataBox findings={['too-many']} />
           <p>
             What the meetings are worth to the agency itself, apart from your own week, is on{' '}
             <a href="/insurance-agency-valuation" className={LINK}>

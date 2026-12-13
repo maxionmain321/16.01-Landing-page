@@ -1,6 +1,7 @@
 import type { SitePage } from '@/lib/site-pages'
 import { INK, MUTED, SERIF } from '@/components/home/InsuranceHome'
 import { ComparisonTable, type AnswerPageProps } from '@/components/answer/AnswerPage'
+import { CallDataBox } from '@/components/answer/CallDataBox'
 
 /**
  * Answer page for "how do I find prospects for employee benefits groups of 10 to 100 employees who are ready to switch
@@ -22,10 +23,12 @@ import { ComparisonTable, type AnswerPageProps } from '@/components/answer/Answe
  *  - Offer facts (12 then 15 qualified sales meetings, four tests) match /workers-comp-appointment-setting and
  *    00_foundation/offer-v3.md. No price.
  *  - Proof: none. No insurance row in funnel-tracker.md is QUOTABLE (Cosmo and Heritage are PENDING MAX).
+ *  - Call data box (MAX-738, 2026-12-13, Max lifted the page locks): benefits cut only, 9 benefits calls: group size or participation floor, incumbent broker relationship; open enrollment finding skipped (Q4 bias). Counts, examples and the methodology line come
+ *    from content/research/call-findings.tsx, recounted from the 25 qualifying packets; call ids only there and on MAX-738.
  */
 
 export const PUBLISHED = '2026-11-30'
-export const UPDATED = '2026-11-30'
+export const UPDATED = '2026-12-13'
 
 export const PAGE: SitePage = {
   path: '/employee-benefits-prospecting-switch-brokers',
@@ -165,6 +168,7 @@ export const CONTENT: AnswerPageProps = {
             <li>Inside your counties and your carriers&apos; appetite.</li>
             <li>The decider in the room, the owner or whoever signs the renewal, not the office manager.</li>
           </ul>
+          <CallDataBox benefits findings={['benefits-size-floor', 'benefits-incumbent']} />
           <p className={MUTED}>
             More on the four tests on the{' '}
             <a href="/commercial-insurance-appointment-setting" className={LINK}>

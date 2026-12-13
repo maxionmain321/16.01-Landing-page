@@ -1,6 +1,7 @@
 import type { SitePage } from '@/lib/site-pages'
 import { INK, MUTED, SERIF } from '@/components/home/InsuranceHome'
 import { ComparisonTable, type AnswerPageProps } from '@/components/answer/AnswerPage'
+import { CallDataBox } from '@/components/answer/CallDataBox'
 
 /**
  * Answer page for "how do I win commercial accounts before renewal" (AI-check zero-citation question, 2026-12-05:
@@ -30,10 +31,12 @@ import { ComparisonTable, type AnswerPageProps } from '@/components/answer/Answe
  *    (knowledge_base/maxionlabs-acquisition/seo-call-mined-questions-2026-11-30.md), one owner each, not a study.
  *  - Offer facts (12 then 15 qualified sales meetings, renewal date from the owner) match /prospecting-when-incumbent-agent-finds-out
  *    and the glossary. No price. Proof: none, no insurance row in funnel-tracker.md is QUOTABLE.
+ *  - Call data box (MAX-738, 2026-12-13, Max lifted the page locks): Q4 too busy, January 1, 2 to 3 months before renewal with its counter example, incumbent relationship. Counts, examples and the methodology line come
+ *    from content/research/call-findings.tsx, recounted from the 25 qualifying packets; call ids only there and on MAX-738.
  */
 
 export const PUBLISHED = '2026-12-05'
-export const UPDATED = '2026-12-05'
+export const UPDATED = '2026-12-13'
 
 export const PAGE: SitePage = {
   path: '/win-commercial-accounts-before-renewal',
@@ -95,7 +98,7 @@ export const CONTENT: AnswerPageProps = {
         <>
           <Idea>Work back from the X-date.</Idea>
           <ComparisonTable
-            caption="Our view, built from the sources below and what owners tell us on calls. The legal days are Florida and New York examples; check your own state. Set your own windows from your last 20 wins."
+            caption="Our view, built from the sources below and our own sales calls. The legal days are Florida and New York examples; check your own state. Set your own windows from your last 20 wins."
             columns={['What the agency does', 'Who does it', 'Why then']}
             rows={[
               {
@@ -158,8 +161,8 @@ export const CONTENT: AnswerPageProps = {
         <>
           <Idea>Three things, in this order.</Idea>
           <p>
-            The X-date comes first, from the owner. A date off a bought list is a guess until the owner says it. Then the dec pages, so
-            you know what they carry and with whom. Then the loss runs, the claims history each carrier keeps on the account.
+            The X-date comes first, from the owner. A date off a bought list is a guess. Then the dec pages, then the loss runs, the
+            claims history each carrier keeps on the account.
           </p>
           <p>
             Loss runs are the one that slows everything down, so ask at 120 days. In Florida the insured requests them in
@@ -188,30 +191,14 @@ export const CONTENT: AnswerPageProps = {
           </p>
           <p>
             The letter goes on the owner&apos;s letterhead, names the carrier and the policy numbers, and carries the
-            signer&apos;s name, title and date. It is never backdated. Many carriers hold it for a waiting period. Hylant says most letters let the owner change their mind within 5 to 10 days.
-            Chubb also says the old broker keeps the full annual commission on the current term, and the new broker takes on
-            the E&O exposure from the day of appointment.
+            signer&apos;s name, title and date. It is never backdated. Hylant says most letters let the owner change their mind within 5 to 10 days.
+            Chubb says the old broker keeps the full commission on the current term, and the new broker takes on the E&O exposure.
           </p>
           <p>
-            The dirty version is a BOR signed early to lock out the incumbent&apos;s markets, or one filed days before renewal on
-            the back of the incumbent&apos;s own applications. The Big &ldquo;I&rdquo; Virtual University looked at exactly that
-            case, a BOR taken four days before renewal, and its answer was that neither the carrier nor the other agent appeared
-            to have acted ethically. If you started at 120 days you never need to play it that way.
+            The dirty version is a BOR filed days before renewal on the back of the incumbent&apos;s own applications. The Big
+            &ldquo;I&rdquo; Virtual University looked at a BOR taken four days out and said neither the carrier nor the other agent
+            appeared to have acted ethically. Start at 120 days and you never need it.
           </p>
-        </>
-      ),
-    },
-    {
-      id: 'who',
-      heading: 'Who works the account, the producer or the account manager',
-      body: (
-        <>
-          <p>
-            The producer owns the owner and every conversation with them. The account manager owns the paper: chasing loss runs, building the submission, tracking what each
-            market sent back. You, the agency owner, look at the calendar once a week and ask one question about every account
-            inside 120 days, what&apos;s the next step and who has it.
-          </p>
-          <p>When the producer does the paper too, the loss runs come in late and you&apos;re back in the three-quote pile.</p>
         </>
       ),
     },
@@ -223,14 +210,14 @@ export const CONTENT: AnswerPageProps = {
           <Idea>Sort the calendar by the day the work starts.</Idea>
           <p>
             A renewal calendar is one row per account: the business, the X-date the owner gave you, the lines, the premium, the
-            date 120 days before the X-date, the next step and who has it. Sort it by the 120-day column. That&apos;s the day the
-            work starts.
+            date 120 days before it, and who has the next step. Sort it by the 120-day column.
           </p>
           <p>
-            It also explains why owners tell us &ldquo;December is a weak month&rdquo;. A January 1 renewal is 120 days out on
+            It also explains why December feels like a weak month. A January 1 renewal is 120 days out on
             September 3. If the 1/1 accounts weren&apos;t opened by early September, December is too late to win them. December
             is the month to open April 1 renewals, which hit 120 days on December 2.
           </p>
+          <CallDataBox findings={['q4-busy', 'jan-1', 'months-before', 'incumbent']} />
         </>
       ),
     },
@@ -263,19 +250,19 @@ export const CONTENT: AnswerPageProps = {
   faq: [
     {
       q: 'How do I win commercial accounts before renewal?',
-      a: 'Start 120 days before the X-date, get the dec pages and loss runs in the first month, have the submission out by 60 days and sit down with the owner by 30. The best accounts are the ones you first talked to off cycle, months before anyone else called.',
+      a: 'Start 120 days before the X-date, get the dec pages and loss runs in the first month, have the submission out by 60 days and sit down with the owner by 30.',
     },
     {
       q: 'How many days before renewal should I contact a commercial account?',
-      a: 'Open the file at 120 days. Hard-to-place classes need longer. An off-cycle conversation 6 to 12 months out, with no quote, is better still.',
+      a: 'Open the file at 120 days. An off-cycle conversation 6 to 12 months out, with no quote, is better still.',
     },
     {
       q: 'Can I use a broker of record letter to get a quote?',
-      a: 'No. Chubb’s guidelines say a broker of record letter is only for an owner who has decided to appoint a new agent. For a quote, get a letter from the owner authorizing you to approach the carrier.',
+      a: 'No. Chubb’s guidelines say a broker of record letter is only for an owner who has decided to appoint a new agent.',
     },
     {
       q: 'How long does it take to get loss runs?',
-      a: 'It depends on the state. Florida gives carriers 15 calendar days after the insured’s written request, and New York cut commercial loss runs to 10 days in 2006. Ask at 120 days so they are never the reason you are late.',
+      a: 'It depends on the state. Florida gives carriers 15 calendar days after the insured’s written request, and New York cut commercial loss runs to 10 days in 2006.',
     },
   ],
   sources: [

@@ -1,6 +1,7 @@
 import type { SitePage } from '@/lib/site-pages'
 import { INK, MUTED, SERIF } from '@/components/home/InsuranceHome'
 import { ComparisonTable, type AnswerPageProps } from '@/components/answer/AnswerPage'
+import { CallDataBox } from '@/components/answer/CallDataBox'
 
 /**
  * Answer page for "how long does a new commercial insurance producer take to validate and how do I protect the agency
@@ -19,10 +20,12 @@ import { ComparisonTable, type AnswerPageProps } from '@/components/answer/Answe
  *  - Offer facts (12 then 15 qualified sales meetings) from 00_foundation/offer-v3.md. No price (Max 2026-11-21).
  *  - Proof: none. No insurance row in funnel-tracker.md is QUOTABLE, so none is quoted.
  *  - Legal: the page says only "have a lawyer in your state write it".
+ *  - Call data box (MAX-738, 2026-12-13, Max lifted the page locks): newer producers need a pipeline (at the 3-call floor). Counts, examples and the methodology line come
+ *    from content/research/call-findings.tsx, recounted from the 25 qualifying packets; call ids only there and on MAX-738.
  */
 
 export const PUBLISHED = '2026-11-30'
-export const UPDATED = '2026-11-30'
+export const UPDATED = '2026-12-13'
 
 export const PAGE: SitePage = {
   path: '/new-commercial-producer-validation',
@@ -147,6 +150,7 @@ export const CONTENT: AnswerPageProps = {
             sales meetings, held live, 12 in month one and 15 a month after, so a new producer starts with a full calendar
             and the scorecard shows you the pitch, not the pipeline.
           </p>
+          <CallDataBox findings={['new-producers']} />
           <p>
             Whether to hire or buy meetings first is on{' '}
             <a href="/hire-producer-or-book-meetings" className={LINK}>

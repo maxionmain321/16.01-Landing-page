@@ -1,6 +1,7 @@
 import type { SitePage } from '@/lib/site-pages'
 import { INK, MUTED, SERIF } from '@/components/home/InsuranceHome'
 import { ComparisonTable, type AnswerPageProps } from '@/components/answer/AnswerPage'
+import { CallDataBox } from '@/components/answer/CallDataBox'
 
 /**
  * Answer page for "how do I get a first meeting with a business owner when the incumbent agent will find out"
@@ -17,6 +18,8 @@ import { ComparisonTable, type AnswerPageProps } from '@/components/answer/Answe
  *  - Q4 section (MAX-903, 2026-12-13): five calls (3 benefits brokers 2026-10-02/05/07, 2 commercial P&C owners 2026-12-03), counts from
  *    the SEO Desk proposal 2026-12-08 (nugget N6, Fireflies, read-only). No external claim, no rival fact. The 120-day timing is Max's view.
  *  - Proof: none. No insurance row in funnel-tracker.md is QUOTABLE (read 2026-11-30), so none is quoted.
+ *  - Call data box (MAX-738, 2026-12-13, Max lifted the page locks): replaces the five-call Q4 paragraph (SEO Desk nugget N6 count) with the recount: Q4 too busy, January 1, 2 to 3 months before renewal with its counter example, incumbent relationship. Counts, examples and the methodology line come
+ *    from content/research/call-findings.tsx, recounted from the 25 qualifying packets; call ids only there and on MAX-738.
  */
 
 export const PUBLISHED = '2026-11-30'
@@ -166,13 +169,11 @@ export const CONTENT: AnswerPageProps = {
       heading: 'Why owners say "talk in January", and why December is when the 120-day work starts',
       body: (
         <>
-          <p data-calls="5">
-            Starting outreach in December is fine, even when everyone around you says Q4 is dead. Three benefits brokers and two
-            commercial P&amp;C owners on our calls put new business off until January. The benefits brokers were buried in
-            fourth quarter renewals, and one of them had a very big book renewing on January 1. One commercial P&amp;C owner had
-            about 60 renewals to close out before the end of December, so new quoting could wait until January 1. The other
-            one just said January.
+          <p>
+            Starting outreach in December is fine, even when everyone around you says Q4 is dead. Our calls below were all
+            recorded October to December, so read the January answers as a Q4 answer, not a rule for the whole year.
           </p>
+          <CallDataBox findings={['q4-busy', 'jan-1', 'months-before', 'incumbent']} />
           <p>
             I book insurance calls in December, and I treat &quot;Q4 is dead&quot; as an objection to beat. I start about 120
             days before the renewal, because that&apos;s how long the work takes when it&apos;s done properly: one real

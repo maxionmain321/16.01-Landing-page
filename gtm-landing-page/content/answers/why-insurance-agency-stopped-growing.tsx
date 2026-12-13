@@ -2,6 +2,7 @@ import type { SitePage } from '@/lib/site-pages'
 import type { AnswerPageProps } from '@/components/answer/AnswerPage'
 import { LINE, MUTED, INK, SERIF } from '@/components/home/InsuranceHome'
 import { GrowthRateLine, CalendarAndBook, ServiceTrapWeek, SmallAccountTail, MeetingsFunnel } from '@/components/drawings'
+import { CallDataBox } from '@/components/answer/CallDataBox'
 
 /**
  * Answer page for the owner search "how to grow an insurance agency" (search demand row 7, MAX-738), answered as the
@@ -46,11 +47,13 @@ import { GrowthRateLine, CalendarAndBook, ServiceTrapWeek, SmallAccountTail, Mee
  * Offer numbers come from 00_foundation/offer-v3.md only. The money is shown over 3 months (Max, 2026-11-16):
  * 12 + 15 + 15 = 42 meetings, 1 in 5 close, about 8 accounts, about $25,000 of gross commission a year before producer
  * pay, year two about $21,000 at 84%, against 3 months of plan fees. Never a lifetime total.
+ *  - Call data box (MAX-738, 2026-12-13, Max lifted the page locks): referrals, one person does all the selling, names but no door, own outbound stopped. Counts, examples and the methodology line come
+ *    from content/research/call-findings.tsx, recounted from the 25 qualifying packets; call ids only there and on MAX-738.
  */
 
 /** First commit of this file (git log --diff-filter=A) and the last content change. Article datePublished / dateModified, sitemap lastmod. */
 export const PUBLISHED = '2026-11-15'
-export const UPDATED = '2026-11-16'
+export const UPDATED = '2026-12-13'
 
 export const PAGE: SitePage = {
   path: '/why-insurance-agency-stopped-growing',
@@ -200,16 +203,12 @@ export const CONTENT: AnswerPageProps = {
       heading: 'Cause two is nobody owns new business',
       body: (
         <>
-          <Idea>Real revenue, none of it repeatable on purpose.</Idea>
-          <Quote
-            text="we struggle with that. If we were good at that, we wouldn't need to pay you to do it."
-            who="President, commercial P&C agency, Tennessee, on prospecting"
-          />
           <p>
             Yours when producers have open calendars and the few sales meetings you hold close well, they&apos;re
             warm. The fix is a seat that owns new business, you, a caller you hire, or an outside firm.
             The one cause Maxionlabs is built for.
           </p>
+          <CallDataBox findings={['referrals', 'one-seller', 'names-no-door', 'outbound-stopped']} />
         </>
       ),
     },
@@ -261,7 +260,6 @@ export const CONTENT: AnswerPageProps = {
               ],
             ]}
           />
-          <p>Hiring is one row. Even Reagan&apos;s Kevin Stipe says so.</p>
           <Quote
             text="You hire a new salesperson today, you're not going to see significant results for two or three years."
             who="Kevin Stipe, Reagan Consulting, in Insurance Journal, November 2025"
@@ -279,7 +277,7 @@ export const CONTENT: AnswerPageProps = {
             <a href="/commercial-insurance-leads" className="text-accent hover:underline underline-offset-4">
               commercial insurance lead generation
             </a>{' '}
-            has the six ways side by side.
+            compares six ways.
           </p>
         </>
       ),
@@ -293,14 +291,10 @@ export const CONTENT: AnswerPageProps = {
             Every list of insurance agency growth strategies says post more, redo the website, ask for referrals, buy a
             CRM.
           </p>
-          <Quote
-            text="I want to do things on purpose, not just when they come in and referred in."
-            who="Owner, independent agency, Florida"
-          />
           <p>
-            The ones that work are boring. Set a floor and write above it, and work the renewal date, a January group
+            Set a floor and write above it, and work the renewal date, a January group
             decides in the fall. Give new business one owner and a weekly block, take service off that desk. Then
-            feed that seat sales meetings at a pace it can run, ask your producer how many he can take a month.
+            feed that seat sales meetings at a pace it can run.
           </p>
           <p>The website can wait.</p>
         </>
@@ -317,8 +311,8 @@ export const CONTENT: AnswerPageProps = {
           </p>
           <MeetingsFunnel paid={null} />
           <p>
-            We reach every owner in your territory above your floor by email, confirm fit and timing, and the sales
-            meeting lands on your producer&apos;s calendar with a brief.
+            We reach every owner in your territory above your floor, confirm fit and timing, and the meeting lands on
+            your producer&apos;s calendar with a brief.
             Qualified means inside your appetite, a need inside 3 months, the decider in the room.
           </p>
           <p>
@@ -341,7 +335,7 @@ export const CONTENT: AnswerPageProps = {
   faq: [
     {
       q: 'How do I grow an independent insurance agency when new business is flat?',
-      a: 'Mark last month’s sales meetings with new accounts above your floor and who got each one, then sort the book by commission. Open calendars means nobody owns new business, full calendars of existing names means the service trap, a long tail of small accounts means the service desk is full.',
+      a: 'Run the calendar-and-book check, then fix the cause it points to. Growth comes back when new business has one owner and a weekly block.',
     },
     {
       q: 'What is a good organic growth rate for an independent insurance agency?',
@@ -349,15 +343,11 @@ export const CONTENT: AnswerPageProps = {
     },
     {
       q: 'Should I drop small accounts to grow my agency?',
-      a: 'Move them rather than drop them. About 80% of revenue comes from 20% of accounts, so the tail carries most of the service load for little money. Set a minimum, move the tail to a service center, non-renew only what loses money.',
+      a: 'Move them rather than drop them. Set a minimum, move the tail to a service center, non-renew only what loses money.',
     },
     {
       q: 'What insurance agency growth strategies work for a commercial agency?',
-      a: 'Set a premium floor and write above it, work the renewal date, give new business one owner with a weekly block, and keep service off that desk. The owners I talk to credit new accounts to cold calling, a referral partner or a renewal date they knew about.',
-    },
-    {
-      q: 'Should I hire another producer to grow the agency?',
-      a: 'Only if your producers are full, plenty of qualified sales meetings and proposals running late. About 45.5% of new producers validate, and Reagan puts results from a hire two or three years out.',
+      a: 'Set a premium floor and write above it, work the renewal date, give new business one owner with a weekly block, and keep service off that desk.',
     },
   ],
   sources: [

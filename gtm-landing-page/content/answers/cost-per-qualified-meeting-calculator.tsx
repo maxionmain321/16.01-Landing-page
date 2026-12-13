@@ -3,6 +3,7 @@ import type { AnswerPageProps } from '@/components/answer/AnswerPage'
 import { PRICE_FLEX_LINE } from '@/lib/pricing-copy'
 import { MUTED, INK, SERIF } from '@/components/home/InsuranceHome'
 import { CostPerMeetingCalculator } from '@/components/answer/CostPerMeetingCalculator'
+import { CallDataBox } from '@/components/answer/CallDataBox'
 
 /**
  * Answer page for the owner question "how much should I pay for a qualified commercial insurance meeting?" Asked in our
@@ -15,10 +16,12 @@ import { CostPerMeetingCalculator } from '@/components/answer/CostPerMeetingCalc
  * assumption the other guides use (offer-v3: 42 meetings, about 8 accounts), assumed, not measured.
  * First-year break-even on NET contribution (offer-v3 First-year break-even), no gross or multi-year total. No price is quoted;
  * PRICE_FLEX_LINE is the canonical line and the number lives on /pricing.
+ *  - Call data box (MAX-738, 2026-12-13, Max lifted the page locks): run the ROI out loud, money personal or unplanned. No Maxionlabs price in the box. Counts, examples and the methodology line come
+ *    from content/research/call-findings.tsx, recounted from the 25 qualifying packets; call ids only there and on MAX-738.
  */
 
 export const PUBLISHED = '2026-11-30'
-export const UPDATED = '2026-11-30'
+export const UPDATED = '2026-12-13'
 
 export const PAGE: SitePage = {
   path: '/cost-per-qualified-meeting-calculator',
@@ -61,6 +64,7 @@ export const CONTENT: AnswerPageProps = {
             That is why cost per lead is the wrong number. A lead may never turn into a conversation. A held meeting
             with the owner, in the room, is the thing your producers close from.
           </p>
+          <CallDataBox findings={['roi-out-loud', 'money-personal']} />
         </>
       ),
     },

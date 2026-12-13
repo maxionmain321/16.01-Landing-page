@@ -113,7 +113,12 @@ describe('/commercial-insurance-appointment-glossary (backlog item 11, 2026-11-3
   })
 
   it('only carries numbers already on the site with a source', () => {
-    const { articleText } = renderPage()
+    // The call data box is excluded: its counts and examples come from content/research/call-findings.tsx (recounted from
+    // the call packets, MAX-738) and are pinned by test/call-data-boxes.test.tsx.
+    const { article } = renderPage()
+    const clone = article.cloneNode(true) as Element
+    clone.querySelectorAll('[data-call-box]').forEach((b) => b.remove())
+    const articleText = clone.textContent ?? ''
     // 2 is "2 or more producers" (the eyebrow on the sibling guides). 3 is "inside 3 months". $25,000 and 20 are the floor on /pricing.
     const sourced = new Set(['$25,000', '3', '20', '14', '2'])
     const nums = (articleText.replace(/Updated \d{4}-\d{2}-\d{2}/, '').match(/\$?\d[\d,]*/g) ?? []).filter((n) => !/^\d{4}$/.test(n))

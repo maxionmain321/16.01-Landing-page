@@ -167,12 +167,7 @@ const CALL_WORDING = /\bowners (on our calls|tell us|say (on|in) (our |the )?cal
  * G7 cap forbids new ones. Each entry EXPIRES: after `until` the check fails again, so the fix cannot be forgotten.
  * Remove the entry the day the page gets data-calls (the stale test below fails if the page already passes).
  */
-export const CALL_WORDING_PENDING: Record<string, { until: string; why: string }> = {
-  '/win-commercial-accounts-before-renewal': {
-    until: '2026-12-19',
-    why: 'two "owners tell us" lines (table caption, December paragraph); page locked until 2026-12-19; add data-calls with the real call count then',
-  },
-}
+export const CALL_WORDING_PENDING: Record<string, { until: string; why: string }> = {}
 
 /** G4: an -alternative or best- page marks each rival fact with data-rival, and each must carry a data-read date. */
 const RIVAL_READ_MAX_DAYS = 45
@@ -1030,14 +1025,17 @@ describe('mutation proof: every check fails on a deliberately broken page', () =
   })
 
   it('G3 pending exception expires', () => {
-    const f = realFacts.get('/win-commercial-accounts-before-renewal')!
+    // The last real pending page (/win-commercial-accounts-before-renewal) got its data box on 2026-12-13, so the waiver is
+    // proven on the broken fixture: waived while `until` is ahead, failing again once it has passed.
+    const f = MUTATIONS['call-count-wording'](good())
     const check = CHECKS.find((c) => c.id === 'call-count-wording')!
-    const was = CALL_WORDING_PENDING['/win-commercial-accounts-before-renewal']
-    CALL_WORDING_PENDING['/win-commercial-accounts-before-renewal'] = { ...was, until: '2026-01-01' }
     try {
+      CALL_WORDING_PENDING[f.path] = { until: '2999-12-31', why: 'fixture' }
+      expect(check.run(ctxOf(f))).toEqual([])
+      CALL_WORDING_PENDING[f.path] = { until: '2026-01-01', why: 'fixture' }
       expect(check.run(ctxOf(f)).length).toBeGreaterThan(0)
     } finally {
-      CALL_WORDING_PENDING['/win-commercial-accounts-before-renewal'] = was
+      delete CALL_WORDING_PENDING[f.path]
     }
   })
 })
