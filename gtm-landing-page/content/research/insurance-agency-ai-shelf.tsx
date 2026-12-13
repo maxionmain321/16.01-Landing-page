@@ -213,6 +213,10 @@ export function buildContent(S: Shelf = computeShelf(), questionList: string[] =
             </li>
           </ul>
           <p>Suggested citation: {CITATION}</p>
+          <p>
+            Our other research counts what 25 agency owners and senior producers said on sales calls about the lead vendors and appointment setters they paid before:{' '}
+            <a href="/research/what-agency-owners-tried-before" className={LINK}>what agency owners tried before</a>.
+          </p>
         </>
       ),
     },

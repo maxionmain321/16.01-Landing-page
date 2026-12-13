@@ -40,6 +40,7 @@ import ColdEmailAgencyPage from '@/app/cold-email-commercial-insurance-agency/pa
 import BestOutsourcedSdrPage from '@/app/best/outsourced-sdr-companies-for-insurance-agencies/page'
 import BestLeadGenerationPage from '@/app/best/lead-generation-companies-for-commercial-insurance/page'
 import AiShelfPage from '@/app/research/insurance-agency-ai-shelf/page'
+import TriedBeforePage from '@/app/research/what-agency-owners-tried-before/page'
 import { BEST_PAGES } from '@/content/answers/best-pages'
 import { AnswerPage } from '@/components/answer/AnswerPage'
 import { dataPages as truckingDataPages } from '@/content/data/trucking'
@@ -87,6 +88,7 @@ const ELEMENTS: Record<string, () => ReactElement> = {
   '/best/outsourced-sdr-companies-for-insurance-agencies': () => <BestOutsourcedSdrPage />,
   '/best/lead-generation-companies-for-commercial-insurance': () => <BestLeadGenerationPage />,
   '/research/insurance-agency-ai-shelf': () => <AiShelfPage />,
+  '/research/what-agency-owners-tried-before': () => <TriedBeforePage />,
   ...Object.fromEntries(BEST_PAGES.map((b) => [b.path, () => <AnswerPage {...b.CONTENT} />])),
   ...Object.fromEntries([...truckingDataPages(), ...benefitsDataPages()].map((p) => [p.path, () => <AnswerPage {...p.CONTENT} />])),
   ...Object.fromEntries(CASE_STUDIES.map((c) => [`${CASE_STUDIES_PATH}/${c.slug}`, () => <CaseStudyPage study={c} />])),

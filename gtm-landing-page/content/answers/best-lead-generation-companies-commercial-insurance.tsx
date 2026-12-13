@@ -192,6 +192,10 @@ export const CONTENT: AnswerPageProps = {
             reaching owners before the date is{' '}
             <a href="/win-commercial-accounts-before-renewal" className={LINK}>win commercial accounts before renewal</a>.
           </p>
+          <p>
+            Before you pay any of them, read how it went for agencies that already did, counted from 25 recorded sales calls:{' '}
+            <a href="/research/what-agency-owners-tried-before" className={LINK}>what agency owners tried before</a>.
+          </p>
         </>
       ),
     },

@@ -42,6 +42,7 @@ export const GUIDE_LINKS: { path: string; label: string }[] = [
   { path: '/best/appointment-setting-companies-for-employee-benefits-brokers', label: 'Appointment setting for employee benefits brokers compared' },
   { path: '/best/appointment-setting-companies-for-workers-comp-agencies', label: 'Appointment setting for workers comp agencies compared' },
   { path: '/research/insurance-agency-ai-shelf', label: 'The insurance agency AI shelf: which companies AI tools name' },
+  { path: '/research/what-agency-owners-tried-before', label: 'What agency owners tried before: 25 sales calls' },
   { path: '/data/trucking', label: 'Trucking insurer and carrier data by state' },
   { path: '/best/cold-calling-companies-for-insurance-agencies', label: 'Cold calling for insurance agencies compared' },
   { path: '/best/telemarketing-companies-for-insurance-agencies', label: 'Telemarketing for insurance agencies compared' },

@@ -1,0 +1,130 @@
+import { describe, it, expect, vi } from 'vitest'
+import { render } from '@testing-library/react'
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { renderToStaticMarkup } from 'react-dom/server'
+import Page, { metadata } from '@/app/research/what-agency-owners-tried-before/page'
+import { PAGE, PATH, CALLS, FINDINGS, METHODOLOGY } from '@/content/research/what-agency-owners-tried-before'
+import ShelfPage from '@/app/research/insurance-agency-ai-shelf/page'
+import { allPages, ANSWER_PAGES, RESEARCH_PAGES } from '@/lib/site-pages'
+import { GUIDE_LINKS } from '@/lib/guide-links'
+import { MD_PATHS } from '@/lib/markdown/paths'
+import sitemap from '@/app/sitemap'
+import { markdownFor, htmlFor } from '@/lib/markdown/render'
+import { EM_DASH, EN_DASH, assertOwnerLanguage, LABEL_OPENER } from './helpers/copy-guards'
+
+vi.mock('@calcom/embed-react', () => ({
+  default: () => <div data-testid="cal-embed" />,
+  getCalApi: vi.fn().mockResolvedValue(vi.fn()),
+}))
+
+/**
+ * /research/what-agency-owners-tried-before (MAX-738, Fable 5.2 decision 2026-12-13). The counts were re-measured from the
+ * call packets on 2026-12-13 and posted on MAX-738; these tests pin the rules Fable set for the page, not the prose.
+ */
+const article = () => render(<Page />).container.querySelector('article')!
+const text = () => article().textContent!.replace(/\s+/g, ' ')
+
+describe(PATH, () => {
+  it('uses 25 recorded calls as the only denominator, and every finding is 3 or more calls', () => {
+    expect(CALLS).toBe(25)
+    for (const f of FINDINGS) {
+      expect(f.calls, f.id).toBeGreaterThanOrEqual(3)
+      expect(f.calls, f.id).toBeLessThanOrEqual(CALLS)
+    }
+    expect(text()).not.toMatch(/\b52\b/)
+    expect(text()).not.toMatch(/ of (?!25\b)\d+ (owners|calls|agencies)/)
+  })
+
+  it('states every finding as "N of 25" on an element that carries data-calls with the same N', () => {
+    const el = article()
+    for (const f of FINDINGS) {
+      const node = el.querySelector(`[data-finding="${f.id}"]`)
+      expect(node, f.id).not.toBeNull()
+      expect(node!.getAttribute('data-calls'), f.id).toBe(String(f.calls))
+      expect(node!.textContent!.replace(/\s+/g, ' '), f.id).toContain(`${f.calls} of ${CALLS}`)
+    }
+  })
+
+  it('has no percentages, no quotation marks and none of the dropped figures', () => {
+    const t = text()
+    expect(t).not.toMatch(/\d\s?%|percent/i)
+    expect(t).not.toMatch(/["“”]/)
+    expect(t).not.toMatch(/1 in 10|75|30 to 40|most common way/i)
+    expect(t).not.toMatch(/sound local|accent/i)
+  })
+
+  it('carries the methodology line verbatim, with the outreach selection note and the floor', () => {
+    expect(text()).toContain(METHODOLOGY)
+    expect(METHODOLOGY).toContain('replied to our cold outreach')
+    expect(METHODOLOGY).toContain('counts are a floor')
+    expect(METHODOLOGY).toContain('3 or more calls')
+  })
+
+  it('says owners and senior producers, never "52 owners", and names no person, agency or call id', () => {
+    expect(text()).toMatch(/owners and senior producers/)
+    expect(text()).not.toMatch(/\b0[0-5]\d\b/)
+    expect(renderToStaticMarkup(<Page />).split('<article')[1]).not.toMatch(/\$\s?\d/)
+  })
+
+  it('has no em or en dash anywhere in the page or its Markdown copy', () => {
+    const html = renderToStaticMarkup(<Page />)
+    for (const d of [EM_DASH, EN_DASH]) {
+      expect(html).not.toContain(d)
+      expect(markdownFor(PATH) ?? '').not.toContain(d)
+      expect(String(metadata.title)).not.toContain(d)
+      expect(String(metadata.description)).not.toContain(d)
+    }
+  })
+
+  it('has one h1, a self canonical, a Markdown alternate and Article JSON-LD', () => {
+    expect(metadata.alternates?.canonical).toBe(`https://www.maxionlabs.com${PATH}`)
+    expect(JSON.stringify(metadata.alternates)).toContain(`${PATH}.md`)
+    expect(String(metadata.title).length).toBeGreaterThanOrEqual(30)
+    expect(String(metadata.title).length).toBeLessThanOrEqual(65)
+    expect(String(metadata.description).length).toBeLessThan(200)
+    const html = renderToStaticMarkup(<Page />)
+    expect(html.match(/<h1/g)?.length).toBe(1)
+    const graph = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap((m) => {
+      const j = JSON.parse(m[1])
+      return j['@graph'] ?? [j]
+    })
+    const art = graph.find((n: Record<string, unknown>) => n['@type'] === 'Article')
+    expect(art?.datePublished).toBe(PAGE.updated)
+    expect(art?.mainEntityOfPage).toBe(`https://www.maxionlabs.com${PATH}`)
+  })
+
+  it('is registered in RESEARCH_PAGES, the sitemap, the footer, the Markdown copies and llms.txt', () => {
+    expect(PAGE.kind).toBe('research')
+    expect(RESEARCH_PAGES.map((p) => p.path)).toContain(PATH)
+    expect(allPages().filter((p) => p.path === PATH).length).toBe(1)
+    expect(sitemap().some((e) => e.url === `https://www.maxionlabs.com${PATH}`)).toBe(true)
+    expect(GUIDE_LINKS.map((g) => g.path)).toContain(PATH)
+    expect(MD_PATHS).toContain(PATH)
+    expect(markdownFor(PATH)).toContain(METHODOLOGY)
+    const llms = readFileSync(join(process.cwd(), 'public/llms.txt'), 'utf8')
+    expect(llms).toContain(`https://www.maxionlabs.com${PATH}\n`)
+    expect(llms).toContain(`https://www.maxionlabs.com${PATH}.md`)
+  })
+
+  it('is linked from the AI shelf study body and from at least one answer page body', () => {
+    const shelf = render(<ShelfPage />).container.querySelector('article')!
+    expect([...shelf.querySelectorAll('a')].some((a) => a.getAttribute('href') === PATH)).toBe(true)
+    const from = ANSWER_PAGES.filter((p) => {
+      const html = htmlFor(p.path) ?? ''
+      const body = html.split('<article')[1] ?? ''
+      return body.includes(`href="${PATH}"`)
+    })
+    expect(from.length).toBeGreaterThan(0)
+  })
+
+  it('uses owner words and no label-colon openers (seo-guide gates 2 and 4)', () => {
+    expect(() => assertOwnerLanguage(text())).not.toThrow()
+    const nodes = [...article().querySelectorAll('p, li, [data-testid="faq-item"] dd')].filter((x) => !x.closest('#sources') && !x.closest('nav[aria-label="Contents"]'))
+    expect(nodes.map((x) => (x.textContent ?? '').trim()).filter((t) => LABEL_OPENER.test(t))).toEqual([])
+  })
+
+  it('stays under the 1,500 word cap', () => {
+    expect(text().split(' ').length).toBeLessThanOrEqual(1500)
+  })
+})

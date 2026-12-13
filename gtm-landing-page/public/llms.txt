@@ -175,6 +175,8 @@ Plain Markdown copies of the same pages, generated from the same content at buil
 ## Research
 - Insurance agency AI shelf study, which companies an AI answer tool names when agency owners ask buying questions (data CC BY 4.0): https://www.maxionlabs.com/research/insurance-agency-ai-shelf
 - https://www.maxionlabs.com/research/insurance-agency-ai-shelf.md
+- What insurance agency owners tried before, counted from 25 recorded sales calls (lead vendors, appointment setters, ads, and what they ask now): https://www.maxionlabs.com/research/what-agency-owners-tried-before
+- https://www.maxionlabs.com/research/what-agency-owners-tried-before.md
 
 ## Everything in one file
 - All of the Markdown versions above concatenated in one plain text file, generated at build time: https://www.maxionlabs.com/llms-full.txt
