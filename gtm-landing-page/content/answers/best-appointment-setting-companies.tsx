@@ -290,6 +290,13 @@ export const CONTENT: AnswerPageProps = {
             </a>
             .
           </p>
+          <p>
+            Curious which companies AI tools name when an agency owner asks? See{' '}
+            <a href="/research/insurance-agency-ai-shelf" className="text-accent hover:underline underline-offset-4">
+              the insurance agency AI shelf study
+            </a>
+            .
+          </p>
         </>
       ),
     },

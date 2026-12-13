@@ -34,7 +34,19 @@ const nextConfig: NextConfig = {
   // /roi serves the static meeting-economics calculator from public/roi.html.
   // Static file, no React, so it is deliberately outside the app router.
   async headers() {
-    return markdownLinkHeaders()
+    return [
+      // Security headers on every route (MAX-926). No CSP: the Cal.com embed and PostHog need a careful allowlist first.
+      {
+        source: '/:path*',
+        headers: [
+          { key: 'X-Content-Type-Options', value: 'nosniff' },
+          { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+          { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+          { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
+        ],
+      },
+      ...markdownLinkHeaders(),
+    ]
   },
   async rewrites() {
     return [{ source: '/roi', destination: '/roi.html' }]
