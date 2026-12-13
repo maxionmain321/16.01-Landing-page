@@ -14,11 +14,13 @@ import { ComparisonTable, type AnswerPageProps } from '@/components/answer/Answe
  *  - Non-solicitation: no legal advice. The page only says to ask a lawyer in your state.
  *  - Offer facts (12 then 15 qualified sales meetings, four tests, domains we own, client list blocked first) match
  *    /workers-comp-appointment-setting, /outsourced-sdr-insurance-agency and 00_foundation/offer-v3.md. No price.
+ *  - Q4 section (MAX-903, 2026-12-13): five calls (3 benefits brokers 2026-10-02/05/07, 2 commercial P&C owners 2026-12-03), counts from
+ *    the SEO Desk proposal 2026-12-08 (nugget N6, Fireflies, read-only). No external claim, no rival fact. The 120-day timing is Max's view.
  *  - Proof: none. No insurance row in funnel-tracker.md is QUOTABLE (read 2026-11-30), so none is quoted.
  */
 
 export const PUBLISHED = '2026-11-30'
-export const UPDATED = '2026-11-30'
+export const UPDATED = '2026-12-13'
 
 export const PAGE: SitePage = {
   path: '/prospecting-when-incumbent-agent-finds-out',
@@ -120,18 +122,21 @@ export const CONTENT: AnswerPageProps = {
       heading: 'When to reach out, by days before renewal',
       body: (
         <>
-          <Idea>Reach out when the owner is already comparing.</Idea>
+          <Idea>Start talking about 120 days out, and quote later.</Idea>
           <ComparisonTable
             caption="Our view, no study behind it. Set your own windows from your last 20 wins."
             columns={['What the owner is likely doing', 'What it means for the incumbent']}
             rows={[
               {
-                label: '120+ days before renewal',
-                cells: ['Not thinking about it. The renewal is a long way off.', 'Do not send. There is nothing for anyone to find out yet.'],
+                label: '120 to 90 days before renewal',
+                cells: [
+                  'Not comparing yet, but this is when a first conversation fits.',
+                  'Start the talking. Ask what they want from the renewal. The quote comes later, since quotes hold for about 60 days.',
+                ],
               },
               {
                 label: '90 to 60 days before renewal',
-                cells: ['The renewal is on its way and the owner is open to hearing something.', 'Start sending. Ask for payroll and the renewal date, nothing else.'],
+                cells: ['The renewal is on its way and the owner is open to hearing something.', 'Ask for payroll and the renewal date, then shop the quote across your carriers.'],
               },
               {
                 label: '60 to 30 days before renewal',
@@ -152,6 +157,28 @@ export const CONTENT: AnswerPageProps = {
               workers comp page
             </a>
             .
+          </p>
+        </>
+      ),
+    },
+    {
+      id: 'q4-freeze',
+      heading: 'Why owners say "talk in January", and why December is when the 120-day work starts',
+      body: (
+        <>
+          <p data-calls="5">
+            Starting outreach in December is fine, even when everyone around you says Q4 is dead. Three benefits brokers and two
+            commercial P&amp;C owners on our calls put new business off until January. The benefits brokers were buried in
+            fourth quarter renewals, and one of them had a very big book renewing on January 1. One commercial P&amp;C owner had
+            about 60 renewals to close out before the end of December, so new quoting could wait until January 1. The other
+            one just said January.
+          </p>
+          <p>
+            I book insurance calls in December, and I treat &quot;Q4 is dead&quot; as an objection to beat. I start about 120
+            days before the renewal, because that&apos;s how long the work takes when it&apos;s done properly: one real
+            conversation about what the owner wants, one quote shopped across your carriers, then a second look to see if
+            they&apos;re happy. So you talk at 120 days and quote later. April 1 renewals hit 120 days in early December, so if
+            you wait for January to start on those, the first conversation is already late.
           </p>
         </>
       ),
