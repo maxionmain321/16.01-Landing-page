@@ -2,7 +2,7 @@ import type { SitePage } from '@/lib/site-pages'
 import { PAY_SENTENCE } from '@/lib/pricing-copy'
 
 /**
- * /privacy and /terms (MAX-738 SEO adviser ask; DRAFT for Max's approval, nothing ships without his yes).
+ * /privacy and /terms (MAX-738 SEO adviser ask; Max answered every open item 2026-12-13).
  * Every claim has a source:
  *  - Analytics: components/analytics/PostHogInit.tsx, lib/analytics.ts (PostHog EU cloud, persistence 'memory', random
  *    first-party id in sessionStorage + localStorage key maxionlabs.vid.v1, autocapture, heatmaps, DNT respected).
@@ -35,20 +35,19 @@ export const TERMS_PAGE: SitePage = {
   updated: LEGAL_UPDATED,
 }
 
-export type LegalSection = { id: string; heading: string; paragraphs: string[]; placeholder?: boolean }
+export type LegalSection = { id: string; heading: string; paragraphs: string[] }
 
 export const PRIVACY_H1 = 'Privacy policy'
 export const PRIVACY_LEDE =
-  'Maxionlabs is run by Max Pidvalnyi from Madrid, Spain. This page says what we collect on this website, what we hold about the business owners we email, and how to opt out or ask us to delete your data.'
+  'Maxionlabs is run by Maksym Pidvalnyi, Madrid, Spain. This page says what we collect on this website, what we hold about the business owners we email, and how to opt out or ask us to delete your data.'
 
 export const PRIVACY_SECTIONS: LegalSection[] = [
   {
     id: 'who',
     heading: 'Who is responsible',
     paragraphs: [
-      `Maxionlabs, based in Madrid, Spain, is the controller of the data described here. Registered entity name and address: [Max to confirm, see the placeholders list]. Contact for anything on this page: ${CONTACT_EMAIL}.`,
+      `Maxionlabs is run by Maksym Pidvalnyi, Madrid, Spain. Client agreements name the contracting entity. Maxionlabs is the controller of the data described here. Contact for anything on this page: ${CONTACT_EMAIL}.`,
     ],
-    placeholder: true,
   },
   {
     id: 'site-visits',
@@ -74,7 +73,7 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
     paragraphs: [
       'We send B2B cold email, for ourselves and for clients, to owners and decision makers at businesses. The data we use is business contact information: name, work email, role, company and company website. We source it from public business sources such as company websites, business directories and professional profiles, and from data and email verification providers.',
       'Our lawful basis is legitimate interest (Article 6(1)(f) GDPR): contacting a business about a service relevant to its trade. We keep the email relevant to the recipient, identify who we are, and make opting out easy.',
-      'To opt out, reply to any of our emails with "unsubscribe" or "stop", click the unsubscribe link in the email, or write to ' + CONTACT_EMAIL + '. We then block that address in our sending platform (EmailBison) so it is not emailed again. If you ask us to delete your record, we delete it and keep only the address needed to make sure you are not contacted.',
+      'If you explicitly ask to be removed or opted out, click the unsubscribe link in one of our emails, or ask us to delete your data (reply to the email or write to ' + CONTACT_EMAIL + '), we stop emailing you permanently. We block that address in our sending platform (EmailBison) so it is not emailed again. If you ask us to delete your data, we delete your contact data and keep only the address on the suppression list.',
     ],
   },
   {
@@ -82,17 +81,15 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
     heading: 'Who we share data with',
     paragraphs: [
       'Providers that process data for us: PostHog (site analytics), Cal.com (booking), Vercel (hosting), Stripe (payments, for clients), EmailBison (sending email) and email verification and data providers. We do not sell personal data.',
-      'Some of these providers are outside the European Economic Area. Where that applies, transfers rest on the transfer mechanism the provider offers, such as standard contractual clauses. [Max to confirm the list of providers before publishing.]',
+      'Some of these providers are outside the European Economic Area. Where that applies, transfers rest on the transfer mechanism the provider offers, such as standard contractual clauses.',
     ],
-    placeholder: true,
   },
   {
     id: 'retention',
     heading: 'How long we keep data',
     paragraphs: [
-      'Retention periods: [Max to choose, see the placeholders list]. Until then: we keep a person in our sending records only as long as needed to run outreach and to honour an opt-out.',
+      'We keep a prospect\'s contact data while outreach to that person is active. We keep our suppression (do-not-contact) list indefinitely, so we never email those addresses again.',
     ],
-    placeholder: true,
   },
   {
     id: 'rights',
@@ -165,13 +162,12 @@ export const TERMS_SECTIONS: LegalSection[] = [
     id: 'law',
     heading: 'Governing law',
     paragraphs: [
-      'Governing law and courts: [Max to choose, see the placeholders list]. The registering entity is not yet stated on this site.',
+      'These website terms are governed by Spanish law, and the courts of Madrid have jurisdiction. Client engagements follow each signed agreement.',
     ],
-    placeholder: true,
   },
   {
     id: 'contact',
     heading: 'Contact',
-    paragraphs: [`Questions about these terms: ${CONTACT_EMAIL}.`],
+    paragraphs: ['Maxionlabs is run by Maksym Pidvalnyi, Madrid, Spain. Client agreements name the contracting entity.', `Questions about these terms: ${CONTACT_EMAIL}.`],
   },
 ]

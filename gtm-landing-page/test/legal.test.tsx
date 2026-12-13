@@ -16,19 +16,31 @@ describe('/privacy and /terms (drafts for Max)', () => {
       expect(container.textContent).toContain('Updated December 13, 2026')
     }
   })
-  it('privacy keeps its placeholders and covers opt-out and rights', () => {
+  it('both pages state the operator and have no placeholder text', () => {
+    for (const P of [PrivacyPage, TermsPage]) {
+      const t = text(<P />)
+      expect(t).toContain('Maxionlabs is run by Maksym Pidvalnyi, Madrid, Spain. Client agreements name the contracting entity.')
+      expect(t).not.toMatch(/sole trader/i)
+      for (const bad of ['[MAX-', 'Max to choose', 'Max to confirm', 'TODO', 'placeholder', 'DRAFT']) expect(t.toLowerCase()).not.toContain(bad.toLowerCase())
+      expect(t).not.toContain('\u2014')
+    }
+  })
+  it('privacy states retention, opt-out and rights', () => {
     const t = text(<PrivacyPage />)
-    expect(t).toContain('[Max to choose, see the placeholders list]')
-    expect(t).toContain('[Max to confirm')
+    expect(t).toContain("We keep a prospect's contact data while outreach to that person is active.")
+    expect(t).toContain('suppression (do-not-contact) list indefinitely')
+    expect(t).toContain('we stop emailing you permanently')
+    expect(t).toContain('delete your contact data')
+    expect(t).not.toContain('"stop"')
+    for (const p of ['PostHog', 'Cal.com', 'Vercel', 'Stripe', 'EmailBison']) expect(t).toContain(p)
     expect(t).toContain('legitimate interest')
-    expect(t).toContain('unsubscribe')
     expect(t).toContain('maksym@maxionlabs.com')
   })
-  it('terms states Max\'s approved payment sentence (MAX-920) and no placeholder for it', () => {
+  it("terms states Max's approved payment sentence (MAX-920) and Spanish law", () => {
     const t = text(<TermsPage />)
     expect(t).toContain(PAY_SENTENCE)
     expect(t).not.toContain('MAX-920')
-    expect(t).toContain('Governing law and courts: [Max to choose')
+    expect(t).toContain('governed by Spanish law, and the courts of Madrid have jurisdiction')
     expect(t).toContain("each client's signed agreement")
   })
   it('privacy names Vercel, not Netlify, as the host', () => {
