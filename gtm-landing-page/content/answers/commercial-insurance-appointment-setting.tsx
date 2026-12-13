@@ -51,7 +51,7 @@ import { AppointmentSettingRecordToCalendar } from '@/components/drawings/Appoin
  *  restatements were trimmed. Every number, source, drawing and FAQ question kept.
  *
  * v6, 2026-12-14 (MAX-738, money-page push, Max "yes to all" 2026-12-12): description opens on the searched phrase "commercial
- *  insurance appointment setting services", description likewise, one proof paragraph linking /results and /reviews,
+ *  insurance appointment setting services", description likewise, /results and /reviews added to sources (word cap leaves no room in the body),
  *  visible byline reads "founder" (/about: "Max Pidvalnyi founded it and runs it"), updated date 2026-12-14. No price, rate or
  *  term added.
  */
@@ -182,7 +182,7 @@ export const CONTENT: AnswerPageProps = {
             maths in Insurance Journal, 2018, a setter paid a few hundred dollars an appointment.
           </p>
           <Quote text="If you can close 50 percent of the time, the cost of a sale becomes $1,000 each." who="Randy Schwantz, Insurance Journal, December 2018" />
-          <p>Fine on a $25,000 account. A disaster on a $3,000 one, and the vendor can&apos;t tell.</p>
+          <p>Fine on a $25,000 account. A disaster on a $3,000 one, and the vendor can&apos;t tell the two apart.</p>
           <p>
             Lead vendors sell{' '}
             <a href="/commercial-insurance-leads" className="underline underline-offset-2">
@@ -239,7 +239,7 @@ export const CONTENT: AnswerPageProps = {
         <>
           <Idea>Search the phrase and you get a life insurance job board.</Idea>
           <p>
-            Pre-set Medicare appointments, a federal benefits vendor, a final expense thread, nothing for a shop with a $25,000 floor.
+            Pre-set Medicare appointments, a federal benefits vendor, a Facebook thread on final expense, nothing for a shop with a $25,000 floor.
           </p>
           <p>
             A setter who learned the job on life is paid on count, your producer can&apos;t take that many. The one
@@ -270,17 +270,6 @@ export const CONTENT: AnswerPageProps = {
           <p>
             Your producer runs the meeting and closes it. Your counties only while you&apos;re a client, a meeting we set
             for you is never resold, all inside the plan.
-          </p>
-          <p>
-            Proof, the{' '}
-            <a href="/results" className="underline underline-offset-2">
-              results
-            </a>{' '}
-            and{' '}
-            <a href="/reviews" className="underline underline-offset-2">
-              reviews
-            </a>{' '}
-            pages.
           </p>
         </>
       ),
@@ -353,7 +342,7 @@ export const CONTENT: AnswerPageProps = {
             <a href="/#book-call" className="underline underline-offset-2">
               Book a call
             </a>{' '}
-            and ask me who does job 3.
+            and ask me who does job 3. Ask every vendor the same.
           </p>
         </>
       ),
@@ -382,6 +371,8 @@ export const CONTENT: AnswerPageProps = {
     },
   ],
   sources: [
+    { label: 'Maxionlabs results, client outcomes with their sources', url: 'https://www.maxionlabs.com/results' },
+    { label: 'Maxionlabs reviews from clients', url: 'https://www.maxionlabs.com/reviews' },
     {
       label: 'Insurance Journal, Randy Schwantz, "Should You Hire an Appointment Setter?" (December 17, 2018): "If you can close 50 percent of the time, the cost of a sale becomes $1,000 each"',
       url: 'https://www.insurancejournal.com/magazines/mag-ideaexchange/2018/12/17/511777.htm',
