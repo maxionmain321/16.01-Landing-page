@@ -35,6 +35,7 @@ import { BEST_PAGES } from '@/content/answers/best-pages'
 import { PAGE as aiShelf } from '@/content/research/insurance-agency-ai-shelf'
 import { PRICING_PAGE } from '@/content/answers/pricing'
 import { RESULTS_HUB, caseStudyPages } from '@/content/case-studies'
+import { PRIVACY_PAGE, TERMS_PAGE } from '@/content/legal'
 import { dataPages } from '@/content/data/trucking'
 
 export type SitePage = {
@@ -91,5 +92,5 @@ export const DATA_PAGES: SitePage[] = dataPages().map((p) => p.PAGE)
 export const RESEARCH_PAGES: SitePage[] = [aiShelf]
 
 export function allPages(): SitePage[] {
-  return [...STATIC_PAGES, ...ANSWER_PAGES, ...RESEARCH_PAGES, about, reviews, ...RESULTS_PAGES, ...DATA_PAGES, ...marketPages()]
+  return [...STATIC_PAGES, ...ANSWER_PAGES, ...RESEARCH_PAGES, about, reviews, PRIVACY_PAGE, TERMS_PAGE, ...RESULTS_PAGES, ...DATA_PAGES, ...marketPages()]
 }

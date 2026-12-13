@@ -35,6 +35,12 @@ export function HomeFooter() {
             <a href="/about" className="text-text-secondary hover:text-text-primary">
               About
             </a>
+            <a href="/privacy" className="text-text-secondary hover:text-text-primary">
+              Privacy
+            </a>
+            <a href="/terms" className="text-text-secondary hover:text-text-primary">
+              Terms
+            </a>
             <a href="/roi" className="text-text-secondary hover:text-text-primary">
               ROI calculator
             </a>
