@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { renderToStaticMarkup } from 'react-dom/server'
 import Page, { metadata } from '@/app/research/what-agency-owners-tried-before/page'
-import { PAGE, PATH, CALLS, FINDINGS, METHODOLOGY } from '@/content/research/what-agency-owners-tried-before'
+import { PAGE, PATH, CALLS, FINDINGS, METHODOLOGY, EXAMPLES } from '@/content/research/what-agency-owners-tried-before'
 import ShelfPage from '@/app/research/insurance-agency-ai-shelf/page'
 import { allPages, ANSWER_PAGES, RESEARCH_PAGES } from '@/lib/site-pages'
 import { GUIDE_LINKS } from '@/lib/guide-links'
@@ -122,6 +122,33 @@ describe(PATH, () => {
     expect(() => assertOwnerLanguage(text())).not.toThrow()
     const nodes = [...article().querySelectorAll('p, li, [data-testid="faq-item"] dd')].filter((x) => !x.closest('#sources') && !x.closest('nav[aria-label="Contents"]'))
     expect(nodes.map((x) => (x.textContent ?? '').trim()).filter((t) => LABEL_OPENER.test(t))).toEqual([])
+  })
+
+  it('every described example is anonymous: no capitalised word outside the generic allowlist, no digits beyond a size band', () => {
+    const ALLOW = new Set(['A', 'An', 'He', 'His', 'It', 'The', 'Then', 'Cases', 'Most', 'P&C', 'AI'])
+    expect(EXAMPLES.length).toBeGreaterThanOrEqual(FINDINGS.length)
+    for (const e of EXAMPLES) {
+      const caps = (e.text.match(/\b[A-Z][\w&']*/g) ?? []).filter((w) => !ALLOW.has(w))
+      expect(caps, e.id).toEqual([])
+      expect(e.text, e.id).not.toMatch(/["“”$%]/)
+      for (const d of e.text.match(/\d+/g) ?? []) expect(['10', '15', '20', '30', '50'], `${e.id}: ${d}`).toContain(d)
+    }
+  })
+
+  it('every example sits under its finding on the page, and each maps to one qualifying packet id in the content file', () => {
+    const QUALIFYING = '001 002 009 010 012 013 019 020 021 022 023 028 029 030 031 034 035 036 040 043 046 047 049 051 052'.split(' ')
+    const src = readFileSync(join(process.cwd(), 'content/research/what-agency-owners-tried-before.tsx'), 'utf8')
+    const map = new Map([...src.matchAll(/^\s*\*\s+([a-z-]+-\d+) -> (\d{3})\s*$/gm)].map((m) => [m[1], m[2]]))
+    const el = article()
+    for (const f of FINDINGS) expect(EXAMPLES.some((e) => e.finding === f.id), f.id).toBe(true)
+    for (const e of EXAMPLES) {
+      expect(QUALIFYING, e.id).toContain(map.get(e.id))
+      const node = el.querySelector(`[data-example="${e.id}"]`)
+      expect(node, e.id).not.toBeNull()
+      expect(node!.closest('[data-examples]')!.getAttribute('data-examples'), e.id).toBe(e.finding)
+      expect(text(), e.id).toContain(e.text)
+    }
+    expect(map.size).toBe(EXAMPLES.length)
   })
 
   it('stays under the 1,500 word cap', () => {
