@@ -22,8 +22,7 @@ export const BEST = buildBest({
   fit: (
     <>
       Maxionlabs sells a held meeting with a business owner, not a lead, so it fits an independent agency that has producers with
-      room on the calendar and no one to find the owners. If your producers want a name to call, or you write personal lines, three of
-      the rivals below sell leads and are the better match.
+      room on the calendar and no one to find the owners. If your producers want a name to call, or you write personal lines, we are not built for you.
     </>
   ),
   rivals: [

@@ -23,8 +23,7 @@ export const BEST = buildBest({
   fit: (
     <>
       Maxionlabs fits a commercial agency that writes workers comp and wants owner meetings with the date and payroll in the brief. It
-      is a monthly plan, not a per-appointment price, so it suits an agency with producers to hold every meeting. If you want to buy
-      workers comp appointments one at a time, LeadSureX describes that model below.
+      is a monthly plan, not a per-appointment price, so it suits an agency with producers to hold every meeting. It does not sell workers comp appointments one at a time.
     </>
   ),
   rivals: [

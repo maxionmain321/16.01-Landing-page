@@ -23,8 +23,7 @@ export const BEST = buildBest({
   fit: (
     <>
       Maxionlabs fits an agency owner who wants the email sent, every yes phoned, and a meeting that a producer holds, with the four
-      checks in writing. It is month to month and email first. If you only want replies forwarded to your inbox, or you want a general
-      B2B agency, two of the four rivals below sell exactly that.
+      checks in writing. It is month to month and email first. It does not forward raw replies to your inbox, and it does not run general B2B campaigns.
     </>
   ),
   rivals: [

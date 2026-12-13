@@ -23,9 +23,7 @@ export const BEST = buildBest({
   listName: 'Telemarketing companies for insurance agencies',
   fit: (
     <>
-      Maxionlabs fits an agency that wants a result priced as a monthly plan, not hours on a phone. If you want to buy call center hours
-      for a program you design yourself, Quality Contact Solutions prices that way and the table shows what it does and does not put in
-      writing.
+      Maxionlabs fits an agency that wants a result priced as a monthly plan, not hours on a phone. It does not sell call center hours for a program you design yourself.
     </>
   ),
   rivals: [
