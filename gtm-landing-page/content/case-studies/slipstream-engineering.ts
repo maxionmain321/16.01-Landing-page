@@ -18,8 +18,9 @@ export const CASE: CaseStudy = {
   description:
     'How an outsourced outbound agency set 13 demos in 24 days for Slipstream Engineering, an early-stage AI product, and found which vertical buys from real calls.',
   h1: '13 demos in 24 days and 4 sales-qualified opportunities for an early-stage AI product',
+  // Summary approved verbatim by Max 2026-12-13 15:44 (MAX-919). Not a close rate.
   answer:
-    "13 demos set in 24 days for Slipstream Engineering against 7 guaranteed, 5 held, 4 sales-qualified, from 54 interested leads and 19,467 emails, 5 to 29 October 2026.",
+    "We set 13 demos in the first 24 days of working together, nearly double the 7 we guaranteed for the first month. 4 of the 5 demos that held moved to a next step, an 80% advance rate. Slipstream was an early-stage startup, and on 29 October 2026 its founders decided to wind the business down to chase a better opportunity, before those deals could close.",
   glance: [
     { label: "Client", value: "Slipstream Engineering, named with permission" },
     { label: 'Industry', value: 'Early-stage AI software for small businesses' },
@@ -117,6 +118,6 @@ Scope by Slipstream Engineering`,
   ],
   forbidden: ['\\btrials?\\b', 'pay per meeting', '\\b59 leads', '\\b55 interested'],
   published: '2026-11-19',
-  updated: '2026-11-19',
+  updated: '2026-12-13',
   verified: '2026-10-30',
 }

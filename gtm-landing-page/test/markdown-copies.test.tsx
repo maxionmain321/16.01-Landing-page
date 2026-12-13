@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { readFileSync, existsSync } from 'node:fs'
+import { readFileSync } from 'node:fs'
 import { execFileSync } from 'node:child_process'
 import { join } from 'node:path'
 import { PRICE_STANDARD_LINE } from '@/lib/pricing-copy'
@@ -102,7 +102,8 @@ describe('roi.md and llms-full.txt', () => {
   })
   it('llms-full.txt (written by the build-markdown step) has a URL header and the text of every .md copy, in order', () => {
     // Written by `npm run prebuild`; run it here when a fresh checkout has not built yet.
-    if (!existsSync(join(process.cwd(), 'public/llms-full.txt'))) execFileSync('node', ['scripts/build-markdown.mjs'], { cwd: process.cwd() })
+    // Always regenerate: llms-full.txt is a gitignored build output, so a copy left from an older build is stale, not wrong.
+    execFileSync('node', ['scripts/build-markdown.mjs'], { cwd: process.cwd(), stdio: 'ignore' })
     const full = pub('llms-full.txt')
     expect(pub('llms.txt')).toContain('https://www.maxionlabs.com/llms-full.txt')
     let at = 0

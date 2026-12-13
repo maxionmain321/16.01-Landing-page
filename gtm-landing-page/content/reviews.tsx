@@ -4,7 +4,6 @@ import type { AnswerPageProps } from '@/components/answer/AnswerPage'
 import { INK, LINE, MUTED, SERIF } from '@/components/home/InsuranceHome'
 import { CASE_STUDIES, RESULTS_PATH } from '@/content/case-studies'
 import { PROFILES, FOUNDED } from '@/content/profiles'
-import { ProfileLinks } from '@/components/home/ProfileLinks'
 import { LINKEDIN_URL } from '@/content/about'
 
 /**
@@ -23,15 +22,22 @@ import { LINKEDIN_URL } from '@/content/about'
  *  - No location in the body. The registered entity line lives in the footer; /about carries "Based in Madrid, Spain".
  */
 
-export const UPDATED = '2026-11-21'
-export const UPDATED_LABEL = 'November 2026'
+export const UPDATED = '2026-12-13'
+export const UPDATED_LABEL = 'December 2026'
+/** Third-party review counts, read live in the browser on this date (MAX-916). Re-read and re-date on every change. */
+export const REVIEWS_CHECKED = '2026-12-13'
+export const REVIEW_TABLE = [
+  { site: 'Clutch', reviews: '1', rating: '5.0', detail: 'Anisa Ahmed, Growth & Revenue Strategy Manager, BlueSteps, 24 November 2026', url: 'https://clutch.co/profile/maxionlabs' },
+  { site: 'G2', reviews: '0', rating: 'No rating yet', detail: 'Profile claimed', url: 'https://www.g2.com/products/maxionlabs/reviews' },
+  { site: 'Crunchbase', reviews: 'Not a review site', rating: '', detail: 'Company listed', url: 'https://www.crunchbase.com/organization/maxionlabs' },
+]
 export const PRICE_LINE = `${PRICE_STANDARD_LINE} ${PRICE_FLEX_LINE}`
 
 export const PAGE: SitePage = {
   path: '/reviews',
   title: 'Maxionlabs reviews: what clients say, and where to check',
   description:
-    'Maxionlabs reviews from named clients on video and in writing, plus our Clutch, G2, Crunchbase and Sortlist profiles so you can check us yourself.',
+    'Maxionlabs reviews from named clients on video and in writing, plus our Clutch, G2 and Crunchbase profiles so you can check us yourself.',
   kind: 'about',
   changeFrequency: 'monthly',
   updated: UPDATED,
@@ -39,7 +45,7 @@ export const PAGE: SitePage = {
 
 /** The answer line. One sentence: what clients say, and where to verify it. */
 export const ANSWER =
-  'Clients describe Maxionlabs as honest, easy to work with and worth what they paid, in their own words on video and in writing below, and you can check us yourself on Clutch, G2, Crunchbase and Sortlist.'
+  'Clients describe Maxionlabs as honest, easy to work with and worth what they paid, in their own words on video and in writing below, and you can check us yourself on Clutch, G2 and Crunchbase.'
 
 export type ReviewQuote = {
   quote: string
@@ -93,7 +99,7 @@ export const FAQ = [
   },
   {
     q: 'Where can I see independent reviews of Maxionlabs?',
-    a: 'On Clutch and G2. Both profiles are live and the first reviews are being collected now, so neither shows a rating yet as of November 2026. Until they do, the client videos on YouTube are the closest independent check. Crunchbase and Sortlist list the company too.',
+    a: `On Clutch, which has one review: 5.0 from Anisa Ahmed of BlueSteps, dated 24 November 2026. G2 has no reviews yet. Crunchbase lists the company. Counts last checked ${REVIEWS_CHECKED}. The client videos on YouTube are the other independent check, and references are available on request.`,
   },
   {
     q: 'Who runs Maxionlabs?',
@@ -169,11 +175,32 @@ export const CONTENT: AnswerPageProps = {
       heading: 'Verify us elsewhere',
       body: (
         <>
-          <p>
-            The first Clutch reviews are being collected now, so the profile shows no rating yet. G2 is the same. We will
-            not show a score here until those sites do.
-          </p>
-          <ProfileLinks />
+          <p>Maxionlabs has one review on Clutch so far. Counts last checked {REVIEWS_CHECKED}.</p>
+          <table data-testid="review-table" className="w-full text-sm border-collapse">
+            <thead>
+              <tr className="text-left">
+                <th className="py-2 pr-4">Site</th>
+                <th className="py-2 pr-4">Reviews</th>
+                <th className="py-2 pr-4">Rating</th>
+                <th className="py-2">Detail</th>
+              </tr>
+            </thead>
+            <tbody>
+              {REVIEW_TABLE.map((r) => (
+                <tr key={r.site} className="border-t border-[#D8DEE6] align-top">
+                  <td className="py-2 pr-4">
+                    <a href={r.url} target="_blank" rel="noopener noreferrer" className={linkCls}>
+                      {r.site}
+                    </a>
+                  </td>
+                  <td className="py-2 pr-4">{r.reviews}</td>
+                  <td className="py-2 pr-4">{r.rating}</td>
+                  <td className="py-2">{r.detail}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p>References on request.</p>
           <p className={`text-sm ${MUTED}`}>
             Or check the founder directly on{' '}
             <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className={linkCls}>
