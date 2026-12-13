@@ -162,7 +162,7 @@ describe('assertCleanCopy', () => {
     const { GUIDE_LINKS } = await import('@/lib/guide-links')
     const { HomeFooter } = await import('@/components/home/HomeFooter')
     // The /data/trucking hub is the one data page in the footer; its state pages are reached through the hub (test/data-trucking.test.tsx).
-    const answerPaths = [...allPages().filter((p) => p.kind === 'answer').map((p) => p.path), '/data/trucking'].sort()
+    const answerPaths = [...allPages().filter((p) => p.kind === 'answer' || p.kind === 'research').map((p) => p.path), '/data/trucking'].sort()
     expect(GUIDE_LINKS.map((g) => g.path).sort()).toEqual(answerPaths)
     const { container } = render(<HomeFooter />)
     const hrefs = [...container.querySelectorAll('[data-testid="footer-guides"] a')].map((a) => a.getAttribute('href'))

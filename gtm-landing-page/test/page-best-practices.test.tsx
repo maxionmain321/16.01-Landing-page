@@ -30,7 +30,7 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { createHash } from 'node:crypto'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { ANSWER_PAGES, DATA_PAGES } from '@/lib/site-pages'
+import { ANSWER_PAGES, DATA_PAGES, RESEARCH_PAGES } from '@/lib/site-pages'
 import sitemap from '@/app/sitemap'
 import { markdownFor } from '@/lib/markdown/render'
 import { BANNED_TERMS, EM_DASH, EN_DASH } from './helpers/copy-guards'
@@ -835,6 +835,14 @@ describe('every answer page passes the best-practice checklist', () => {
     expect(inboundViolations(realBodyHrefs(), INBOUND_PENDING)).toEqual([])
     const raw = new Set(inboundViolations(realBodyHrefs()).map((v) => v.split(' ')[0]))
     for (const p of INBOUND_PENDING) expect(raw.has(p), `${p} now has a body inbound link, drop it from INBOUND_PENDING`).toBe(true)
+  })
+
+  it('G6 research pages: every research page is linked from the body of an answer page', () => {
+    const hrefs = realBodyHrefs()
+    for (const r of RESEARCH_PAGES) {
+      const from = Object.entries(hrefs).filter(([path, h]) => path !== r.path && h.includes(r.path))
+      expect(from.length, `${r.path} has no body inbound link`).toBeGreaterThan(0)
+    }
   })
 
   it('G7 todo-ratchet: KNOWN_TODO is at or under the cap and no page published after the cutoff has a row', () => {
