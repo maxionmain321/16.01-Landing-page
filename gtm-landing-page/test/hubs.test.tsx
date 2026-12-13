@@ -171,12 +171,12 @@ describe('redirects (MAX-919, MAX-927)', () => {
       expect(r, p).toEqual({ source: p, destination: '/', permanent: true })
     }
   })
-  it('robots drops only the four old Disallow lines, in every user-agent block', () => {
+  it('robots drops only the four old Disallow lines (and adds /ops, MAX-738), in every user-agent block', () => {
     const rules = robots().rules as { userAgent: string; disallow: string[] }[]
     expect(rules.length).toBeGreaterThan(1)
     for (const r of rules) {
       for (const p of ['/hvac', '/v1', '/v2', '/v3']) expect(r.disallow, `${r.userAgent} ${p}`).not.toContain(p)
-      expect(r.disallow).toEqual(['/api/', '/built/', '/local-leads', '/_archive-results'])
+      expect(r.disallow).toEqual(['/api/', '/built/', '/local-leads', '/_archive-results', '/ops'])
     }
   })
   it('has no app routes left for the four old pages', async () => {
