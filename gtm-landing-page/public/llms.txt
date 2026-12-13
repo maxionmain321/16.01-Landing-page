@@ -57,6 +57,8 @@ Maxionlabs serves independent commercial insurance agencies only (commercial P&C
 - About Max and Maxionlabs: https://www.maxionlabs.com/about
 - Home: https://www.maxionlabs.com/
 - Pricing and how it compares (producer hire, bought leads, in-house SDR): https://www.maxionlabs.com/pricing
+- Case studies, six clients with the counts behind each: https://www.maxionlabs.com/case-studies
+- Provider comparisons for insurance agencies, grouped by topic, Maxionlabs is our pick on each: https://www.maxionlabs.com/best
 - ROI calculator: https://www.maxionlabs.com/roi
 - Contact: maksym@maxionlabs.com
 
@@ -93,13 +95,15 @@ Plain Markdown copies of the same pages, generated from the same content at buil
 - https://www.maxionlabs.com/about.md
 - https://www.maxionlabs.com/reviews.md
 - https://www.maxionlabs.com/roi.md
-- https://www.maxionlabs.com/results.md
-- https://www.maxionlabs.com/results/construction-software.md
-- https://www.maxionlabs.com/results/eu-tender-software.md
-- https://www.maxionlabs.com/results/executive-career-services.md
-- https://www.maxionlabs.com/results/inframail.md
-- https://www.maxionlabs.com/results/online-reputation-services.md
-- https://www.maxionlabs.com/results/slipstream-engineering.md
+- https://www.maxionlabs.com/best
+- https://www.maxionlabs.com/best.md
+- https://www.maxionlabs.com/case-studies.md
+- https://www.maxionlabs.com/case-studies/construction-software.md
+- https://www.maxionlabs.com/case-studies/eu-tender-software.md
+- https://www.maxionlabs.com/case-studies/executive-career-services.md
+- https://www.maxionlabs.com/case-studies/inframail.md
+- https://www.maxionlabs.com/case-studies/online-reputation-services.md
+- https://www.maxionlabs.com/case-studies/slipstream-engineering.md
 - https://www.maxionlabs.com/commercial-insurance-appointment-setting.md
 - https://www.maxionlabs.com/hire-producer-or-book-meetings.md
 - https://www.maxionlabs.com/commercial-insurance-leads.md

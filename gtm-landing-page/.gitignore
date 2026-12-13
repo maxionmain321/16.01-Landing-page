@@ -42,6 +42,7 @@ next-env.d.ts
 !/public/roi.md
 /public/llms-full.txt
 /public/results/*.md
+/public/case-studies/*.md
 /public/best/*.md
 /public/data/trucking/
 /public/data/trucking.md

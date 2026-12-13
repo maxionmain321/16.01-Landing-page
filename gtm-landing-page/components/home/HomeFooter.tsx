@@ -26,8 +26,11 @@ export function HomeFooter() {
             ))}
           </nav>
           <nav aria-label="Footer" className="flex flex-col gap-2 text-sm">
-            <a href="/results" className="text-text-secondary hover:text-text-primary">
-              Results
+            <a href="/case-studies" className="text-text-secondary hover:text-text-primary">
+              Case studies
+            </a>
+            <a href="/best" className="text-text-secondary hover:text-text-primary">
+              Provider comparisons
             </a>
             <a href="/reviews" className="text-text-secondary hover:text-text-primary">
               Reviews

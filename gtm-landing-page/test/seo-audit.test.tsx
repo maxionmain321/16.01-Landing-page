@@ -82,8 +82,8 @@ import { CASE_STUDIES, RESULTS_HUB } from '@/content/case-studies'
 import type { CaseStudy } from '@/content/case-studies/types'
 import { CaseStudyPage, COST_FAQ } from '@/components/results/CaseStudyPage'
 import { pathNodes } from '@/components/results/CaseDiagrams'
-import ResultsHubPage, { metadata as resultsMetadata } from '@/app/results/page'
-import { generateMetadata, generateStaticParams } from '@/app/results/[slug]/page'
+import ResultsHubPage, { metadata as resultsMetadata } from '@/app/case-studies/page'
+import { generateMetadata, generateStaticParams } from '@/app/case-studies/[slug]/page'
 import { HomeFooter } from '@/components/home/HomeFooter'
 import { assertCleanCopy, assertOwnerLanguage, LABEL_OPENER } from './helpers/copy-guards'
 
@@ -256,7 +256,7 @@ describe('6. appointment-setting lede opens with the answer', () => {
  * new case file is covered the moment it is listed in content/case-studies/index.ts.
  */
 describe('7. case-study pages, every case in content/case-studies', () => {
-  const RESULTS_BASE = 'https://www.maxionlabs.com/results'
+  const RESULTS_BASE = 'https://www.maxionlabs.com/case-studies'
   /** Clients whose row in the proof registry is anonymized. Their names never reach a rendered page. */
   const ANONYMIZED_NEVER = ['Workyard', 'Tendify', 'ReviewFix', 'Review Fix', 'fixmyreview']
   /**
@@ -297,7 +297,7 @@ describe('7. case-study pages, every case in content/case-studies', () => {
     expect(params.map((p) => p.slug).sort()).toEqual(CASE_STUDIES.map((c) => c.slug).sort())
   })
 
-  it.each(CASE_STUDIES.map((c) => [c.slug, c] as const))('%s metadata: unique title under 60, description under 160, canonical under /results', async (_slug, c) => {
+  it.each(CASE_STUDIES.map((c) => [c.slug, c] as const))('%s metadata: unique title under 60, description under 160, canonical under /case-studies', async (_slug, c) => {
     const md = await generateMetadata({ params: Promise.resolve({ slug: c.slug }) })
     expect(String(md.title)).toBe(c.title)
     expect(c.title.length).toBeLessThanOrEqual(60)
@@ -306,7 +306,7 @@ describe('7. case-study pages, every case in content/case-studies', () => {
     expect((md.openGraph as { url?: string } | undefined)?.url).toBe(`${RESULTS_BASE}/${c.slug}`)
   })
 
-  it.each(CASE_STUDIES.map((c) => [c.slug, c] as const))('%s JSON-LD: Article published 2026-11-19 by the /about author, breadcrumbs through /results, the result numbers as an ItemList', (_slug, c) => {
+  it.each(CASE_STUDIES.map((c) => [c.slug, c] as const))('%s JSON-LD: Article published 2026-11-19 by the /about author, breadcrumbs through /case-studies, the result numbers as an ItemList', (_slug, c) => {
     const { container } = renderCase(c)
     const g = graph(container)
     const article = g.find((n) => n['@type'] === 'Article') as { datePublished?: string; dateModified?: string; author?: { url?: string; sameAs?: string[]; name?: string }; about?: { name?: string } }
@@ -341,7 +341,7 @@ describe('7. case-study pages, every case in content/case-studies', () => {
     const hrefs = [...takeaway.querySelectorAll('a[href]')].map((a) => a.getAttribute('href'))
     expect(hrefs).toContain('/commercial-insurance-appointment-setting')
     expect(hrefs).toContain('/pricing')
-    expect([...article.querySelectorAll('a[href]')].map((a) => a.getAttribute('href'))).toContain('/results')
+    expect([...article.querySelectorAll('a[href]')].map((a) => a.getAttribute('href'))).toContain('/case-studies')
     for (const a of takeaway.querySelectorAll('a[href]')) {
       expect((a.textContent ?? '').trim().split(/\s+/).length, a.getAttribute('href')!).toBeGreaterThanOrEqual(2)
     }
@@ -408,7 +408,7 @@ describe('7. case-study pages, every case in content/case-studies', () => {
     for (const e of c.evidence ?? []) expect(article.textContent).toContain(e.caption)
     // The other cases are linked from the foot of this one, this one is not.
     const others = [...article.querySelectorAll('[data-testid="other-cases"] a[href]')].map((a) => a.getAttribute('href'))
-    expect(others.sort()).toEqual(CASE_STUDIES.filter((o) => o.slug !== c.slug).map((o) => `/results/${o.slug}`).sort())
+    expect(others.sort()).toEqual(CASE_STUDIES.filter((o) => o.slug !== c.slug).map((o) => `/case-studies/${o.slug}`).sort())
   })
 
   // Max, 2026-11-19: every case shows one email as sent (a good one that worked, not the best), and the receipts are
@@ -528,18 +528,18 @@ describe('7. case-study pages, every case in content/case-studies', () => {
 describe('8. the /results hub', () => {
   it('registers /results and every case in the page registry and the sitemap with lastmod from the data', () => {
     const paths = allPages().map((p) => p.path)
-    expect(paths).toContain('/results')
-    for (const c of CASE_STUDIES) expect(paths).toContain(`/results/${c.slug}`)
+    expect(paths).toContain('/case-studies')
+    for (const c of CASE_STUDIES) expect(paths).toContain(`/case-studies/${c.slug}`)
     const byUrl = new Map(sitemap().map((e) => [e.url, String(e.lastModified)]))
-    expect(byUrl.get('https://www.maxionlabs.com/results')).toBe(RESULTS_HUB.updated)
-    for (const c of CASE_STUDIES) expect(byUrl.get(`https://www.maxionlabs.com/results/${c.slug}`)).toBe(c.updated)
+    expect(byUrl.get('https://www.maxionlabs.com/case-studies')).toBe(RESULTS_HUB.updated)
+    for (const c of CASE_STUDIES) expect(byUrl.get(`https://www.maxionlabs.com/case-studies/${c.slug}`)).toBe(c.updated)
   })
 
   it('has its own title, description and canonical', () => {
     expect(String(resultsMetadata.title)).toBe(RESULTS_HUB.title)
     expect(RESULTS_HUB.title.length).toBeLessThanOrEqual(60)
     expect(RESULTS_HUB.description.length).toBeLessThanOrEqual(160)
-    expect(resultsMetadata.alternates?.canonical).toBe('https://www.maxionlabs.com/results')
+    expect(resultsMetadata.alternates?.canonical).toBe('https://www.maxionlabs.com/case-studies')
   })
 
   it('shows the two aggregate rows with the pipeline method line, and links every case', () => {
@@ -553,8 +553,8 @@ describe('8. the /results hub', () => {
     expect(text).toMatch(/meetings times each client/)
     expect(text).toMatch(/pipeline, not revenue/i)
     expect(text).not.toMatch(/cold email/i)
-    const hrefs = [...main.querySelectorAll('a[href^="/results/"]')].map((a) => a.getAttribute('href'))
-    for (const c of CASE_STUDIES) expect(hrefs).toContain(`/results/${c.slug}`)
+    const hrefs = [...main.querySelectorAll('a[href^="/case-studies/"]')].map((a) => a.getAttribute('href'))
+    for (const c of CASE_STUDIES) expect(hrefs).toContain(`/case-studies/${c.slug}`)
     for (const c of CASE_STUDIES) expect(text).toContain(c.results[0].value)
     expect(() => assertCleanCopy(container.textContent ?? '', container.innerHTML)).not.toThrow()
     expect(() => assertOwnerLanguage(main.textContent ?? '')).not.toThrow()
@@ -610,13 +610,13 @@ describe('8. the /results hub', () => {
     const types = g.map((n) => n['@type'])
     expect(types).toEqual(expect.arrayContaining(['CollectionPage', 'ItemList', 'BreadcrumbList']))
     const list = g.find((n) => n['@type'] === 'ItemList') as { itemListElement: { url: string }[] }
-    expect(list.itemListElement.map((i) => i.url).sort()).toEqual(CASE_STUDIES.map((c) => `https://www.maxionlabs.com/results/${c.slug}`).sort())
+    expect(list.itemListElement.map((i) => i.url).sort()).toEqual(CASE_STUDIES.map((c) => `https://www.maxionlabs.com/case-studies/${c.slug}`).sort())
     const page = g.find((n) => n['@type'] === 'CollectionPage') as { dateModified?: string }
     expect(page.dateModified).toBe(RESULTS_HUB.updated)
   })
 
   it('is linked from the shared footer like /about', () => {
     const { container } = render(<HomeFooter />)
-    expect(container.querySelector('a[href="/results"]')).not.toBeNull()
+    expect(container.querySelector('a[href="/case-studies"]')).not.toBeNull()
   })
 })

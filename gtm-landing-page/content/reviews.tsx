@@ -2,7 +2,7 @@ import type { SitePage } from '@/lib/site-pages'
 import { PAY_SENTENCE, PRICE_FLEX_LINE, PRICE_STANDARD_LINE } from '@/lib/pricing-copy'
 import type { AnswerPageProps } from '@/components/answer/AnswerPage'
 import { INK, LINE, MUTED, SERIF } from '@/components/home/InsuranceHome'
-import { CASE_STUDIES, RESULTS_PATH } from '@/content/case-studies'
+import { CASE_STUDIES, CASE_STUDIES_PATH } from '@/content/case-studies'
 import { PROFILES, FOUNDED, CLUTCH_REVIEW } from '@/content/profiles'
 import { CompanyFacts } from '@/components/home/CompanyFacts'
 import { LINKEDIN_URL } from '@/content/about'
@@ -69,7 +69,7 @@ const AESC: ReviewQuote = {
   url: 'https://www.youtube.com/watch?v=laYwFMVGZhw',
 }
 
-/** Video quotes first (someone else's face and voice), then written. Within each, the order of the /results hub. */
+/** Video quotes first (someone else's face and voice), then written. Within each, the order of the /case-studies hub. */
 export const QUOTES: ReviewQuote[] = (() => {
   // Attribution exactly as the case page shows it (CaseStudyPage: name, role, said). Cleared names on anonymized cases
   // (Ivan Ivankovic, "Conor" first name only) appear as they do there; an uncleared one is already 'The client'.
@@ -81,7 +81,7 @@ export const QUOTES: ReviewQuote[] = (() => {
       role: t.role,
       said: t.said,
       url: t.url,
-      casePath: `${RESULTS_PATH}/${c.slug}`,
+      casePath: `${CASE_STUDIES_PATH}/${c.slug}`,
     }
   })
   const all = [...fromCases, AESC]

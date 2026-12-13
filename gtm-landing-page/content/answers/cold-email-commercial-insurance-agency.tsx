@@ -306,7 +306,7 @@ export const CONTENT: AnswerPageProps = {
     },
     {
       label: 'Maxionlabs, results: published campaign numbers',
-      url: 'https://www.maxionlabs.com/results',
+      url: 'https://www.maxionlabs.com/case-studies',
     },
   ],
 }

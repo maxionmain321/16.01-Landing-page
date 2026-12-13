@@ -1,6 +1,6 @@
 /**
  * One case study = one file in this folder shaped like this. The page template (components/results/CaseStudyPage.tsx),
- * the /results hub, the sitemap and the tests all read the same object, so a case ships by adding a file and listing it in
+ * the /case-studies hub, the sitemap and the tests all read the same object, so a case ships by adding a file and listing it in
  * index.ts. How to fill it, and the proof rules that bind every field, are in README.md next to this file.
  *
  * The shape follows what the pages ChatGPT cites for owner proof questions have in common (OPS

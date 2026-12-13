@@ -1,6 +1,6 @@
 # Case studies: one data file per case, one template
 
-Every page under `/results/<slug>` is rendered from a `CaseStudy` object in this folder by `components/results/CaseStudyPage.tsx`. The `/results` hub, the sitemap, the footer link and the tests read the same list (`index.ts`). There is no per-case page component to write.
+Every page under `/case-studies/<slug>` is rendered from a `CaseStudy` object in this folder by `components/results/CaseStudyPage.tsx`. The `/case-studies` hub, the sitemap, the footer link and the tests read the same list (`index.ts`). There is no per-case page component to write.
 
 The page order is the one the case studies ChatGPT cites for owner proof questions share (OPS `knowledge_base/maxionlabs-acquisition/content/cited-case-study-patterns-2026-11-19.md`): the fact table and takeaways, the client's words, the story, the results with what counted under every number, the receipts, the insurance takeaway, the other cases, then the FAQ and sources.
 
@@ -10,7 +10,7 @@ The page order is the one the case studies ChatGPT cites for owner proof questio
 2. Fill every field. The shape and what each field is for are documented in `types.ts`. In short: `answer` opens with the result, for whom, in what time, and carries `results[0].value`; `glance` is the fact table (Client, Industry, Who we reached, What we sent, The unit we counted, Engagement, Deal structure, Who counted, in that order where the row applies, the template adds the dates); `takeaways` is three or four bullets, the first carrying the headline result; `situation` and `whatWeDid` are plain paragraphs; `sampleEmail` is one email from the campaign as sent (below); `results` is the headline number first, each with its rendered `how` and its internal `caveat`; `evidence` is the captioned masked receipts under neutral paths (below); `insuranceTakeaway` is one paragraph (the template adds the sentence linking appointment setting and pricing); `faq` is the case's own questions (the template appends the cost question, and the naming question on anonymized pages that do not answer it); `sources` is read by the sources list; `published` is the day the page goes live, `updated` moves on every content change.
 3. Add the import and the list entry in `index.ts`, in hub order (biggest, most recent proof first). Every other case page lists the new one under "The other cases" automatically.
 4. Run `npx vitest run --testTimeout=30000`. `test/seo-audit.test.tsx` blocks 7 and 8 iterate over `CASE_STUDIES`, so the new case is checked for metadata, JSON-LD, structure, the glance and takeaways, the per-number definitions, the sample email, every image on disk with alt and a dated caption, links, copy guards and its own `forbidden` list without any test change.
-5. Build with `npx next build --webpack` and read the page at `/results/<slug>` before anyone else does.
+5. Build with `npx next build --webpack` and read the page at `/case-studies/<slug>` before anyone else does.
 
 ## The sample email (`sampleEmail`)
 
@@ -58,4 +58,4 @@ Max's voice (`brand/voice.md` in OPS). Short plain lines, contractions on, the r
 
 ## Hub
 
-`/results` (`app/results/page.tsx`, `components/results/ResultsHub.tsx`) shows the two aggregate rows from `AGGREGATE` in `index.ts` and one card per case from `CASE_STUDIES`. Update `AGGREGATE` only from the two "All clients" registry rows.
+`/case-studies` (`app/case-studies/page.tsx`, `components/results/ResultsHub.tsx`) shows the two aggregate rows from `AGGREGATE` in `index.ts` and one card per case from `CASE_STUDIES`. Update `AGGREGATE` only from the two "All clients" registry rows.

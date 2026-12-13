@@ -3,16 +3,16 @@ import { HomeHeader, CONTAINER, SERIF, INK, MUTED, LINE, PAPER, CTA, Mono, H2 } 
 import { HomeFooter } from '@/components/home/HomeFooter'
 import { LINKEDIN_URL, SITE_URL } from '@/content/about'
 import { X_URL } from '@/content/profiles'
-import { AGGREGATE, CASE_STUDIES, RESULTS_HUB, RESULTS_PATH, RESULTS_UPDATED } from '@/content/case-studies'
+import { AGGREGATE, CASE_STUDIES, RESULTS_HUB, CASE_STUDIES_PATH, RESULTS_UPDATED } from '@/content/case-studies'
 import type { CaseStudy } from '@/content/case-studies'
 import { publicImageSize } from '@/lib/image-size'
 import { DOTS, TILE } from '@/components/results/CaseDiagrams'
 
-const HUB_URL = `${SITE_URL}${RESULTS_PATH}`
+const HUB_URL = `${SITE_URL}${CASE_STUDIES_PATH}`
 const TINT = 'bg-[#F1F4F8]'
 
 /**
- * /results. The two aggregate rows from the proof registry, the list-to-counted-meeting flow, then one card per case
+ * /case-studies. The two aggregate rows from the proof registry, the list-to-counted-meeting flow, then one card per case
  * with its receipt or its client's words. Same frame as /about and the guides (header, paper, footer), server-rendered
  * so every number is in the first HTML. JSON-LD: CollectionPage with an ItemList of the case pages and a
  * BreadcrumbList, authored by the same Person as the guides.
@@ -47,7 +47,7 @@ export const RESULTS_JSON_LD = {
       '@type': 'BreadcrumbList',
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Maxionlabs', item: `${SITE_URL}/` },
-        { '@type': 'ListItem', position: 2, name: 'Results', item: HUB_URL },
+        { '@type': 'ListItem', position: 2, name: 'Case studies', item: HUB_URL },
       ],
     },
   ],
@@ -289,7 +289,7 @@ function CaseCard({ c }: { c: CaseStudy }) {
           </dl>
         )}
         {named && <p className={`text-xs ${MUTED} leading-relaxed`}>{c.client.name}</p>}
-        <a href={`${RESULTS_PATH}/${c.slug}`} className="mt-auto self-start inline-flex items-center gap-1 font-semibold text-accent hover:underline underline-offset-4">
+        <a href={`${CASE_STUDIES_PATH}/${c.slug}`} className="mt-auto self-start inline-flex items-center gap-1 font-semibold text-accent hover:underline underline-offset-4">
           Read the case <span aria-hidden="true">&rarr;</span>
         </a>
       </div>
@@ -308,7 +308,7 @@ export function ResultsHub() {
       <main className={`min-h-screen overflow-x-clip ${PAPER} ${INK}`}>
         <article className={`${CONTAINER} py-14 lg:py-20`}>
           <div className="max-w-3xl">
-            <Mono className="!text-accent">Results</Mono>
+            <Mono className="!text-accent">Case studies</Mono>
             <h1 className={`${SERIF} mt-5 text-[36px] md:text-[48px] font-medium ${INK} leading-[1.05] tracking-[-0.015em]`}>
               What we have delivered, counted from the clients&apos; own records
             </h1>

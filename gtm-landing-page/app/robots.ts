@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next'
 
-const DISALLOW = ['/api/', '/built/', '/v1', '/v2', '/v3', '/hvac', '/local-leads', '/_archive-results']
+const DISALLOW = ['/api/', '/built/', '/local-leads', '/_archive-results']
 
 /** Named so the intent is explicit, not only implied by the wildcard (MAX-738). Search, assistants and training crawlers all allowed. */
 const AI_CRAWLERS = [

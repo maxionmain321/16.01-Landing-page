@@ -371,7 +371,7 @@ export const CONTENT: AnswerPageProps = {
     },
   ],
   sources: [
-    { label: 'Maxionlabs results, client outcomes with their sources', url: 'https://www.maxionlabs.com/results' },
+    { label: 'Maxionlabs results, client outcomes with their sources', url: 'https://www.maxionlabs.com/case-studies' },
     { label: 'Maxionlabs reviews from clients', url: 'https://www.maxionlabs.com/reviews' },
     {
       label: 'Insurance Journal, Randy Schwantz, "Should You Hire an Appointment Setter?" (December 17, 2018): "If you can close 50 percent of the time, the cost of a sale becomes $1,000 each"',

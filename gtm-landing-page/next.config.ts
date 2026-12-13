@@ -58,6 +58,15 @@ const nextConfig: NextConfig = {
       { source: '/x', destination: 'https://cal.com/maksym-pidvalnyi/insurance?utm_source=x&utm_medium=social&utm_campaign=pinned_post', permanent: false },
       { source: '/xbio', destination: 'https://cal.com/maksym-pidvalnyi/insurance?utm_source=x&utm_medium=social&utm_campaign=pinned_post&utm_content=bio', permanent: false },
       { source: '/insurance', destination: '/', permanent: true },
+      // Old landing page versions and the HVAC draft, unused (Max 2026-12-13, MAX-927). permanent:true sends 308, which crawlers treat as a 301.
+      { source: '/hvac', destination: '/', permanent: true },
+      { source: '/v1', destination: '/', permanent: true },
+      { source: '/v2', destination: '/', permanent: true },
+      { source: '/v3', destination: '/', permanent: true },
+      // /results moved to /case-studies (Max 2026-12-13, MAX-919). The hub, every case page and the old .md copies keep answering.
+      { source: '/results', destination: '/case-studies', permanent: true },
+      { source: '/results.md', destination: '/case-studies.md', permanent: true },
+      { source: '/results/:slug', destination: '/case-studies/:slug', permanent: true },
       // /commercial-insurance-appointment-cost folded into /pricing (Max, 2026-11-16, MAX-738): its query had no volume and the
       // nearby phrases pull producers. The content is in content/answers/_archive/.
       { source: '/commercial-insurance-appointment-cost', destination: '/pricing', permanent: true },

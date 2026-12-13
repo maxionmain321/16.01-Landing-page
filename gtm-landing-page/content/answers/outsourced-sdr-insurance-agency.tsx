@@ -192,7 +192,7 @@ export const CONTENT: AnswerPageProps = {
             promise. Insurance is a different buyer with a different floor, which is why the four tests above are yours to set.
           </p>
           <p>
-            <a href="/results/eu-tender-software" className={LINK}>
+            <a href="/case-studies/eu-tender-software" className={LINK}>
               The full EU tender software case
             </a>{' '}
             has how the meetings were counted.
@@ -250,7 +250,7 @@ export const CONTENT: AnswerPageProps = {
     },
     {
       label: 'Maxionlabs, case: 19 qualified meetings held in one month for an EU tender procurement software company',
-      url: 'https://www.maxionlabs.com/results/eu-tender-software',
+      url: 'https://www.maxionlabs.com/case-studies/eu-tender-software',
     },
   ],
 }

@@ -66,7 +66,7 @@ describe('/outsourced-sdr-insurance-agency (AI-check gap 2026-11-28)', () => {
   it('links the sibling pages, pricing, the matching case page and the booking CTA', () => {
     const { container } = renderPage()
     const hrefs = [...container.querySelectorAll('article a[href]')].map((a) => a.getAttribute('href'))
-    for (const h of ['/commercial-insurance-appointment-setting', '/hire-producer-or-book-meetings', '/pricing', '/results/eu-tender-software', '/#book-call']) {
+    for (const h of ['/commercial-insurance-appointment-setting', '/hire-producer-or-book-meetings', '/pricing', '/case-studies/eu-tender-software', '/#book-call']) {
       expect(hrefs, h).toContain(h)
     }
   })

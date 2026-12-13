@@ -1,10 +1,11 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import type { ReactElement } from 'react'
 import { htmlToMarkdown } from './html-to-md'
-import { CASE_STUDIES, RESULTS_PATH } from '@/content/case-studies'
+import { CASE_STUDIES, CASE_STUDIES_PATH } from '@/content/case-studies'
 import { CaseStudyPage } from '@/components/results/CaseStudyPage'
 import { InsuranceHome } from '@/components/home/InsuranceHome'
 import { ResultsHub } from '@/components/results/ResultsHub'
+import { BestHub } from '@/components/best/BestHub'
 import PricingPage from '@/app/pricing/page'
 import AboutPage from '@/app/about/page'
 import ReviewsPage from '@/app/reviews/page'
@@ -53,7 +54,8 @@ const ELEMENTS: Record<string, () => ReactElement> = {
   '/pricing': () => <PricingPage />,
   '/about': () => <AboutPage />,
   '/reviews': () => <ReviewsPage />,
-  [RESULTS_PATH]: () => <ResultsHub />,
+  [CASE_STUDIES_PATH]: () => <ResultsHub />,
+  '/best': () => <BestHub />,
   '/abstrakt-alternative': () => <AbstraktPage />,
   '/best-appointment-setting-companies-commercial-insurance': () => <BestPage />,
   '/commercial-insurance-appointment-setting': () => <AppointmentSettingPage />,
@@ -87,7 +89,7 @@ const ELEMENTS: Record<string, () => ReactElement> = {
   '/research/insurance-agency-ai-shelf': () => <AiShelfPage />,
   ...Object.fromEntries(BEST_PAGES.map((b) => [b.path, () => <AnswerPage {...b.CONTENT} />])),
   ...Object.fromEntries([...truckingDataPages(), ...benefitsDataPages()].map((p) => [p.path, () => <AnswerPage {...p.CONTENT} />])),
-  ...Object.fromEntries(CASE_STUDIES.map((c) => [`${RESULTS_PATH}/${c.slug}`, () => <CaseStudyPage study={c} />])),
+  ...Object.fromEntries(CASE_STUDIES.map((c) => [`${CASE_STUDIES_PATH}/${c.slug}`, () => <CaseStudyPage study={c} />])),
 }
 
 /** The static HTML the live page renders for this path (JSON-LD included); the Markdown copy is derived from it. */

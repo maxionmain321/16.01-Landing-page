@@ -3,7 +3,7 @@ import type { AnswerPageProps } from '@/components/answer/AnswerPage'
 import { SERIF, INK, MUTED, LINE } from '@/components/home/InsuranceHome'
 import { CasePath, WorkAndCount } from '@/components/results/CaseDiagrams'
 import { SITE_URL } from '@/content/about'
-import { CASE_STUDIES, RESULTS_PATH } from '@/content/case-studies'
+import { CASE_STUDIES, CASE_STUDIES_PATH } from '@/content/case-studies'
 import type { CaseStudy } from '@/content/case-studies/types'
 
 const A = 'text-accent hover:underline underline-offset-4'
@@ -140,7 +140,7 @@ export function caseFaq(study: CaseStudy): CaseStudy['faq'] {
  * with what counted under each number, the receipts, the insurance takeaway, and the other cases.
  */
 export function caseStudyProps(study: CaseStudy): AnswerPageProps {
-  const path = `${RESULTS_PATH}/${study.slug}`
+  const path = `${CASE_STUDIES_PATH}/${study.slug}`
   const others = CASE_STUDIES.filter((c) => c.slug !== study.slug)
   const sections: AnswerPageProps['sections'] = [
     {
@@ -236,7 +236,7 @@ export function caseStudyProps(study: CaseStudy): AnswerPageProps {
               plans sized to your agency
             </a>
             .{' '}
-            <a href={RESULTS_PATH} className={A}>
+            <a href={CASE_STUDIES_PATH} className={A}>
               All cases
             </a>
             .
@@ -252,7 +252,7 @@ export function caseStudyProps(study: CaseStudy): AnswerPageProps {
           {others.map((c) => (
             <li key={c.slug} className="leading-relaxed">
               {/* The headline figure and the industry, not the other page's h1: another row's forbidden words must not leak in. */}
-              <a href={`${RESULTS_PATH}/${c.slug}`} className={A}>
+              <a href={`${CASE_STUDIES_PATH}/${c.slug}`} className={A}>
                 {c.results[0].value} {c.results[0].label}
               </a>
             </li>
@@ -278,7 +278,7 @@ export function caseStudyProps(study: CaseStudy): AnswerPageProps {
 
   return {
     path,
-    breadcrumbs: [{ name: 'Results', path: RESULTS_PATH }],
+    breadcrumbs: [{ name: 'Case studies', path: CASE_STUDIES_PATH }],
     eyebrow: `Case study, ${study.industry}`,
     h1: study.h1,
     lede: study.answer,

@@ -61,6 +61,7 @@ function Idea({ children }: { children: React.ReactNode }) {
 export const PRICING_PAGE: AnswerPageProps = {
   eyebrow: 'Pricing, for owners of commercial P&C and benefits agencies with 2 or more producers. Not for solo agents or personal lines shops.',
   path: '/pricing',
+  seeAlso: [{ path: '/case-studies', label: 'Case studies' }],
   h1: 'What does Maxionlabs cost, and what do you get for the $4,725 a month?',
   lede:
     "As of November 2026, Maxionlabs' standard plan is 4,725 USD a month, month to month, for 15 qualified appointments. Plans are sized to your agency: the standard is 15 qualified appointments a month, with smaller starting plans and plans built around fewer, larger accounts. You get 15 qualified live sales meetings a month between your producers and decision makers of commercial accounts above your floor, 12 in month one because of ramp up. A no-show doesn't count, we replace it. Paid upfront monthly through Stripe, $4,725 a month, month to month, cancel any month, and every meeting we come in short is credited, with any credit we owe you paid back in cash if you cancel.",

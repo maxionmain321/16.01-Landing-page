@@ -35,6 +35,7 @@ import { BEST_PAGES } from '@/content/answers/best-pages'
 import { PAGE as aiShelf } from '@/content/research/insurance-agency-ai-shelf'
 import { PRICING_PAGE } from '@/content/answers/pricing'
 import { RESULTS_HUB, caseStudyPages } from '@/content/case-studies'
+import { BEST_HUB } from '@/content/best-hub'
 import { PRIVACY_PAGE, TERMS_PAGE } from '@/content/legal'
 import { dataPages as truckingDataPages } from '@/content/data/trucking'
 import { dataPages as benefitsDataPages } from '@/content/data/employee-benefits'
@@ -44,8 +45,8 @@ export type SitePage = {
   title: string
   description: string
   /** `data` is the /data/trucking hub and every /data/trucking/<state> page (content/data/trucking.tsx), built from JSON. */
-  /** `results` is the /results hub and every /results/<slug> case study (content/case-studies/). */
-  kind: 'home' | 'answer' | 'market' | 'tool' | 'about' | 'results' | 'data' | 'research'
+  /** `results` is the /case-studies hub and every /case-studies/<slug> case study (content/case-studies/). */
+  kind: 'home' | 'answer' | 'market' | 'tool' | 'about' | 'results' | 'data' | 'research' | 'hub'
   changeFrequency: 'weekly' | 'monthly'
   /** ISO date the page content last changed (the Article dateModified). Sitemap lastmod; pages without one take the build date. */
   updated?: string
@@ -93,5 +94,5 @@ export const DATA_PAGES: SitePage[] = [...truckingDataPages(), ...benefitsDataPa
 export const RESEARCH_PAGES: SitePage[] = [aiShelf]
 
 export function allPages(): SitePage[] {
-  return [...STATIC_PAGES, ...ANSWER_PAGES, ...RESEARCH_PAGES, about, reviews, PRIVACY_PAGE, TERMS_PAGE, ...RESULTS_PAGES, ...DATA_PAGES, ...marketPages()]
+  return [...STATIC_PAGES, ...ANSWER_PAGES, ...RESEARCH_PAGES, BEST_HUB, about, reviews, PRIVACY_PAGE, TERMS_PAGE, ...RESULTS_PAGES, ...DATA_PAGES, ...marketPages()]
 }

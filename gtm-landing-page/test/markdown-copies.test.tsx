@@ -20,12 +20,12 @@ describe('markdown paths', () => {
   it('maps a page path to its .md URL', () => {
     expect(mdUrlPath('/')).toBe('/index.md')
     expect(mdUrlPath('/pricing')).toBe('/pricing.md')
-    expect(mdUrlPath('/results/inframail')).toBe('/results/inframail.md')
+    expect(mdUrlPath('/case-studies/inframail')).toBe('/case-studies/inframail.md')
   })
   it('covers the money pages, every case and every answer page', () => {
-    for (const p of ['/', '/pricing', '/about', '/reviews', '/results', '/abstrakt-alternative', '/best-appointment-setting-companies-commercial-insurance'])
+    for (const p of ['/', '/pricing', '/about', '/reviews', '/case-studies', '/abstrakt-alternative', '/best-appointment-setting-companies-commercial-insurance'])
       expect(MD_PATHS).toContain(p)
-    for (const c of CASE_STUDIES) expect(MD_PATHS).toContain(`/results/${c.slug}`)
+    for (const c of CASE_STUDIES) expect(MD_PATHS).toContain(`/case-studies/${c.slug}`)
     for (const a of ANSWER_PAGES) expect(MD_PATHS).toContain(a.path)
   })
 })
@@ -71,7 +71,7 @@ describe('markdown copies', () => {
   })
 
   it('case page .md carries its answer line', () => {
-    for (const c of CASE_STUDIES) expect(markdownFor(`/results/${c.slug}`)).toContain(c.answer.slice(0, 60))
+    for (const c of CASE_STUDIES) expect(markdownFor(`/case-studies/${c.slug}`)).toContain(c.answer.slice(0, 60))
   })
 })
 
@@ -131,7 +131,7 @@ describe('alternate link', () => {
       '/pricing': () => import('@/app/pricing/page'),
       '/about': () => import('@/app/about/page'),
       '/reviews': () => import('@/app/reviews/page'),
-      '/results': () => import('@/app/results/page'),
+      '/case-studies': () => import('@/app/case-studies/page'),
       '/abstrakt-alternative': () => import('@/app/abstrakt-alternative/page'),
       '/best-appointment-setting-companies-commercial-insurance': () => import('@/app/best-appointment-setting-companies-commercial-insurance/page'),
       '/commercial-insurance-appointment-setting': () => import('@/app/commercial-insurance-appointment-setting/page'),
@@ -165,8 +165,8 @@ describe('alternate link', () => {
       const m = await load()
       expect(m.metadata.alternates.types['text/markdown'], p).toBe(`https://www.maxionlabs.com${mdUrlPath(p)}`)
     }
-    const slug = await import('@/app/results/[slug]/page')
+    const slug = await import('@/app/case-studies/[slug]/page')
     const meta = await slug.generateMetadata({ params: Promise.resolve({ slug: CASE_STUDIES[0].slug }) })
-    expect(meta.alternates?.types?.['text/markdown']).toBe(`https://www.maxionlabs.com/results/${CASE_STUDIES[0].slug}.md`)
+    expect(meta.alternates?.types?.['text/markdown']).toBe(`https://www.maxionlabs.com/case-studies/${CASE_STUDIES[0].slug}.md`)
   })
 })

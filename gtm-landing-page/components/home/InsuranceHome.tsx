@@ -601,6 +601,16 @@ function Results() {
             Names and faces where the client cleared them, role and industry where they did not. Every number is
             counted from the client&apos;s own records, on a date we can name. Ask Max where any of them comes from.
           </Lede>
+          <p className={`mt-4 text-base ${MUTED} leading-relaxed max-w-2xl`}>
+            <a href="/case-studies" className="text-accent underline underline-offset-4">
+              Read the case studies
+            </a>
+            , or{' '}
+            <a href="/best" className="text-accent underline underline-offset-4">
+              see how we compare with other providers
+            </a>
+            .
+          </p>
         </div>
         <Quote
           className="lg:mt-12"

@@ -25,7 +25,7 @@ export type AnswerPageProps = {
   /** The page path, e.g. '/pricing'. When given, a BreadcrumbList joins the JSON-LD graph. */
   path?: string
   /**
-   * Breadcrumb trail between the homepage and this page, for pages that sit under a hub (/results/<slug>). Without it the
+   * Breadcrumb trail between the homepage and this page, for pages that sit under a hub (/case-studies/<slug>). Without it the
    * trail is Maxionlabs, then this page named by its eyebrow.
    */
   breadcrumbs?: { name: string; path: string }[]
@@ -39,6 +39,8 @@ export type AnswerPageProps = {
   sourcesReviewed?: string
   /** Guides listed first under "Keep reading" on a page that carries the Compare providers block. */
   keepReading?: RelatedLink[]
+  /** Plain links under the booking CTA, outside the page's sections (e.g. /pricing links the case studies). */
+  seeAlso?: RelatedLink[]
   /** Render the On this page contents box. The guides keep it, the case pages drop it (lean version). */
   toc?: boolean
 }
@@ -114,6 +116,7 @@ export function AnswerPage({
   sourcesReviewed,
   keepReading,
   toc = true,
+  seeAlso,
 }: AnswerPageProps) {
   const related = hasRelated(path) ? relatedFor(path!, keepReading) : null
   const graph: Record<string, unknown>[] = [
@@ -222,6 +225,11 @@ export function AnswerPage({
                     ))}
                   </ul>
                 </nav>
+                <p className="mt-4 text-base">
+                  <a href="/best" className="text-accent hover:underline underline-offset-4">
+                    All provider comparisons
+                  </a>
+                </p>
                 <nav aria-label="Keep reading" className="mt-10">
                   <H2 className="!text-[28px] md:!text-[34px] lg:!text-[34px]">Keep reading</H2>
                   <ul className="mt-4 list-disc pl-5 flex flex-col gap-1.5 text-base">
@@ -256,6 +264,18 @@ export function AnswerPage({
                 Book a 20 minute call with Max
               </a>
             </div>
+            {seeAlso && seeAlso.length > 0 && (
+              <p data-testid="see-also" className={`mt-6 text-sm ${MUTED}`}>
+                {seeAlso.map((l, i) => (
+                  <span key={l.path}>
+                    {i > 0 ? ', ' : ''}
+                    <a href={l.path} className="text-accent hover:underline underline-offset-4">
+                      {l.label}
+                    </a>
+                  </span>
+                ))}
+              </p>
+            )}
           </div>
         </article>
       </main>
