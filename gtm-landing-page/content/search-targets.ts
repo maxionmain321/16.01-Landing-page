@@ -512,7 +512,7 @@ export const SEARCH_TARGETS: SearchTarget[] = [
     icp: {
       audience: 'mixed',
       basis:
-        'Not a live Google SERP read. Aptix Technology is a software studio whose insurance appointment setting page is written for life, health and final expense agents first, then independent agents and agency owners, and does not say commercial lines (aptixtechnology.com, read 2026-12-05). The reader can be an owner or a producer, so the page says in the first 200 words who it is not for.',
+        'Not a live Google SERP read. Aptix Technology is a software studio whose insurance appointment setting page is written for U.S. insurance agencies, offers a $149 one-week pilot on leads you supply, and does not say commercial lines (aptixtechnology.com, re-read 2026-12-13; on 2026-12-05 the page listed life, health and final expense agents first). The reader can be an owner or a producer, so the page says in the first 200 words who it is not for.',
       checked: '2026-12-05',
     },
     page: '/aptix-technology-alternative',

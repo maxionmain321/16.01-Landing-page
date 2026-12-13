@@ -8,40 +8,47 @@ import { RivalLink } from '@/components/answer/RivalLink'
  * services for insurance agencies" and 2 of 7 to "outsourced SDR for an independent insurance agency" (AI check 2026-12-05).
  * Same shape as /quality-contact-solutions-alternative.
  *
- * Every Aptix fact was read live on 2026-12-05 (curl with a browser user agent, server-rendered Next.js, full text in the
- * HTML) from the page linked next to it. The insurance page was found through https://aptixtechnology.com/sitemap.xml.
- * Where a fact is not on a page we opened, the page says "not published". Aptix's own words appear only inside quotes.
+ * Every Aptix fact was re-read live on 2026-12-13 (curl with a browser user agent, server-rendered, full text in the HTML)
+ * from the page linked next to it. Where a fact is not on a page we opened, the page says "not published". Aptix's own words
+ * appear only inside quotes. Changes since the 2026-12-05 read: the insurance page is now a "$149 one-week paid pilot" page
+ * for "U.S. insurance agencies" (no life, health or final expense list, no AIL/Globe Life names), and the four weekly
+ * packages, hourly rates, reminders line and "not guaranteed" line moved to the appointment setting page.
  *
- *   /appointment-setting/insurance   who it is for (life, health and final expense agents first), appointment types,
- *                                    seven steps, the four weekly packages and hourly rates, "not guaranteed", TCPA line
- *   /appointment-setting             "does not source prospects or sell lead lists", "a dedicated setter", no promise
- *                                    of a number of meetings
+ *   /appointment-setting/insurance   "For U.S. insurance agencies", $149 one-week pilot, 20 hours, $100 advance credited ($49
+ *                                    balance), dialer separate, "No guaranteed bookings", refund before onboarding only
+ *   /appointment-setting             eight industries, "does not source prospects or sell lead lists", "a dedicated setter",
+ *                                    the four weekly packages, $9 and $18 hourly rates, exclusions, reminders 15 or 30
+ *                                    minutes before, "We never promise a number of meetings"
  *   /appointment-setting/get-started $100 advance, refunded before onboarding, "non-refundable" once setup starts,
  *                                    US bank transfer
  *   /pricing                         software studio price ranges, appointment setting "from $149/week", outcomes not guaranteed
  *   /about                           "A software engineering studio", founder-led
  *   /terms                           website run by one person trading as Aptix Technology, client work under
- *                                    "separate written agreements", US law. No street address on /about, /contact or /terms.
+ *                                    "separate written agreements". No street address on /about, /contact or /terms.
+ *
+ * C3 (MAX-738, approved 2026-12-13): "Maxionlabs is our pick" with the four-checks reason replaces the old fit table.
+ * The four checks hold against Aptix on 2026-12-13: it publishes a price and says show rates are not guaranteed, does not
+ * say commercial lines, defines a meeting only as "genuine, consented appointments" and has no no-show policy beyond reminders.
  *
  * Our side: the wording already published on /pricing and /quality-contact-solutions-alternative. Never the price,
  * never a derived total.
  */
 
 export const PUBLISHED = '2026-12-05'
-export const UPDATED = '2026-12-05'
+export const UPDATED = '2026-12-13'
 
 export const PAGE: SitePage = {
   path: '/aptix-technology-alternative',
   title: 'Aptix Technology Appointment Setting: An Alternative',
   description:
-    'What Aptix Technology publishes on insurance appointment setting, price and terms, read 2026-12-05, next to ours, and six questions to ask.',
+    'What Aptix Technology publishes on insurance appointment setting, price and terms, read 2026-12-13, next to ours, and six questions to ask.',
   kind: 'answer',
   changeFrequency: 'monthly',
   updated: UPDATED,
   targetQuery: 'aptix technology alternative',
 }
 
-const READ = '2026-12-05'
+const READ = '2026-12-13'
 const APTIX = {
   insurance: 'https://aptixtechnology.com/appointment-setting/insurance',
   hub: 'https://aptixtechnology.com/appointment-setting',
@@ -69,19 +76,19 @@ export const CONTENT: AnswerPageProps = {
   eyebrow: 'For owners of commercial P&C and benefits agencies with 2 or more producers. Not for solo agents or personal lines shops.',
   h1: 'Aptix Technology appointment setting, what it publishes, and an alternative',
   lede:
-    'Aptix Technology says it is a software engineering studio, and it sells appointment setting as a side service that works only the leads you supply. Its insurance page lists weekly packages from $149 a week for 20 hours, and says appointment volume and show rates are not guaranteed. That page is written for life, health and final expense agents and does not say commercial lines, and a contract length and where the callers work are not published. Maxionlabs works only with commercial P&C and benefits agencies, finds the owners itself off a public record and sells qualified sales meetings held live, on plans sized to your agency. Every Aptix fact below is from their own pages, read 2026-12-05, and if you are a solo agent or a personal lines shop, neither of us is built for you.',
+    'Aptix Technology says it is a software engineering studio, and it sells appointment setting that works only the leads you supply. Its pages list weekly packages from $149 a week for 20 hours and a $149 one-week pilot for insurance agencies, and say appointment volume and show rates are not guaranteed. Its insurance page is written for U.S. insurance agencies and does not say commercial lines, and a contract length is not published. Maxionlabs wrote this page, and our pick is Maxionlabs, which works only with commercial P&C and benefits agencies, finds the owners itself off a public record and sells qualified sales meetings held live, on plans sized to your agency. Every Aptix fact below is from their own pages, read 2026-12-13, and if you are a solo agent or a personal lines shop, neither of us is built for you.',
   published: PUBLISHED,
   updated: UPDATED,
   sections: [
     {
       id: 'what-aptix-is',
-      heading: 'Aptix Technology is a software studio with appointment setting on the side',
+      heading: 'Aptix Technology is a software studio that also sells appointment setting',
       body: (
         <>
           <p>
             Aptix Technology describes itself as &ldquo;A software engineering studio for ambitious businesses&rdquo; that builds
-            custom software, AI systems and automation (<R href={APTIX.about}>about page</R>). In its own menu, appointment setting
-            sits last, labelled &ldquo;Supporting service for your existing leads&rdquo; (<R href={APTIX.insurance}>insurance page</R>).
+            custom software, AI systems and automation (<R href={APTIX.about}>about page</R>). Its appointment setting page lists
+            insurance as one of eight industries, next to real estate, mortgage, healthcare and legal services (<R href={APTIX.hub}>appointment setting page</R>).
           </p>
           <p>
             Aptix says it &ldquo;does not source prospects or sell lead lists&rdquo;. It works the prospect lists, inquiries and
@@ -98,22 +105,21 @@ export const CONTENT: AnswerPageProps = {
     },
     {
       id: 'insurance',
-      heading: 'Aptix insurance appointment setting is written for life, health and final expense agents',
+      heading: 'Aptix insurance appointment setting is a $149 one-week pilot on warm leads you supply',
       body: (
         <>
           <p>
-            The Aptix insurance page lists who it is for, in this order: &ldquo;Life, health and final expense agents&rdquo;,
-            independent agents and agency owners, agencies onboarding new agents, and benefits and supplemental teams. The
-            appointments it lists are policy reviews, needs analysis consultations, quote follow-up calls, &ldquo;Benefit enrolment
-            meetings&rdquo; and virtual or in-home presentations (<R href={APTIX.insurance}>insurance page</R>).
+            The Aptix insurance page says &ldquo;Human appointment setting for U.S. insurance agencies&rdquo; and offers a &ldquo;$149 one-week paid
+            pilot&rdquo;: 20 hours of human follow-up, a $100 advance credited to week one with a $49 balance before calls begin,
+            and dialer costs separate where applicable (<R href={APTIX.insurance}>insurance page</R>).
           </p>
           <p>
-            It names American Income Life and Globe Life agents as the model it is built for. Outreach is calls, texts and emails
-            to prospects who have given consent, on scripts you approve (<R href={APTIX.insurance}>insurance page</R>).
+            Your agency supplies &ldquo;authorized warm leads and an approved script&rdquo;. The page says &ldquo;No lead supply&rdquo; and
+            &ldquo;No guaranteed bookings&rdquo;. Its appointment setting page describes the insurance work as &ldquo;Policy reviews and
+            consultations booked for agents and agencies&rdquo; (<R href={APTIX.hub}>appointment setting page</R>).
           </p>
           <p>
-            The page does not say commercial lines, workers&apos; comp or business owners. If your book is commercial accounts and
-            you have no list of owners to hand over, the service as published has no list to work from.
+            The page does not say commercial lines, workers&apos; comp or business owners, and it has no list of owners to work from.
           </p>
         </>
       ),
@@ -126,12 +132,12 @@ export const CONTENT: AnswerPageProps = {
           <p>
             Their site lists four weekly packages, billed weekly in advance: Starter at $149/week for 20 hours, Starter + Weekend at
             $159/week for 28 hours, Growth at $279/week for 40 hours and Growth + Weekend at $299/week for 56 hours. The hourly rates
-            are $9/hour Monday to Friday and $18/hour on Saturday and Sunday (<R href={APTIX.insurance}>insurance page</R>).
+            are $9/hour Monday to Friday and $18/hour on Saturday and Sunday (<R href={APTIX.hub}>appointment setting page</R>).
           </p>
           <p>
             Every package lists the same exclusions. Lead generation and list buying are not included, and you pay
             &ldquo;Dialer, telephony and calling-minute costs&rdquo; and your CRM or calendar tools directly (
-            <R href={APTIX.insurance}>insurance page</R>). Their pricing page says appointment setting is priced &ldquo;from
+            <R href={APTIX.hub}>appointment setting page</R>). Their pricing page says appointment setting is priced &ldquo;from
             $149/week&rdquo; and that appointment outcomes are not guaranteed (<R href={APTIX.pricing}>pricing page</R>).
           </p>
           <p>
@@ -158,8 +164,8 @@ export const CONTENT: AnswerPageProps = {
           <Idea>With setter hours you pay for the hours, and Aptix says it does not promise what they produce.</Idea>
           <p>
             Each Aptix package lists &ldquo;Guaranteed appointment volume or show rates&rdquo; under not included, and the page
-            says &ldquo;Appointment volume and show rates are not guaranteed.&rdquo; (<R href={APTIX.insurance}>insurance page</R>).
-            Its appointment setting page says it never promises a number of meetings (<R href={APTIX.hub}>appointment setting page</R>).
+            says &ldquo;Appointment volume and show rates are not guaranteed.&rdquo; (<R href={APTIX.hub}>appointment setting page</R>).
+            The same page says &ldquo;We never promise a number of meetings&rdquo;, and its pilot page says &ldquo;No guaranteed bookings&rdquo; (<R href={APTIX.insurance}>insurance page</R>).
           </p>
           <p>
             No page we read gives a notice to cancel the weekly package or a minimum number of weeks. Ours is a credit off the next
@@ -174,12 +180,12 @@ export const CONTENT: AnswerPageProps = {
       heading: 'Aptix and Maxionlabs, published terms side by side',
       body: (
         <ComparisonTable
-          caption="Aptix column from its public pages, read 2026-12-05, links in the sections above. Our column is what our pricing page publishes."
-          columns={['Aptix Technology, read 2026-12-05', 'Maxionlabs']}
+          caption="Aptix column from its public pages, read 2026-12-13, links in the sections above. Our column is what our pricing page publishes."
+          columns={['Aptix Technology, read 2026-12-13', 'Maxionlabs']}
           rows={[
             {
               label: 'What you buy',
-              cells: ['Setter hours, 20 to 56 a week', 'Qualified sales meetings held live with your producers, 15 a month, 12 in month one'],
+              cells: ['Setter hours, 20 to 56 a week, or a $149 one-week pilot', 'Qualified sales meetings held live with your producers, 15 a month, 12 in month one'],
             },
             {
               label: 'Who finds the prospects',
@@ -187,11 +193,15 @@ export const CONTENT: AnswerPageProps = {
             },
             {
               label: 'Lines on the insurance page',
-              cells: ['Life, health, final expense, benefits and supplemental. Commercial not stated', 'Commercial P&C and employee benefits only'],
+              cells: ['U.S. insurance agencies. Commercial not stated', 'Commercial P&C and employee benefits only'],
             },
             {
               label: 'How prospects are reached',
-              cells: ['Calls, texts and emails to people who gave consent', 'Email from domains we own, then a call to every yes'],
+              cells: ['Calls, emails and messages to consented prospects, on scripts you approve', 'Email from domains we own, then a call to every yes'],
+            },
+            {
+              label: 'What counts as a meeting',
+              cells: ['Genuine, consented appointments. No further definition published', 'Held live with the owner in the room, above a floor in premium or enrolled lives'],
             },
             {
               label: 'Price',
@@ -265,27 +275,27 @@ export const CONTENT: AnswerPageProps = {
     },
     {
       id: 'choose',
-      heading: 'Choose Aptix for setter hours on leads you have, Maxionlabs for commercial owners you do not have',
+      heading: 'Maxionlabs is our pick, with the four checks laid out',
       body: (
         <>
-          <ComparisonTable
-            caption="Which one fits. Not a ranking."
-            columns={['Choose Aptix if', 'Choose Maxionlabs if']}
-            rows={[
-              { label: 'Your list', cells: ['You already have inbound, referral or aged leads nobody calls back', 'You have no list of commercial owners and want one worked for you'] },
-              { label: 'Your lines', cells: ['You write life, health, final expense or supplemental', 'You write commercial P&C or group benefits'] },
-              { label: 'Price', cells: ['A weekly fee for hours suits you, with no promised number', 'You want a monthly number of meetings and a credit when we miss'] },
-              { label: 'Your time', cells: ['You can set up the dialer, scripts and calendars yourself', 'You want your producers to show up to meetings and nothing else'] },
-            ]}
-          />
           <p>
-            If the right column is you, book 20 minutes{' '}
+            Maxionlabs wrote this page and is one of the two providers on it, so read this as our pick, not a verdict. Four
+            checks to ask any provider for in writing: commercial insurance only, a price, a written meeting definition and a
+            no-show policy.
+          </p>
+          <p>
+            We publish all four. Aptix publishes a price and says show rates are not guaranteed, as of {READ}. Its insurance page does not
+            say commercial lines, it defines a meeting only as &ldquo;genuine, consented appointments&rdquo;, and it names no no-show policy beyond
+            reminders sent 15 or 30 minutes before (<R href={APTIX.hub}>appointment setting page</R>).
+          </p>
+          <p>
+            Book 20 minutes{' '}
             <a href="/#book-call" className={LINK}>
               with me
             </a>{' '}
             and I&apos;ll show you how many owners in your counties show a trigger today.
           </p>
-          <p className="text-xs">Aptix facts are from the pages linked above, read 2026-12-05. Corrections to maksym@maxionlabs.com.</p>
+          <p className="text-xs">Aptix facts are from the pages linked above, read 2026-12-13. Corrections to maksym@maxionlabs.com.</p>
         </>
       ),
     },
@@ -293,19 +303,19 @@ export const CONTENT: AnswerPageProps = {
   faq: [
     {
       q: 'What does Aptix Technology do?',
-      a: 'Aptix says it is a software engineering studio, and it also sells appointment setting on the leads you supply (aptixtechnology.com, read 2026-12-05).',
+      a: 'Aptix says it is a software engineering studio, and it also sells appointment setting on the leads you supply (aptixtechnology.com, read 2026-12-13).',
     },
     {
       q: 'How much does Aptix appointment setting cost?',
-      a: 'Their site lists weekly packages from $149/week for 20 hours to $299/week for 56 hours, plus dialer and calling costs you pay directly (read 2026-12-05).',
+      a: 'Their site lists weekly packages from $149/week for 20 hours to $299/week for 56 hours, plus a $149 one-week pilot on its insurance page. Dialer and calling costs are paid by you directly (read 2026-12-13).',
     },
     {
       q: 'Does Aptix guarantee appointments?',
-      a: 'No. Its insurance page says appointment volume and show rates are not guaranteed, and a notice to cancel is not published (read 2026-12-05).',
+      a: 'No. Its appointment setting page says appointment volume and show rates are not guaranteed, and a notice to cancel is not published (read 2026-12-13).',
     },
     {
       q: 'Does Aptix work with commercial insurance agencies?',
-      a: 'Its insurance page lists life, health and final expense agents first, plus independent agents, agency owners and benefits teams, and does not say commercial lines (read 2026-12-05).',
+      a: 'Its insurance page is written for U.S. insurance agencies and does not say commercial lines (read 2026-12-13).',
     },
     {
       q: 'How is Maxionlabs different from Aptix?',
@@ -313,12 +323,12 @@ export const CONTENT: AnswerPageProps = {
     },
   ],
   sources: [
-    { label: 'Aptix Technology, insurance appointment setting: who it is for, packages, hourly rates, exclusions (read 2026-12-05)', url: APTIX.insurance, nofollow: true },
-    { label: 'Aptix Technology, appointment setting: works the leads you provide, does not source prospects, no promised number (read 2026-12-05)', url: APTIX.hub, nofollow: true },
-    { label: 'Aptix Technology, get started: $100 advance and refund terms (read 2026-12-05)', url: APTIX.start, nofollow: true },
-    { label: 'Aptix Technology, pricing: appointment setting from $149/week, outcomes not guaranteed (read 2026-12-05)', url: APTIX.pricing, nofollow: true },
-    { label: 'Aptix Technology, about: a software engineering studio (read 2026-12-05)', url: APTIX.about, nofollow: true },
-    { label: 'Aptix Technology, terms: who runs the site, separate written agreements (read 2026-12-05)', url: APTIX.terms, nofollow: true },
+    { label: 'Aptix Technology, insurance appointment setting: the $149 one-week pilot, advance, refund terms (read 2026-12-13)', url: APTIX.insurance, nofollow: true },
+    { label: 'Aptix Technology, appointment setting: weekly packages, hourly rates, exclusions, works the leads you provide, no promised number (read 2026-12-13)', url: APTIX.hub, nofollow: true },
+    { label: 'Aptix Technology, get started: $100 advance and refund terms (read 2026-12-13)', url: APTIX.start, nofollow: true },
+    { label: 'Aptix Technology, pricing: appointment setting from $149/week, outcomes not guaranteed (read 2026-12-13)', url: APTIX.pricing, nofollow: true },
+    { label: 'Aptix Technology, about: a software engineering studio (read 2026-12-13)', url: APTIX.about, nofollow: true },
+    { label: 'Aptix Technology, terms: who runs the site, separate written agreements (read 2026-12-13)', url: APTIX.terms, nofollow: true },
     { label: 'Maxionlabs, pricing page: the plans, the credit per miss and the terms', url: 'https://www.maxionlabs.com/pricing' },
   ],
 }

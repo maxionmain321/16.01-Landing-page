@@ -5,7 +5,7 @@ import { PAGE, CONTENT } from '@/content/answers/sets-and-shows-alternative'
 import { assertCleanCopy, assertOwnerLanguage, LABEL_OPENER } from './helpers/copy-guards'
 
 const ROUTE = '/sets-and-shows-alternative'
-const READ = '2026-12-05'
+const READ = '2026-12-13'
 const RIVAL = 'Sets and Shows'
 
 function renderPage() {
@@ -72,7 +72,10 @@ describe('/sets-and-shows-alternative (AI check 2026-12-05: cited on 4 of 7 answ
       'Monday through Thursday',
       '9:00 AM',
       '25 to 30 dials',
-      'one-time',
+      'Call Authorization payment',
+      '20% off',
+      'Now available',
+      'Real, qualified appointments',
       'Call Authorization',
       'American Income Life',
       'AIL / SGA',
@@ -87,7 +90,7 @@ describe('/sets-and-shows-alternative (AI check 2026-12-05: cited on 4 of 7 answ
     expect(articleText).toMatch(/not published|not read/i)
   })
 
-  it('every link to the rival is nofollow noopener, every one is dated 2026-12-05, and the sources list marks the rival nofollow', () => {
+  it('every link to the rival is nofollow noopener, every one is dated 2026-12-13, and the sources list marks the rival nofollow', () => {
     const { container, articleText } = renderPage()
     const links = [...container.querySelectorAll('a')].filter((a) => isRival(a.getAttribute('href') ?? ''))
     expect(links.length).toBeGreaterThanOrEqual(6)
@@ -104,7 +107,7 @@ describe('/sets-and-shows-alternative (AI check 2026-12-05: cited on 4 of 7 answ
     expect(articleText).toContain('maksym@maxionlabs.com')
   })
 
-  it('holds the original element: a side-by-side table of published terms, theirs read 2026-12-05, ours as /pricing words them', () => {
+  it('holds the original element: a side-by-side table of published terms, theirs read 2026-12-13, ours as /pricing words them', () => {
     const { container } = renderPage()
     const sec = container.querySelector('section#published-terms')!
     expect(sec).not.toBeNull()
@@ -121,11 +124,14 @@ describe('/sets-and-shows-alternative (AI check 2026-12-05: cited on 4 of 7 answ
     }
   })
 
-  it('has a choose-rival-if column, two tables, no ranking and no adjectives about the rival', () => {
+  it('names Maxionlabs as our pick with the disclosure and the four checks, keeps a comparison table, no ranking claim and no adjectives about the rival', () => {
     const { container, text } = renderPage()
-    expect(text).toMatch(/choose Sets and Shows if/i)
-    expect(text).toMatch(/choose Maxionlabs if/i)
-    expect(container.querySelectorAll('table').length).toBeGreaterThanOrEqual(2)
+    expect(text).toMatch(/Maxionlabs wrote this page/)
+    expect(text).toMatch(/Maxionlabs is our pick/)
+    expect(text).toMatch(/commercial insurance only, a price, a written meeting definition and a no-show policy/)
+    expect(text).not.toMatch(/choose [^.]{0,60} if|fits better|not a ranking|where another provider|pick by buyer/i)
+    expect(text).not.toMatch(/best rated|most proven|highest rated|best overall/i)
+    expect(container.querySelectorAll('table').length).toBeGreaterThanOrEqual(1)
     expect(text).not.toMatch(/#1\b/)
     expect(text.toLowerCase()).not.toMatch(/\btop \d+\b/)
     expect(text.toLowerCase()).not.toMatch(/\bbest\b/)

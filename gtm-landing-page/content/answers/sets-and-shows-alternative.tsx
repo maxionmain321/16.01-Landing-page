@@ -1,5 +1,4 @@
 import type { SitePage } from '@/lib/site-pages'
-import { INK, SERIF } from '@/components/home/InsuranceHome'
 import { ComparisonTable, type AnswerPageProps } from '@/components/answer/AnswerPage'
 import { RivalLink } from '@/components/answer/RivalLink'
 
@@ -7,44 +6,50 @@ import { RivalLink } from '@/components/answer/RivalLink'
  * Comparison page for Sets and Shows (setsandshows.com), cited on 4 of 7 ChatGPT answers to "appointment setting services
  * for insurance agencies" (AI check 2026-12-05). Same shape as /quality-contact-solutions-alternative.
  *
- * Every Sets and Shows fact was read live on 2026-12-05 (curl with a browser user agent, this session). The site is
- * server-rendered except the agent plan prices, which load from its store in the browser; the lead read them in Orca's
- * browser on 2026-12-05 (Starter $200 11-14, Norm $300 15-20, Extra $400 21-25, Sauce $500 26-30, Grande $700 36-40,
- * Weekend Warrior $200; Call Auth rates $50 to $550). The pricing page's Call Authorization card, calling expectations and Terms of Agreement text ship in the
- * page's own script bundle (/assets/pricing-*.js and /assets/index-*.js) and were read there. No sitemap (404).
- * sets-and-shows.com did not resolve (DNS) on 2026-12-05.
+ * Every Sets and Shows fact was re-read live on 2026-12-13 (curl with a browser user agent, this session). The site is
+ * server-rendered except the agent plan prices, which load from its store in the browser: per-plan amounts were UNREAD
+ * today, so the page quotes only the "$200 to $700" in the pricing page's own meta description and the static text. The
+ * pricing page's Call Authorization card, calling expectations and Terms of Agreement text ship in the page's script
+ * bundles (/assets/pricing-*.js and /assets/index-*.js) and were read there. No sitemap read. sets-and-shows.com did not
+ * resolve (DNS) on 2026-12-05. Changes since 2026-12-05: Christmas "20% off every regular Agent Plan through December 31",
+ * Call Authorization is now described as a $500 payment unlocking Call Auth Rate plans for 30 days, agency plans one to
+ * three are "Now available" and priced $1,999.99, $3,999.99, $9,999.99, the rest "Coming Soon".
  *
- *   /                weekly appointments "up to 40", insta-sits and same day, "No contracts", "30+" years experience
+ *   /                weekly appointments "up to 40", insta-sits and same day, "No contracts"
  *   /services        outbound dialing of your list, calendar booking, weekly reporting (dials, sets, shows), dialing windows
  *                    9:00 AM to 2:00 PM and 4:00 PM to 9:00 PM, Monday through Thursday, keeps dialing next Monday until filled
- *   /pricing         "Agent Plans": weekly bands 11 to 14 up to 36 to 40, Weekend Warrior 10 hrs Sat and Sun, no setup fees,
- *                    one week, 15% minimum show ratio, $50 charge, non-refundable, Call Authorization one-time non-refundable
- *                    unlocking Call Auth Rate plans for 30 days ("AIL / SGA name"), callers 5-hour shifts, 25 to 30 dials an
- *                    hour, "Child Safe Leads", Terms of Agreement: ONE-WEEK, no auto-renew, approved client-provided leads,
- *                    no guarantee of sales, presentations or attendance
- *   /agency-plans    dial packages 5,000 to 250,000 dials, $1,999.99 to $74,999.99, all "Not available now", about 2% of dials
+ *   /pricing         "Agent Plans", "Real, qualified appointments", no setup fees, one week, 15% minimum show ratio, $50
+ *                    charge, non-refundable, Call Authorization, callers 5-hour shifts, 25 to 30 dials an hour, "Child Safe
+ *                    Leads", Terms of Agreement: ONE-WEEK, no auto-renew, approved client-provided leads, no guarantee of sales,
+ *                    presentations or attendance
+ *   /agency-plans    dial packages 5,000 to 250,000 dials, $1,999.99 to $74,999.99, three "Now available", three "Coming Soon",
+ *                    about 2% of dials
  *   /testimonials    three MGA / RGA leaders, one an American Income Life Executive Leadership Council Member
  *   /contact         service area "All U.S. insurance agencies"
+ *
+ * C3 (MAX-738, approved 2026-12-13): "Maxionlabs is our pick" with the four-checks reason replaces the old fit table. The four
+ * checks hold against Sets and Shows on 2026-12-13: it names no commercial lines, defines a meeting only as "Real, qualified
+ * appointments", and publishes a price and a show ratio policy (15% minimum, $50 charge), so two of the four.
  *
  * Our side: wording already published on /pricing (paid upfront, month to month, auto-renews, no setup fee, no commission
  * share, no-show replaced, credit per miss paid in cash on cancel, counties locked, the floor). Never the price, never a figure.
  */
 
 export const PUBLISHED = '2026-12-05'
-export const UPDATED = '2026-12-05'
+export const UPDATED = '2026-12-13'
 
 export const PAGE: SitePage = {
   path: '/sets-and-shows-alternative',
   title: 'Sets and Shows Alternative: Terms Compared',
   description:
-    'What Sets and Shows publishes on plans, refunds, show rate and insurance lines, read 2026-12-05, next to our terms for commercial agencies.',
+    'What Sets and Shows publishes on plans, refunds, show rate and insurance lines, read 2026-12-13, next to our terms for commercial agencies.',
   kind: 'answer',
   changeFrequency: 'monthly',
   updated: UPDATED,
   targetQuery: 'sets and shows alternative',
 }
 
-const READ = '2026-12-05'
+const READ = '2026-12-13'
 const SAS = {
   home: 'https://www.setsandshows.com/',
   services: 'https://www.setsandshows.com/services',
@@ -55,10 +60,6 @@ const SAS = {
 }
 
 const LINK = 'underline underline-offset-2'
-
-function Idea({ children }: { children: React.ReactNode }) {
-  return <p className={`${SERIF} text-xl md:text-2xl ${INK} leading-snug`}>{children}</p>
-}
 
 function R({ href, children }: { href: string; children: React.ReactNode }) {
   return (
@@ -72,7 +73,7 @@ export const CONTENT: AnswerPageProps = {
   eyebrow: 'For owners of commercial P&C and benefits agencies with 2 or more producers. Not for solo agents or personal lines shops.',
   h1: 'Sets and Shows compared, and an alternative for commercial agencies',
   lede:
-    'Sets and Shows sells a phone setter team that dials the leads you provide and sets appointments for insurance agents, on a one-week agreement with weekly plans of 11 to 40 appointments. No page we read names commercial lines, P&C or benefits, and the clues on its site point to life insurance agencies. Maxionlabs works only with commercial P&C and benefits agencies, finds the owners off a public record and sells qualified sales meetings held live, on plans sized to your agency. Every Sets and Shows fact below is from its own site, read in December 2026 (2026-12-05) and linked each time. Solo agent or personal lines shop, neither of us is built for you.',
+    'Sets and Shows sells a phone setter team that dials the leads you provide and sets appointments for insurance agents, on a one-week agreement with weekly plans of 11 to 40 appointments. No page we read names commercial lines, P&C or benefits, and the clues on its site point to life insurance agencies. Maxionlabs wrote this page, and our pick is Maxionlabs, which works only with commercial P&C and benefits agencies, finds the owners off a public record and sells qualified sales meetings held live, on plans sized to your agency. Every Sets and Shows fact below is from its own site, read in December 2026 (2026-12-13) and linked each time. Solo agent or personal lines shop, neither of us is built for you.',
   published: PUBLISHED,
   updated: UPDATED,
   sections: [
@@ -83,8 +84,7 @@ export const CONTENT: AnswerPageProps = {
         <>
           <p>
             Sets and Shows says its team will &ldquo;dial, qualify, and book&rdquo; and you show up and close (
-            <R href={SAS.home}>home page</R>). The home page lists up to 40 appointments a week and a focus on insta-sits and same day
-            appointments.
+            <R href={SAS.home}>home page</R>).
           </p>
           <p>
             The services page says the team &ldquo;starts dialing your list the following Monday&rdquo;, syncs bookings to your
@@ -132,19 +132,21 @@ export const CONTENT: AnswerPageProps = {
       body: (
         <>
           <p>
-            The Sets and Shows plans page sells weekly plans in bands from 11 to 14 appointments up to 36 to 40, plus a Weekend
-            Warrior plan of 10 hours on Saturday and Sunday. It says every plan is &ldquo;One transparent weekly rate&rdquo; with no
-            setup fees, no per-appointment add-ons and no long-term contracts (<R href={SAS.pricing}>pricing page</R>). In a browser the plans run
-            from $200 a week for 11 to 14 appointments to $700 a week for 36 to 40, or $50 to $550 a week after the one-time Call
-            Authorization (read 2026-12-05).
+            The Sets and Shows home page offers weekly plans &ldquo;from 11 to 40+ appointments&rdquo; (<R href={SAS.home}>home page</R>). The plans page
+            says every plan is &ldquo;One transparent weekly rate&rdquo; with no setup fees, no per-appointment add-ons and no
+            long-term contracts (<R href={SAS.pricing}>pricing page</R>).
           </p>
           <p>
-            Some plans carry a Call Auth Rate. A one-time, non-refundable Call Authorization payment to Sets and Shows unlocks those
-            plans for 30 days (<R href={SAS.pricing}>pricing page</R>).
+            The page&apos;s own description says plans run from $200 to $700 a week. The per-plan amounts load after the page and
+            we could not read them on {READ}. It also says &ldquo;20% off every regular Agent Plan through December 31&rdquo;.
           </p>
           <p>
-            Their agency plans page lists dial packages from 5,000 dials at $1,999.99 to 250,000 dials at $74,999.99, every one marked
-            not available now and coming soon. It says &ldquo;Approximately 2% of dials end in appointments&rdquo; (
+            Some plans carry a Call Auth Rate. A Call Authorization is a payment to Sets and Shows that unlocks those plans
+            for 30 days, and each one is $150 a week less than the same regular plan (<R href={SAS.pricing}>pricing page</R>).
+          </p>
+          <p>
+            Their agency plans page lists dial packages from 5,000 dials at $1,999.99 to 250,000 dials at $74,999.99. The first three
+            are marked &ldquo;Now available&rdquo; and the other three &ldquo;Not available now&rdquo; and &ldquo;Coming Soon&rdquo;. It says &ldquo;Approximately 2% of dials end in appointments&rdquo; (
             <R href={SAS.agency}>agency plans page</R>).
           </p>
           <p>
@@ -162,9 +164,8 @@ export const CONTENT: AnswerPageProps = {
       heading: 'Sets and Shows and Maxionlabs terms side by side',
       body: (
         <>
-          <Idea>A one-week order with no refunds puts the risk on you.</Idea>
           <ComparisonTable
-            caption="Sets and Shows column from its public pages, read 2026-12-05, links in the sections above. Our column is how /pricing words it."
+            caption="Sets and Shows column from its public pages, read 2026-12-13, links in the sections above. Our column is how /pricing words it."
             columns={['Sets and Shows', 'Maxionlabs']}
             rows={[
               {
@@ -185,7 +186,7 @@ export const CONTENT: AnswerPageProps = {
               },
               {
                 label: 'Setup',
-                cells: ['No setup fees. Call Auth Rate plans need a one-time Call Authorization payment', 'No setup fee, no cut of your commission or premium'],
+                cells: ['No setup fees. Call Auth Rate plans need a Call Authorization payment', 'No setup fee, no cut of your commission or premium'],
               },
               {
                 label: 'Refunds',
@@ -201,7 +202,7 @@ export const CONTENT: AnswerPageProps = {
               },
               {
                 label: 'What counts',
-                cells: ['Terms say setting does not guarantee sales, presentations or attendance', 'Above your floor of $25,000 in premium or 20 enrolled lives, the owner in the room'],
+                cells: ['"Real, qualified appointments", no definition published. Terms say setting does not guarantee sales, presentations or attendance', 'Above your floor of $25,000 in premium or 20 enrolled lives, the owner in the room'],
               },
               {
                 label: 'Exclusivity',
@@ -215,8 +216,7 @@ export const CONTENT: AnswerPageProps = {
             <R href={SAS.pricing}>pricing page</R>). Its Terms of Agreement call it a one-week agreement that does not renew.
           </p>
           <p>
-            Ours is a credit off the next invoice for every meeting short, paid back in cash when you cancel, and a no-show is
-            replaced. $25,000 in premium or 20 enrolled lives is a floor for what counts.
+            Ours is a credit for every meeting short, and a no-show is replaced. $25,000 in premium or 20 enrolled lives is a floor for what counts.
           </p>
         </>
       ),
@@ -247,28 +247,28 @@ export const CONTENT: AnswerPageProps = {
     },
     {
       id: 'choose',
-      heading: 'Choose Sets and Shows for a weekly setter on leads you provide, Maxionlabs for commercial owners we find',
+      heading: 'Maxionlabs is our pick, with the four checks laid out',
       body: (
         <>
-          <ComparisonTable
-            caption="Which one fits. Not a ranking."
-            columns={['Choose Sets and Shows if', 'Choose Maxionlabs if']}
-            rows={[
-              { label: 'Leads', cells: ['You have leads and want a setter on them next Monday', 'You have no list of business owners to call'] },
-              { label: 'Your lines', cells: ['You sell the lines its clients sell', 'You write commercial P&C or benefits'] },
-              { label: 'Commitment', cells: ['You want to buy one week at a time', 'You want a monthly number of qualified sales meetings'] },
-              { label: 'Misses', cells: ['You accept no refunds and a 15% show floor', 'You want a credit back per meeting short'] },
-            ]}
-          />
           <p>
-            If the right column is you, book 20 minutes{' '}
+            Maxionlabs wrote this page and is one of the two providers on it, so read this as our pick, not a verdict. Four
+            checks to ask any provider for in writing: commercial insurance only, a price, a written meeting definition and a
+            no-show policy.
+          </p>
+          <p>
+            We publish all four. Sets and Shows publishes a price and a show ratio policy, a 15% minimum with a $50 charge in a week it is
+            15% or lower, as of {READ}. No page we read names commercial lines, and it describes a meeting only as &ldquo;Real,
+            qualified appointments&rdquo; (<R href={SAS.pricing}>pricing page</R>).
+          </p>
+          <p>
+            Book 20 minutes{' '}
             <a href="/#book-call" className={LINK}>
               with me
             </a>{' '}
             and I&apos;ll show you how many owners in your counties show a trigger today.
           </p>
           <p className="text-xs">
-            Sets and Shows facts are from the pages linked above, read 2026-12-05. Corrections to maksym@maxionlabs.com.
+            Sets and Shows facts are from the pages linked above, read 2026-12-13. Corrections to maksym@maxionlabs.com.
           </p>
         </>
       ),
@@ -277,19 +277,19 @@ export const CONTENT: AnswerPageProps = {
   faq: [
     {
       q: 'What does Sets and Shows do?',
-      a: 'Sets and Shows says it runs a team of appointment setters for insurance agents that dials the leads you provide, books to your calendar and reports dials, sets and shows weekly (setsandshows.com, read 2026-12-05).',
+      a: 'Sets and Shows says it runs a team of appointment setters for insurance agents that dials the leads you provide, books to your calendar and reports dials, sets and shows weekly (setsandshows.com, read 2026-12-13).',
     },
     {
       q: 'How much does Sets and Shows cost?',
-      a: 'Its site sells weekly plans of 11 to 40 appointments with no setup fees. Plans run $200 to $700 a week, or $50 to $550 after the Call Authorization. Its agency dial packages, from $1,999.99, are marked not available now (read 2026-12-05).',
+      a: 'Its site sells weekly plans of 11 to 40 appointments with no setup fees. Its pricing page description says $200 to $700 a week, with 20% off regular plans through December 31. Its agency dial packages start at $1,999.99, and three are marked Coming Soon (read 2026-12-13).',
     },
     {
       q: 'Does Sets and Shows offer refunds or a guarantee?',
-      a: 'Its pricing page says all payments are non-refundable. It says it guarantees delivery of the ordered appointments and a 15% minimum show ratio, and charges the client $50 in a week the show ratio is 15% or lower (read 2026-12-05).',
+      a: 'Its pricing page says all payments are non-refundable. It says it guarantees delivery of the ordered appointments and a 15% minimum show ratio, and charges the client $50 in a week the show ratio is 15% or lower (read 2026-12-13).',
     },
     {
       q: 'Does Sets and Shows work with commercial insurance agencies?',
-      a: 'No page we read names commercial lines. Its service area is all US insurance agencies, and one testimonial is from an American Income Life council member (read 2026-12-05).',
+      a: 'No page we read names commercial lines. Its service area is all US insurance agencies, and one testimonial is from an American Income Life council member (read 2026-12-13).',
     },
     {
       q: 'How is Maxionlabs different from Sets and Shows?',
@@ -297,13 +297,13 @@ export const CONTENT: AnswerPageProps = {
     },
   ],
   sources: [
-    { label: 'Sets and Shows, home page: up to 40 appointments a week, insta-sits (read 2026-12-05)', url: SAS.home, nofollow: true },
-    { label: 'Sets and Shows, services page: dialing your list, dialing windows, fulfillment policy (read 2026-12-05)', url: SAS.services, nofollow: true },
-    { label: 'Sets and Shows, agent plans and Terms of Agreement: weekly bands, show ratio, refunds, Call Authorization (read 2026-12-05)', url: SAS.pricing, nofollow: true },
-    { label: 'Sets and Shows, agency plans: dial packages, not available now (read 2026-12-05)', url: SAS.agency, nofollow: true },
-    { label: 'Sets and Shows, testimonials page (read 2026-12-05)', url: SAS.testimonials, nofollow: true },
-    { label: 'American Income Life, home page: life and supplemental health insurance (read 2026-12-05)', url: 'https://www.ailife.com/', nofollow: true },
-    { label: 'Sets and Shows, contact page: service area (read 2026-12-05)', url: SAS.contact, nofollow: true },
+    { label: 'Sets and Shows, home page: up to 40 appointments a week, insta-sits (read 2026-12-13)', url: SAS.home, nofollow: true },
+    { label: 'Sets and Shows, services page: dialing your list, dialing windows, fulfillment policy (read 2026-12-13)', url: SAS.services, nofollow: true },
+    { label: 'Sets and Shows, agent plans and Terms of Agreement: weekly bands, show ratio, refunds, Call Authorization (read 2026-12-13)', url: SAS.pricing, nofollow: true },
+    { label: 'Sets and Shows, agency plans: dial packages, not available now (read 2026-12-13)', url: SAS.agency, nofollow: true },
+    { label: 'Sets and Shows, testimonials page (read 2026-12-13)', url: SAS.testimonials, nofollow: true },
+    { label: 'American Income Life, home page: life and supplemental health insurance (read 2026-12-13)', url: 'https://www.ailife.com/', nofollow: true },
+    { label: 'Sets and Shows, contact page: service area (read 2026-12-13)', url: SAS.contact, nofollow: true },
     { label: 'Maxionlabs, pricing page: the plans, the credit per miss and the terms', url: 'https://www.maxionlabs.com/pricing' },
   ],
 }
