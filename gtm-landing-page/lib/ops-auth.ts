@@ -4,7 +4,10 @@
 import { createHmac, timingSafeEqual } from 'node:crypto'
 import { createRemoteJWKSet, jwtVerify, type JWTVerifyGetKey } from 'jose'
 
-export const OPS_EMAIL = 'maksym@maxionlabs.com'
+/** Who may pass the Google gate (Max approved Sergii 2026-12-13). */
+export const OPS_EMAILS: readonly string[] = ['maksym@maxionlabs.com', 'sergii@maxionlabs.com']
+/** @deprecated kept for older imports; first allowed email. */
+export const OPS_EMAIL = OPS_EMAILS[0]
 export const OPS_HD = 'maxionlabs.com'
 export const COOKIE_NAME = 'ops_session'
 export const SESSION_SECONDS = 30 * 24 * 60 * 60
@@ -18,7 +21,7 @@ export async function verifyGoogleIdToken(token: string, clientId: string, jwks:
   if (!clientId) throw new Error('client id not configured')
   const { payload } = await jwtVerify(token, jwks, { issuer: ['https://accounts.google.com', 'accounts.google.com'], audience: clientId })
   if (payload.email_verified !== true) throw new Error('email not verified')
-  if (payload.email !== OPS_EMAIL) throw new Error('email not allowed')
+  if (typeof payload.email !== 'string' || !OPS_EMAILS.includes(payload.email)) throw new Error('email not allowed')
   if (payload.hd !== OPS_HD) throw new Error('hosted domain not allowed')
   return payload.email as string
 }
@@ -40,7 +43,7 @@ export function verifySession(token: string | undefined | null, key: string | un
   if (want.length !== got.length || !timingSafeEqual(want, got)) return false
   try {
     const p = JSON.parse(Buffer.from(body, 'base64url').toString())
-    return p.e === OPS_EMAIL && typeof p.exp === 'number' && p.exp * 1000 > now
+    return OPS_EMAILS.includes(p.e) && typeof p.exp === 'number' && p.exp * 1000 > now
   } catch {
     return false
   }

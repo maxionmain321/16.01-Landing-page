@@ -21,6 +21,12 @@ describe('verifyGoogleIdToken', () => {
     const { jwks, mint } = await setup()
     expect(await verifyGoogleIdToken(await mint(good), CID, jwks)).toBe('maksym@maxionlabs.com')
   })
+  it('accepts Sergii too (Max 2026-12-13) and his session verifies', async () => {
+    const { jwks, mint } = await setup()
+    expect(await verifyGoogleIdToken(await mint({ ...good, email: 'sergii@maxionlabs.com' }), CID, jwks)).toBe('sergii@maxionlabs.com')
+    expect(verifySession(signSession('sergii@maxionlabs.com', 'k'), 'k')).toBe(true)
+    expect(verifySession(signSession('other@maxionlabs.com', 'k'), 'k')).toBe(false)
+  })
   it('rejects wrong email, aud, issuer, expired, unverified, wrong hd, missing hd, garbage', async () => {
     const { jwks, mint } = await setup()
     const bad = [
