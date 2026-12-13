@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest'
-import { PRICE_FLEX_LINE } from '@/lib/pricing-copy'
+import { PAY_SENTENCE, PRICE_FLEX_LINE } from '@/lib/pricing-copy'
 import { render } from '@testing-library/react'
 import Home from '@/app/page'
 import { HERO_SUB } from '@/components/home/InsuranceHome'
@@ -28,7 +28,8 @@ describe('Homepage v2, the short insurance page', () => {
   it('publishes the offer terms without a fixed package number', () => {
     const { text } = renderHome()
     // MAX-738: the number lives on /pricing only.
-    expect(text).not.toContain('4,725')
+    // MAX-920: the one approved payment sentence carries the price and is the only place it appears.
+    expect(text.split(PAY_SENTENCE).join('')).not.toContain('4,725')
     expect(text).not.toContain('315')
     expect(text).not.not.toContain('7-day')
     expect(text).toContain('Territory lock')
@@ -44,12 +45,11 @@ describe('Homepage v2, the short insurance page', () => {
     expect(answers[0]).toMatch(/what you get/i)
     expect(answers[1]).toMatch(/how you know/i)
     const g = price?.querySelector('[data-testid="price-guarantee"]')?.textContent ?? ''
-    expect(g).toMatch(/money-back guarantee/i)
-    expect(g).toMatch(/money back for every meeting we miss/i)
+    expect(g).toContain(PAY_SENTENCE)
     expect(g).not.not.toContain('7-day')
     expect(price?.querySelector('[data-testid="price-refund"]')).toBeNull()
     const hero = container.querySelector('[data-testid="hero-guarantee"]')?.textContent ?? ''
-    expect(hero).toMatch(/money-back guarantee/i)
+    expect(hero).toContain(PAY_SENTENCE)
     expect(price?.querySelector('a[href="/pricing"]')).not.toBeNull()
   })
 
@@ -73,7 +73,7 @@ describe('Homepage v2, the short insurance page', () => {
     const { container } = renderHome()
     const hero = container.querySelector('[data-testid="hero-section"]')
     const t = hero?.textContent ?? ''
-    expect(t).not.toContain('4,725')
+    expect(t.split(PAY_SENTENCE).join('')).not.toContain('4,725')
     expect(t).not.toContain('315')
     const math = hero?.querySelector('[data-testid="premium-math"]')?.textContent ?? ''
     expect(math).toContain('$360K')

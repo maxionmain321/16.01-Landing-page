@@ -1,4 +1,5 @@
 import { BookCall } from './BookCall'
+import { PAY_SENTENCE } from '@/lib/pricing-copy'
 import { HomeFooter } from './HomeFooter'
 
 /**
@@ -311,8 +312,7 @@ function Hero() {
           >
             <GuaranteeSeal className="w-9 h-9" />
             <p className={`text-sm ${INK} leading-snug`}>
-              <span className="font-semibold">Money-back guarantee.</span> Money back for every qualified meeting we
-              miss. Month to month.
+              {PAY_SENTENCE}
             </p>
           </div>
         </div>
@@ -966,13 +966,8 @@ function Price() {
           >
             <GuaranteeSeal className="w-14 h-14" />
             <div>
-              <Mono className="!text-[#2563EB]">Money-back guarantee</Mono>
-              <p className={`mt-2 ${SERIF} text-[24px] lg:text-[28px] ${INK} leading-snug`}>
-                Money back for every meeting we miss.
-              </p>
-              <p className={`mt-1 text-sm ${MUTED}`}>
-                Taken off your next invoice, or paid back in cash if you cancel. Written into your agreement.
-              </p>
+              <Mono className="!text-[#2563EB]">Payment and guarantee</Mono>
+              <p className={`mt-2 ${SERIF} text-[20px] lg:text-[22px] ${INK} leading-snug`}>{PAY_SENTENCE}</p>
             </div>
           </div>
           <dl className={`grid md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[#D8DEE6]`}>

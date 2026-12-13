@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { execFileSync } from 'node:child_process'
 import { join } from 'node:path'
-import { PRICE_STANDARD_LINE } from '@/lib/pricing-copy'
+import { PAY_SENTENCE, PRICE_STANDARD_LINE } from '@/lib/pricing-copy'
 import { MD_PATHS, mdUrlPath } from '@/lib/markdown/paths'
 import { markdownFor } from '@/lib/markdown/render'
 import { ANSWER_PAGES } from '@/lib/site-pages'
@@ -66,7 +66,7 @@ describe('markdown copies', () => {
     const allowed = new Set(['/pricing', reviews.path, '/best-appointment-setting-companies-commercial-insurance', '/best/outsourced-sdr-companies-for-insurance-agencies', '/best/lead-generation-companies-for-commercial-insurance', ...BEST_PAGES.map((b) => b.path)])
     for (const p of MD_PATHS) {
       if (allowed.has(p)) continue
-      expect(markdownFor(p)!.includes('4,725'), `${p} quotes the price`).toBe(false)
+      expect(markdownFor(p)!.split(PAY_SENTENCE).join('').includes('4,725'), `${p} quotes the price`).toBe(false)
     }
   })
 

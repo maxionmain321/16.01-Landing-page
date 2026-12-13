@@ -1,4 +1,5 @@
 import type { SitePage } from '@/lib/site-pages'
+import { PAY_SENTENCE } from '@/lib/pricing-copy'
 
 /**
  * /privacy and /terms (MAX-738 SEO adviser ask; DRAFT for Max's approval, nothing ships without his yes).
@@ -9,8 +10,8 @@ import type { SitePage } from '@/lib/site-pages'
  *    maxionlabs.landing.v1, referrer, path and utm params passed as booking metadata).
  *  - Company: content/profiles.ts (Madrid, Spain; no street address on file), footer (Stripe, mailto).
  *  - Opt-outs: OPS 00_foundation/default-apis.md (EmailBison unsubscribe and blacklist), retirement-log.md 2026-11-10.
- *  - Hosting: netlify.toml and @netlify/plugin-nextjs (Netlify, not Vercel).
- *  - Payment and guarantee: deliberately NOT stated (MAX-920 pending). No prices anywhere on these pages.
+ *  - Hosting: Vercel (live response header `server: Vercel`, checked 2026-12-13; netlify.toml in the repo is not what serves the site).
+ *  - Payment and guarantee: Max's approved sentence (MAX-920, picked 2026-12-13), used verbatim.
  */
 export const LEGAL_UPDATED = '2026-12-13'
 export const LEGAL_UPDATED_LABEL = 'December 13, 2026'
@@ -55,7 +56,7 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
     paragraphs: [
       'We use PostHog, hosted in its EU cloud, to count visits. It sets no cookies. When you load a page, your browser stores a random identifier of our own making in its session storage and local storage, so one visit reads as one visitor across pages. That identifier is not your name or email.',
       'PostHog records the pages you view, when you leave a page, clicks on links and buttons, and where on a page visitors click (heatmaps). It also records when you arrive from an AI assistant such as ChatGPT or Perplexity, and when you click a booking button. It respects your browser Do Not Track setting. It does not run on local or preview copies of the site.',
-      'The site is hosted on Netlify, which processes your IP address and request details to serve the pages.',
+      'The site is hosted on Vercel, which processes your IP address and request details to serve the pages.',
     ],
   },
   {
@@ -80,7 +81,7 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
     id: 'sharing',
     heading: 'Who we share data with',
     paragraphs: [
-      'Providers that process data for us: PostHog (site analytics), Cal.com (booking), Netlify (hosting), Stripe (payments, for clients), EmailBison (sending email) and email verification and data providers. We do not sell personal data.',
+      'Providers that process data for us: PostHog (site analytics), Cal.com (booking), Vercel (hosting), Stripe (payments, for clients), EmailBison (sending email) and email verification and data providers. We do not sell personal data.',
       'Some of these providers are outside the European Economic Area. Where that applies, transfers rest on the transfer mechanism the provider offers, such as standard contractual clauses. [Max to confirm the list of providers before publishing.]',
     ],
     placeholder: true,
@@ -136,11 +137,10 @@ export const TERMS_SECTIONS: LegalSection[] = [
   },
   {
     id: 'payment',
-    heading: 'Payment and guarantee: [MAX-920, Max to choose]',
+    heading: 'Payment and guarantee',
     paragraphs: [
-      'Payment and guarantee terms: [MAX-920, Max to choose the approved sentence]. Until then this page states none; they are set in each client\'s signed agreement.',
+      PAY_SENTENCE,
     ],
-    placeholder: true,
   },
   {
     id: 'ip',

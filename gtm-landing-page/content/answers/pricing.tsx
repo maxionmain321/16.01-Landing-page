@@ -63,7 +63,7 @@ export const PRICING_PAGE: AnswerPageProps = {
   path: '/pricing',
   h1: 'What does Maxionlabs cost, and what do you get for the $4,725 a month?',
   lede:
-    "As of November 2026, Maxionlabs' standard plan is 4,725 USD a month, month to month, for 15 qualified appointments. Plans are sized to your agency: the standard is 15 qualified appointments a month, with smaller starting plans and plans built around fewer, larger accounts. You get 15 qualified live sales meetings a month between your producers and decision makers of commercial accounts above your floor, 12 in month one because of ramp up. A no-show doesn't count, we replace it. Every meeting we come in short is $315 back, that's the credit guarantee. Cancel and we pay the credit we owe you back in cash.",
+    "As of November 2026, Maxionlabs' standard plan is 4,725 USD a month, month to month, for 15 qualified appointments. Plans are sized to your agency: the standard is 15 qualified appointments a month, with smaller starting plans and plans built around fewer, larger accounts. You get 15 qualified live sales meetings a month between your producers and decision makers of commercial accounts above your floor, 12 in month one because of ramp up. A no-show doesn't count, we replace it. Paid upfront monthly through Stripe, $4,725 a month, month to month, cancel any month, and every meeting we come in short is credited, with any credit we owe you paid back in cash if you cancel.",
   published: '2026-11-15',
   updated: '2026-11-20',
   sections: [
@@ -85,7 +85,7 @@ export const PRICING_PAGE: AnswerPageProps = {
             no commission share.
           </p>
           <p>
-            Your producer runs the meeting and closes it. Your side is like an hour a week on copy and targeting.
+            Your producer runs the meeting and closes it. Your side is an hour a week on copy and targeting.
           </p>
         </>
       ),

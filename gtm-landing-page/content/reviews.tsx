@@ -1,5 +1,5 @@
 import type { SitePage } from '@/lib/site-pages'
-import { PRICE_FLEX_LINE, PRICE_STANDARD_LINE } from '@/lib/pricing-copy'
+import { PAY_SENTENCE, PRICE_FLEX_LINE, PRICE_STANDARD_LINE } from '@/lib/pricing-copy'
 import type { AnswerPageProps } from '@/components/answer/AnswerPage'
 import { INK, LINE, MUTED, SERIF } from '@/components/home/InsuranceHome'
 import { CASE_STUDIES, RESULTS_PATH } from '@/content/case-studies'
@@ -107,7 +107,7 @@ export const FAQ = [
   },
   {
     q: 'How do you get paid?',
-    a: `Monthly and upfront, through Stripe, and work starts on payment. ${PRICE_LINE} Cancel any month.`,
+    a: `${PAY_SENTENCE} ${PRICE_LINE}`,
   },
 ]
 
