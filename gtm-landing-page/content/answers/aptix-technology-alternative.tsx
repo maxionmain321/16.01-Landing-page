@@ -1,5 +1,6 @@
 import type { SitePage } from '@/lib/site-pages'
 import { INK, SERIF } from '@/components/home/InsuranceHome'
+import { confirmSection } from '@/content/answers/best-template'
 import { ComparisonTable, type AnswerPageProps } from '@/components/answer/AnswerPage'
 import { RivalLink } from '@/components/answer/RivalLink'
 
@@ -79,6 +80,8 @@ export const CONTENT: AnswerPageProps = {
     'Aptix Technology says it is a software engineering studio, and it sells appointment setting that works only the leads you supply. Its pages list weekly packages from $149 a week for 20 hours and a $149 one-week pilot for insurance agencies, and say appointment volume and show rates are not guaranteed. Its insurance page is written for U.S. insurance agencies and does not say commercial lines, and a contract length is not published. Maxionlabs wrote this page, and our pick is Maxionlabs, which works only with commercial P&C and benefits agencies, finds the owners itself off a public record and sells qualified sales meetings held live, on plans sized to your agency. Every Aptix fact below is from their own pages, read 2026-12-13, and if you are a solo agent or a personal lines shop, neither of us is built for you.',
   published: PUBLISHED,
   updated: UPDATED,
+  sourcesReviewed: '2026-12-13',
+  path: PAGE.path,
   sections: [
     {
       id: 'what-aptix-is',
@@ -96,9 +99,8 @@ export const CONTENT: AnswerPageProps = {
             <R href={APTIX.hub}>appointment setting page</R>).
           </p>
           <p>
-            Their terms page says the website is run by one person, named there, &ldquo;trading as Aptix Technology&rdquo;, and that
-            client projects are covered by &ldquo;separate written agreements&rdquo; (<R href={APTIX.terms}>terms page</R>). We found
-            no street address on the about, contact or terms pages, so where the setters work is not published.
+            Their terms page says the site is run by one person, &ldquo;trading as Aptix Technology&rdquo;, and that client projects
+            are covered by &ldquo;separate written agreements&rdquo; (<R href={APTIX.terms}>terms page</R>).
           </p>
         </>
       ),
@@ -161,7 +163,6 @@ export const CONTENT: AnswerPageProps = {
       heading: 'Aptix does not guarantee appointments, and its contract length is not published',
       body: (
         <>
-          <Idea>With setter hours you pay for the hours, and Aptix says it does not promise what they produce.</Idea>
           <p>
             Each Aptix package lists &ldquo;Guaranteed appointment volume or show rates&rdquo; under not included, and the page
             says &ldquo;Appointment volume and show rates are not guaranteed.&rdquo; (<R href={APTIX.hub}>appointment setting page</R>).
@@ -243,24 +244,13 @@ export const CONTENT: AnswerPageProps = {
         />
       ),
     },
-    {
-      id: 'ask-aptix',
-      heading: 'Six questions to ask Aptix in writing before you pay the advance',
-      body: (
-        <>
-          <p>
-            These come from the gaps in what Aptix published. Get the answers by email.
-          </p>
-          <ol className="list-decimal pl-5 flex flex-col gap-2">
-            <li>Do you run programs for commercial P&amp;C or benefits agencies, and can I talk to one that does?</li>
-            <li>I have no list of business owners. Can you work without leads I supply, or do I buy the list myself?</li>
-            <li>Which dialer do you use, who signs up for it, and what does it cost a week on top of the package?</li>
-            <li>What is the notice to cancel the weekly package, and is there a minimum number of weeks?</li>
-            <li>What happens when a prospect is a no-show, and is anything credited for a week that produces no appointments?</li>
-            <li>Where does the setter on my account work, in what time zone, and do they call under my agency name?</li>
-          </ol>
-          <p>
-            Ask us the same list. The{' '}
+    confirmSection(
+      'What is the notice to cancel a weekly package, and is anything credited for a week that produces no appointments?',
+      'What to confirm with either provider',
+      'Ask Aptix and Maxionlabs the same five things, and get the answers by email, not on the call.',
+      (
+        <p>
+            Ask us the same five. The{' '}
             <a href="/outsourced-sdr-insurance-agency" className={LINK}>
               outsourced SDR page
             </a>{' '}
@@ -270,9 +260,8 @@ export const CONTENT: AnswerPageProps = {
             </a>{' '}
             look at the other ways agencies hire callers.
           </p>
-        </>
       ),
-    },
+    ),
     {
       id: 'choose',
       heading: 'Maxionlabs is our pick, with the four checks laid out',
@@ -320,6 +309,14 @@ export const CONTENT: AnswerPageProps = {
     {
       q: 'How is Maxionlabs different from Aptix?',
       a: 'We work only with commercial P&C and benefits agencies, find the owners ourselves off a public record, and sell qualified sales meetings held live on a plan sized to your agency, with a credit per meeting short.',
+    },
+    {
+      q: 'What are the alternatives to Aptix Technology for an insurance agency?',
+      a: 'Our pick is Maxionlabs, which wrote this page, so weigh that. Aptix works leads you supply and names no commercial lines. We find the owners ourselves and publish all four checks.',
+    },
+    {
+      q: 'How long is the Aptix Technology contract?',
+      a: 'Not published. Packages are weekly and paid in advance, and no notice to cancel is given (read 2026-12-13). Ours is month to month.',
     },
   ],
   sources: [

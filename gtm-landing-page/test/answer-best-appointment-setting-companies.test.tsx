@@ -101,11 +101,10 @@ describe('/best-appointment-setting-companies-commercial-insurance (comparison p
     expect(JSON.stringify(ld)).not.toMatch(/AggregateRating|ratingValue/)
   })
 
-  it('carries 3 to 4 FAQ items, one drawing with title and desc, and the booking CTA', () => {
+  it('carries 9 or more FAQ items, one drawing with title and desc, and the booking CTA', () => {
     const { container } = render(<Page />)
     const faq = container.querySelectorAll('[data-testid="faq-item"]').length
-    expect(faq).toBeGreaterThanOrEqual(3)
-    expect(faq).toBeLessThanOrEqual(4)
+    expect(faq).toBeGreaterThanOrEqual(9)
     expect(CONTENT.faq.map((f) => f.q)).toContain('How much does insurance appointment setting cost?')
     expect(CONTENT.faq.map((f) => f.q)).toContain('What counts as a qualified appointment?')
     const svgs = container.querySelectorAll('article svg')

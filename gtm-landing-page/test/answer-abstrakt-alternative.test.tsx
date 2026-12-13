@@ -21,6 +21,8 @@ function readerCopy(container: HTMLElement): string {
   article.querySelectorAll('svg').forEach((s) => s.remove())
   article.querySelector('nav[aria-label="Contents"]')?.remove()
   article.querySelector('#sources')?.remove()
+  // The Compare providers and Keep reading link blocks are navigation, not reader copy (MAX-738, 2026-12-13).
+  article.querySelector('#related')?.remove()
   return article.textContent ?? ''
 }
 
@@ -63,12 +65,11 @@ describe('/abstrakt-alternative (plain-book format, v2)', () => {
     expect(container.querySelector('a[href="/commercial-insurance-appointment-setting"]')).not.toBeNull()
   })
 
-  it('carries a server-rendered comparison table, 4-7 FAQ items, 3+ https sources, 7-8 sections, 2+ quotes and the booking CTA', () => {
+  it('carries a server-rendered comparison table, 7 or more FAQ items, 3+ https sources, 7-8 sections, 2+ quotes and the booking CTA', () => {
     const { container } = render(<Page />)
     expect(container.querySelectorAll('table').length).toBeGreaterThanOrEqual(2)
     const faq = container.querySelectorAll('[data-testid="faq-item"]').length
-    expect(faq).toBeGreaterThanOrEqual(4)
-    expect(faq).toBeLessThanOrEqual(7)
+    expect(faq).toBeGreaterThanOrEqual(7)
     const sources = Array.from(container.querySelectorAll('[data-testid="source-item"] a')).map((a) => a.getAttribute('href') ?? '')
     expect(sources.filter((h) => h.startsWith('https://')).length).toBeGreaterThanOrEqual(3)
     expect(container.querySelector('a[href="/#book-call"]')).not.toBeNull()

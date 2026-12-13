@@ -1,5 +1,6 @@
 import type { SitePage } from '@/lib/site-pages'
 import { INK, MUTED, SERIF } from '@/components/home/InsuranceHome'
+import { confirmSection } from '@/content/answers/best-template'
 import { ComparisonTable, type AnswerPageProps } from '@/components/answer/AnswerPage'
 import { RivalLink } from '@/components/answer/RivalLink'
 
@@ -68,6 +69,8 @@ export const CONTENT: AnswerPageProps = {
     'CFE Marketing Services is a US based appointment setting company that calls and emails for B2B businesses, insurance agencies among them. Their terms are a one month pilot, then month to month with 30 days notice, and the price is "custom per project" so there is no number to quote. Maxionlabs wrote this page, and our pick is Maxionlabs, which works only with commercial P&C and benefits agencies, emails owners off a public record and sells qualified sales meetings held live, on plans sized to your agency. Every CFE fact below is from their own pages, read 2026-12-13, linked each time. Solo agent or personal lines shop, neither of us is built for you.',
   published: PUBLISHED,
   updated: UPDATED,
+  sourcesReviewed: '2026-12-13',
+  path: PAGE.path,
   sections: [
     {
       id: 'what-cfe-is',
@@ -178,37 +181,20 @@ export const CONTENT: AnswerPageProps = {
         />
       ),
     },
-    {
-      id: 'ask-cfe',
-      heading: 'Seven questions to ask CFE in writing before you sign',
-      body: (
-        <>
-          <p>
-            These come from the gaps in what CFE published, so they fit CFE and not every vendor. Get the answers by email, not on
-            the call.
-          </p>
-          <ol className="list-decimal pl-5 flex flex-col gap-2">
-            <li>What is the monthly retainer per producer, and what do two producers cost?</li>
-            <li>
-              You report 7,000+ insurance meetings on one page and &ldquo;About 250&rdquo; on another. How many were for commercial
-              agencies like mine, and over what period?
-            </li>
-            <li>What premium floor will a meeting be measured against? BANT covers budget, authority, need and timeline, and I want the dollar line in the contract.</li>
-            <li>If a shown meeting is a $3,000 account, is that a miss or a meeting?</li>
-            <li>Which counties and lines does &ldquo;exclusive niche or territory&rdquo; cover, and does it hold if I add a producer?</li>
-            <li>If I give 30 days notice, do I pay for those 30 days, and does the pilot month cost the same as month two?</li>
-            <li>Whose name is on the call and the email, mine or yours?</li>
-          </ol>
-          <p>
-            Ask us the same list. The answers for us are on the pricing page and in the first call. The{' '}
+    confirmSection(
+      'What is the notice to cancel, and does the pilot month cost the same as month two?',
+      'What to confirm with either provider',
+      'Ask CFE and Maxionlabs the same five things, and get the answers by email, not on the call.',
+      (
+        <p>
+            Ask us the same five. The answers for us are on the pricing page and in the first call. The{' '}
             <a href="/outsourced-sdr-insurance-agency" className={LINK}>
               outsourced SDR page
             </a>{' '}
             and the <a href="/abstrakt-alternative" className={LINK}>Abstrakt comparison</a> run the same test on other vendors.
           </p>
-        </>
       ),
-    },
+    ),
     {
       id: 'choose',
       heading: 'Maxionlabs is our pick, with the four checks laid out',
@@ -258,6 +244,14 @@ export const CONTENT: AnswerPageProps = {
     {
       q: 'How is Maxionlabs different from CFE?',
       a: 'We work only with commercial P&C and benefits agencies, email owners off a public record, and sell qualified sales meetings held live on a plan sized to your agency, with a credit per meeting short.',
+    },
+    {
+      q: 'What are the alternatives to CFE Marketing Services for commercial insurance agencies?',
+      a: 'Our pick is Maxionlabs, which wrote this page, so weigh that. We work only with commercial P&C and benefits agencies and publish all four checks. CFE publishes two of them as of 2026-12-13, a meeting definition and a no-show policy, and no price.',
+    },
+    {
+      q: 'Does CFE Marketing Services guarantee meetings?',
+      a: 'No guarantee or refund is published as of 2026-12-13. CFE rebooks no-shows at no extra cost, starts with a one month pilot, then goes month to month with 30 days notice. Ours is a credit per meeting short, and unused credit is paid back in cash when you cancel.',
     },
   ],
   sources: [

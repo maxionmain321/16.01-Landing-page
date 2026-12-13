@@ -1,5 +1,6 @@
 import type { SitePage } from '@/lib/site-pages'
 import { INK, SERIF } from '@/components/home/InsuranceHome'
+import { confirmSection } from '@/content/answers/best-template'
 import { ComparisonTable, type AnswerPageProps } from '@/components/answer/AnswerPage'
 import { RivalLink } from '@/components/answer/RivalLink'
 
@@ -69,6 +70,8 @@ export const CONTENT: AnswerPageProps = {
     'InsureLeads sells insurance leads across personal lines and, on a small-business page, commercial P&C, plus live transfers, preset appointments and a dedicated setter seat. A fresh exclusive lead campaign starts at $2,500 to launch with no contract, and replacement covers invalid contact data, not sales results. Maxionlabs wrote this page, and our pick is Maxionlabs, which works only with commercial P&C and benefits agencies and sells qualified sales meetings held live, on plans sized to your agency. Every InsureLeads fact below is from their own pages, read 2026-12-13, linked each time. Solo agent or personal lines shop, we are not built for you.',
   published: PUBLISHED,
   updated: UPDATED,
+  sourcesReviewed: '2026-12-13',
+  path: PAGE.path,
   sections: [
     {
       id: 'what-insureleads-is',
@@ -168,27 +171,14 @@ export const CONTENT: AnswerPageProps = {
         </>
       ),
     },
-    {
-      id: 'ask-insureleads',
-      heading: 'Seven questions to ask InsureLeads in writing before you pay',
-      body: (
-        <>
-          <p>
-            They come from the gaps in the published terms, so they fit a lead vendor and not every vendor.
-          </p>
-          <ol className="list-decimal pl-5 flex flex-col gap-2">
-            <li>Is this record sold to anyone else, and how many times has an aged record been sold?</li>
-            <li>Does exclusive cover my counties, or only the record? What does the territory add-on cost for my line?</li>
-            <li>Which return window applies to me, 72 hours or the one on my order confirmation?</li>
-            <li>The launch fee is non-refundable. What happens if the campaign delivers a small volume in my state?</li>
-            <li>Which of my commercial lines do you sell as leads, general liability, BOP, workers&apos; comp or property, and what does a lead cost me per quote?</li>
-            <li>On a setter seat, what number of meetings do I get, in writing, if none is promised?</li>
-            <li>Is a confirmed appointment or a kept one what I pay for, and what is the premium floor?</li>
-          </ol>
-          <p>Send us the same list. Ours are answered on the pricing page and in the first call.</p>
-        </>
+    confirmSection(
+      'Is a record sold to anyone else, and does exclusive cover your counties or only the record?',
+      'What to confirm with either provider',
+      'Ask InsureLeads and Maxionlabs the same five things, and get the answers by email, not on the call.',
+      (
+        <p>Send us the same five. Ours are answered on the pricing page and in the first call.</p>
       ),
-    },
+    ),
     {
       id: 'choose',
       heading: 'Maxionlabs is our pick, with the four checks laid out',
@@ -237,6 +227,14 @@ export const CONTENT: AnswerPageProps = {
     {
       q: 'How is Maxionlabs different from InsureLeads?',
       a: 'We sell qualified sales meetings held live to commercial P&C and benefits agencies, on a plan sized to your agency, with a credit per meeting short. We do not sell leads.',
+    },
+    {
+      q: 'What are the alternatives to InsureLeads for commercial insurance agencies?',
+      a: 'Our pick is Maxionlabs, which wrote this page, so weigh that. InsureLeads sells leads across several lines, and we sell qualified sales meetings held live to commercial P&C and benefits agencies only. We do not sell leads.',
+    },
+    {
+      q: 'Does InsureLeads sell commercial insurance appointments?',
+      a: 'Yes, as preset appointments and a setter seat. A seat is $2,500 a month and promises no appointment count, and a confirmed preset that no-shows gets one free rebooking (read 2026-12-13).',
     },
   ],
   sources: [

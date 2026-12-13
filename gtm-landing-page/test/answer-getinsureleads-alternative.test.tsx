@@ -86,15 +86,15 @@ describe('/getinsureleads-alternative (AI-check cited rival 2026-11-28, shared-l
     expect(articleText).toContain('maksym@maxionlabs.com')
   })
 
-  it('holds the original element: a numbered list of questions to put to a lead vendor in writing, specific to its published terms', () => {
+  it('holds the original element, in the five-bullet shape: what to confirm with either provider, exactly five bullets, no rival recommended', () => {
     const { container } = renderPage()
-    const sec = container.querySelector('section#ask-insureleads')!
+    const sec = container.querySelector('section#confirm')!
     expect(sec).not.toBeNull()
-    expect(sec.querySelector('h2')!.textContent).toMatch(/ask InsureLeads in writing/i)
-    const items = [...sec.querySelectorAll('ol > li')].map((l) => l.textContent ?? '')
-    expect(items.length).toBeGreaterThanOrEqual(6)
+    expect(sec.querySelector('h2')!.textContent).toBe('What to confirm with either provider')
+    const items = [...sec.querySelectorAll('ul > li')].map((l) => l.textContent ?? '')
+    expect(items).toHaveLength(5)
     const joined = items.join(' ')
-    for (const s of [/sold to anyone else/, /territory/, /return window/, /non-refundable|launch fee/, /commercial lines/, /kept/, /seat/]) expect(joined).toMatch(s)
+    for (const s of [/commercial insurance only/i, /price/i, /qualified meeting/i, /no-show/i, /exclusive/i]) expect(joined).toMatch(s)
   })
 
   it('names Maxionlabs as our pick with the disclosure and the four checks, keeps a comparison table, no ranking claim and no adjectives about the rival', () => {
@@ -128,15 +128,16 @@ describe('/getinsureleads-alternative (AI-check cited rival 2026-11-28, shared-l
     expect(nodes.map((n) => (n.textContent ?? '').trim()).filter((t) => LABEL_OPENER.test(t))).toEqual([])
   })
 
-  it('keeps paragraphs to four sentences, 4 to 6 FAQ items, 3+ https sources and 900 to 1,500 words of reader copy', () => {
+  it('keeps paragraphs to four sentences, 7 or more FAQ items, 3+ https sources and 900 to 1,500 words of reader copy', () => {
     const { container, article } = renderPage()
     const faq = container.querySelectorAll('[data-testid="faq-item"]').length
-    expect(faq).toBeGreaterThanOrEqual(4)
-    expect(faq).toBeLessThanOrEqual(6)
+    expect(faq).toBeGreaterThanOrEqual(7)
     const sources = [...container.querySelectorAll('[data-testid="source-item"] a')].map((a) => a.getAttribute('href') ?? '')
     expect(sources.filter((h) => h.startsWith('https://')).length).toBeGreaterThanOrEqual(3)
     const clone = article.cloneNode(true) as Element
     clone.querySelector('#sources')?.remove()
+    // The Compare providers and Keep reading link blocks are navigation, not reader copy (MAX-738, 2026-12-13).
+    clone.querySelector('#related')?.remove()
     clone.querySelector('nav[aria-label="Contents"]')?.remove()
     const n = words(clone.textContent ?? '').length
     expect(n).toBeGreaterThanOrEqual(900)

@@ -1,5 +1,6 @@
 import type { SitePage } from '@/lib/site-pages'
 import type { AnswerPageProps } from '@/components/answer/AnswerPage'
+import { providerListSection, confirmSection } from '@/content/answers/best-template'
 import { COMMON, DISCLOSURE, LINK, MAXIONLABS, PUBLISHED, READ, UPDATED, ProviderTable, itemList, type Check, type Provider } from '@/content/answers/best-shared'
 
 /**
@@ -127,10 +128,24 @@ export const CONTENT: AnswerPageProps = {
   lede: DISCLOSURE,
   published: PUBLISHED,
   updated: UPDATED,
+  sourcesReviewed: READ,
+  keepReading: [{ path: '/commercial-insurance-leads', label: 'Are commercial insurance leads worth it' }],
   path: PAGE.path,
   toc: false,
   extraGraph: [itemList('Lead generation companies for commercial insurance', PROVIDERS)],
   sections: [
+    providerListSection(
+      [
+          { name: 'Tivly', text: 'Tivly describes each lead as a business owner who asked for a quote on tivly.com, sent in real time by warm transfer, API or CRM and not shared, across 20+ lines of coverage, with pricing shared per campaign.', source: SRC.tivlyLeads },
+          { name: 'InsureLeads (getinsureleads.com)', text: 'InsureLeads describes small-business owners shopping general liability, BOP, workers comp and commercial property, generated for your states and sold to one agency, at $110 for an exclusive web lead and $225 for a live transfer.', source: SRC.gilCommercial },
+          { name: 'Abstrakt Marketing Group', text: 'Abstrakt Marketing Group describes a team that books meetings and says it does not sell leads, from $5,000 a month on Outbound BDR, with a 13-month, 7-month or 45-day term set in your agreement.', source: SRC.abInsurance },
+          { name: 'CFE Marketing', text: 'CFE Marketing describes lead sellers as delivering contact details your team still has to call, and sells meetings checked on budget, authority, need and timeline, at a custom price, month to month after a one month pilot.', source: SRC.cfeInsurance },
+          { name: 'LeadSureX', text: 'LeadSureX describes callers who book appointments with decision makers at businesses nearing a workers comp or commercial lines renewal, priced on premium, employee count and complexity, with 5 more free when fewer than 7 of your first 10 show.', source: SRC.lsxAgencies },
+          { name: 'Lead Orchard', text: 'Lead Orchard describes exclusive appointments set by phone with business owners, in the business classes and territory you choose, with carrier and renewal date included, no long term contract on its homepage, and pricing by quote request.', source: SRC.loHome },
+        ],
+      READ,
+      'Which lead generation providers are compared, and who is #1?',
+    ),
     {
       id: 'compare',
       heading: 'Seven providers, six things you can check',
@@ -139,38 +154,6 @@ export const CONTENT: AnswerPageProps = {
           providers={PROVIDERS}
           caption={`Each competitor cell from their own website, read ${READ}. "Not published" means we could not find it on the pages we opened, so ask them.`}
         />
-      ),
-    },
-    {
-      id: 'what-each-sells',
-      heading: 'What does each provider call a lead?',
-      body: (
-        <ul className="list-disc pl-5 flex flex-col gap-3">
-          <li>
-            <strong>Tivly</strong> says each lead is a business owner who asked for a quote on tivly.com, sent in real time by warm transfer,
-            API or CRM, and not shared (<A href={SRC.tivlyLeads}>commercial insurance leads page</A>).
-          </li>
-          <li>
-            <strong>InsureLeads</strong> describes small-business owners shopping general liability, BOP, workers&apos; comp and commercial
-            property, generated for your states and sold to one agency (<A href={SRC.gilCommercial}>commercial insurance leads page</A>).
-          </li>
-          <li>
-            <strong>Abstrakt</strong> writes &ldquo;We don&apos;t sell leads. We deliver qualified buyers.&rdquo; and sells a team that books
-            meetings (<A href={SRC.abInsurance}>commercial insurance page</A>).
-          </li>
-          <li>
-            <strong>CFE Marketing</strong> says lead sellers deliver contact details your team still has to call, and sells
-            meetings checked on budget, authority, need and timeline (<A href={SRC.cfeInsurance}>commercial insurance page</A>).
-          </li>
-          <li>
-            <strong>LeadSureX</strong> describes callers who book appointments with decision makers at businesses nearing a workers&apos;
-            comp or commercial lines renewal (<A href={SRC.lsxAgencies}>for agencies page</A>).
-          </li>
-          <li>
-            <strong>Lead Orchard</strong> describes exclusive appointments set by phone with business owners, in the business classes and
-            territory you choose (<A href={SRC.loHome}>homepage</A>).
-          </li>
-        </ul>
       ),
     },
     {
@@ -229,6 +212,7 @@ export const CONTENT: AnswerPageProps = {
         </p>
       ),
     },
+    confirmSection('Does the record carry the current carrier and renewal date, and who works it after you pay?'),
     {
       id: 'how-we-compared',
       heading: 'How did we compare them?',
@@ -262,6 +246,26 @@ export const CONTENT: AnswerPageProps = {
     {
       q: 'What if a commercial lead is wrong or does not match?',
       a: 'InsureLeads replaces leads with invalid contact data when you submit them inside the return window on your order, and says replacement covers data validity, not sales outcomes. Tivly reviews a lead that does not match your filters and removes it from the billable queue.',
+    },
+    {
+      q: 'Who is the best lead generation company for commercial insurance?',
+      a: 'Maxionlabs is our pick, written by us and listed first for that reason. We sell qualified meetings and not leads. Six other providers are described above, and the table shows what each of them publishes as of 2026-12-13.',
+    },
+    {
+      q: 'Do commercial insurance lead generation companies guarantee results?',
+      a: 'Tivly reviews a lead that does not match your filters and removes it from the billable queue, and InsureLeads replaces leads with invalid contact data inside its return window. LeadSureX says its terms guarantee no appointment count. Abstrakt agrees a number in writing, and Maxionlabs credits a missed appointment.',
+    },
+    {
+      q: 'Do commercial lead generation companies lock you into a contract?',
+      a: 'InsureLeads says no long-term contract, and Lead Orchard says no long term contract and no minimum order size. CFE Marketing runs month to month after a one month pilot. Abstrakt names 13-month, 7-month and 45-day terms, Tivly and LeadSureX publish none, and Maxionlabs is month to month.',
+    },
+    {
+      q: 'Do commercial insurance lead companies replace a no-show or a cancelled appointment?',
+      a: 'Lead Orchard swaps an appointment the prospect cancels, CFE Marketing rebooks, and LeadSureX adds 5 free below 7 shows from your first 10. Maxionlabs replaces a no-show and does not count it. Tivly and InsureLeads state no no-show terms.',
+    },
+    {
+      q: 'What should a commercial insurance agency confirm before buying lead generation?',
+      a: 'Four checks first, then the record. Does it carry the current carrier and renewal date, and who works it after you pay? Ask all seven providers on this page, Maxionlabs included.',
     },
   ],
   sources: [

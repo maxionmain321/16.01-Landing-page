@@ -1,6 +1,7 @@
 import type { SitePage } from '@/lib/site-pages'
 import type { AnswerPageProps } from '@/components/answer/AnswerPage'
 import { WhatEachPutsInWriting } from '@/components/drawings'
+import { providerListSection, confirmSection } from '@/content/answers/best-template'
 import { COMMON, DISCLOSURE, LINK, MAXIONLABS, PUBLISHED, READ, UPDATED, ProviderTable, itemList, type Check, type Provider } from '@/content/answers/best-shared'
 
 /**
@@ -137,10 +138,24 @@ export const CONTENT: AnswerPageProps = {
   lede: DISCLOSURE,
   published: PUBLISHED,
   updated: UPDATED,
+  sourcesReviewed: READ,
+  keepReading: [{ path: '/outsourced-sdr-insurance-agency', label: 'An outsourced SDR for an insurance agency' }],
   path: PAGE.path,
   toc: false,
   extraGraph: [itemList('Outsourced SDR companies for insurance agencies', PROVIDERS)],
   sections: [
+    providerListSection(
+      [
+          { name: 'CFE Marketing', text: 'CFE Marketing describes US based callers who cold call and cold email, with a custom price set on a 30 minute call, no-shows rebooked at no extra cost, and a one month pilot before month to month.', source: SRC.cfeSdr },
+          { name: 'Abstrakt Marketing Group', text: 'Abstrakt Marketing Group describes a US based BDR who calls, emails and messages your target accounts under your name, from $5,000 a month, with a 13-month, 7-month or 45-day-out term set in your agreement.', source: SRC.abBdr },
+          { name: 'Quality Contact Solutions', text: 'Quality Contact Solutions describes an outbound call center that sells hours of calling to many industries, with insurance on its own industry page, hourly rates, setup fees, and a recommended test of at least 500 hours.', source: SRC.qcsInsurance },
+          { name: 'Aptix Technology', text: 'Aptix Technology describes a setter service where your agency supplies the warm leads and an approved script, from a $149 one-week pilot, then weekly in advance, with dialer costs separate and no guaranteed bookings.', source: SRC.aptixInsurance },
+          { name: 'Sets and Shows', text: 'Sets and Shows describes setters who dial, qualify and book, sold as weekly plans and as dial-count agency plans from $1,999.99 for 5,000 dials, with no long-term contracts and a minimum show ratio.', source: SRC.sasHome },
+          { name: 'InsureLeads (getinsureleads.com)', text: 'InsureLeads describes a trained setter assigned to your agency who dials the leads you already own, billed as a monthly seat from $2,500, with month to month terms and no appointment count promised.', source: SRC.gilAppt },
+        ],
+      READ,
+      'Which outsourced SDR providers are compared, and who is #1?',
+    ),
     {
       id: 'compare',
       heading: 'Seven providers, six things you can check',
@@ -155,38 +170,6 @@ export const CONTENT: AnswerPageProps = {
       id: 'in-writing',
       heading: 'What does each one put in writing?',
       body: <WhatEachPutsInWriting providers={PROVIDERS.map((p) => ({ name: p.name, checks: p.checks }))} />,
-    },
-    {
-      id: 'what-each-sells',
-      heading: 'What does each provider publish about its SDR?',
-      body: (
-        <ul className="list-disc pl-5 flex flex-col gap-3">
-          <li>
-            <strong>CFE Marketing</strong> describes US based callers who cold call and cold email, with a custom price set on a 30 minute call (
-            <A href={SRC.cfeSdr}>outsourced SDR pricing</A>).
-          </li>
-          <li>
-            <strong>Abstrakt</strong> describes a US based BDR who calls, emails and messages your target accounts under your name, from $5,000 a month (
-            <A href={SRC.abBdr}>Outbound BDR page</A>).
-          </li>
-          <li>
-            <strong>Quality Contact Solutions</strong> describes an outbound call center that sells hours of calling to many industries, with insurance on its own industry page (
-            <A href={SRC.qcsInsurance}>insurance page</A>).
-          </li>
-          <li>
-            <strong>Aptix Technology</strong> says your agency supplies the warm leads and an approved script, and it follows up and books (
-            <A href={SRC.aptixInsurance}>insurance page</A>).
-          </li>
-          <li>
-            <strong>Sets and Shows</strong> describes setters who dial, qualify and book, sold as weekly plans and as dial-count agency plans (
-            <A href={SRC.sasHome}>homepage</A>).
-          </li>
-          <li>
-            <strong>InsureLeads</strong> describes a trained setter assigned to your agency who dials the leads you already own, billed as a monthly seat (
-            <A href={SRC.gilAppt}>appointment setting page</A>).
-          </li>
-        </ul>
-      ),
     },
     {
       id: 'which-kind',
@@ -240,6 +223,7 @@ export const CONTENT: AnswerPageProps = {
         </p>
       ),
     },
+    confirmSection('Who finds the prospects, you or the SDR, and does the list carry renewal dates?'),
     {
       id: 'how-we-compared',
       heading: 'How did we compare them?',
@@ -275,6 +259,26 @@ export const CONTENT: AnswerPageProps = {
     {
       q: 'What should I get in writing before I sign an SDR contract?',
       a: 'Get four things in writing, commercial insurance only, a price, what counts as a meeting, and what happens on a no-show. The table shows who publishes each one as of 2026-12-13. Add the notice to cancel, which Aptix and Quality Contact Solutions do not publish.',
+    },
+    {
+      q: 'Who is the best outsourced SDR company for insurance agencies?',
+      a: 'Our pick is Maxionlabs. We wrote this page, so read that as a disclosure. The plan is built on a qualified meeting defined in writing and not on hours or a seat, and six other providers are summarized above.',
+    },
+    {
+      q: 'Do outsourced SDR companies guarantee appointments?',
+      a: 'Aptix says its insurance page promises no guaranteed bookings, and InsureLeads promises no count on a setter seat. Abstrakt agrees a number in writing, Sets and Shows guarantees delivery of the ordered appointments and a minimum show ratio, and Maxionlabs credits a missed appointment.',
+    },
+    {
+      q: 'What contract length do outsourced SDR companies ask for?',
+      a: 'Sets and Shows says no long-term contracts and lets you change or pause any week. Aptix bills weekly in advance, InsureLeads is month to month, and CFE Marketing starts with a one month pilot. Abstrakt names 13-month, 7-month and 45-day-out terms, and Quality Contact Solutions says contract length moves its hourly rate.',
+    },
+    {
+      q: 'Do outsourced SDRs replace no-shows?',
+      a: 'Three of the six rivals say something. InsureLeads gives one free rebooking on a confirmed preset, CFE Marketing rebooks free, and Sets and Shows bills $50 once the show ratio sinks to its minimum. Maxionlabs does not count a no-show and replaces it. Aptix, Quality Contact Solutions and Abstrakt are silent.',
+    },
+    {
+      q: 'What should an insurance agency confirm before hiring an outsourced SDR?',
+      a: 'Same four checks, then the list. Who finds the prospects, you or the SDR, and does the list carry renewal dates? Ask every provider here, us included.',
     },
   ],
   sources: [

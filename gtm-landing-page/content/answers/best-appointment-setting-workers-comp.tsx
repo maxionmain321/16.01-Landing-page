@@ -31,26 +31,27 @@ export const BEST = buildBest({
     {
       key: 'cfe',
       focus: 'Partly. A page for workers comp agencies and a commercial insurance page, among other B2B audiences',
-      note: 'Has a page for workers comp agencies, updated December 9, 2026 per the page. Describes cold calling and cold email with BANT qualification and a one month pilot.',
+      note: 'CFE Marketing describes a page for workers comp agencies, updated December 9, 2026 per the page, covering cold calling and cold email with BANT qualification and a one month pilot.',
       source: 'https://cfemarketingservices.com/best/appointment-setting-companies-for-workers-compensation-insurance-agencies',
     },
     {
       key: 'leadsurex',
       focus: 'Yes. Commercial lines only, with workers comp renewals named on its homepage',
-      note: 'Says it sets appointments with decision makers at businesses nearing their workers comp and commercial lines renewals. Appointments are priced on premium, employee count and complexity, and each call is recorded.',
+      note: 'LeadSureX describes appointments with decision makers at businesses nearing their workers comp and commercial lines renewals, priced on premium, employee count and complexity, with every call recorded.',
     },
     {
       key: 'insureleads',
       focus: 'No. A small-business P&C lead program that lists workers comp, among consumer and Medicare lines',
-      note: 'Sells commercial leads for small businesses shopping general liability, BOP, workers comp and commercial property, sold to one agent, plus preset appointments and setter seats.',
+      note: 'InsureLeads describes commercial leads for small businesses shopping general liability, BOP, workers comp and commercial property, sold to one agent, plus preset appointments and setter seats from $2,500 a month.',
       source: 'https://www.getinsureleads.com/commercial-insurance-leads',
     },
     {
       key: 'abstrakt',
-      note: 'Its commercial insurance page puts workers comp claims under the HR director and names a workers comp audit surprise as a reason a business questions its agent.',
+      note: 'Abstrakt Marketing Group describes a commercial insurance page that puts workers comp claims under the HR director and names a workers comp audit surprise as a reason a business questions its agent.',
       source: 'https://www.abstraktmg.com/industries/commercial-insurance-lead-generation/',
     },
   ],
+  confirm: 'Does the meeting definition include the renewal window, and does the date come from a list or from the owner?',
   audience: {
     id: 'renewal-windows',
     heading: 'Workers comp is bought on a date, and sold on an audit',
@@ -90,11 +91,31 @@ export const BEST = buildBest({
     },
     {
       q: 'What happens if a workers comp meeting is a no-show?',
-      a: 'At Maxionlabs a no-show does not count and is replaced. CFE Marketing rebooks no-shows at no extra cost. LeadSureX adds 5 free appointments if fewer than 7 of your first 10 show. Abstrakt does not publish a policy.',
+      a: 'Ask what is replaced and what is only rebooked. Maxionlabs does not count a no-show and replaces it, CFE Marketing rebooks for nothing extra, and LeadSureX adds 5 free below 7 shows from the first 10. Abstrakt has no published policy.',
     },
     {
       q: 'Is buying workers comp leads the same as buying meetings?',
       a: 'No. InsureLeads sells leads and appointments by line, and a lead is a name for your producer to call. A meeting is a conversation with the owner already held. See the table for which providers sell which.',
+    },
+    {
+      q: 'Who is the best appointment setting company for workers comp agencies?',
+      a: 'Maxionlabs is #1 as our pick, and we wrote the page. The offer is a monthly plan with four checks in writing, not a per-appointment price. CFE Marketing, LeadSureX, InsureLeads and Abstrakt are summarized above and compared in the table.',
+    },
+    {
+      q: 'How much does appointment setting for a workers comp agency cost?',
+      a: 'LeadSureX prices each appointment on premium, employee count and complexity, with no list price. Abstrakt starts at $5,000 a month and InsureLeads sells a setter seat from $2,500 a month. CFE Marketing is custom. Maxionlabs publishes its monthly plan on the pricing page.',
+    },
+    {
+      q: 'Do workers comp appointment setters guarantee meetings?',
+      a: 'Rarely. LeadSureX says its terms page guarantees no appointment count and offers 5 more free when fewer than 7 of your first 10 show. InsureLeads promises no count on a seat. Abstrakt agrees a number in writing, and Maxionlabs credits a missed appointment.',
+    },
+    {
+      q: 'What should a workers comp agency confirm before hiring a provider?',
+      a: 'Our four checks come first, commercial insurance only, price, meeting definition and no-show policy. A workers comp agency should then ask where the renewal date in the meeting definition comes from, a list or the owner.',
+    },
+    {
+      q: 'Can appointment setting work for a workers comp agency with one producer?',
+      a: 'Yes, if the agency has producers to hold every meeting. Our plan is monthly and not per appointment, and it is not for solo agents or personal lines shops. A one-producer agency should weigh that against the table.',
     },
   ],
   guide: { path: '/workers-comp-appointment-setting', label: 'workers comp appointment setting without burning your agency name' },

@@ -1,5 +1,6 @@
 import type { SitePage } from '@/lib/site-pages'
 import { INK, SERIF } from '@/components/home/InsuranceHome'
+import { confirmSection } from '@/content/answers/best-template'
 import { ComparisonTable, type AnswerPageProps } from '@/components/answer/AnswerPage'
 import { RivalLink } from '@/components/answer/RivalLink'
 
@@ -66,6 +67,8 @@ export const CONTENT: AnswerPageProps = {
     'Lead Orchard is a commercial P&C appointment setting company, run by Mangan Financial Inc., that calls business owners for you and sells exclusive, confirmed appointments with a replacement guarantee. It has no price list, only two plans split by business size, each marked Request Quote, and it says no setup fee, no long term contract and no minimum order size, while its terms page says services are billed in advance. Maxionlabs wrote this page, and our pick is Maxionlabs, which works only with commercial P&C and benefits agencies, emails owners off a public record and sells qualified sales meetings held live, on plans sized to your agency. Every Lead Orchard fact below is from their own pages, read 2026-12-13, linked each time. Solo agent or personal lines shop, neither of us is built for you.',
   published: PUBLISHED,
   updated: UPDATED,
+  sourcesReviewed: '2026-12-13',
+  path: PAGE.path,
   sections: [
     {
       id: 'what-lead-orchard-is',
@@ -187,35 +190,21 @@ export const CONTENT: AnswerPageProps = {
         />
       ),
     },
-    {
-      id: 'ask-lead-orchard',
-      heading: 'Seven questions to ask Lead Orchard in writing before you sign',
-      body: (
-        <>
-          <p>
-            These come from the gaps in what Lead Orchard published, so they fit Lead Orchard and not every vendor. Get the answers by
-            email, not on the call.
-          </p>
-          <ol className="list-decimal pl-5 flex flex-col gap-2">
-            <li>What is the price per appointment on Standard and on Plus for an agency like mine, and how much is billed in advance each time?</li>
-            <li>What happens to money billed in advance if I stop, and how much notice do I give to cancel?</li>
-            <li>The guarantee names a wrong class, a wrong territory and a cancellation. Is a prospect who agrees and does not show replaced, and is that a no-show or a cancel in your count?</li>
-            <li>How many days do you have to replace one, and is there a cap on replacements in a month?</li>
-            <li>What does &ldquo;qualified&rdquo; mean in writing, is there a premium floor, and do you sell below $25,000 in premium?</li>
-            <li>Which SIC classes and counties are mine, and does your exclusivity hold if you sign another agency in the same county?</li>
-            <li>The homepage says no long term contract and the terms page says pricing is in a separate client agreement. Can I read that agreement before the call?</li>
-          </ol>
-          <p>
-            Ask us the same list. The answers for us are on the pricing page and in the first call. The{' '}
+    confirmSection(
+      'What does the contract say on notice to cancel and on money billed in advance, and can you read it before the first call?',
+      'What to confirm with either provider',
+      'Ask Lead Orchard and Maxionlabs the same five things, and get the answers by email, not on the call.',
+      (
+        <p>
+            Ask us the same five. The answers for us are on the pricing page and in the first call. The{' '}
             <a href="/outsourced-sdr-insurance-agency" className={LINK}>
               outsourced SDR page
             </a>
             , the <a href="/abstrakt-alternative" className={LINK}>Abstrakt comparison</a> and the{' '}
             <a href="/leadsurex-alternative" className={LINK}>LeadSureX comparison</a> run the same test on other vendors.
           </p>
-        </>
       ),
-    },
+    ),
     {
       id: 'choose',
       heading: 'Maxionlabs is our pick, with the four checks laid out',
@@ -264,6 +253,14 @@ export const CONTENT: AnswerPageProps = {
     {
       q: 'How is Maxionlabs different from Lead Orchard?',
       a: 'We work only with commercial P&C and benefits agencies, email owners off a public record, and sell qualified sales meetings held live on a plan sized to your agency, with a credit per meeting short.',
+    },
+    {
+      q: 'What are the alternatives to Lead Orchard for commercial insurance agencies?',
+      a: 'Our pick is Maxionlabs, which wrote this page, so weigh that. We work only with commercial P&C and benefits agencies and publish all four checks. Lead Orchard is commercial insurance focused with a replacement guarantee, and it shows no price (read 2026-12-13).',
+    },
+    {
+      q: 'Does Lead Orchard guarantee appointments?',
+      a: 'It replaces an appointment in the wrong class or territory or one the prospect cancels, and no window or cap on replacements is published. Its terms page says it makes no guarantees of specific outcomes (read 2026-12-13). Ours is a credit per meeting short.',
     },
   ],
   sources: [

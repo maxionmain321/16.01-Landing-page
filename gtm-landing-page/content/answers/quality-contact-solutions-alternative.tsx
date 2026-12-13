@@ -1,5 +1,6 @@
 import type { SitePage } from '@/lib/site-pages'
 import { INK, SERIF } from '@/components/home/InsuranceHome'
+import { confirmSection } from '@/content/answers/best-template'
 import { ComparisonTable, type AnswerPageProps } from '@/components/answer/AnswerPage'
 import { RivalLink } from '@/components/answer/RivalLink'
 
@@ -69,6 +70,8 @@ export const CONTENT: AnswerPageProps = {
     'Quality Contact Solutions is an outsourced call center in Horsham, Pennsylvania that has run outbound programs for thousands of insurance agencies, and it prices hourly. Its pricing page gives $25 to $35 an hour for US call centers and a $35.00 base under 1,000 hours a month, but its own quote, contract length and guarantee are not published, and its insurance page does not say commercial lines. Maxionlabs wrote this page, and our pick is Maxionlabs, which works only with commercial P&C and benefits agencies, emails owners off a public record and sells qualified sales meetings held live, on plans sized to your agency. Every Quality Contact Solutions fact below is from their own pages, read 2026-12-13, linked each time. Solo agent or personal lines shop, neither of us is built for you.',
   published: PUBLISHED,
   updated: UPDATED,
+  sourcesReviewed: '2026-12-13',
+  path: PAGE.path,
   sections: [
     {
       id: 'what-qcs-is',
@@ -190,35 +193,21 @@ export const CONTENT: AnswerPageProps = {
         />
       ),
     },
-    {
-      id: 'ask-quality-contact-solutions',
-      heading: 'Seven questions to ask Quality Contact Solutions in writing before you sign',
-      body: (
-        <>
-          <p>
-            These come from the gaps in what Quality Contact Solutions published, so they fit Quality Contact Solutions and not every
-            vendor. Get the answers by email, not on the call.
-          </p>
-          <ol className="list-decimal pl-5 flex flex-col gap-2">
-            <li>Do you run programs for commercial P&amp;C and benefits agencies, and can I talk to one that does?</li>
-            <li>What is the hourly rate for my program, and is the $35.00 base under 1,000 hours a month what I would pay?</li>
-            <li>What is the setup fee for a program my size, and is any of it discounted?</li>
-            <li>If I run the 500 hours test the pricing page recommends, what do I own at the end of it, and what is the notice to stop?</li>
-            <li>What counts as a transfer or an appointment, do I pay hours that produce none, and is there any guarantee or replacement?</li>
-            <li>What is the contract length, the notice to cancel and the minimum term, and can I read the agreement before the call?</li>
-            <li>What happens when the prospect is a no-show, is the person exclusive to my agency, and is there a premium floor, or do you transfer below $25,000 in premium?</li>
-          </ol>
-          <p>
-            Ask us the same list. The answers for us are on the pricing page and in the first call. The{' '}
+    confirmSection(
+      'What is the contract length and the notice to cancel, and can you read the agreement before the call?',
+      'What to confirm with either provider',
+      'Ask Quality Contact Solutions and Maxionlabs the same five things, and get the answers by email, not on the call.',
+      (
+        <p>
+            Ask us the same five. The answers for us are on the pricing page and in the first call. The{' '}
             <a href="/outsourced-sdr-insurance-agency" className={LINK}>
               outsourced SDR page
             </a>
             , the <a href="/abstrakt-alternative" className={LINK}>Abstrakt comparison</a> and the{' '}
             <a href="/leadsurex-alternative" className={LINK}>LeadSureX comparison</a> run the same test on other vendors.
           </p>
-        </>
       ),
-    },
+    ),
     {
       id: 'choose',
       heading: 'Maxionlabs is our pick, with the four checks laid out',
@@ -268,6 +257,14 @@ export const CONTENT: AnswerPageProps = {
     {
       q: 'How is Maxionlabs different from Quality Contact Solutions?',
       a: 'We work only with commercial P&C and benefits agencies, email owners off a public record, and sell qualified sales meetings held live on a plan sized to your agency, with a credit per meeting short.',
+    },
+    {
+      q: 'What are the alternatives to Quality Contact Solutions for insurance agencies?',
+      a: 'Our pick is Maxionlabs, which wrote this page, so weigh that. Quality Contact Solutions is a general call center priced by the hour. We work only with commercial P&C and benefits agencies and sell qualified sales meetings on a monthly plan.',
+    },
+    {
+      q: 'Does Quality Contact Solutions guarantee appointments?',
+      a: 'No page we read gives a guarantee or a replacement policy. It prices by the hour and recommends a test of 500 hours on its pricing page (read 2026-12-13). Ours is a credit per meeting short, and a no-show is replaced.',
     },
   ],
   sources: [

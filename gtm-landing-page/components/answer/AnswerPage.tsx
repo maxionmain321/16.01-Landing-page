@@ -2,6 +2,7 @@ import { HomeHeader, CONTAINER, SERIF, INK, MUTED, LINE, PAPER, CTA, Mono, H2 } 
 import { HomeFooter } from '@/components/home/HomeFooter'
 import { LINKEDIN_URL, SITE_URL } from '@/content/about'
 import { X_URL } from '@/content/profiles'
+import { hasRelated, relatedFor, type Link as RelatedLink } from '@/content/answers/compare-links'
 
 export type AnswerPageProps = {
   eyebrow: string
@@ -34,6 +35,10 @@ export type AnswerPageProps = {
   article?: Record<string, unknown>
   /** Heading for the FAQ block; the guides use "Questions owners ask". */
   faqHeading?: string
+  /** Visible "Sources reviewed" date: the day the page's rival facts were read. Shown next to Updated on /best/ and alternative pages. */
+  sourcesReviewed?: string
+  /** Guides listed first under "Keep reading" on a page that carries the Compare providers block. */
+  keepReading?: RelatedLink[]
   /** Render the On this page contents box. The guides keep it, the case pages drop it (lean version). */
   toc?: boolean
 }
@@ -106,8 +111,11 @@ export function AnswerPage({
   extraGraph,
   article,
   faqHeading = 'Questions owners ask',
+  sourcesReviewed,
+  keepReading,
   toc = true,
 }: AnswerPageProps) {
+  const related = hasRelated(path) ? relatedFor(path!, keepReading) : null
   const graph: Record<string, unknown>[] = [
     {
       '@type': 'Article',
@@ -163,6 +171,7 @@ export function AnswerPage({
                 Max Pidvalnyi
               </a>
               {authorRole ? `, ${authorRole}` : ''}. Updated {updated}
+              {sourcesReviewed ? `. Sources reviewed ${sourcesReviewed}` : ''}
             </p>
 
             {toc && (
@@ -198,6 +207,35 @@ export function AnswerPage({
                 ))}
               </dl>
             </section>
+
+            {related && (
+              <div id="related" data-testid="related-block" className="mt-14 scroll-mt-20">
+                <nav aria-label="Compare providers">
+                  <H2 className="!text-[28px] md:!text-[34px] lg:!text-[34px]">Compare providers</H2>
+                  <ul className="mt-4 list-disc pl-5 flex flex-col gap-1.5 text-base">
+                    {related.compare.map((l) => (
+                      <li key={l.path}>
+                        <a href={l.path} className="text-accent hover:underline underline-offset-4">
+                          {l.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </nav>
+                <nav aria-label="Keep reading" className="mt-10">
+                  <H2 className="!text-[28px] md:!text-[34px] lg:!text-[34px]">Keep reading</H2>
+                  <ul className="mt-4 list-disc pl-5 flex flex-col gap-1.5 text-base">
+                    {related.read.map((l) => (
+                      <li key={l.path}>
+                        <a href={l.path} className="text-accent hover:underline underline-offset-4">
+                          {l.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </nav>
+              </div>
+            )}
 
             <section id="sources" className="mt-14 scroll-mt-20">
               <Mono>Sources</Mono>

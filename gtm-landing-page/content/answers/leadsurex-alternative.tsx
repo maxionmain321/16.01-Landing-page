@@ -1,5 +1,6 @@
 import type { SitePage } from '@/lib/site-pages'
 import { INK, SERIF } from '@/components/home/InsuranceHome'
+import { confirmSection } from '@/content/answers/best-template'
 import { ComparisonTable, type AnswerPageProps } from '@/components/answer/AnswerPage'
 import { RivalLink } from '@/components/answer/RivalLink'
 
@@ -69,6 +70,8 @@ export const CONTENT: AnswerPageProps = {
     'LeadSureX is a commercial insurance appointment setting company in Greensboro, Georgia, with a calling service for agencies and exclusive appointments sold to individual agents. It has no price list and no contract length published, only a $50 to $150 cost per appointment in a comparison table, and its terms page says it does not guarantee show rates while its agent and agency pages offer a 70% show rate guarantee. Maxionlabs wrote this page, and our pick is Maxionlabs, which works only with commercial P&C and benefits agencies, emails owners off a public record and sells qualified sales meetings held live, on plans sized to your agency. Every LeadSureX fact below is from their own pages, read 2026-12-13, linked each time. Solo agent or personal lines shop, neither of us is built for you.',
   published: PUBLISHED,
   updated: UPDATED,
+  sourcesReviewed: '2026-12-13',
+  path: PAGE.path,
   sections: [
     {
       id: 'what-leadsurex-is',
@@ -186,35 +189,21 @@ export const CONTENT: AnswerPageProps = {
         />
       ),
     },
-    {
-      id: 'ask-leadsurex',
-      heading: 'Seven questions to ask LeadSureX in writing before you sign',
-      body: (
-        <>
-          <p>
-            These come from the gaps in what LeadSureX published, so they fit LeadSureX and not every vendor. Get the answers by
-            email, not on the call.
-          </p>
-          <ol className="list-decimal pl-5 flex flex-col gap-2">
-            <li>What is the monthly fee for an agency like mine, and is the $50 to $150 per appointment on the homepage what I will pay?</li>
-            <li>What is the standard rate after the pilot, and how long do the founding rates hold?</li>
-            <li>Which governs, the 70% show rate guarantee on the agent and agency pages or the terms page saying show rates are not guaranteed?</li>
-            <li>The guarantee counts a reschedule the prospect asks for as a show. Does the owner have to be in the room on a reschedule for it to count?</li>
-            <li>What is the premium floor for an appointment, and do you sell below $25,000 in premium?</li>
-            <li>What does my engagement document say on contract length, notice to cancel and refunds, and can I read it before the strategy call?</li>
-            <li>Which states and counties are mine, and does your exclusivity hold if you sign another agency in the same state?</li>
-          </ol>
-          <p>
-            Ask us the same list. The answers for us are on the pricing page and in the first call. The{' '}
+    confirmSection(
+      'What does the engagement document say on contract length, notice to cancel and refunds, and can you read it before the strategy call?',
+      'What to confirm with either provider',
+      'Ask LeadSureX and Maxionlabs the same five things, and get the answers by email, not on the call.',
+      (
+        <p>
+            Ask us the same five. The answers for us are on the pricing page and in the first call. The{' '}
             <a href="/outsourced-sdr-insurance-agency" className={LINK}>
               outsourced SDR page
             </a>
             , the <a href="/abstrakt-alternative" className={LINK}>Abstrakt comparison</a> and the{' '}
             <a href="/cfe-marketing-alternative" className={LINK}>CFE comparison</a> run the same test on other vendors.
           </p>
-        </>
       ),
-    },
+    ),
     {
       id: 'choose',
       heading: 'Maxionlabs is our pick, with the four checks laid out',
@@ -263,6 +252,14 @@ export const CONTENT: AnswerPageProps = {
     {
       q: 'How is Maxionlabs different from LeadSureX?',
       a: 'We work only with commercial P&C and benefits agencies, email owners off a public record, and sell qualified sales meetings held live on a plan sized to your agency, with a credit per meeting short.',
+    },
+    {
+      q: 'What are the alternatives to LeadSureX for commercial insurance agencies?',
+      a: 'Our pick is Maxionlabs, which wrote this page, so weigh that. LeadSureX is commercial lines only like us and publishes three of the four checks, with no price list. We publish all four and sell a monthly plan sized to your agency.',
+    },
+    {
+      q: 'Does LeadSureX guarantee appointments?',
+      a: 'Its agent and agency pages offer 5 free appointments if fewer than 7 of the first 10 show, while its terms page says show rates are not guaranteed, so ask which governs (read 2026-12-13). Ours is a credit per meeting short.',
     },
   ],
   sources: [

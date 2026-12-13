@@ -32,23 +32,24 @@ export const BEST = buildBest({
     {
       key: 'cfe',
       focus: 'Partly. A cold calling page for commercial insurance among general B2B audiences',
-      note: 'Has a cold calling page for insurance agencies. Callers are US based, reps have 5 or more years of cold calling experience, about 75 dials a day each, on a script you approve.',
+      note: 'CFE Marketing describes a cold calling page for insurance agencies where callers are US based, reps have 5 or more years of cold calling experience, make about 75 dials a day each, and use a script you approve.',
       source: 'https://cfemarketingservices.com/best/cold-calling-companies-for-insurance-agencies',
     },
     {
       key: 'leadsurex',
-      note: 'Says its callers are full-time, trained W-2 employees and not freelancers, with QA reviews on every account. It describes TCPA and DNC screening and recorded calls.',
+      note: 'LeadSureX describes full-time, trained W-2 callers who are not freelancers, with QA reviews on every account, TCPA and DNC screening, and recorded calls, on appointments priced by premium, employee count and complexity.',
     },
     {
       key: 'abstrakt',
-      note: 'Describes a U.S.-based team that calls, emails and messages your target accounts under your name. Calls its offer an Outbound BDR.',
+      note: 'Abstrakt Marketing Group describes a U.S.-based team that calls, emails and messages your target accounts under your name, which it calls an Outbound BDR, from $5,000 a month.',
       source: 'https://www.abstraktmg.com/outbound-bdr/',
     },
     {
       key: 'superhuman',
-      note: 'Describes USA-based, experienced callers and a custom cold calling script on plans from a published monthly price, with no long-term commitments. Shows a commercial insurance appointment setting project written up in 2020.',
+      note: 'Superhuman Prospecting describes USA-based, experienced callers and a custom cold calling script on plans starting at $1,998 and $4,995 a month, with no long-term commitments, and a commercial insurance project written up in 2020.',
     },
   ],
+  confirm: 'Who dials, how long have they worked insurance lists, and do you approve the script and hear the calls?',
   audience: {
     id: 'the-caller',
     heading: 'The caller decides more than the script, so ask who is on the phone',
@@ -94,6 +95,26 @@ export const BEST = buildBest({
     {
       q: 'Does cold calling work for commercial insurance owners?',
       a: 'It works when the call is about their renewal and the caller knows the line. Calling a generic list reads as a sales call and gets hung up on. That is the reason we start with email and phone only the owners who say yes.',
+    },
+    {
+      q: 'Who is the best cold calling company for insurance agencies?',
+      a: 'The pick on this page is Maxionlabs, which also wrote it. The difference is the order of work, email first and then a call to every owner who says yes. Four other callers are described above, and the table shows what each puts in writing.',
+    },
+    {
+      q: 'How much does outsourced cold calling cost for an insurance agency?',
+      a: 'Superhuman Prospecting publishes plans starting at $1,998 and $4,995 a month, and Abstrakt starts at $5,000 a month. LeadSureX prices each appointment and CFE Marketing is custom per project. Maxionlabs publishes its monthly plan on the pricing page.',
+    },
+    {
+      q: 'Do cold calling companies guarantee appointments?',
+      a: 'Abstrakt writes a count into the agreement. LeadSureX adds 5 free below 7 shows from your first 10. Superhuman Prospecting and CFE Marketing say nothing, and Maxionlabs credits a missed appointment.',
+    },
+    {
+      q: 'Are the callers for insurance agencies based in the US?',
+      a: 'CFE Marketing, Abstrakt and Superhuman Prospecting each say their callers are US based. LeadSureX says its callers are full-time W-2 employees and not freelancers. Ask any provider where the person on your account sits and who they report to.',
+    },
+    {
+      q: 'What should I confirm before hiring a cold calling company for my insurance agency?',
+      a: 'Use the four checks, then add the caller questions. Who dials, do you approve the script, and can you hear the calls? Those three are what the table cannot show.',
     },
   ],
   guide: { path: '/virtual-assistant-cold-calling-insurance-agency', label: 'why a VA cold calling for your agency failed' },

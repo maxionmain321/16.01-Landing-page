@@ -176,6 +176,7 @@ export const CONTENT: AnswerPageProps = {
     'Abstrakt Marketing Group charges from $5,000 a month for Outbound BDR (its pricing page, read 2026-12-13), on a 13-month, 7-month or 45-day term, with an appointment number set by industry and agreed in writing. A 500-person U.S. team calls, emails and messages in your name across 45 industries, commercial insurance one of them. Maxionlabs wrote this page and is the other provider on it. Our pick is Maxionlabs: it works only with commercial P&C and benefits agencies, emails owners off a public record and sells qualified sales meetings on plans sized to your agency, checked monthly. One four-question vendor test, run on both of us. Solo agent or personal lines shop, neither of us is built for you.',
   published: PUBLISHED,
   updated: UPDATED,
+  sourcesReviewed: '2026-12-13',
   path: '/abstrakt-alternative',
   sections: [
     {
@@ -200,8 +201,8 @@ export const CONTENT: AnswerPageProps = {
       ),
     },
     {
-      id: 'the-vendor-test',
-      heading: 'The four-question vendor test, run it on us too',
+      id: 'confirm',
+      heading: 'What to confirm with either provider',
       body: (
         <>
           <Quote
@@ -213,6 +214,7 @@ export const CONTENT: AnswerPageProps = {
             <li>What counts as qualified, and who&apos;s in the room, the owner or a gatekeeper?</li>
             <li>When is the count checked, and can you leave after one month?</li>
             <li>What comes back if they miss in month two? Cash, free work, or a conversation.</li>
+            <li>Is a price published, and what exactly does it cover?</li>
           </ol>
         </>
       ),
@@ -234,11 +236,6 @@ export const CONTENT: AnswerPageProps = {
             <A href="/commercial-insurance-appointment-setting">the service page</A>).
           </p>
           <AbstraktTwoRoutes />
-          <p>
-            On qualified, their <A href={AB.insurance}>insurance page</A> ({READ}) and ours agree, the decider in the
-            room, your appetite, a renewal date, a reason to review. Get it in writing from whoever you hire, every miss
-            is measured against it.
-          </p>
         </>
       ),
     },
@@ -282,17 +279,11 @@ export const CONTENT: AnswerPageProps = {
             The pricing page says your term is &ldquo;13-month, 7-month or 45-day-out, priced by commitment and set in your agreement&rdquo;.
             Inbound SDR, the website add-on, is +$1,000 a month on a 1-year agreement or $1,500 month to
             month, and Outbound BDR with Inbound SDR and Brand Boost starts at $6,500 (<A href={AB.pricing}>pricing page</A>, read 2026-12-13).
-            I found no setup fee.
+           
           </p>
           <p>
-            Not published, so ask in writing: cancellation terms, a refund, and the appointment number for insurance.
-            They say the number is agreed in writing before launch.
-          </p>
-          <p>
-            Our plans add the CSV of every business in your territory above your floor, and your counties locked, never
-            resold. No setup fee, no share of commission. The three-month math, 42
-            meetings, 1 in 5, about 8 accounts, is on <A href="/pricing">the pricing page</A>, and{' '}
-            <A href="/roi">the ROI calculator</A> runs it on your numbers.
+            Our plans lock your counties, never resold, with no setup fee and no share of commission. The three-month math, 42
+            meetings, 1 in 5, about 8 accounts, is on <A href="/pricing">the pricing page</A>, and <A href="/roi">the ROI calculator</A> runs it on your numbers.
           </p>
           <AbstraktPriceStack />
           <p>
@@ -331,9 +322,6 @@ export const CONTENT: AnswerPageProps = {
               </>
             }
           />
-          <p>
-            No insurance agency on any of the three profiles as of 2026-12-13.
-          </p>
         </>
       ),
     },
@@ -407,6 +395,14 @@ export const CONTENT: AnswerPageProps = {
     {
       q: 'What do the Abstrakt Marketing Group reviews say?',
       a: 'Clutch shows 4.6 from 45 reviews, BBB A+ and accredited since 2015, Trustpilot 3.8 from 54, all read 2026-12-13. None of the three profiles shows an insurance agency, and we found no Reddit reviews we could stand behind.',
+    },
+    {
+      q: 'What are the alternatives to Abstrakt Marketing Group for an insurance agency?',
+      a: 'Our pick is Maxionlabs, which wrote this page, so weigh that. We work insurance only and check the count every month. Abstrakt works many industries and checks it at year end (read 2026-12-13).',
+    },
+    {
+      q: 'Does Abstrakt Marketing Group guarantee appointments?',
+      a: 'It agrees an appointment number in writing and keeps working free until it hits it, with a refund not published (read 2026-12-13). Ours is a credit per meeting short, checked every month.',
     },
   ],
   /** Third-party and public-record sources. The abstraktmg.com pages are listed in the last section with nofollow (see file comment). */
