@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     'outbound for independent insurance agencies',
     'qualified commercial insurance appointments',
   ],
-  alternates: mdAlternate('/'),
+  alternates: { canonical: 'https://www.maxionlabs.com/', ...mdAlternate('/') },
   openGraph: { title: TITLE, description: DESCRIPTION, type: 'website', siteName: 'Maxionlabs' },
   twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION },
 }

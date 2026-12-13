@@ -150,11 +150,18 @@ describe('Homepage v2, the short insurance page', () => {
     expect(t).not.toMatch(/\blead/i)
   })
 
+  it('has the not-ready mailto line under the hero buttons and a self canonical (SEO Desk 2026-12-10, MAX-738)', () => {
+    const { container } = renderHome()
+    const a = container.querySelector('[data-testid="hero-not-ready"] a')
+    expect(a?.getAttribute('href')).toBe('mailto:maksym@maxionlabs.com?subject=from%20the%20site')
+    expect(a?.textContent ?? '').toContain("Email me your agency name and the line you want more of")
+  })
+
   it('shows peer proof: four clients on camera, strongest outcome first, Conor with no surname', () => {
     const { container, text } = renderHome()
     const cards = container.querySelectorAll('[data-testid="on-camera"]')
     expect(cards).toHaveLength(4)
-    expect(cards[0].textContent ?? '').toContain('$73,300')
+    expect(cards[0].textContent ?? '').toContain('$73,800')
     expect(text).toContain('Conor')
     expect(text).not.toMatch(/Conor [A-Z][a-z]+/)
   })

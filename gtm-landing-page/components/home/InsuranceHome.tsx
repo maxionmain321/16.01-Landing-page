@@ -243,7 +243,7 @@ const ON_CAMERA = [
   {
     name: 'Anisa Ahmed',
     title: 'Growth & Revenue Strategy, executive career services',
-    metric: '$73,300 in client revenue, 24 paid closes',
+    metric: '$73,800 in client revenue, 25 paid closes',
     said: "It's a guaranteed return with you always.",
     youtubeId: '-4Dox4xc49o',
     avatar: '/images/proof/insurance-proof-avatar-anisa-li.jpg',
@@ -296,6 +296,15 @@ function Hero() {
               See the results <span aria-hidden="true">&rarr;</span>
             </a>
           </div>
+          <p data-testid="hero-not-ready" className="mt-3 text-sm text-[#5B6472]">
+            <a
+              href="mailto:maksym@maxionlabs.com?subject=from%20the%20site"
+              className="underline underline-offset-2 hover:text-[#0A2540]"
+            >
+              Not ready for a call? Email me your agency name and the line you want more of, and I&apos;ll tell you if
+              it&apos;s a fit.
+            </a>
+          </p>
           <div
             data-testid="hero-guarantee"
             className="mt-6 inline-flex items-center gap-3 rounded-card border border-[#3B82F6]/40 bg-[#3B82F6]/[0.06] px-4 py-3 max-w-xl"

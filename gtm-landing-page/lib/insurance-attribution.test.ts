@@ -55,3 +55,10 @@ it('uses documented Cal embed config metadata and existing prefill keys without 
 it('shows only the current main offer, shows the missed-volume credit',()=>{
  render(React.createElement(InsurancePage));expect(screen.getByText('Plans sized to your agency.')).toBeVisible();expect(screen.getByText(/credit against the next month/)).toBeVisible();expect(screen.queryByText(/4,725/)).toBeNull();expect(screen.queryByText(/within 7 days of payment/)).toBeNull();expect(screen.queryByText(/\$3,400|\$5,900|Month one: 8 appointments/)).toBeNull();cleanup()
 });
+
+import { captureAttribution as captureX } from './insurance-attribution'
+describe('x channel (SEO Desk 2026-12-09)', () => {
+  it('counts utm_source=x as a channel', () => {
+    expect(captureX(new URL('https://www.maxionlabs.com/?utm_source=x&utm_content=bio')).channel).toBe('x')
+  })
+})

@@ -1,6 +1,6 @@
 export type Attribution={channel:string|null;sourceId:string|null;variant:string}
 export type AttributionLedger={first:Attribution;touches:{attribution:Attribution;at:string}[]}
-const channels=new Set(['youtube','linkedin','email','referral','organic','direct'])
+const channels=new Set(['youtube','linkedin','email','referral','organic','direct','x'])
 const variants=new Set(['baseline','video'])
 export const ATTRIBUTION_STORAGE_KEY='maxionlabs.insurance.attribution.v1'
 /** IDs are bounded opaque references; these claims never establish campaign membership. */
