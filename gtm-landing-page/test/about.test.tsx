@@ -24,6 +24,7 @@ const ALLOWED_NUMBERS: Record<string, string> = {
   '3': 'months, renewal window in the qualified definition',
   '20': 'minute call; also $20K contract ceiling',
   '2026': 'dates; also founding month (Verify us block, February 2026)',
+  '0': 'the decimal in the Clutch 5.0 rating (Company facts, CLUTCH_REVIEW)',
   '2': 'the G2 review site name in the Verify us profile row',
   // funnel-tracker.md QUOTABLE rows
   '358': 'All clients, aggregate (Mar-Nov 2026)',
@@ -105,8 +106,8 @@ describe('about page: a real, checkable person and company behind the site', () 
     expect(answer).toContain(PRICE_FLEX_LINE)
     expect(answer).not.toContain('4,725')
     expect(answer).toContain(`Updated ${UPDATED_LABEL}`)
-    expect(UPDATED_LABEL).toBe('November 2026')
-    expect(UPDATED.startsWith('2026-11')).toBe(true)
+    expect(UPDATED_LABEL).toBe('December 2026')
+    expect(UPDATED.startsWith('2026-12')).toBe(true)
   })
 
   it('names Max Pidvalnyi in the body and links his LinkedIn profile from the body', () => {
@@ -224,6 +225,7 @@ describe('about page: a real, checkable person and company behind the site', () 
     const verify = main.querySelector('[data-testid="about-verify"]')!
     expect(verify.textContent).toContain('Madrid, Spain')
     verify.remove()
+    main.querySelector('[data-testid="about-company-facts"]')!.remove()
     for (const w of ['Spain', 'Madrid']) {
       expect(main.textContent ?? '').not.toContain(w)
     }

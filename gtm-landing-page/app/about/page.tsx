@@ -3,6 +3,7 @@ import { mdAlternate } from '@/lib/markdown/paths'
 import { HomeHeader, CONTAINER, SERIF, INK, MUTED, LINE, PAPER, CTA, Mono, H2 } from '@/components/home/InsuranceHome'
 import { HomeFooter } from '@/components/home/HomeFooter'
 import { PAGE, EYEBROW, H1, LEDE, SECTIONS, RESULTS, JSON_LD, SITE_URL, VERIFY_FACTS } from '@/content/about'
+import { CompanyFacts } from '@/components/home/CompanyFacts'
 import { ProfileLinks } from '@/components/home/ProfileLinks'
 
 export const metadata: Metadata = {
@@ -67,6 +68,13 @@ export default function AboutPage() {
               <a href="/reviews" className="mt-4 inline-block text-sm text-accent hover:underline underline-offset-4">
                 Read client reviews
               </a>
+            </section>
+
+            <section id="company-facts" data-testid="about-company-facts" className="mt-12 scroll-mt-20">
+              <H2 className="!text-[28px] md:!text-[34px] lg:!text-[34px]">Company facts</H2>
+              <div className="mt-4 flex flex-col gap-4">
+                <CompanyFacts />
+              </div>
             </section>
 
             <div className={`mt-14 rounded-card border-2 border-accent bg-white p-6 lg:p-8`}>

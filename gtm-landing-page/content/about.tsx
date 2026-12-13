@@ -28,7 +28,7 @@ export const EMAIL = 'maksym@maxionlabs.com'
 export const SITE_URL = 'https://www.maxionlabs.com'
 
 /** ISO for JSON-LD dateModified and the sitemap lastmod; the body shows the month only. */
-export const UPDATED = '2026-11-21'
+export const UPDATED = '2026-12-13'
 
 export const PAGE: SitePage = {
   path: '/about',
@@ -39,7 +39,7 @@ export const PAGE: SitePage = {
   changeFrequency: 'monthly',
   updated: UPDATED,
 }
-export const UPDATED_LABEL = 'November 2026'
+export const UPDATED_LABEL = 'December 2026'
 
 export const EYEBROW = 'About'
 export const H1 = "I'm Max Pidvalnyi. Maxionlabs is my company, and I'm the one you talk to."

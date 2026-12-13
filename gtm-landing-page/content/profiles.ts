@@ -37,3 +37,11 @@ export const FOUNDING_DATE = '2026-02'
 export const BASED_IN = 'Madrid, Spain'
 /** schema.org PostalAddress for the Organization node (app/layout.tsx and content/about.tsx share the /#org @id). */
 export const ORG_ADDRESS = { '@type': 'PostalAddress', addressLocality: 'Madrid', addressCountry: 'ES' } as const
+
+/** The one Clutch review, as read live on 2026-12-13 (MAX-916). /reviews table and the Company facts block both read this. */
+export const CLUTCH_REVIEW = {
+  reviews: '1',
+  rating: '5.0',
+  reviewer: 'Anisa Ahmed, Growth & Revenue Strategy Manager, BlueSteps',
+  date: '24 November 2026',
+} as const
