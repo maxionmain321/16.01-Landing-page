@@ -20,8 +20,8 @@ export const metadata: Metadata = {
     'abstrakt marketing reviews reddit',
     'abstrakt insurance appointment setting',
   ],
-  openGraph: { title: TITLE, description: DESCRIPTION, type: 'article', siteName: 'Maxionlabs' },
-  twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION },
+  openGraph: { images: ['/opengraph-image'], title: TITLE, description: DESCRIPTION, type: 'article', siteName: 'Maxionlabs' },
+  twitter: { images: ['/opengraph-image'], card: 'summary_large_image', title: TITLE, description: DESCRIPTION },
 }
 
 export default function AbstraktAlternativePage() {

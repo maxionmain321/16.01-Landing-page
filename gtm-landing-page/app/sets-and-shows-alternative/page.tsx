@@ -12,8 +12,8 @@ export const metadata: Metadata = {
   description: DESCRIPTION,
   alternates: { canonical: `https://www.maxionlabs.com${PAGE.path}`, ...mdAlternate(PAGE.path) },
   keywords: ['sets and shows alternative', 'sets and shows appointment setting', 'sets and shows pricing', 'sets and shows insurance', 'setsandshows.com'],
-  openGraph: { title: TITLE, description: DESCRIPTION, type: 'article', siteName: 'Maxionlabs' },
-  twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION },
+  openGraph: { images: ['/opengraph-image'], title: TITLE, description: DESCRIPTION, type: 'article', siteName: 'Maxionlabs' },
+  twitter: { images: ['/opengraph-image'], card: 'summary_large_image', title: TITLE, description: DESCRIPTION },
 }
 
 export default function SetsAndShowsAlternativePage() {

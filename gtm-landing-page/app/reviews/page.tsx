@@ -7,8 +7,8 @@ export const metadata: Metadata = {
   title: PAGE.title,
   description: PAGE.description,
   alternates: { canonical: `https://www.maxionlabs.com${PAGE.path}`, ...mdAlternate(PAGE.path) },
-  openGraph: { title: PAGE.title, description: PAGE.description, type: 'website', siteName: 'Maxionlabs', url: `https://www.maxionlabs.com${PAGE.path}` },
-  twitter: { card: 'summary', title: PAGE.title, description: PAGE.description },
+  openGraph: { images: ['/opengraph-image'], title: PAGE.title, description: PAGE.description, type: 'website', siteName: 'Maxionlabs', url: `https://www.maxionlabs.com${PAGE.path}` },
+  twitter: { images: ['/opengraph-image'], card: 'summary', title: PAGE.title, description: PAGE.description },
 }
 
 export default function ReviewsPage() {

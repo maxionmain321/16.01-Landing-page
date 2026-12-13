@@ -18,8 +18,8 @@ export const metadata: Metadata = {
     'cost to hire an insurance producer',
     'commercial insurance leads cost',
   ],
-  openGraph: { title: TITLE, description: DESCRIPTION, type: 'article', siteName: 'Maxionlabs', url: 'https://www.maxionlabs.com/pricing' },
-  twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION },
+  openGraph: { images: ['/opengraph-image'], title: TITLE, description: DESCRIPTION, type: 'article', siteName: 'Maxionlabs', url: 'https://www.maxionlabs.com/pricing' },
+  twitter: { images: ['/opengraph-image'], card: 'summary_large_image', title: TITLE, description: DESCRIPTION },
 }
 
 export default function PricingPage() {

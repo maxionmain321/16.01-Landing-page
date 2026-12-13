@@ -16,8 +16,8 @@ export const metadata: Metadata = {
     'lead generation for commercial insurance agencies',
     'commercial insurance leads providers compared',
   ],
-  openGraph: { title: TITLE, description: DESCRIPTION, type: 'article', siteName: 'Maxionlabs' },
-  twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION },
+  openGraph: { images: ['/opengraph-image'], title: TITLE, description: DESCRIPTION, type: 'article', siteName: 'Maxionlabs' },
+  twitter: { images: ['/opengraph-image'], card: 'summary_large_image', title: TITLE, description: DESCRIPTION },
 }
 
 export default function BestLeadGenerationCompaniesPage() {

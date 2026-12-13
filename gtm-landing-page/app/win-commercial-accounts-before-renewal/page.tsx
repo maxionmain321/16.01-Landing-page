@@ -11,8 +11,8 @@ export const metadata: Metadata = {
   description: DESCRIPTION,
   alternates: { canonical: `https://www.maxionlabs.com${PAGE.path}`, ...mdAlternate(PAGE.path) },
   keywords: ['win commercial accounts before renewal', 'commercial insurance renewal timeline', 'broker of record letter', 'x-date prospecting'],
-  openGraph: { title: TITLE, description: DESCRIPTION, type: 'article', siteName: 'Maxionlabs' },
-  twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION },
+  openGraph: { images: ['/opengraph-image'], title: TITLE, description: DESCRIPTION, type: 'article', siteName: 'Maxionlabs' },
+  twitter: { images: ['/opengraph-image'], card: 'summary_large_image', title: TITLE, description: DESCRIPTION },
 }
 
 export default function WinCommercialAccountsBeforeRenewalPage() {

@@ -10,8 +10,8 @@ export const metadata: Metadata = {
   title: RESULTS_HUB.title,
   description: RESULTS_HUB.description,
   alternates: { canonical: CANONICAL, ...mdAlternate(RESULTS_HUB.path) },
-  openGraph: { title: RESULTS_HUB.title, description: RESULTS_HUB.description, type: 'website', siteName: 'Maxionlabs', url: CANONICAL },
-  twitter: { card: 'summary_large_image', title: RESULTS_HUB.title, description: RESULTS_HUB.description },
+  openGraph: { images: ['/opengraph-image'], title: RESULTS_HUB.title, description: RESULTS_HUB.description, type: 'website', siteName: 'Maxionlabs', url: CANONICAL },
+  twitter: { images: ['/opengraph-image'], card: 'summary_large_image', title: RESULTS_HUB.title, description: RESULTS_HUB.description },
 }
 
 export default function ResultsPage() {

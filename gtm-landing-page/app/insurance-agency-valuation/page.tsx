@@ -16,8 +16,8 @@ export const metadata: Metadata = {
     'commercial insurance agency valuation',
     'what is my insurance agency worth',
   ],
-  openGraph: { title: PAGE.title, description: PAGE.description, type: 'article', siteName: 'Maxionlabs', url: CANONICAL },
-  twitter: { card: 'summary_large_image', title: PAGE.title, description: PAGE.description },
+  openGraph: { images: ['/opengraph-image'], title: PAGE.title, description: PAGE.description, type: 'article', siteName: 'Maxionlabs', url: CANONICAL },
+  twitter: { images: ['/opengraph-image'], card: 'summary_large_image', title: PAGE.title, description: PAGE.description },
 }
 
 export default function Page() {

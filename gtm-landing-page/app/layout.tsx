@@ -10,14 +10,14 @@ export const metadata: Metadata = {
   description: 'Qualified sales meetings, held live, with business owners for independent commercial insurance agencies. Qualified on premium, renewal date and line. Plans sized to your agency.',
   authors: [{ name: 'Maxionlabs' }],
   alternates: { canonical: '/' },
-  openGraph: {
+  openGraph: { images: ['/opengraph-image'],
     title: 'Qualified sales meetings for commercial insurance agencies',
     description: 'Qualified sales meetings, held live, with business owners for independent commercial insurance agencies. Qualified on premium, renewal date and line. Plans sized to your agency.',
     type: 'website',
     siteName: 'Maxionlabs',
     url: 'https://www.maxionlabs.com',
   },
-  twitter: {
+  twitter: { images: ['/opengraph-image'],
     card: 'summary_large_image',
     title: 'Qualified sales meetings for commercial insurance agencies',
     description: 'Qualified sales meetings, held live, with business owners for independent commercial insurance agencies. Qualified on premium, renewal date and line. Plans sized to your agency.',

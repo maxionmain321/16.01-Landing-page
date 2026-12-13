@@ -12,8 +12,8 @@ export const metadata: Metadata = {
   description: DESCRIPTION,
   alternates: { canonical: `https://www.maxionlabs.com${PAGE.path}`, ...mdAlternate(PAGE.path) },
   keywords: ['leadsurex alternative', 'leadsurex pricing', 'leadsurex reviews', 'leadsurex commercial insurance appointments', 'leadsurex.com'],
-  openGraph: { title: TITLE, description: DESCRIPTION, type: 'article', siteName: 'Maxionlabs' },
-  twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION },
+  openGraph: { images: ['/opengraph-image'], title: TITLE, description: DESCRIPTION, type: 'article', siteName: 'Maxionlabs' },
+  twitter: { images: ['/opengraph-image'], card: 'summary_large_image', title: TITLE, description: DESCRIPTION },
 }
 
 export default function LeadsurexAlternativePage() {

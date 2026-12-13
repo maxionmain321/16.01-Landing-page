@@ -17,8 +17,8 @@ export const metadata: Metadata = {
     'workers comp leads',
     'exclusive commercial insurance leads',
   ],
-  openGraph: { title: PAGE.title, description: PAGE.description, type: 'article', siteName: 'Maxionlabs', url: CANONICAL },
-  twitter: { card: 'summary_large_image', title: PAGE.title, description: PAGE.description },
+  openGraph: { images: ['/opengraph-image'], title: PAGE.title, description: PAGE.description, type: 'article', siteName: 'Maxionlabs', url: CANONICAL },
+  twitter: { images: ['/opengraph-image'], card: 'summary_large_image', title: PAGE.title, description: PAGE.description },
 }
 
 export default function Page() {

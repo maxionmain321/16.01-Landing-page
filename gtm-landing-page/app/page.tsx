@@ -18,8 +18,8 @@ export const metadata: Metadata = {
     'qualified commercial insurance appointments',
   ],
   alternates: { canonical: 'https://www.maxionlabs.com/', ...mdAlternate('/') },
-  openGraph: { title: TITLE, description: DESCRIPTION, type: 'website', siteName: 'Maxionlabs' },
-  twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION },
+  openGraph: { images: ['/opengraph-image'], title: TITLE, description: DESCRIPTION, type: 'website', siteName: 'Maxionlabs' },
+  twitter: { images: ['/opengraph-image'], card: 'summary_large_image', title: TITLE, description: DESCRIPTION },
 }
 
 export default function Home() {

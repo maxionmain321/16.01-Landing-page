@@ -16,8 +16,8 @@ export const metadata: Metadata = {
     'organic growth commercial lines insurance agency',
     'how to grow commercial lines independent insurance agency',
   ],
-  openGraph: { title: PAGE.title, description: PAGE.description, type: 'article', siteName: 'Maxionlabs', url: CANONICAL },
-  twitter: { card: 'summary_large_image', title: PAGE.title, description: PAGE.description },
+  openGraph: { images: ['/opengraph-image'], title: PAGE.title, description: PAGE.description, type: 'article', siteName: 'Maxionlabs', url: CANONICAL },
+  twitter: { images: ['/opengraph-image'], card: 'summary_large_image', title: PAGE.title, description: PAGE.description },
 }
 
 export default function Page() {

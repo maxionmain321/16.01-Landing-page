@@ -27,8 +27,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: study.title,
     description: study.description,
     alternates: { canonical, ...mdAlternate(`${RESULTS_PATH}/${study.slug}`) },
-    openGraph: { title: study.title, description: study.description, type: 'article', siteName: 'Maxionlabs', url: canonical },
-    twitter: { card: 'summary_large_image', title: study.title, description: study.description },
+    openGraph: { images: ['/opengraph-image'], title: study.title, description: study.description, type: 'article', siteName: 'Maxionlabs', url: canonical },
+    twitter: { images: ['/opengraph-image'], card: 'summary_large_image', title: study.title, description: study.description },
   }
 }
 

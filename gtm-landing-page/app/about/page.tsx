@@ -9,8 +9,8 @@ export const metadata: Metadata = {
   title: PAGE.title,
   description: PAGE.description,
   alternates: { canonical: `${SITE_URL}${PAGE.path}`, ...mdAlternate(PAGE.path) },
-  openGraph: { title: PAGE.title, description: PAGE.description, type: 'profile', siteName: 'Maxionlabs', url: `${SITE_URL}${PAGE.path}` },
-  twitter: { card: 'summary', title: PAGE.title, description: PAGE.description },
+  openGraph: { images: ['/opengraph-image'], title: PAGE.title, description: PAGE.description, type: 'profile', siteName: 'Maxionlabs', url: `${SITE_URL}${PAGE.path}` },
+  twitter: { images: ['/opengraph-image'], card: 'summary', title: PAGE.title, description: PAGE.description },
 }
 
 /** Same frame as AnswerPage (header, paper, footer, JSON-LD), without the FAQ, sources and table of contents. */
