@@ -5,7 +5,7 @@ import { CONTENT, PAGE } from '@/content/answers/aptix-technology-alternative'
 
 const TITLE = 'Aptix Technology Appointment Setting: An Alternative'
 const DESCRIPTION =
-  'What Aptix Technology publishes on insurance appointment setting, price and terms, read 2026-12-05, next to ours, and six questions to ask.'
+  'What Aptix Technology publishes on insurance appointment setting, price and terms, read 2026-12-13, next to ours, and six questions to ask.'
 
 export const metadata: Metadata = {
   title: TITLE,

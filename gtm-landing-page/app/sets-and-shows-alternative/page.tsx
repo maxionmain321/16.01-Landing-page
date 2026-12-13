@@ -5,7 +5,7 @@ import { CONTENT, PAGE } from '@/content/answers/sets-and-shows-alternative'
 
 const TITLE = 'Sets and Shows Alternative: Terms Compared'
 const DESCRIPTION =
-  'What Sets and Shows publishes on plans, refunds, show rate and insurance lines, read 2026-12-05, next to our terms for commercial agencies.'
+  'What Sets and Shows publishes on plans, refunds, show rate and insurance lines, read 2026-12-13, next to our terms for commercial agencies.'
 
 export const metadata: Metadata = {
   title: TITLE,

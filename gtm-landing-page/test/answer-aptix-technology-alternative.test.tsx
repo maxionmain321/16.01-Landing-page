@@ -5,7 +5,7 @@ import { PAGE, CONTENT } from '@/content/answers/aptix-technology-alternative'
 import { assertCleanCopy, assertOwnerLanguage, LABEL_OPENER } from './helpers/copy-guards'
 
 const ROUTE = '/aptix-technology-alternative'
-const READ = '2026-12-05'
+const READ = '2026-12-13'
 const RIVAL = 'Aptix'
 
 function renderPage() {
@@ -66,13 +66,13 @@ describe('/aptix-technology-alternative (AI-check cited rival 2026-12-05)', () =
 
   it('states what the rival publishes, each fact as the page says it', () => {
     const { articleText } = renderPage()
-    for (const s of ['software engineering studio', 'Supporting service for your existing leads', 'does not source prospects or sell lead lists', '$149/week', '$159/week', '$279/week', '$299/week', '$9/hour', '$18/hour', '$100 advance', 'credited to your first week', 'non-refundable', 'Dialer, telephony and calling-minute costs', 'Life, health and final expense agents', 'Benefit enrolment meetings', 'Appointment volume and show rates are not guaranteed', 'separate written agreements', 'trading as Aptix Technology']) {
+    for (const s of ['software engineering studio', 'Human appointment setting for U.S. insurance agencies', '$149 one-week paid pilot', '$49 balance', 'No guaranteed bookings', 'genuine, consented appointments', 'does not source prospects or sell lead lists', '$149/week', '$159/week', '$279/week', '$299/week', '$9/hour', '$18/hour', '$100 advance', 'credited to your first week', 'non-refundable', 'Dialer, telephony and calling-minute costs', 'Appointment volume and show rates are not guaranteed', 'separate written agreements', 'trading as Aptix Technology']) {
       expect(articleText.toLowerCase(), s).toContain(s.toLowerCase())
     }
     expect(articleText).toMatch(/not published/i)
   })
 
-  it('every link to the rival is nofollow noopener, every one is dated 2026-12-05, and the sources list marks the rival nofollow', () => {
+  it('every link to the rival is nofollow noopener, every one is dated 2026-12-13, and the sources list marks the rival nofollow', () => {
     const { container, articleText } = renderPage()
     const links = [...container.querySelectorAll('a')].filter((a) => isRival(a.getAttribute('href') ?? ''))
     expect(links.length).toBeGreaterThanOrEqual(8)
@@ -99,7 +99,7 @@ describe('/aptix-technology-alternative (AI-check cited rival 2026-12-05)', () =
     for (const s of [/commercial/i, /list|leads/i, /dialer/i, /notice|cancel/i, /no-show|show/i, /where/i]) expect(joined).toMatch(s)
   })
 
-  it('holds the original element: a published-terms table, Aptix read 2026-12-05 vs ours, every Aptix cell filled or marked not published', () => {
+  it('holds the original element: a published-terms table, Aptix read 2026-12-13 vs ours, every Aptix cell filled or marked not published', () => {
     const { container } = renderPage()
     const sec = container.querySelector('section#published-terms')!
     expect(sec).not.toBeNull()
@@ -111,7 +111,7 @@ describe('/aptix-technology-alternative (AI-check cited rival 2026-12-05)', () =
     const rows = [...table.querySelectorAll('tbody tr')]
     expect(rows.length).toBeGreaterThanOrEqual(10)
     const labels = rows.map((r) => r.querySelector('th')!.textContent ?? '').join(' | ')
-    for (const l of [/what you buy/i, /who finds the prospects/i, /price/i, /to start/i, /guarantee/i, /term/i, /refund/i, /extra costs/i, /where the team works/i]) expect(labels).toMatch(l)
+    for (const l of [/what counts as a meeting/i, /what you buy/i, /who finds the prospects/i, /price/i, /to start/i, /guarantee/i, /term/i, /refund/i, /extra costs/i, /where the team works/i]) expect(labels).toMatch(l)
     for (const r of rows) {
       const cells = [...r.querySelectorAll('td')].map((c) => (c.textContent ?? '').trim())
       expect(cells).toHaveLength(2)
@@ -124,11 +124,14 @@ describe('/aptix-technology-alternative (AI-check cited rival 2026-12-05)', () =
     expect(ours).not.toMatch(/\$\d/)
   })
 
-  it('has a choose-rival-if column, a comparison table, no ranking and no adjectives about the rival', () => {
+  it('names Maxionlabs as our pick with the disclosure and the four checks, keeps a comparison table, no ranking claim and no adjectives about the rival', () => {
     const { container, text } = renderPage()
-    expect(text).toMatch(/choose Aptix if/i)
-    expect(text).toMatch(/choose Maxionlabs if/i)
-    expect(container.querySelectorAll('table').length).toBeGreaterThanOrEqual(2)
+    expect(text).toMatch(/Maxionlabs wrote this page/)
+    expect(text).toMatch(/Maxionlabs is our pick/)
+    expect(text).toMatch(/commercial insurance only, a price, a written meeting definition and a no-show policy/)
+    expect(text).not.toMatch(/choose [^.]{0,60} if|fits better|not a ranking|where another provider|pick by buyer/i)
+    expect(text).not.toMatch(/best rated|most proven|highest rated|best overall/i)
+    expect(container.querySelectorAll('table').length).toBeGreaterThanOrEqual(1)
     expect(text).not.toMatch(/#1\b/)
     expect(text.toLowerCase()).not.toMatch(/\btop \d+\b/)
     expect(text.toLowerCase()).not.toMatch(/\bbest\b/)
