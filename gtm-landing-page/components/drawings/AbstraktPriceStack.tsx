@@ -69,7 +69,7 @@ export function AbstraktPriceStack() {
       <Stack x={36} w={270} price="$5,000 a month" boxes={abstrakt} color={AMBER_HEX} />
       <Stack x={334} w={270} price="Plan sized to you" boxes={ours} color={ACCENT_HEX} />
       <Label x={171} y={286} anchor="middle" size={12} fill={MUTED_HEX}>
-        Abstrakt, pricing page, read 2026-11-16
+        Abstrakt, pricing page, read 2026-12-13
       </Label>
       <Label x={469} y={286} anchor="middle" size={12} fill={MUTED_HEX}>
         Maxionlabs, published terms

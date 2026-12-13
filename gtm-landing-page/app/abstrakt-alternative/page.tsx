@@ -3,9 +3,9 @@ import { mdAlternate } from '@/lib/markdown/paths'
 import { AnswerPage } from '@/components/answer/AnswerPage'
 import { CONTENT, PAGE } from '@/content/answers/abstrakt-alternative'
 
-const TITLE = 'Abstrakt Marketing Group Cost, Reviews and an Alternative'
+const TITLE = 'Abstrakt Marketing Group Pricing, Reviews, Alternatives'
 const DESCRIPTION =
-  'What Abstrakt Marketing Group costs, how it charges, who it fits, what the reviews say, and how an insurance-only qualified sales meetings service compares.'
+  'What Abstrakt costs for a commercial insurance agency, what the public reviews say, and an insurance-only alternative. Read live 2026-12-13.'
 
 export const metadata: Metadata = {
   title: TITLE,

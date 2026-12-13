@@ -13,24 +13,28 @@ import { WhatEachPutsInWriting } from '@/components/drawings'
  * named in any 2026-11-21 run. callingagency.com was cited but blocks curl behind a Cloudflare challenge, so it is left
  * off rather than filled from memory.
  *
+ * 2026-12-13 (MAX-738, SEO Desk specs 12-11 trust refresh and 12-13 C3, Max approved): disclosure first, every rival cell re-read live,
+ * Lead Orchard added, Maxionlabs numbered 1 as our pick, no "where another provider fits better", ItemList JSON-LD.
+ * Switchstack was NOT added: switchstack.io did not load (curl and a browser, 2026-12-13), so no cell could be filled from its own page.
+ *
  * Rules of the page:
  *  - Every competitor cell was read on 2026-11-21 from the page in SOURCES (curl, this session). A fact not on their
  *    public pages is "Not published", never a guess.
  *  - Maxionlabs cells come from OPS 00_foundation/offer-v3.md only, and the meeting definition is the live /pricing#qualified.
- *  - No ranking. A "where another one fits better" table. A disclosure that Maxionlabs wrote the page.
+ *  - Maxionlabs is #1 as our pick, said at the top with the disclosure. No ranking claim about any rival beyond what its own page says.
  *  - Least text possible: the comparison table and one drawing carry the page.
  *  - Competitor links are nofollow.
  */
 
 export const PUBLISHED = '2026-11-21'
-export const UPDATED = '2026-11-30'
-const READ = '2026-11-21'
+export const UPDATED = '2026-12-13'
+const READ = '2026-12-13'
 
 export const PAGE: SitePage = {
   path: '/best-appointment-setting-companies-commercial-insurance',
-  title: 'Best appointment setting companies for commercial insurance agencies (2026)',
+  title: 'Best Appointment Setting Companies, Commercial Insurance Agencies',
   description:
-    'Six appointment setting providers for insurance agencies compared on price, meeting definition, no-show policy, guarantee and contract, each checked on their own site.',
+    'Seven providers compared for commercial insurance agencies, each read from their own site on 2026-12-13. Written by Maxionlabs, one of the seven.',
   kind: 'answer',
   changeFrequency: 'monthly',
   updated: UPDATED,
@@ -52,6 +56,11 @@ const SRC = {
   lsxTerms: 'https://www.leadsurex.com/terms',
   gilAppointments: 'https://www.getinsureleads.com/insurance-appointment-setting',
   gilFaq: 'https://www.getinsureleads.com/faqs',
+  gilCommercial: 'https://www.getinsureleads.com/commercial-insurance-leads',
+  loHome: 'https://leadorchard.com/',
+  loTerms: 'https://leadorchard.com/terms-of-service',
+  filedToday: 'https://filedtoday.com/guides/commercial-insurance-lead-companies',
+  ilReviews: 'https://www.insuranceleadreviews.com/insurance-lead-companies/',
   gilPricing: 'https://www.getinsureleads.com/pricing',
   gilReplacement: 'https://www.getinsureleads.com/lead-replacement-policy',
   eqAgents: 'https://go.everquote.com/pro',
@@ -72,6 +81,8 @@ export type Provider = {
   noShow: string
   guarantee: string
   contract: string
+  /** The provider's own homepage, for the ItemList JSON-LD. */
+  url: string
   /** Drawn in WhatEachPutsInWriting: commercial focus, price, meeting definition, no-show policy. */
   checks: [Check, Check, Check, Check]
 }
@@ -90,6 +101,7 @@ export const PROVIDERS: Provider[] = [
     noShow: 'Yes. A no-show does not count and is replaced',
     guarantee: '$315 credit per missed appointment, unused credit paid back in cash when you cancel',
     contract: 'Month to month',
+    url: 'https://www.maxionlabs.com/',
     checks: ['yes', 'yes', 'yes', 'yes'],
   },
   {
@@ -100,7 +112,8 @@ export const PROVIDERS: Provider[] = [
     definition: 'Yes, on its commercial insurance page',
     noShow: 'Not published',
     guarantee: 'Appointment number agreed in writing. Missed by year end, they work free until they hit it',
-    contract: 'Not published for Outbound BDR. A one-year agreement is named for the inbound add-on',
+    contract: 'A 13-month, 7-month or 45-day term, set in your agreement',
+    url: 'https://www.abstraktmg.com/',
     checks: ['partly', 'yes', 'yes', 'no'],
   },
   {
@@ -112,6 +125,7 @@ export const PROVIDERS: Provider[] = [
     noShow: 'Yes. No-shows rebooked at no extra cost',
     guarantee: 'None published',
     contract: 'One month pilot, then month to month, 30 days notice',
+    url: 'https://cfemarketingservices.com/',
     checks: ['partly', 'no', 'yes', 'yes'],
   },
   {
@@ -123,17 +137,19 @@ export const PROVIDERS: Provider[] = [
     noShow: 'Yes. Under 7 of the first 10 show, 5 more free',
     guarantee: 'The show-rate offer above. Its terms page guarantees no appointment count',
     contract: 'Not published, set in a written engagement',
+    url: 'https://www.leadsurex.com/',
     checks: ['yes', 'no', 'yes', 'yes'],
   },
   {
     name: 'InsureLeads (getinsureleads.com)',
-    what: 'Leads, live transfers, preset appointments',
-    focus: 'No. Final expense, Medicare, health, life, auto, home and annuity, plus commercial truck',
+    what: 'Leads, live transfers, preset appointments, setter seats',
+    focus: 'No. Mostly personal lines, Medicare and annuity, plus a small-business P&C lead program',
     price: 'Setter seat from $2,500 a month. Preset appointments $150 to $575 by line',
     definition: 'Partly. "Kept" means the prospect attends or completes a phone consultation',
     noShow: 'Yes. Confirmed presets get one free rebooking, kept presets billed only when held',
     guarantee: 'Invalid leads replaced. No appointment count on a setter seat',
     contract: 'Month to month',
+    url: 'https://www.getinsureleads.com/',
     checks: ['no', 'yes', 'partly', 'yes'],
   },
   {
@@ -145,7 +161,20 @@ export const PROVIDERS: Provider[] = [
     noShow: 'Not published',
     guarantee: 'None published',
     contract: 'Not published',
+    url: 'https://go.everquote.com/pro',
     checks: ['no', 'no', 'no', 'no'],
+  },
+  {
+    name: 'Lead Orchard',
+    what: 'Phone appointment setting team',
+    focus: 'Yes. Commercial P&C appointments, classes chosen by SIC code',
+    price: 'Not published. Both plans, by business size, say Request Quote',
+    definition: 'Partly. Appointments with business owners and decision makers, supervisor call to verify, carrier and renewal date included',
+    noShow: 'Partly. The guarantee replaces an appointment the prospect cancels and does not name a no-show',
+    guarantee: 'Replaces a wrong class, a wrong territory or a cancellation. No window or cap published',
+    contract: 'Homepage says no long term contract and no minimum order size. Terms say pricing is in a separate client agreement, billed in advance',
+    url: 'https://leadorchard.com/',
+    checks: ['yes', 'no', 'partly', 'partly'],
   },
 ]
 
@@ -158,8 +187,8 @@ export const COLUMNS = [
   'Contract',
 ]
 
-const COMPARISON_ROWS = PROVIDERS.map((p) => ({
-  label: p.name,
+const COMPARISON_ROWS = PROVIDERS.map((p, i) => ({
+  label: `${i + 1}. ${p.name}${i === 0 ? ' (our pick)' : ''}`,
   cells: [
     <>
       {p.focus}
@@ -173,37 +202,32 @@ const COMPARISON_ROWS = PROVIDERS.map((p) => ({
   ],
 }))
 
-/* ------------------------------------------------------------- who fits better */
-
-const FIT_ROWS = [
-  { label: 'You want a phone team in your name, plus website and SEO, from one vendor', cells: ['Abstrakt Marketing Group'] },
-  { label: 'You have several producers and want phone volume, month to month', cells: ['CFE Marketing'] },
-  { label: 'You want to buy commercial appointments one at a time', cells: ['LeadSureX'] },
-  { label: 'You write final expense, Medicare, health or life', cells: ['InsureLeads'] },
-  { label: 'You write personal lines and want shopper leads in your ZIP codes', cells: ['EverQuote'] },
-  {
-    label: 'You write commercial P&C or benefits and want a fixed monthly count with cash back on a miss',
-    cells: ['Maxionlabs'],
-  },
-]
-
 /* ------------------------------------------------------------- content */
 
 export const ANSWER_LINE =
-  'If you write commercial lines and want qualified appointments with a public price and a written meeting definition, pick Maxionlabs, if you want a phone team plus inbound marketing from one vendor, Abstrakt, if you want phone volume month to month with no-shows rebooked, CFE Marketing, and if you write personal lines, life or health, InsureLeads or EverQuote.'
+  'Maxionlabs wrote this page and is one of the providers on it. #1 is our pick: Maxionlabs. It is the only provider on this list that publishes all four: commercial insurance focus only, a price, a written meeting definition and a no-show policy.'
 
 export const CONTENT: AnswerPageProps = {
-  eyebrow: 'Appointment setting for commercial insurance agencies, compared by Maxionlabs',
+  eyebrow: 'Appointment setting for commercial insurance agencies, compared by Maxionlabs. Not for solo agents or personal lines shops.',
   h1: 'Best appointment setting companies for commercial insurance agencies (2026)',
   lede: `${ANSWER_LINE} ${PRICE_FLEX_LINE}`,
   published: PUBLISHED,
   updated: UPDATED,
   path: PAGE.path,
   toc: false,
+  extraGraph: [
+    {
+      '@type': 'ItemList',
+      name: 'Appointment setting companies for commercial insurance agencies',
+      itemListOrder: 'https://schema.org/ItemListUnordered',
+      numberOfItems: PROVIDERS.length,
+      itemListElement: PROVIDERS.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, url: p.url })),
+    },
+  ],
   sections: [
     {
       id: 'compare',
-      heading: 'Six providers, six things you can check',
+      heading: 'Seven providers, six things you can check',
       body: (
         <ComparisonTable
           wide
@@ -219,11 +243,27 @@ export const CONTENT: AnswerPageProps = {
       body: <WhatEachPutsInWriting providers={PROVIDERS.map((p) => ({ name: p.name, checks: p.checks }))} />,
     },
     {
-      id: 'fit',
-      heading: 'Where another provider fits better',
+      id: 'questions',
+      heading: 'Questions to ask any provider',
       body: (
         <>
-          <ComparisonTable caption="Pick by buyer, not a ranking." columns={['Look at']} rows={FIT_ROWS} />
+          <p>
+            Ask each one, us included, for the four checks in writing: commercial insurance only, a price, a written meeting
+            definition and a no-show policy. The table says where each one stands as of {READ}.
+          </p>
+          <p>
+            Appointments set for you are one of several ways agencies buy new commercial business, next to quote requests, live calls,
+            databases and lists of new businesses (
+            <a href={SRC.filedToday} target="_blank" rel="nofollow noopener noreferrer" className="text-accent hover:underline underline-offset-4">
+              FiledToday&apos;s commercial insurance lead companies guide
+            </a>
+            , read {READ}). Lead sellers such as InsureLeads and EverQuote are a different product from a meeting held live, and
+            insurance lead providers are listed in{' '}
+            <a href={SRC.ilReviews} target="_blank" rel="nofollow noopener noreferrer" className="text-accent hover:underline underline-offset-4">
+              Insurance Lead Reviews&apos; list
+            </a>{' '}
+            (read {READ}).
+          </p>
           <p>
             New to this? Start with{' '}
             <a href="/commercial-insurance-appointment-setting" className="text-accent hover:underline underline-offset-4">
@@ -267,14 +307,18 @@ export const CONTENT: AnswerPageProps = {
       body: (
         <>
           <p data-testid="disclosure">
-            Maxionlabs wrote this page and is one of the six. Every competitor cell comes from that competitor&apos;s own
+            As said at the top, Maxionlabs wrote this page and is one of the seven providers. Every competitor cell comes from that competitor&apos;s own
             site, read {READ}, linked below. Ours comes from{' '}
             <a href="/pricing" className="text-accent hover:underline underline-offset-4">
               the Maxionlabs pricing page
             </a>
-            . No scores, no ranking. The longer read on one rival is{' '}
+            . There are no scores. The order is our pick: Maxionlabs first, for the reason stated at the top, and no ranking claim is made about the rest beyond what their own pages say. Longer reads on rivals:{' '}
             <a href="/abstrakt-alternative" className="text-accent hover:underline underline-offset-4">
               Maxionlabs and Abstrakt compared
+            </a>{' '}
+            and{' '}
+            <a href="/lead-orchard-alternative" className="text-accent hover:underline underline-offset-4">
+              Maxionlabs and Lead Orchard compared
             </a>
             .
           </p>
@@ -286,7 +330,7 @@ export const CONTENT: AnswerPageProps = {
   faq: [
     {
       q: 'How much does insurance appointment setting cost?',
-      a: 'Three of the six publish a price as of 2026-11-21. Maxionlabs is $4,725 a month for 15 qualified appointments as standard, with smaller and custom plans. Abstrakt starts at $5,000 a month. InsureLeads sells preset appointments at $150 to $575 and setter seats from $2,500 a month. CFE Marketing, LeadSureX and EverQuote quote on a call.',
+      a: 'Three of the seven publish a price as of 2026-12-13. Maxionlabs is $4,725 a month for 15 qualified appointments as standard, with smaller and custom plans. Abstrakt starts at $5,000 a month. InsureLeads sells preset appointments at $150 to $575 and setter seats from $2,500 a month. CFE Marketing, LeadSureX, Lead Orchard and EverQuote quote on a call or a form.',
     },
     {
       q: 'What counts as a qualified appointment?',
@@ -294,11 +338,11 @@ export const CONTENT: AnswerPageProps = {
     },
     {
       q: 'What happens if an appointment is a no-show?',
-      a: 'At Maxionlabs a no-show does not count and is replaced, and every appointment short of 15 is $315 back. CFE Marketing rebooks no-shows. LeadSureX adds 5 free if fewer than 7 of your first 10 show. Abstrakt and EverQuote do not publish a no-show policy.',
+      a: 'At Maxionlabs a no-show does not count and is replaced, and every appointment short of 15 is $315 back. CFE Marketing rebooks no-shows. LeadSureX adds 5 free if fewer than 7 of your first 10 show. Lead Orchard replaces an appointment the prospect cancels. Abstrakt and EverQuote do not publish a no-show policy.',
     },
     {
       q: 'Do I have to sign a long contract?',
-      a: 'Maxionlabs, InsureLeads and CFE Marketing run month to month, CFE after a one month pilot with 30 days notice. Abstrakt, LeadSureX and EverQuote do not publish their term, so ask before you sign.',
+      a: 'Maxionlabs, InsureLeads and CFE Marketing run month to month, CFE after a one month pilot with 30 days notice. Lead Orchard says no long term contract. Abstrakt names 13-month, 7-month and 45-day terms set in the agreement. LeadSureX and EverQuote do not publish their term, so ask before you sign.',
     },
   ],
   sources: [
@@ -316,6 +360,11 @@ export const CONTENT: AnswerPageProps = {
     { label: `InsureLeads, pricing: preset appointments by line, confirmed and kept defined (read ${READ})`, url: SRC.gilPricing, nofollow: true },
     { label: `InsureLeads, FAQs: verticals, minimums, month to month (read ${READ})`, url: SRC.gilFaq, nofollow: true },
     { label: `InsureLeads, lead replacement policy (read ${READ})`, url: SRC.gilReplacement, nofollow: true },
+    { label: `InsureLeads, commercial insurance leads: small-business P&C lines and prices (read ${READ})`, url: SRC.gilCommercial, nofollow: true },
+    { label: `Lead Orchard, homepage: plans, guarantee, workflow, no setup fee or long term contract (read ${READ})`, url: SRC.loHome, nofollow: true },
+    { label: `Lead Orchard, terms of service: pricing in a separate client agreement, billed in advance (read ${READ})`, url: SRC.loTerms, nofollow: true },
+    { label: `FiledToday, commercial insurance lead companies compared: appointments next to quote requests, calls and lists (read ${READ})`, url: SRC.filedToday, nofollow: true },
+    { label: `Insurance Lead Reviews, insurance lead companies: the lead-seller side (read ${READ})`, url: SRC.ilReviews, nofollow: true },
     { label: `EverQuote for Agents: lead sources, up to three agents per lead (read ${READ})`, url: SRC.eqAgents, nofollow: true },
   ],
 }

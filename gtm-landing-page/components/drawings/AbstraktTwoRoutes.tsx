@@ -59,15 +59,15 @@ export function AbstraktTwoRoutes() {
       id="abstrakt-two-routes"
       viewBox="0 0 640 330"
       title="Two routes to the same business owner"
-      desc="Two rows. The top row, labelled Abstrakt, shows a phone, then the words 125 dials per appointment, then 8 calls to reach the decider, then a calendar, with the note calling in your agency's name from St. Louis. The bottom row, labelled Maxionlabs, shows a public record that changed, then an envelope for an email from our domain, then an owner saying yes, then a phone for the call that confirms fit, then the producer's calendar."
-      caption="Two routes to the same owner. Abstrakt dials in your agency's name, 125 dials per appointment and 8 calls to reach the decider by its own numbers. We email the owner off a public record that changed, and call only the ones who reply yes."
+      desc="Two rows. The top row, labelled Abstrakt, shows a phone, then the words 125 dials per appointment, then 8 calls to reach the decider, then a calendar, with the note calls, email and LinkedIn in your agency's name from St. Louis. The bottom row, labelled Maxionlabs, shows a public record that changed, then an envelope for an email from our domain, then an owner saying yes, then a phone for the call that confirms fit, then the producer's calendar."
+      caption="Two routes to the same owner. Abstrakt works in your agency's name across calls, email and LinkedIn, 125 dials per appointment and 8 calls to reach the decider by its own numbers. We email the owner off a public record that changed, and call only the ones who reply yes."
     >
       {/* top row, Abstrakt */}
       <Label x={24} y={top - 44} size={14} weight={600}>
         Abstrakt
       </Label>
       <Label x={24} y={top - 26} size={11} fill={MUTED_HEX}>
-        phone first, in your agency&apos;s name, from St. Louis
+        calls, email and LinkedIn in your agency&apos;s name, from St. Louis
       </Label>
       <Phone x={70} y={top} />
       <Arrow x1={100} y1={top - 2} x2={150} y2={top - 2} />

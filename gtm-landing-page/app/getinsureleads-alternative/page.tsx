@@ -5,7 +5,7 @@ import { CONTENT, PAGE } from '@/content/answers/getinsureleads-alternative'
 
 const TITLE = 'GetInsureLeads Pricing, Terms and an Alternative'
 const DESCRIPTION =
-  'What InsureLeads (getinsureleads.com) publishes on price, exclusivity, returns and commercial lines, read 2026-11-30, and what to ask a lead vendor.'
+  'What InsureLeads (getinsureleads.com) publishes on price, exclusivity, returns and commercial lines, read 2026-12-13, and what to ask a lead vendor.'
 
 export const metadata: Metadata = {
   title: TITLE,

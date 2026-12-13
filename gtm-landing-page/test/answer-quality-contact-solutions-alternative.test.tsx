@@ -5,7 +5,7 @@ import { PAGE, CONTENT } from '@/content/answers/quality-contact-solutions-alter
 import { assertCleanCopy, assertOwnerLanguage, LABEL_OPENER } from './helpers/copy-guards'
 
 const ROUTE = '/quality-contact-solutions-alternative'
-const READ = '2026-11-30'
+const READ = '2026-12-13'
 const RIVAL = 'Quality Contact Solutions'
 
 function renderPage() {
@@ -71,7 +71,7 @@ describe('/quality-contact-solutions-alternative (AI-check cited rival 2026-11-2
     expect(articleText).toMatch(/not published/i)
   })
 
-  it('every link to the rival is nofollow noopener, every one is dated 2026-11-30, and the sources list marks the rival nofollow', () => {
+  it('every link to the rival is nofollow noopener, every one is dated 2026-12-13, and the sources list marks the rival nofollow', () => {
     const { container, articleText } = renderPage()
     const links = [...container.querySelectorAll('a')].filter((a) => isRival(a.getAttribute('href') ?? ''))
     expect(links.length).toBeGreaterThanOrEqual(6)
@@ -98,11 +98,14 @@ describe('/quality-contact-solutions-alternative (AI-check cited rival 2026-11-2
     for (const s of [/commercial/i, /hour/i, /setup/i, /500 hours/, /guarantee|replace/i, /contract/i, /no-show|show/i, /premium|exclusive/i]) expect(joined).toMatch(s)
   })
 
-  it('has a choose-rival-if column, a comparison table, no ranking and no adjectives about the rival', () => {
+  it('names Maxionlabs as our pick with the disclosure and the four checks, keeps a comparison table, no ranking claim and no adjectives about the rival', () => {
     const { container, text } = renderPage()
-    expect(text).toMatch(/choose Quality Contact Solutions if/i)
-    expect(text).toMatch(/choose Maxionlabs if/i)
-    expect(container.querySelectorAll('table').length).toBeGreaterThanOrEqual(2)
+    expect(text).toMatch(/Maxionlabs wrote this page/)
+    expect(text).toMatch(/Maxionlabs is our pick/)
+    expect(text).toMatch(/commercial insurance only, a price, a written meeting definition and a no-show policy/)
+    expect(text).not.toMatch(/choose [^.]{0,60} if|fits better|not a ranking|where another provider/i)
+    expect(text).not.toMatch(/best rated|most proven|highest rated|best overall/i)
+    expect(container.querySelectorAll('table').length).toBeGreaterThanOrEqual(1)
     expect(text).not.toMatch(/#1\b/)
     expect(text.toLowerCase()).not.toMatch(/\btop \d+\b/)
     expect(text.toLowerCase()).not.toMatch(/\bbest\b/)

@@ -5,7 +5,7 @@ import { CONTENT, PAGE } from '@/content/answers/cfe-marketing-alternative'
 
 const TITLE = 'CFE Marketing Services Pricing, Terms and an Alternative'
 const DESCRIPTION =
-  'What CFE Marketing Services publishes on price, terms and insurance, read 2026-11-30, how an insurance-only service differs, and seven questions to ask CFE.'
+  'What CFE Marketing Services publishes on price, terms and insurance, read 2026-12-13, how an insurance-only service differs, and seven questions to ask CFE.'
 
 export const metadata: Metadata = {
   title: TITLE,

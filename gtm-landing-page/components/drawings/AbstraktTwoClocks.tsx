@@ -43,7 +43,7 @@ export function AbstraktTwoClocks() {
       viewBox="0 0 640 330"
       title="When the count gets checked, year end or every month"
       desc="Two strips of 12 month boxes. The top strip, labelled Abstrakt, has one tick in month 12 and the note count checked at year end, miss means they work free until they hit it. The bottom strip, labelled Maxionlabs, has a tick in every one of the 12 months and the note checked every month, credit per miss, leave any month."
-      caption="When you find out. Abstrakt's number is measured at the end of the year, and a miss means they work free until they hit it. Ours is checked every month, credit per miss, and you can leave any month. Same 12 months, 1 check against 12."
+      caption="When you find out. Abstrakt's number is measured at the end of the year, and a miss means they work free until they hit it. Ours is checked every month, months 9 and 11 included, credit per miss, and you can leave any month. Same 12 months, 1 check against 12."
     >
       <Label x={X0} y={topY - 30} size={14} weight={600}>
         Abstrakt

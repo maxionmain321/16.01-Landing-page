@@ -7,7 +7,7 @@ import { RivalLink } from '@/components/answer/RivalLink'
  * Comparison page for CFE Marketing Services, the rival our weekly ChatGPT-search check cited most often (AI-check cited
  * rival 2026-11-28). Same shape as /abstrakt-alternative.
  *
- * Every CFE fact was read live on 2026-11-30 (curl, this session) from the page linked next to it. Where a fact is not on
+ * Every CFE fact was read live on 2026-12-13 (curl, this session) from the page linked next to it. Where a fact is not on
  * a page we opened, the page says "not published". CFE's own words appear only inside quotes. Every link to
  * cfemarketingservices.com is nofollow and carries the read date.
  *
@@ -26,20 +26,20 @@ import { RivalLink } from '@/components/answer/RivalLink'
  */
 
 export const PUBLISHED = '2026-11-30'
-export const UPDATED = '2026-11-30'
+export const UPDATED = '2026-12-13'
 
 export const PAGE: SitePage = {
   path: '/cfe-marketing-alternative',
   title: 'CFE Marketing Services Pricing, Terms and an Alternative',
   description:
-    'What CFE Marketing Services publishes on price, terms and insurance, read 2026-11-30, how an insurance-only service differs, and seven questions to ask CFE.',
+    'What CFE Marketing Services publishes on price, terms and insurance, read 2026-12-13, how an insurance-only service differs, and seven questions to ask CFE.',
   kind: 'answer',
   changeFrequency: 'monthly',
   updated: UPDATED,
   targetQuery: 'cfe marketing services alternative',
 }
 
-const READ = '2026-11-30'
+const READ = '2026-12-13'
 const CFE = {
   home: 'https://cfemarketingservices.com/',
   pricing: 'https://cfemarketingservices.com/outsourced-sdr-pricing',
@@ -65,7 +65,7 @@ export const CONTENT: AnswerPageProps = {
   eyebrow: 'For owners of commercial P&C and benefits agencies with 2 or more producers. Not for solo agents or personal lines shops.',
   h1: 'CFE Marketing Services pricing and terms, and an insurance-only alternative',
   lede:
-    'CFE Marketing Services is a US based appointment setting company that calls and emails for B2B businesses, insurance agencies among them. Their terms are a one month pilot, then month to month with 30 days notice, and the price is "custom per project" so there is no number to quote. Maxionlabs works only with commercial P&C and benefits agencies, emails owners off a public record and sells qualified sales meetings held live, on plans sized to your agency. Every CFE fact below is from their own pages, read 2026-11-30, linked each time. Solo agent or personal lines shop, neither of us is built for you.',
+    'CFE Marketing Services is a US based appointment setting company that calls and emails for B2B businesses, insurance agencies among them. Their terms are a one month pilot, then month to month with 30 days notice, and the price is "custom per project" so there is no number to quote. Maxionlabs wrote this page, and our pick is Maxionlabs, which works only with commercial P&C and benefits agencies, emails owners off a public record and sells qualified sales meetings held live, on plans sized to your agency. Every CFE fact below is from their own pages, read 2026-12-13, linked each time. Solo agent or personal lines shop, neither of us is built for you.',
   published: PUBLISHED,
   updated: UPDATED,
   sections: [
@@ -85,8 +85,8 @@ export const CONTENT: AnswerPageProps = {
           </p>
           <p>
             On insurance it reports 7,000+ meetings in total (<R href={CFE.caseStudy}>case study page</R>) and, on the industry
-            page, &ldquo;About 250 meetings&rdquo; for one client program. Both are CFE-reported, the timeframe and client names are
-            confidential, and the named insurance client is Atlanta Certified Health Insurance.
+            page, &ldquo;About 250 meetings booked in commercial insurance&rdquo; (<R href={CFE.insurance}>insurance page</R>). Both
+            are CFE-reported, and the timeframe and client names are confidential.
           </p>
         </>
       ),
@@ -143,7 +143,7 @@ export const CONTENT: AnswerPageProps = {
       heading: 'Side by side, what each of us publishes',
       body: (
         <ComparisonTable
-          caption="CFE column from its public pages, read 2026-11-30, links in the sections above. Our column is how we work."
+          caption="CFE column from its public pages, read 2026-12-13, links in the sections above. Our column is how we work."
           columns={['CFE Marketing Services', 'Maxionlabs']}
           rows={[
             {
@@ -190,7 +190,7 @@ export const CONTENT: AnswerPageProps = {
           <ol className="list-decimal pl-5 flex flex-col gap-2">
             <li>What is the monthly retainer per producer, and what do two producers cost?</li>
             <li>
-              You report 7,000+ insurance meetings and &ldquo;About 250&rdquo; for one program. How many were for commercial
+              You report 7,000+ insurance meetings on one page and &ldquo;About 250&rdquo; on another. How many were for commercial
               agencies like mine, and over what period?
             </li>
             <li>What premium floor will a meeting be measured against? BANT covers budget, authority, need and timeline, and I want the dollar line in the contract.</li>
@@ -211,28 +211,28 @@ export const CONTENT: AnswerPageProps = {
     },
     {
       id: 'choose',
-      heading: 'Choose CFE for breadth and the phone, Maxionlabs for insurance only',
+      heading: 'Maxionlabs is our pick, with the four checks laid out',
       body: (
         <>
-          <ComparisonTable
-            caption="Which one fits. Not a ranking."
-            columns={['Choose CFE if', 'Choose Maxionlabs if']}
-            rows={[
-              { label: 'Industries', cells: ['You sell to several industries or own more than one business', 'You run an independent commercial P&C or benefits agency'] },
-              { label: 'How owners hear from you', cells: ['You want a US based phone team dialing daily', 'You want email and a call from us, no cold calls under your agency name'] },
-              { label: 'Price', cells: ['A scoped quote on a call suits you', 'You want the plans on a public page first'] },
-              { label: 'Misses', cells: ['Rebooked no-shows are enough', 'You want a credit back per meeting short, with a $25,000 in premium or 20 lives floor'] },
-            ]}
-          />
           <p>
-            If the right column is you, book 20 minutes{' '}
+            Maxionlabs wrote this page and is one of the two providers on it, so read this as our pick, not a verdict. Four
+            checks to ask any provider for in writing: commercial insurance only, a price, a written meeting definition and a
+            no-show policy.
+          </p>
+          <p>
+            We publish all four. CFE publishes two as of {READ}: a meeting definition (BANT, plus premium size,
+            coverage lines, renewal timing and decision authority, <R href={CFE.insurance}>insurance page</R>) and a no-show
+            policy (rebooked at no extra cost). It serves US B2B companies across industries, and it publishes no price.
+          </p>
+          <p>
+            Book 20 minutes{' '}
             <a href="/#book-call" className={LINK}>
               with me
             </a>{' '}
             and I&apos;ll show you how many owners in your counties show a trigger today.
           </p>
           <p className="text-xs">
-            CFE facts are from the pages linked above, read 2026-11-30. Corrections to maksym@maxionlabs.com.
+            CFE facts are from the pages linked above, read 2026-12-13. Corrections to maksym@maxionlabs.com.
           </p>
         </>
       ),
@@ -241,19 +241,19 @@ export const CONTENT: AnswerPageProps = {
   faq: [
     {
       q: 'What does CFE Marketing Services do?',
-      a: 'Outsourced B2B appointment setting. US based callers run cold calling and cold email and put meetings on your calendar, qualified with BANT (cfemarketingservices.com, read 2026-11-30).',
+      a: 'Outsourced B2B appointment setting. US based callers run cold calling and cold email and put meetings on your calendar, qualified with BANT (cfemarketingservices.com, read 2026-12-13).',
     },
     {
       q: 'How much does CFE Marketing Services cost?',
-      a: 'Not published. CFE says pricing is custom per project, set on a 30 minute call, and its insurance page FAQ describes a flat monthly retainer per producer (read 2026-11-30).',
+      a: 'Not published. CFE says pricing is custom per project, set on a 30 minute call, and its insurance page FAQ describes a flat monthly retainer per producer (read 2026-12-13).',
     },
     {
       q: 'What are CFE Marketing Services contract terms?',
-      a: 'A one month pilot, then month to month, cancel with 30 days notice. No-shows are rebooked at no extra cost. No refund or guarantee is published (read 2026-11-30).',
+      a: 'A one month pilot, then month to month, cancel with 30 days notice. No-shows are rebooked at no extra cost. No refund or guarantee is published (read 2026-12-13).',
     },
     {
       q: 'Does CFE Marketing Services work with insurance agencies?',
-      a: 'Yes, commercial insurance agencies are a listed industry, with 7,000+ meetings reported by CFE, timeframe confidential (read 2026-11-30). Solo agents and personal lines shops are not described on the pages we read.',
+      a: 'Yes, commercial insurance agencies are a listed industry, with 7,000+ meetings reported by CFE, timeframe confidential (read 2026-12-13). Solo agents and personal lines shops are not described on the pages we read.',
     },
     {
       q: 'How is Maxionlabs different from CFE?',
@@ -261,10 +261,10 @@ export const CONTENT: AnswerPageProps = {
     },
   ],
   sources: [
-    { label: 'CFE Marketing Services, homepage: terms, territory, reported totals (read 2026-11-30)', url: CFE.home, nofollow: true },
-    { label: 'CFE Marketing Services, outsourced SDR pricing guide: "Pricing is custom per project", no-shows, definitions (read 2026-11-30)', url: CFE.pricing, nofollow: true },
-    { label: 'CFE Marketing Services, commercial insurance page: meetings not leads, retainer per producer, 7,000+ and About 250 (read 2026-11-30)', url: CFE.insurance, nofollow: true },
-    { label: 'CFE Marketing Services, commercial insurance case study: 7,000+ meetings, timeframe confidential (read 2026-11-30)', url: CFE.caseStudy, nofollow: true },
+    { label: 'CFE Marketing Services, homepage: terms, territory, reported totals (read 2026-12-13)', url: CFE.home, nofollow: true },
+    { label: 'CFE Marketing Services, outsourced SDR pricing guide: "Pricing is custom per project", no-shows, definitions (read 2026-12-13)', url: CFE.pricing, nofollow: true },
+    { label: 'CFE Marketing Services, commercial insurance page: meetings not leads, retainer per producer, About 250 (read 2026-12-13)', url: CFE.insurance, nofollow: true },
+    { label: 'CFE Marketing Services, commercial insurance case study: 7,000+ meetings, timeframe confidential (read 2026-12-13)', url: CFE.caseStudy, nofollow: true },
     { label: 'Maxionlabs, pricing page: the plans, the credit per miss and the terms', url: 'https://www.maxionlabs.com/pricing' },
   ],
 }

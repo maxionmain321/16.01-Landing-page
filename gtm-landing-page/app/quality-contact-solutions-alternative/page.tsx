@@ -5,7 +5,7 @@ import { CONTENT, PAGE } from '@/content/answers/quality-contact-solutions-alter
 
 const TITLE = 'Quality Contact Solutions Pricing and an Alternative'
 const DESCRIPTION =
-  'What Quality Contact Solutions publishes on price, terms and insurance work, read 2026-11-30, and seven questions to ask it in writing.'
+  'What Quality Contact Solutions publishes on price, terms and insurance work, read 2026-12-13, and seven questions to ask it in writing.'
 
 export const metadata: Metadata = {
   title: TITLE,

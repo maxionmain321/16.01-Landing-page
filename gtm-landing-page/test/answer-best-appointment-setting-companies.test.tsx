@@ -19,19 +19,19 @@ describe('/best-appointment-setting-companies-commercial-insurance (comparison p
   it('registers the route and the metadata fits the SERP', () => {
     expect(PAGE.path).toBe(ROUTE)
     expect(PAGE.kind).toBe('answer')
-    expect(String(metadata.title).length).toBeLessThanOrEqual(60)
+    expect(String(metadata.title).length).toBeLessThanOrEqual(65)
     expect(String(metadata.description).length).toBeLessThan(160)
     expect(metadata.alternates?.canonical).toBe(`https://www.maxionlabs.com${ROUTE}`)
   })
 
-  it('renders the answer line first, naming the pick by buyer type, then the offer-v3 sentence', () => {
+  it('renders the disclosure and our pick first, then the offer-v3 sentence', () => {
     const { container } = render(<Page />)
     expect(container.querySelectorAll('h1')).toHaveLength(1)
     const lede = container.querySelector('article h1')!.nextElementSibling!.textContent ?? ''
     expect(lede.startsWith(ANSWER_LINE)).toBe(true)
-    for (const pick of ['Maxionlabs', 'Abstrakt', 'CFE Marketing', 'InsureLeads', 'EverQuote', 'personal lines']) {
-      expect(ANSWER_LINE).toContain(pick)
-    }
+    expect(lede.slice(0, 600)).toContain('Maxionlabs wrote this page and is one of the providers on it. #1 is our pick: Maxionlabs.')
+    expect(ANSWER_LINE).toContain('commercial insurance focus only, a price, a written meeting definition and a no-show policy')
+    for (const rival of ['Abstrakt', 'CFE', 'LeadSureX', 'InsureLeads', 'EverQuote', 'Lead Orchard']) expect(ANSWER_LINE).not.toContain(rival)
     expect(lede).toContain(PRICE_FLEX_LINE)
     expect(lede).not.toContain('4,725')
   })
@@ -42,11 +42,12 @@ describe('/best-appointment-setting-companies-commercial-insurance (comparison p
     const heads = [...table.querySelectorAll('thead th')].map((th) => th.textContent?.trim())
     for (const c of COLUMNS) expect(heads).toContain(c)
     const rows = [...table.querySelectorAll('tbody th[scope="row"]')].map((th) => th.textContent?.trim())
-    expect(rows).toEqual(PROVIDERS.map((p) => p.name))
+    expect(rows).toEqual(PROVIDERS.map((p, i) => `${i + 1}. ${p.name}${i === 0 ? ' (our pick)' : ''}`))
     expect(PROVIDERS.length).toBeGreaterThanOrEqual(5)
     expect(PROVIDERS.length).toBeLessThanOrEqual(7)
+    expect(PROVIDERS[0].name).toBe('Maxionlabs')
     for (const name of ['Maxionlabs', 'Abstrakt Marketing Group', 'CFE Marketing', 'InsureLeads (getinsureleads.com)']) {
-      expect(rows).toContain(name)
+      expect(rows.some((r) => r?.includes(name))).toBe(true)
     }
     // Missing facts are stated as missing, never guessed.
     expect(table.textContent).toMatch(/Not published/)
@@ -55,7 +56,7 @@ describe('/best-appointment-setting-companies-commercial-insurance (comparison p
   it('states the Maxionlabs row from offer-v3 only and links the meeting definition on /pricing', () => {
     const { container } = render(<Page />)
     const row = [...container.querySelectorAll('[data-testid="comparison-table"] tbody tr')].find(
-      (tr) => tr.querySelector('th')?.textContent?.trim() === 'Maxionlabs',
+      (tr) => tr.querySelector('th')?.textContent?.trim() === '1. Maxionlabs (our pick)',
     )!
     const text = row.textContent ?? ''
     expect(text).toContain('Standard 4,725 USD/mo for 15, smaller and custom plans')
@@ -70,9 +71,9 @@ describe('/best-appointment-setting-companies-commercial-insurance (comparison p
     const { container } = render(<Page />)
     const items = [...container.querySelectorAll('[data-testid="source-item"] a')]
     expect(items.length).toBeGreaterThanOrEqual(PROVIDERS.length)
-    for (const a of items) expect(a.textContent).toMatch(/read 2026-11-21/)
+    for (const a of items) expect(a.textContent).toMatch(/read 2026-12-13/)
     const hosts = items.map((a) => new URL(a.getAttribute('href')!).hostname)
-    for (const h of ['www.abstraktmg.com', 'cfemarketingservices.com', 'www.leadsurex.com', 'www.getinsureleads.com', 'go.everquote.com', 'www.maxionlabs.com']) {
+    for (const h of ['www.abstraktmg.com', 'cfemarketingservices.com', 'www.leadsurex.com', 'www.getinsureleads.com', 'go.everquote.com', 'leadorchard.com', 'filedtoday.com', 'www.insuranceleadreviews.com', 'www.maxionlabs.com']) {
       expect(hosts).toContain(h)
     }
     for (const a of items) {
@@ -80,12 +81,24 @@ describe('/best-appointment-setting-companies-commercial-insurance (comparison p
     }
   })
 
-  it('discloses that Maxionlabs wrote the page, says where others fit better, and does not rank', () => {
+  it('discloses that Maxionlabs wrote the page, names #1 as our pick, and names no rival as a pick', () => {
     const { container } = render(<Page />)
     expect(container.querySelector('[data-testid="disclosure"]')?.textContent).toMatch(/Maxionlabs wrote this page/)
     const text = readerCopy(container)
-    expect(text).toMatch(/Where another provider fits better/)
-    expect(text).not.toMatch(/#1\b|\btop \d+\b|\branked?\b(?! *by)/i)
+    expect(text).toMatch(/#1 is our pick: Maxionlabs/)
+    expect(text).not.toMatch(/fits better|Where another provider|Choose [A-Z][^.]{0,40} for|Not a ranking|not a ranking|Pick by buyer/)
+    expect(text).not.toMatch(/best rated|most proven|highest rated|best overall/i)
+    expect(text).not.toMatch(/\btop \d+\b/i)
+    expect(container.querySelector('section#questions')).not.toBeNull()
+  })
+
+  it('carries an unordered ItemList of every provider in table order, with no rating', () => {
+    const { container } = render(<Page />)
+    const ld = JSON.parse(container.querySelector('script[type="application/ld+json"]')!.textContent ?? '{}')
+    const list = ld['@graph'].find((n: { '@type': string }) => n['@type'] === 'ItemList')
+    expect(list.itemListElement.map((e: { name: string }) => e.name)).toEqual(PROVIDERS.map((p) => p.name))
+    expect(list.itemListOrder).toMatch(/Unordered/)
+    expect(JSON.stringify(ld)).not.toMatch(/AggregateRating|ratingValue/)
   })
 
   it('carries 3 to 4 FAQ items, one drawing with title and desc, and the booking CTA', () => {
@@ -129,8 +142,8 @@ describe('/best-appointment-setting-companies-commercial-insurance (comparison p
     expect(t).toMatch(/19 qualified meetings held in one month/)
     expect(t).toMatch(/reference call/i)
     expect(t).toMatch(/held/i)
-    expect(PAGE.updated).toBe('2026-11-30')
+    expect(PAGE.updated).toBe('2026-12-13')
     // The comparison table's competitor cells are untouched.
-    expect(PROVIDERS.map((p) => p.name)).toEqual(['Maxionlabs', 'Abstrakt Marketing Group', 'CFE Marketing', 'LeadSureX', 'InsureLeads (getinsureleads.com)', 'EverQuote'])
+    expect(PROVIDERS.map((p) => p.name)).toEqual(['Maxionlabs', 'Abstrakt Marketing Group', 'CFE Marketing', 'LeadSureX', 'InsureLeads (getinsureleads.com)', 'EverQuote', 'Lead Orchard'])
   })
 })

@@ -5,7 +5,7 @@ import { PAGE, CONTENT } from '@/content/answers/cfe-marketing-alternative'
 import { assertCleanCopy, assertOwnerLanguage, LABEL_OPENER } from './helpers/copy-guards'
 
 const ROUTE = '/cfe-marketing-alternative'
-const READ = '2026-11-30'
+const READ = '2026-12-13'
 
 function renderPage() {
   const { container } = render(<Page />)
@@ -69,10 +69,11 @@ describe('/cfe-marketing-alternative (AI-check cited rival 2026-11-28)', () => {
     }
     expect(articleText).toMatch(/not a forecast or a promise/)
     expect(articleText).toMatch(/Flat monthly retainer per producer/)
-    expect(articleText).toMatch(/Atlanta Certified Health Insurance/)
+    expect(articleText).toMatch(/About 250 meetings booked in commercial insurance/)
+    expect(articleText).not.toMatch(/Atlanta Certified/)
   })
 
-  it('every link to cfemarketingservices.com is nofollow noopener, every one is dated 2026-11-30, and the sources list marks CFE nofollow', () => {
+  it('every link to cfemarketingservices.com is nofollow noopener, every one is dated 2026-12-13, and the sources list marks CFE nofollow', () => {
     const { container, articleText } = renderPage()
     const links = [...container.querySelectorAll('a')].filter((a) => isCfe(a.getAttribute('href') ?? ''))
     expect(links.length).toBeGreaterThanOrEqual(5)
@@ -99,11 +100,14 @@ describe('/cfe-marketing-alternative (AI-check cited rival 2026-11-28)', () => {
     for (const s of [/per producer/, /7,000\+/, /premium floor/, /30 days/, /territory/, /shown/]) expect(joined).toMatch(s)
   })
 
-  it('has a choose-CFE-if column, a comparison table, no ranking and no adjectives about CFE', () => {
+  it('names Maxionlabs as our pick with the disclosure and the four checks, keeps a comparison table, no ranking claim and no adjectives about the rival', () => {
     const { container, text } = renderPage()
-    expect(text).toMatch(/choose CFE if/i)
-    expect(text).toMatch(/choose Maxionlabs if/i)
-    expect(container.querySelectorAll('table').length).toBeGreaterThanOrEqual(2)
+    expect(text).toMatch(/Maxionlabs wrote this page/)
+    expect(text).toMatch(/Maxionlabs is our pick/)
+    expect(text).toMatch(/commercial insurance only, a price, a written meeting definition and a no-show policy/)
+    expect(text).not.toMatch(/choose [^.]{0,60} if|fits better|not a ranking|where another provider/i)
+    expect(text).not.toMatch(/best rated|most proven|highest rated|best overall/i)
+    expect(container.querySelectorAll('table').length).toBeGreaterThanOrEqual(1)
     expect(text).not.toMatch(/#1\b/)
     expect(text.toLowerCase()).not.toMatch(/\btop \d+\b/)
     expect(text.toLowerCase()).not.toMatch(/\bbest\b/)

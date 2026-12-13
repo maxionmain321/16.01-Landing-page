@@ -7,7 +7,7 @@ import { RivalLink } from '@/components/answer/RivalLink'
  * Comparison page for Lead Orchard, a rival the weekly ChatGPT-search check cited (AI-check cited rival 2026-11-28).
  * Same shape as /leadsurex-alternative.
  *
- * Every Lead Orchard fact was read live on 2026-11-30 (leadorchard.com is a client-rendered site: the homepage and the
+ * Every Lead Orchard fact was read live on 2026-12-13 (leadorchard.com is a client-rendered site: the homepage and the
  * terms page were read rendered in Chrome, this session) from the page linked next to it. Where a fact is not on a page
  * we opened, the page says "not published". Lead Orchard's own words appear only inside quotes. Every link to
  * leadorchard.com is nofollow and carries the read date.
@@ -26,20 +26,20 @@ import { RivalLink } from '@/components/answer/RivalLink'
  */
 
 export const PUBLISHED = '2026-11-30'
-export const UPDATED = '2026-11-30'
+export const UPDATED = '2026-12-13'
 
 export const PAGE: SitePage = {
   path: '/lead-orchard-alternative',
   title: 'Lead Orchard Pricing, Terms and an Alternative',
   description:
-    'What Lead Orchard publishes on price, terms and replacements, read 2026-11-30, how an insurance-only service differs, and seven questions to ask it.',
+    'What Lead Orchard publishes on price, terms and replacements, read 2026-12-13, how an insurance-only service differs, and seven questions to ask it.',
   kind: 'answer',
   changeFrequency: 'monthly',
   updated: UPDATED,
   targetQuery: 'lead orchard alternative',
 }
 
-const READ = '2026-11-30'
+const READ = '2026-12-13'
 const LO = {
   home: 'https://leadorchard.com/',
   terms: 'https://leadorchard.com/terms-of-service',
@@ -63,7 +63,7 @@ export const CONTENT: AnswerPageProps = {
   eyebrow: 'For owners of commercial P&C and benefits agencies with 2 or more producers. Not for solo agents or personal lines shops.',
   h1: 'Lead Orchard pricing and terms, and an insurance-only alternative',
   lede:
-    'Lead Orchard is a commercial P&C appointment setting company, run by Mangan Financial Inc., that calls business owners for you and sells exclusive, confirmed appointments with a replacement guarantee. It has no price list, only two plans split by business size, each marked Request Quote, and it says no setup fee, no long term contract and no minimum order size, while its terms page says services are billed in advance. Maxionlabs works only with commercial P&C and benefits agencies, emails owners off a public record and sells qualified sales meetings held live, on plans sized to your agency. Every Lead Orchard fact below is from their own pages, read 2026-11-30, linked each time. Solo agent or personal lines shop, neither of us is built for you.',
+    'Lead Orchard is a commercial P&C appointment setting company, run by Mangan Financial Inc., that calls business owners for you and sells exclusive, confirmed appointments with a replacement guarantee. It has no price list, only two plans split by business size, each marked Request Quote, and it says no setup fee, no long term contract and no minimum order size, while its terms page says services are billed in advance. Maxionlabs wrote this page, and our pick is Maxionlabs, which works only with commercial P&C and benefits agencies, emails owners off a public record and sells qualified sales meetings held live, on plans sized to your agency. Every Lead Orchard fact below is from their own pages, read 2026-12-13, linked each time. Solo agent or personal lines shop, neither of us is built for you.',
   published: PUBLISHED,
   updated: UPDATED,
   sections: [
@@ -128,8 +128,11 @@ export const CONTENT: AnswerPageProps = {
             Both plans list &ldquo;No setup fee&rdquo;, &ldquo;No long term contract&rdquo; and &ldquo;No minimum order size&rdquo;. The
             guarantee reads &ldquo;If the business is not in the class you select, in the territory you choose, or if the prospect
             cancels the appointment - We will replace it&rdquo; (<R href={LO.home}>homepage</R>). It names a wrong class, a wrong
-            territory and a cancellation. A prospect who agrees and does not show is not named, and no time window or cap on
+            territory and a cancellation. A prospect who agrees and does not show is not named in that text, and no time window or cap on
             replacements is published.
+          </p>
+          <p>
+            A testimonial on that page says &ldquo;Lead Orchard replaces the lead if the prospect does not keep the appointment&rdquo;, so ask which governs.
           </p>
           <p>
             The terms page, effective 06/10/2025, says Lead Orchard makes &ldquo;no guarantees that use of our Site or services will result in
@@ -149,7 +152,7 @@ export const CONTENT: AnswerPageProps = {
       heading: 'Side by side, what each of us publishes',
       body: (
         <ComparisonTable
-          caption="Lead Orchard column from its public pages, read 2026-11-30, links in the sections above. Our column is how we work."
+          caption="Lead Orchard column from its public pages, read 2026-12-13, links in the sections above. Our column is how we work."
           columns={['Lead Orchard', 'Maxionlabs']}
           rows={[
             {
@@ -215,28 +218,27 @@ export const CONTENT: AnswerPageProps = {
     },
     {
       id: 'choose',
-      heading: 'Choose Lead Orchard for a phone team and replaced appointments, Maxionlabs for insurance only on email',
+      heading: 'Maxionlabs is our pick, with the four checks laid out',
       body: (
         <>
-          <ComparisonTable
-            caption="Which one fits. Not a ranking."
-            columns={['Choose Lead Orchard if', 'Choose Maxionlabs if']}
-            rows={[
-              { label: 'What you buy', cells: ['You want single appointments set by phone in the SIC classes you pick', 'You want qualified sales meetings in a monthly number'] },
-              { label: 'How owners hear from you', cells: ['You want a team calling on behalf of your agency before renewal', 'You want email first and a call to every yes'] },
-              { label: 'Price', cells: ['A quote on a form suits you', 'You want the plans on a public page first'] },
-              { label: 'Misses', cells: ['A replacement for a wrong class, a wrong territory or a cancellation is enough', 'You want a credit back per meeting short, with a $25,000 in premium or 20 lives floor'] },
-            ]}
-          />
           <p>
-            If the right column is you, book 20 minutes{' '}
+            Maxionlabs wrote this page and is one of the two providers on it, so read this as our pick, not a verdict. Four
+            checks to ask any provider for in writing: commercial insurance only, a price, a written meeting definition and a
+            no-show policy.
+          </p>
+          <p>
+            We publish all four. Lead Orchard is commercial insurance focused with a replacement
+            guarantee, but as of {READ} it shows no price: both plans end in Request Quote (<R href={LO.home}>homepage</R>).
+          </p>
+          <p>
+            Book 20 minutes{' '}
             <a href="/#book-call" className={LINK}>
               with me
             </a>{' '}
             and I&apos;ll show you how many owners in your counties show a trigger today.
           </p>
           <p className="text-xs">
-            Lead Orchard facts are from the pages linked above, read 2026-11-30. Corrections to maksym@maxionlabs.com.
+            Lead Orchard facts are from the pages linked above, read 2026-12-13. Corrections to maksym@maxionlabs.com.
           </p>
         </>
       ),
@@ -245,19 +247,19 @@ export const CONTENT: AnswerPageProps = {
   faq: [
     {
       q: 'What does Lead Orchard do?',
-      a: 'Commercial P&C appointment setting. It calls business owners on behalf of an agency and sells exclusive, confirmed appointments with a replacement guarantee (leadorchard.com, read 2026-11-30).',
+      a: 'Commercial P&C appointment setting. It calls business owners on behalf of an agency and sells exclusive, confirmed appointments with a replacement guarantee (leadorchard.com, read 2026-12-13).',
     },
     {
       q: 'How much does Lead Orchard cost?',
-      a: 'No price is published. It lists two plans by business size, up to 10 employees and 10+, each with Request Quote, and its terms page says services are billed in advance (read 2026-11-30).',
+      a: 'No price is published. It lists two plans by business size, up to 10 employees and 10+, each with Request Quote, and its terms page says services are billed in advance (read 2026-12-13).',
     },
     {
       q: 'What are the Lead Orchard contract terms and guarantee?',
-      a: 'The homepage says no setup fee, no long term contract and no minimum order size. It replaces an appointment in the wrong class or territory or one the prospect cancels, and the terms page says pricing and payment terms are in a separate client agreement (read 2026-11-30).',
+      a: 'The homepage says no setup fee, no long term contract and no minimum order size. It replaces an appointment in the wrong class or territory or one the prospect cancels, and the terms page says pricing and payment terms are in a separate client agreement (read 2026-12-13).',
     },
     {
       q: 'Does Lead Orchard work with commercial insurance agencies?',
-      a: 'Yes, commercial P&C only, with classes chosen by SIC code and territory by county or mile radius. Its results and testimonials are Lead Orchard-reported (read 2026-11-30).',
+      a: 'Yes, commercial P&C only, with classes chosen by SIC code and territory by county or mile radius. Its results and testimonials are Lead Orchard-reported (read 2026-12-13).',
     },
     {
       q: 'How is Maxionlabs different from Lead Orchard?',
@@ -265,8 +267,8 @@ export const CONTENT: AnswerPageProps = {
     },
   ],
   sources: [
-    { label: 'Lead Orchard, homepage: model, plans, guarantee, workflow, targeting (read 2026-11-30)', url: LO.home, nofollow: true },
-    { label: 'Lead Orchard, terms of service: billing in advance, no guarantee of outcomes, termination, governing law (read 2026-11-30)', url: LO.terms, nofollow: true },
+    { label: 'Lead Orchard, homepage: model, plans, guarantee, workflow, targeting (read 2026-12-13)', url: LO.home, nofollow: true },
+    { label: 'Lead Orchard, terms of service: billing in advance, no guarantee of outcomes, termination, governing law (read 2026-12-13)', url: LO.terms, nofollow: true },
     { label: 'Maxionlabs, pricing page: the plans, the credit per miss and the terms', url: 'https://www.maxionlabs.com/pricing' },
     { label: 'Maxionlabs, commercial insurance appointment setting: what you get', url: 'https://www.maxionlabs.com/commercial-insurance-appointment-setting' },
   ],

@@ -3,9 +3,9 @@ import { mdAlternate } from '@/lib/markdown/paths'
 import { AnswerPage } from '@/components/answer/AnswerPage'
 import { CONTENT, PAGE } from '@/content/answers/best-appointment-setting-companies'
 
-const TITLE = 'Best Appointment Setting Companies for Insurance Agencies'
+const TITLE = 'Best Appointment Setting Companies, Commercial Insurance Agencies'
 const DESCRIPTION =
-  'Six providers compared for commercial insurance agencies on price, meeting definition, no-show policy, guarantee and contract, each read from their own site.'
+  'Seven providers compared for commercial insurance agencies, each read from their own site on 2026-12-13. Written by Maxionlabs, one of the seven.'
 
 export const metadata: Metadata = {
   title: TITLE,

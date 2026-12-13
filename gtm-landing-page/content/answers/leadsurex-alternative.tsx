@@ -7,7 +7,7 @@ import { RivalLink } from '@/components/answer/RivalLink'
  * Comparison page for LeadSureX, a rival the weekly ChatGPT-search check cited (AI-check cited rival 2026-11-28).
  * Same shape as /cfe-marketing-alternative.
  *
- * Every LeadSureX fact was read live on 2026-11-30 (curl with a browser user agent, this session) from the page linked next
+ * Every LeadSureX fact was read live on 2026-12-13 (curl with a browser user agent, this session) from the page linked next
  * to it. Where a fact is not on a page we opened, the page says "not published". LeadSureX's own words appear only inside
  * quotes. Every link to leadsurex.com is nofollow and carries the read date.
  *
@@ -26,20 +26,20 @@ import { RivalLink } from '@/components/answer/RivalLink'
  */
 
 export const PUBLISHED = '2026-11-30'
-export const UPDATED = '2026-11-30'
+export const UPDATED = '2026-12-13'
 
 export const PAGE: SitePage = {
   path: '/leadsurex-alternative',
   title: 'LeadSureX Pricing, Terms and an Alternative',
   description:
-    'What LeadSureX publishes on price, terms and guarantee, read 2026-11-30, how an insurance-only service differs, and seven questions to ask LeadSureX.',
+    'What LeadSureX publishes on price, terms and guarantee, read 2026-12-13, how an insurance-only service differs, and seven questions to ask LeadSureX.',
   kind: 'answer',
   changeFrequency: 'monthly',
   updated: UPDATED,
   targetQuery: 'leadsurex alternative',
 }
 
-const READ = '2026-11-30'
+const READ = '2026-12-13'
 const LSX = {
   home: 'https://leadsurex.com/',
   agencies: 'https://leadsurex.com/for-agencies',
@@ -66,7 +66,7 @@ export const CONTENT: AnswerPageProps = {
   eyebrow: 'For owners of commercial P&C and benefits agencies with 2 or more producers. Not for solo agents or personal lines shops.',
   h1: 'LeadSureX pricing and terms, and an insurance-only alternative',
   lede:
-    'LeadSureX is a commercial insurance appointment setting company in Greensboro, Georgia, with a calling service for agencies and exclusive appointments sold to individual agents. It has no price list and no contract length published, only a $50 to $150 cost per appointment in a comparison table, and its terms page says it does not guarantee show rates while its agent page offers a 70% show rate guarantee. Maxionlabs works only with commercial P&C and benefits agencies, emails owners off a public record and sells qualified sales meetings held live, on plans sized to your agency. Every LeadSureX fact below is from their own pages, read 2026-11-30, linked each time. Solo agent or personal lines shop, neither of us is built for you.',
+    'LeadSureX is a commercial insurance appointment setting company in Greensboro, Georgia, with a calling service for agencies and exclusive appointments sold to individual agents. It has no price list and no contract length published, only a $50 to $150 cost per appointment in a comparison table, and its terms page says it does not guarantee show rates while its agent and agency pages offer a 70% show rate guarantee. Maxionlabs wrote this page, and our pick is Maxionlabs, which works only with commercial P&C and benefits agencies, emails owners off a public record and sells qualified sales meetings held live, on plans sized to your agency. Every LeadSureX fact below is from their own pages, read 2026-12-13, linked each time. Solo agent or personal lines shop, neither of us is built for you.',
   published: PUBLISHED,
   updated: UPDATED,
   sections: [
@@ -102,7 +102,7 @@ export const CONTENT: AnswerPageProps = {
           <p>
             The homepage comparison table puts LeadSureX at $50 to $150 a cost per appointment, and its ROI calculator assumes a
             $95 average appointment cost with the note &ldquo;Actual pricing and results vary by territory and vertical&rdquo; (
-            <R href={LSX.home}>homepage</R>). The same table lists a 72% show rate for LeadSureX, a figure it reports itself. No plan, fee or monthly figure is published.
+            <R href={LSX.home}>homepage</R>). The same table lists a 72% show rate for LeadSureX, a figure it reports itself. Its calculator shows an &ldquo;Estimated program cost / mo&rdquo; of $2,280 on its default settings, labelled an illustrative estimate, and no plan or fee list is published.
           </p>
           <p>
             The agency page says &ldquo;Transparent pricing (monthly fee + performance options)&rdquo; with no amounts (
@@ -131,7 +131,8 @@ export const CONTENT: AnswerPageProps = {
           <p>
             The agent page says &ldquo;If your first 10 appointments don&apos;t result in at least 7 showing up (a 70% show rate), we&apos;ll
             book you 5 additional appointments free of charge&rdquo;. Its terms for it say &ldquo;Reschedules requested by the prospect count as shows&rdquo; (
-            <R href={LSX.agents}>for agents page</R>). The page lists no guarantee for the agency service.
+            <R href={LSX.agents}>for agents page</R>). The agency page carries the same 70% show rate guarantee, applied to
+            appointments in your agreed territory and criteria (<R href={LSX.agencies}>for agencies page</R>).
           </p>
           <p>
             The terms page says LeadSureX &ldquo;does not guarantee specific outcomes, including appointment counts, show rates&rdquo;. Fees,
@@ -150,7 +151,7 @@ export const CONTENT: AnswerPageProps = {
       heading: 'Side by side, what each of us publishes',
       body: (
         <ComparisonTable
-          caption="LeadSureX column from its public pages, read 2026-11-30, links in the sections above. Our column is how we work."
+          caption="LeadSureX column from its public pages, read 2026-12-13, links in the sections above. Our column is how we work."
           columns={['LeadSureX', 'Maxionlabs']}
           rows={[
             {
@@ -175,7 +176,7 @@ export const CONTENT: AnswerPageProps = {
             },
             {
               label: 'When a meeting misses',
-              cells: ['70% show rate guarantee on the agent product, no guarantee in the terms page', 'A credit per meeting short, cash when you cancel, no-shows replaced'],
+              cells: ['70% show rate guarantee on the agent and agency pages, no guarantee of show rates in the terms page', 'A credit per meeting short, cash when you cancel, no-shows replaced'],
             },
             {
               label: 'Exclusivity',
@@ -197,7 +198,7 @@ export const CONTENT: AnswerPageProps = {
           <ol className="list-decimal pl-5 flex flex-col gap-2">
             <li>What is the monthly fee for an agency like mine, and is the $50 to $150 per appointment on the homepage what I will pay?</li>
             <li>What is the standard rate after the pilot, and how long do the founding rates hold?</li>
-            <li>Which governs, the 70% show rate guarantee or the terms page saying show rates are not guaranteed, and does the guarantee apply to the agency service?</li>
+            <li>Which governs, the 70% show rate guarantee on the agent and agency pages or the terms page saying show rates are not guaranteed?</li>
             <li>The guarantee counts a reschedule the prospect asks for as a show. Does the owner have to be in the room on a reschedule for it to count?</li>
             <li>What is the premium floor for an appointment, and do you sell below $25,000 in premium?</li>
             <li>What does my engagement document say on contract length, notice to cancel and refunds, and can I read it before the strategy call?</li>
@@ -216,28 +217,27 @@ export const CONTENT: AnswerPageProps = {
     },
     {
       id: 'choose',
-      heading: 'Choose LeadSureX for a calling team and single appointments, Maxionlabs for insurance only on email',
+      heading: 'Maxionlabs is our pick, with the four checks laid out',
       body: (
         <>
-          <ComparisonTable
-            caption="Which one fits. Not a ranking."
-            columns={['Choose LeadSureX if', 'Choose Maxionlabs if']}
-            rows={[
-              { label: 'What you buy', cells: ['You want to buy single appointments for a territory or have a team call under its own name', 'You want qualified sales meetings in a monthly number'] },
-              { label: 'How owners hear from you', cells: ['You want a phone team working renewal lists', 'You want email first and a call to every yes'] },
-              { label: 'Price', cells: ['A quote from an engagement document suits you', 'You want the plans on a public page first'] },
-              { label: 'Misses', cells: ['A show rate guarantee on the first 10 appointments is enough', 'You want a credit back per meeting short, with a $25,000 in premium or 20 lives floor'] },
-            ]}
-          />
           <p>
-            If the right column is you, book 20 minutes{' '}
+            Maxionlabs wrote this page and is one of the two providers on it, so read this as our pick, not a verdict. Four
+            checks to ask any provider for in writing: commercial insurance only, a price, a written meeting definition and a
+            no-show policy.
+          </p>
+          <p>
+            We publish all four. LeadSureX publishes three as of {READ}: commercial lines only, a written
+            definition (decision-maker or direct influencer confirmed, renewal window verified, <R href={LSX.agents}>for agents page</R>) and a show rate guarantee. It publishes no price list.
+          </p>
+          <p>
+            Book 20 minutes{' '}
             <a href="/#book-call" className={LINK}>
               with me
             </a>{' '}
             and I&apos;ll show you how many owners in your counties show a trigger today.
           </p>
           <p className="text-xs">
-            LeadSureX facts are from the pages linked above, read 2026-11-30. Corrections to maksym@maxionlabs.com.
+            LeadSureX facts are from the pages linked above, read 2026-12-13. Corrections to maksym@maxionlabs.com.
           </p>
         </>
       ),
@@ -246,19 +246,19 @@ export const CONTENT: AnswerPageProps = {
   faq: [
     {
       q: 'What does LeadSureX do?',
-      a: 'Commercial insurance appointment setting. It runs a calling service for agencies and sells exclusive appointments to individual agents (leadsurex.com, read 2026-11-30).',
+      a: 'Commercial insurance appointment setting. It runs a calling service for agencies and sells exclusive appointments to individual agents (leadsurex.com, read 2026-12-13).',
     },
     {
       q: 'How much does LeadSureX cost?',
-      a: 'No price list is published. Its homepage table shows $50 to $150 per appointment, its agency page says a monthly fee plus performance options, and agent appointments are priced on premium, employees and complexity (read 2026-11-30).',
+      a: 'No price list is published. Its homepage table shows $50 to $150 per appointment, its agency page says a monthly fee plus performance options, and agent appointments are priced on premium, employees and complexity (read 2026-12-13).',
     },
     {
       q: 'What are the LeadSureX contract terms and guarantee?',
-      a: 'Contract length is not published. The agent page offers 5 free appointments if fewer than 7 of the first 10 show, and the terms page says show rates are not guaranteed (read 2026-11-30).',
+      a: 'Contract length is not published. The agent and agency pages offer 5 free appointments if fewer than 7 of the first 10 show, and the terms page says show rates are not guaranteed (read 2026-12-13).',
     },
     {
       q: 'Does LeadSureX work with commercial insurance agencies?',
-      a: 'Yes, commercial lines only, with brokerages of 2 to 50 producers named as the fit. Its case studies are LeadSureX-reported pilot results with names shortened (read 2026-11-30).',
+      a: 'Yes, commercial lines only, with brokerages of 2 to 50 producers named as the fit. Its case studies are LeadSureX-reported pilot results with names shortened (read 2026-12-13).',
     },
     {
       q: 'How is Maxionlabs different from LeadSureX?',
@@ -266,11 +266,11 @@ export const CONTENT: AnswerPageProps = {
     },
   ],
   sources: [
-    { label: 'LeadSureX, homepage: model, comparison table, ROI calculator (read 2026-11-30)', url: LSX.home, nofollow: true },
-    { label: 'LeadSureX, for agencies: the calling service, fit, sample call script (read 2026-11-30)', url: LSX.agencies, nofollow: true },
-    { label: 'LeadSureX, for agents: exclusive appointments, pricing basis, 70% show rate guarantee, pilot (read 2026-11-30)', url: LSX.agents, nofollow: true },
-    { label: 'LeadSureX, terms of service: no guarantee of results, engagement document (read 2026-11-30)', url: LSX.terms, nofollow: true },
-    { label: 'LeadSureX, success stories: pilot client results, names shortened (read 2026-11-30)', url: LSX.success, nofollow: true },
+    { label: 'LeadSureX, homepage: model, comparison table, ROI calculator (read 2026-12-13)', url: LSX.home, nofollow: true },
+    { label: 'LeadSureX, for agencies: the calling service, fit, sample call script, the same 70% show rate guarantee (read 2026-12-13)', url: LSX.agencies, nofollow: true },
+    { label: 'LeadSureX, for agents: exclusive appointments, pricing basis, 70% show rate guarantee, pilot (read 2026-12-13)', url: LSX.agents, nofollow: true },
+    { label: 'LeadSureX, terms of service: no guarantee of results, engagement document (read 2026-12-13)', url: LSX.terms, nofollow: true },
+    { label: 'LeadSureX, success stories: pilot client results, names shortened (read 2026-12-13)', url: LSX.success, nofollow: true },
     { label: 'Maxionlabs, pricing page: the plans, the credit per miss and the terms', url: 'https://www.maxionlabs.com/pricing' },
   ],
 }

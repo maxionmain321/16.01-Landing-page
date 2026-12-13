@@ -5,7 +5,7 @@ import { PAGE, CONTENT } from '@/content/answers/getinsureleads-alternative'
 import { assertCleanCopy, assertOwnerLanguage, LABEL_OPENER } from './helpers/copy-guards'
 
 const ROUTE = '/getinsureleads-alternative'
-const READ = '2026-11-30'
+const READ = '2026-12-13'
 
 function renderPage() {
   const { container } = render(<Page />)
@@ -66,11 +66,11 @@ describe('/getinsureleads-alternative (AI-check cited rival 2026-11-28, shared-l
     for (const s of ['$2,500', '$1,000', '$1,500', '13 ', 'Commercial Truck', '$110', '$225', '$325', '$425', '72 hours', 'data validity', 'non-refundable', 'never resold', 'not exclusive unless', 'territory exclusivity', 'no contract', 'dedicated setter', 'up to 300']) {
       expect(articleText.toLowerCase(), s).toContain(s.toLowerCase())
     }
-    expect(articleText).toMatch(/not published/i)
+    expect(articleText).toMatch(/commercial insurance leads page/i)
     expect(articleText).not.toMatch(/\$500\b/)
   })
 
-  it('every link to getinsureleads.com is nofollow noopener, every one is dated 2026-11-30, and the sources list marks InsureLeads nofollow', () => {
+  it('every link to getinsureleads.com is nofollow noopener, every one is dated 2026-12-13, and the sources list marks InsureLeads nofollow', () => {
     const { container, articleText } = renderPage()
     const links = [...container.querySelectorAll('a')].filter((a) => isCfe(a.getAttribute('href') ?? ''))
     expect(links.length).toBeGreaterThanOrEqual(5)
@@ -97,11 +97,14 @@ describe('/getinsureleads-alternative (AI-check cited rival 2026-11-28, shared-l
     for (const s of [/sold to anyone else/, /territory/, /return window/, /non-refundable|launch fee/, /commercial lines/, /kept/, /seat/]) expect(joined).toMatch(s)
   })
 
-  it('has a choose-InsureLeads-if column, a comparison table, no ranking and no adjectives about InsureLeads', () => {
+  it('names Maxionlabs as our pick with the disclosure and the four checks, keeps a comparison table, no ranking claim and no adjectives about the rival', () => {
     const { container, text } = renderPage()
-    expect(text).toMatch(/choose InsureLeads if/i)
-    expect(text).toMatch(/choose Maxionlabs if/i)
-    expect(container.querySelectorAll('table').length).toBeGreaterThanOrEqual(2)
+    expect(text).toMatch(/Maxionlabs wrote this page/)
+    expect(text).toMatch(/Maxionlabs is our pick/)
+    expect(text).toMatch(/commercial insurance only, a price, a written meeting definition and a no-show policy/)
+    expect(text).not.toMatch(/choose [^.]{0,60} if|fits better|not a ranking|where another provider/i)
+    expect(text).not.toMatch(/best rated|most proven|highest rated|best overall/i)
+    expect(container.querySelectorAll('table').length).toBeGreaterThanOrEqual(1)
     expect(text).not.toMatch(/#1\b/)
     expect(text.toLowerCase()).not.toMatch(/\btop \d+\b/)
     expect(text.toLowerCase()).not.toMatch(/\bbest\b/)

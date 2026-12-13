@@ -85,7 +85,7 @@ describe('/abstrakt-alternative (plain-book format, v2)', () => {
     expect(() => assertCleanCopy(container.textContent ?? '', container.innerHTML)).not.toThrow()
   })
 
-  it('every link to abstraktmg.com is nofollow noopener, every Abstrakt claim is dated 2026-11-16, and nothing is ranked', () => {
+  it('every link to abstraktmg.com is nofollow noopener, every Abstrakt claim is dated 2026-12-13, and nothing is ranked', () => {
     const { container } = render(<Page />)
     // Links TO Abstrakt (host abstraktmg.com). The Trustpilot review URL carries the domain in its path and is not one.
     const abstraktLinks = Array.from(container.querySelectorAll('a')).filter((a) => {
@@ -98,7 +98,7 @@ describe('/abstrakt-alternative (plain-book format, v2)', () => {
       expect(a.getAttribute('rel') ?? '').toContain('noopener')
     }
     const text = container.textContent ?? ''
-    expect(text).toContain('2026-11-16')
+    expect(text).toContain('2026-12-13')
     expect(text).toContain('maksym@maxionlabs.com')
     expect(text).not.toMatch(/#1\b/)
     expect(text.toLowerCase()).not.toMatch(/\btop \d+\b/)
@@ -108,12 +108,18 @@ describe('/abstrakt-alternative (plain-book format, v2)', () => {
     }
   })
 
-  it('has a "choose Abstrakt if" column and states what Abstrakt publishes that we do not', () => {
+  it('names Maxionlabs as our pick with the disclosure and the four checks, links the money page, and says what Abstrakt does not publish', () => {
     const { container } = render(<Page />)
     const text = container.textContent ?? ''
-    expect(text).toMatch(/choose abstrakt if/i)
-    expect(text).toMatch(/choose maxionlabs if/i)
+    expect(text).toMatch(/Maxionlabs wrote this page/)
+    expect(text).toMatch(/Maxionlabs is our pick/)
+    expect(text).toMatch(/commercial insurance only, a price, a written meeting definition and a no-show policy/)
+    expect(text).not.toMatch(/choose [^.]{0,60} if|fits better|not a ranking|where another provider/i)
+    expect(text).not.toMatch(/best rated|most proven|highest rated|best overall/i)
     expect(text).toMatch(/not published/i)
+    const sec = container.querySelector('section#choose')!
+    expect(sec.querySelector('a[href="/commercial-insurance-appointment-setting"]')).not.toBeNull()
+    expect(sec.querySelector('a[href="/#book-call"]')).not.toBeNull()
   })
 
   it('never calls what we sell leads or appointment setting in our own voice, and never implies cold calling or X-date lists', () => {
@@ -202,23 +208,26 @@ describe('/abstrakt-alternative (plain-book format, v2)', () => {
     }
     expect(long).toEqual([])
   })
-  it('answers the cost and pricing query: title, H1, a cost section with the published tiers, terms and dated nofollow sources (read 2026-11-30)', () => {
+  it('answers the cost and pricing query: title, H1, a cost section with the published tiers, terms and dated nofollow sources (read 2026-12-13)', () => {
     const { container } = render(<Page />)
-    expect(String(metadata.title)).toMatch(/cost/i)
-    expect(container.querySelector('article h1')!.textContent).toMatch(/cost/i)
+    expect(String(metadata.title)).toMatch(/pricing/i)
+    expect(String(metadata.title)).toMatch(/reviews/i)
+    expect(String(metadata.title)).toMatch(/alternatives/i)
+    expect(container.querySelector('article h1')!.textContent).toMatch(/pricing/i)
     expect(container.querySelector('article h1')!.textContent).toMatch(/reviews/i)
     const sec = container.querySelector('section#price')!
     expect(sec.querySelector('h2')!.textContent).toMatch(/how much does abstrakt marketing group cost/i)
     const t = sec.textContent ?? ''
-    for (const n of ['$5,000', '$7,500', '$9,500', '$11,500', '$13,500']) expect(t).toContain(n)
+    for (const n of ['$5,000', '$8,500', '$6,500']) expect(t).toContain(n)
+    for (const n of ['$7,500', '$9,500', '$11,500', '$13,500']) expect(t).not.toContain(n)
     expect(t).toMatch(/13-month/)
     expect(t).toMatch(/7-month/)
     expect(t).toMatch(/45-day/)
-    expect(t).toContain('2026-11-30')
+    expect(t).toContain('2026-12-13')
     expect(t).toMatch(/not published/i)
     expect(t).not.toContain('$4,725')
     expect(sec.querySelector('a[href="/pricing"]')).not.toBeNull()
-    const blog = sec.querySelector('a[href="https://www.abstraktmg.com/how-much-to-pay-for-b2b-appointment-setting-services"]')
+    const blog = sec.querySelector('a[href="https://www.abstraktmg.com/b2b-appointment-setting-costs/"]')
     expect(blog).not.toBeNull()
     expect(blog!.getAttribute('rel')).toContain('nofollow')
   })

@@ -7,7 +7,7 @@ import { RivalLink } from '@/components/answer/RivalLink'
  * Comparison page for InsureLeads (getinsureleads.com), a lead vendor (AI-check cited rival 2026-11-28). Same shape as
  * /abstrakt-alternative and /cfe-marketing-alternative.
  *
- * Every InsureLeads fact was read live on 2026-11-30 (curl, this session) from the page linked next to it. Their own
+ * Every InsureLeads fact was read live on 2026-12-13 (curl, this session) from the page linked next to it. Their own
  * words appear only inside quotes. Every link to getinsureleads.com is nofollow and carries the read date.
  *
  * What their pages say about the model (not "shared"): fresh web leads and live transfers are single-buyer, "the record is
@@ -26,22 +26,23 @@ import { RivalLink } from '@/components/answer/RivalLink'
  */
 
 export const PUBLISHED = '2026-11-30'
-export const UPDATED = '2026-11-30'
+export const UPDATED = '2026-12-13'
 
 export const PAGE: SitePage = {
   path: '/getinsureleads-alternative',
   title: 'GetInsureLeads Pricing, Terms and an Alternative',
   description:
-    'What InsureLeads (getinsureleads.com) publishes on price, exclusivity, returns and commercial lines, read 2026-11-30, and what to ask a lead vendor.',
+    'What InsureLeads (getinsureleads.com) publishes on price, exclusivity, returns and commercial lines, read 2026-12-13, and what to ask a lead vendor.',
   kind: 'answer',
   changeFrequency: 'monthly',
   updated: UPDATED,
   targetQuery: 'getinsureleads alternative',
 }
 
-const READ = '2026-11-30'
+const READ = '2026-12-13'
 const IL = {
   home: 'https://getinsureleads.com/',
+  commercial: 'https://getinsureleads.com/commercial-insurance-leads',
   pricing: 'https://getinsureleads.com/pricing',
   setter: 'https://getinsureleads.com/insurance-appointment-setting',
   replace: 'https://getinsureleads.com/lead-replacement-policy',
@@ -65,22 +66,25 @@ export const CONTENT: AnswerPageProps = {
   eyebrow: 'For owners of commercial P&C and benefits agencies with 2 or more producers. Not for solo agents or personal lines shops.',
   h1: 'InsureLeads (getinsureleads.com) pricing and terms, and an alternative for commercial agencies',
   lede:
-    'InsureLeads sells insurance leads, mostly personal lines, plus live transfers, preset appointments and a dedicated setter seat. A fresh exclusive lead campaign starts at $2,500 to launch with no contract, and replacement covers invalid contact data, not sales results. Maxionlabs works only with commercial P&C and benefits agencies and sells qualified sales meetings held live, on plans sized to your agency. Every InsureLeads fact below is from their own pages, read 2026-11-30, linked each time. Solo agent or personal lines shop, they fit you better than we do.',
+    'InsureLeads sells insurance leads across personal lines and, on a small-business page, commercial P&C, plus live transfers, preset appointments and a dedicated setter seat. A fresh exclusive lead campaign starts at $2,500 to launch with no contract, and replacement covers invalid contact data, not sales results. Maxionlabs wrote this page, and our pick is Maxionlabs, which works only with commercial P&C and benefits agencies and sells qualified sales meetings held live, on plans sized to your agency. Every InsureLeads fact below is from their own pages, read 2026-12-13, linked each time. Solo agent or personal lines shop, we are not built for you.',
   published: PUBLISHED,
   updated: UPDATED,
   sections: [
     {
       id: 'what-insureleads-is',
-      heading: 'InsureLeads sells leads to agents, mostly personal lines, with one commercial line',
+      heading: 'InsureLeads sells leads to agents, across personal lines and a small-business P&C program',
       body: (
         <>
           <p>
             The homepage says &ldquo;Organic, exclusive leads&rdquo; across 9 verticals, as live transfers, exclusive web leads or aged
-            leads, in all 50 states (<R href={IL.home}>homepage</R>). Almost all are personal lines, Medicare or annuity, and one is Commercial Truck.
+            leads, in all 50 states (<R href={IL.home}>homepage</R>). Most of the vertical list is personal lines, Medicare or annuity, and Commercial Truck is one of them.
           </p>
           <p>
-            Commercial Truck is trucking, one commercial line. The pricing page files &ldquo;commercial insurance leads&rdquo; under that row
-            (<R href={IL.pricing}>pricing page</R>). The same page files group health leads under its ACA and Health row. I found no property, general liability or workers&apos; comp product on the pages I read.
+            It also has a <R href={IL.commercial}>commercial insurance leads page</R>: &ldquo;Small-business owners shopping general liability,
+            BOP, workers&apos; comp and commercial property, generated for your states and sold to you alone&rdquo;. It lists general
+            liability, business owner&apos;s policy, workers&apos; compensation, commercial property and non-trucking commercial auto as lines you can
+            order. The pricing page files &ldquo;commercial insurance leads&rdquo; under the Commercial Truck row (<R href={IL.pricing}>pricing page</R>).
+            What is sold is a lead, someone who asked for a quote, so a person still has to call it.
           </p>
         </>
       ),
@@ -92,10 +96,10 @@ export const CONTENT: AnswerPageProps = {
         <>
           <p>
             A fresh exclusive campaign is $2,500 to launch, &ldquo;$1,000 campaign build + $1,500 in leads&rdquo;, no contract (
-            <R href={IL.pricing}>pricing page</R>). Here is the one commercial row.
+            <R href={IL.pricing}>pricing page</R>). Here is the commercial row, which the small-business page uses too.
           </p>
           <ComparisonTable
-            caption="Commercial Truck prices from the InsureLeads rate card, read 2026-11-30."
+            caption="Commercial Truck row prices from the InsureLeads rate card, read 2026-12-13."
             columns={['Price']}
             rows={[
               { label: 'Exclusive web lead', cells: ['$110 each'] },
@@ -177,7 +181,7 @@ export const CONTENT: AnswerPageProps = {
             <li>Does exclusive cover my counties, or only the record? What does the territory add-on cost for my line?</li>
             <li>Which return window applies to me, 72 hours or the one on my order confirmation?</li>
             <li>The launch fee is non-refundable. What happens if the campaign delivers a small volume in my state?</li>
-            <li>Which of my commercial lines do you sell, property, general liability or workers&apos; comp?</li>
+            <li>Which of my commercial lines do you sell as leads, general liability, BOP, workers&apos; comp or property, and what does a lead cost me per quote?</li>
             <li>On a setter seat, what number of meetings do I get, in writing, if none is promised?</li>
             <li>Is a confirmed appointment or a kept one what I pay for, and what is the premium floor?</li>
           </ol>
@@ -187,27 +191,28 @@ export const CONTENT: AnswerPageProps = {
     },
     {
       id: 'choose',
-      heading: 'Choose InsureLeads for personal lines volume, Maxionlabs for commercial agencies',
+      heading: 'Maxionlabs is our pick, with the four checks laid out',
       body: (
         <>
-          <ComparisonTable
-            caption="Which one fits. Not a ranking."
-            columns={['Choose InsureLeads if', 'Choose Maxionlabs if']}
-            rows={[
-              { label: 'Lines', cells: ['You write Medicare, final expense, life, auto, home or annuity', 'You write commercial P&C or benefits'] },
-              { label: 'Who calls', cells: ['Your team or a seat dials the leads', 'You want the owner on the phone with your producer already'] },
-              { label: 'Price', cells: ['You want a per-lead rate card to read first', 'You want a plan sized to your agency, month to month'] },
-              { label: 'Team', cells: ['You are a solo agent or a small phone shop', 'You have 2 or more producers who close'] },
-            ]}
-          />
           <p>
-            If the right column is you, book 20 minutes{' '}
+            Maxionlabs wrote this page and is one of the two providers on it, so read this as our pick, not a verdict. Four
+            checks to ask any provider for in writing: commercial insurance only, a price, a written meeting definition and a
+            no-show policy.
+          </p>
+          <p>
+            We publish all four. InsureLeads publishes prices and no-show terms for preset appointments (one free
+            rebooking of a confirmed no-show, <R href={IL.pricing}>pricing page</R>), but it is not commercial insurance only, because
+            it sells personal lines, Medicare and annuity leads alongside its commercial page, and it sells leads, not meetings
+            held live.
+          </p>
+          <p>
+            Book 20 minutes{' '}
             <a href="/#book-call" className={LINK}>
               with me
             </a>{' '}
             and I&apos;ll show you how many owners in your counties show a trigger today.
           </p>
-          <p className="text-xs">InsureLeads facts are from the pages linked above, read 2026-11-30. Corrections to maksym@maxionlabs.com.</p>
+          <p className="text-xs">InsureLeads facts are from the pages linked above, read 2026-12-13. Corrections to maksym@maxionlabs.com.</p>
         </>
       ),
     },
@@ -215,19 +220,19 @@ export const CONTENT: AnswerPageProps = {
   faq: [
     {
       q: 'What does InsureLeads (getinsureleads.com) sell?',
-      a: 'Insurance leads in 9 verticals as exclusive web leads, live transfers or aged leads, plus preset appointments and a dedicated setter seat (getinsureleads.com, read 2026-11-30).',
+      a: 'Insurance leads in 9 verticals as exclusive web leads, live transfers or aged leads, a small-business P&C lead program, plus preset appointments and a dedicated setter seat (getinsureleads.com, read 2026-12-13).',
     },
     {
       q: 'How much does InsureLeads cost?',
-      a: 'A fresh exclusive campaign starts at $2,500 to launch, $1,000 build plus $1,500 of lead credit. Commercial Truck is $110 a web lead and $225 a live transfer. Not published for property, general liability or workers’ comp (read 2026-11-30).',
+      a: 'A fresh exclusive campaign starts at $2,500 to launch, $1,000 build plus $1,500 of lead credit. Commercial Truck is $110 a web lead and $225 a live transfer. The same row prices the small-business P&C lines on its commercial page, general liability, BOP, workers’ comp and commercial property (read 2026-12-13).',
     },
     {
       q: 'Are InsureLeads leads exclusive?',
-      a: 'Fresh web leads and live transfers go to one buyer. Aged leads are not exclusive unless never resold, and territory exclusivity is a separate paid product (read 2026-11-30).',
+      a: 'Fresh web leads and live transfers go to one buyer. Aged leads are not exclusive unless never resold, and territory exclusivity is a separate paid product (read 2026-12-13).',
     },
     {
       q: 'What is the InsureLeads return policy?',
-      a: 'Invalid contact data is credited or replaced if flagged within 72 hours or the window on the order confirmation. Sales outcomes are not covered and the setup fee is non-refundable (read 2026-11-30).',
+      a: 'Invalid contact data is credited or replaced if flagged within 72 hours or the window on the order confirmation. Sales outcomes are not covered and the setup fee is non-refundable (read 2026-12-13).',
     },
     {
       q: 'How is Maxionlabs different from InsureLeads?',
@@ -235,10 +240,11 @@ export const CONTENT: AnswerPageProps = {
     },
   ],
   sources: [
-    { label: 'InsureLeads, homepage: verticals, formats, terms (read 2026-11-30)', url: IL.home, nofollow: true },
-    { label: 'InsureLeads, pricing: $2,500 launch, Commercial Truck row, exclusivity definition, appointments (read 2026-11-30)', url: IL.pricing, nofollow: true },
-    { label: 'InsureLeads, insurance appointment setting: setter seat $2,500 a month, up to 300 new leads (read 2026-11-30)', url: IL.setter, nofollow: true },
-    { label: 'InsureLeads, lead replacement policy: 72 hours, data validity only, setup fee non-refundable (read 2026-11-30)', url: IL.replace, nofollow: true },
+    { label: 'InsureLeads, homepage: verticals, formats, terms (read 2026-12-13)', url: IL.home, nofollow: true },
+    { label: 'InsureLeads, pricing: $2,500 launch, Commercial Truck row, exclusivity definition, appointments (read 2026-12-13)', url: IL.pricing, nofollow: true },
+    { label: 'InsureLeads, commercial insurance leads: small-business P&C lines, $110 / $150 / $225, last updated November 5, 2026 (read 2026-12-13)', url: IL.commercial, nofollow: true },
+    { label: 'InsureLeads, insurance appointment setting: setter seat $2,500 a month, up to 300 new leads (read 2026-12-13)', url: IL.setter, nofollow: true },
+    { label: 'InsureLeads, lead replacement policy: 72 hours, data validity only, setup fee non-refundable (read 2026-12-13)', url: IL.replace, nofollow: true },
     { label: 'Maxionlabs, pricing page: the plans, the credit per miss and the terms', url: 'https://www.maxionlabs.com/pricing' },
   ],
 }

@@ -5,7 +5,7 @@ import { CONTENT, PAGE } from '@/content/answers/lead-orchard-alternative'
 
 const TITLE = 'Lead Orchard Pricing, Terms and an Alternative'
 const DESCRIPTION =
-  'What Lead Orchard publishes on price, terms and replacements, read 2026-11-30, how an insurance-only service differs, and seven questions to ask it.'
+  'What Lead Orchard publishes on price, terms and replacements, read 2026-12-13, how an insurance-only service differs, and seven questions to ask it.'
 
 export const metadata: Metadata = {
   title: TITLE,

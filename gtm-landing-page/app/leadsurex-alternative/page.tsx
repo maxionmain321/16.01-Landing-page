@@ -5,7 +5,7 @@ import { CONTENT, PAGE } from '@/content/answers/leadsurex-alternative'
 
 const TITLE = 'LeadSureX Pricing, Terms and an Alternative'
 const DESCRIPTION =
-  'What LeadSureX publishes on price, terms and guarantee, read 2026-11-30, how an insurance-only service differs, and seven questions to ask LeadSureX.'
+  'What LeadSureX publishes on price, terms and guarantee, read 2026-12-13, how an insurance-only service differs, and seven questions to ask LeadSureX.'
 
 export const metadata: Metadata = {
   title: TITLE,
