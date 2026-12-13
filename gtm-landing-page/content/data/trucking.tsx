@@ -90,7 +90,7 @@ export function statePage(d: TruckingState): DataPage {
   const faq = [
     { q: `Who insures trucking companies in ${name}?`, a: `${top.slice(0, tN).map((t, i) => `${t.insurer} (${P(`${IS}.top.${i}.pct`)})`).join(', ')} lead the active liability filings for ${name} carriers. ${insurerSentence} Source: FMCSA insurance filings, pulled ${pulled}.` },
     { q: `How many trucking companies are in ${name}?`, a: `${activeText} Active means an active USDOT record whose operating authority file shows common or contract authority in force. Source: FMCSA, pulled ${pulled}.` },
-    { q: `How many new trucking companies started in ${name} in ${mo}?`, a: `${N(`${NC}.last_full_month.count`)} active USDOT carrier records carry an add date in ${mo}. Over the last 12 full months the total is ${N(`${NC}.total`)}. Records added and since deactivated are not counted. Source: FMCSA company census, pulled ${pulled}.` },
+    { q: `How many new motor carriers registered in ${name} in ${mo}?`, a: `${N(`${NC}.last_full_month.count`)} active USDOT carrier records carry an add date in ${mo}. Over the last 12 full months the total is ${N(`${NC}.total`)}. Records added and since deactivated are not counted. Source: FMCSA company census, pulled ${pulled}.` },
     { q: `How many trucking insurance policies were cancelled in ${name} last month?`, a: `${endedSentence} Source: FMCSA insurance filing history, pulled ${pulled}.` },
     { q: `What size are trucking fleets in ${name}?`, a: `${smallShare} of active ${name} carriers run 5 or fewer power units, and ${bigCount} run 21 or more. ${N(`${FM}.bands.0.count`)} run a single power unit. Source: FMCSA company census, pulled ${pulled}.` },
     { q: `How many ${name} trucking companies lost their authority last month?`, a: `${suspText} Source: FMCSA suspension notices, pulled ${pulled}.` },
@@ -129,7 +129,7 @@ export function statePage(d: TruckingState): DataPage {
     },
     {
       id: 'new',
-      heading: `How many new trucking companies start in ${name}?`,
+      heading: `How many new motor carriers register in ${name} each month?`,
       body: (
         <>
           <p>
