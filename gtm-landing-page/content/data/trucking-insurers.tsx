@@ -60,7 +60,9 @@ function titleFor(name: string) {
   return `${name} trucking insurance`.slice(0, 60)
 }
 
-export function insurerPage(d: TruckingInsurer, groups: TruckingGroup[] = truckingGroups()): DataPage {
+export function insurerPage(d: TruckingInsurer, groupList: TruckingGroup[] = truckingGroups()): DataPage {
+  // Array.map passes the index as the second argument (docs.map(insurerPage) in test/statistics-hub.test.tsx), so anything but an array means the live groups.
+  const groups = Array.isArray(groupList) ? groupList : truckingGroups()
   const r = recorder(d)
   const { N, P, SUM, PCT, str } = r
   const name = d.insurer
