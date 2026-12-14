@@ -44,7 +44,7 @@ const SITE = 'https://www.maxionlabs.com'
 /** Answer pages plus the programmatic /data/trucking pages (hub and one per state): the same 36 checks run on all of them. */
 const GATED_PAGES = [...ANSWER_PAGES, ...DATA_PAGES]
 /** A /data/<family>/<state> page: reached through its hub (test/data-trucking.test.tsx and test/data-employee-benefits.test.tsx assert the hub links every one), not the footer. */
-const isDataStatePage = (path: string) => /^\/data\/(trucking|employee-benefits)\/[a-z]{2}$/.test(path) || /^\/data\/trucking-insurers\/[a-z0-9-]+$/.test(path)
+const isDataStatePage = (path: string) => /^\/data\/(trucking|employee-benefits)\/[a-z]{2}$/.test(path) || /^\/data\/trucking-insurers\/[a-z0-9-]+$/.test(path) || /^\/data\/contractor-licenses\/[a-z]{2}$/.test(path)
 /** The site's reader-copy cap (plain-book band, seo-guide gate 4 and the per-page tests: 900 to 1,500 words). */
 const MAX_READER_WORDS = 1500
 /**

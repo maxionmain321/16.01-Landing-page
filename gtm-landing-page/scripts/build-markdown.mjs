@@ -16,7 +16,7 @@ const out = join(tmpdir(), `md-bundle-${process.pid}.cjs`)
 
 await build({
   stdin: {
-    contents: `export { markdownFor } from './lib/markdown/render'\nexport { MD_PATHS, mdUrlPath } from './lib/markdown/paths'\nexport { truckingStates, csvFor, hubCsv } from './lib/trucking-data'\nexport { benefitsStates, benefitsCsvFor, benefitsHubCsv } from './lib/benefits-data'\nexport { truckingInsurers, insurerCsvFor, insurersHubCsv } from './lib/trucking-insurers-data'`,
+    contents: `export { markdownFor } from './lib/markdown/render'\nexport { MD_PATHS, mdUrlPath } from './lib/markdown/paths'\nexport { truckingStates, csvFor, hubCsv } from './lib/trucking-data'\nexport { benefitsStates, benefitsCsvFor, benefitsHubCsv } from './lib/benefits-data'\nexport { truckingInsurers, insurerCsvFor, insurersHubCsv } from './lib/trucking-insurers-data'\nexport { licenseStates, licenseCsvFor, licenseHubCsv } from './lib/licenses-data'`,
     resolveDir: root,
     loader: 'ts',
   },
@@ -30,7 +30,7 @@ await build({
   define: { 'process.env.NODE_ENV': '"production"' },
 })
 
-const { markdownFor, MD_PATHS, mdUrlPath, truckingStates, csvFor, hubCsv, benefitsStates, benefitsCsvFor, benefitsHubCsv, truckingInsurers, insurerCsvFor, insurersHubCsv } = createRequire(import.meta.url)(out)
+const { markdownFor, MD_PATHS, mdUrlPath, truckingStates, csvFor, hubCsv, benefitsStates, benefitsCsvFor, benefitsHubCsv, truckingInsurers, insurerCsvFor, insurersHubCsv, licenseStates, licenseCsvFor, licenseHubCsv } = createRequire(import.meta.url)(out)
 rmSync(out, { force: true })
 
 const SITE = 'https://www.maxionlabs.com'
@@ -73,6 +73,16 @@ if (insurersList.length > 0) {
   for (const d of insurersList) writeFileSync(join(insurersDir, `${d.slug}.csv`), insurerCsvFor(d))
   writeFileSync(join(insurersDir, 'insurers.csv'), insurersHubCsv(insurersList))
 }
+// /data/contractor-licenses/<st>.csv: same pattern from lib/licenses-data.ts, plus states.csv for the hub. With no state file nothing is written (hub and CSVs are 404s).
+const licensesDir = join(root, 'public', 'data', 'contractor-licenses')
+const licensesList = licenseStates()
+// No rmSync of the folder: the per-state .md copies were already written into it above. Stale CSVs from a removed state file are replaced on the next clean build (public/data/ is gitignored).
+if (licensesList.length > 0) {
+  mkdirSync(licensesDir, { recursive: true })
+  for (const d of licensesList) writeFileSync(join(licensesDir, `${d.state.toLowerCase()}.csv`), licenseCsvFor(d))
+  writeFileSync(join(licensesDir, 'states.csv'), licenseHubCsv(licensesList))
+}
+console.log(`contractor licenses data: wrote ${licensesList.length} state CSVs (and states.csv when there is one) to public/data/contractor-licenses/`)
 console.log(`trucking insurers data: wrote ${insurersList.length} insurer CSVs (and insurers.csv when there is one) to public/data/trucking-insurers/`)
 console.log(`markdown copies: wrote ${MD_PATHS.length} files and llms-full.txt (${full.length} sections) to public/`)
 
@@ -107,9 +117,15 @@ const families = [
     head: '## Trucking insurer data\nEach page carries numbers built from FMCSA open data for one liability insurer (carriers insured, top states and share of filings, fleet size mix, filings ended last month and where carriers went, carriers won, filings ended by month), with a CSV of every number on the page.',
     line: (d) => `- ${d.insurer} trucking carriers, states, fleet size and filings that ended: ${SITE}/data/trucking-insurers/${d.slug} (CSV: ${SITE}/data/trucking-insurers/${d.slug}.csv)`,
   },
+  {
+    path: '/data/contractor-licenses', states: licensesList, csvDir: 'contractor-licenses', slug: (d) => d.state.toLowerCase(), all: 'states.csv', allLabel: 'All states in one table',
+    hub: `- Contractor license data by state, active licences by class, licences expiring in 90 days, new licences, bonds and insurance where the board publishes them, from state licensing board files (hub, CSV per state): ${SITE}/data/contractor-licenses`,
+    head: '## Contractor license data by state\nEach page carries numbers built from one state licensing board public file (active licences by class, licences expiring in 90 days, new licences by month, bond and insurance where published), with a CSV of every number on the page.',
+    line: (d) => `- ${d.state_name} contractor licenses by class, expiring and new: ${SITE}/data/contractor-licenses/${d.state.toLowerCase()} (CSV: ${SITE}/data/contractor-licenses/${d.state.toLowerCase()}.csv)`,
+  },
 ].filter((f) => f.states.length > 0)
 // Footer link switch: how many state files each family has. Committed, regenerated on every build, checked by test/data-llms.test.ts.
-writeFileSync(join(root, 'content', 'data', 'live-families.json'), `${JSON.stringify({ trucking: states.length, 'employee-benefits': benefitsList.length, 'trucking-insurers': insurersList.length }, null, 2)}\n`)
+writeFileSync(join(root, 'content', 'data', 'live-families.json'), `${JSON.stringify({ trucking: states.length, 'employee-benefits': benefitsList.length, 'trucking-insurers': insurersList.length, 'contractor-licenses': licensesList.length }, null, 2)}\n`)
 let llms = readFileSync(llmsPath, 'utf8')
 llms = fill(llms, 'data-hubs', families.map((f) => f.hub).join('\n'))
 llms = fill(

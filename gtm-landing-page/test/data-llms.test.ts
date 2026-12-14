@@ -4,6 +4,7 @@ import { join } from 'node:path'
 import { truckingStates } from '@/lib/trucking-data'
 import { benefitsStates } from '@/lib/benefits-data'
 import { truckingInsurers } from '@/lib/trucking-insurers-data'
+import { licenseStates } from '@/lib/licenses-data'
 import liveFamilies from '@/content/data/live-families.json'
 
 /**
@@ -15,13 +16,14 @@ const SITE = 'https://www.maxionlabs.com'
 
 describe('content/data/live-families.json', () => {
   it('counts the state JSON files per family (it switches the footer link)', () => {
-    expect(liveFamilies).toEqual({ trucking: truckingStates().length, 'employee-benefits': benefitsStates().length, 'trucking-insurers': truckingInsurers().length })
+    expect(liveFamilies).toEqual({ trucking: truckingStates().length, 'employee-benefits': benefitsStates().length, 'trucking-insurers': truckingInsurers().length, 'contractor-licenses': licenseStates().length })
   })
 })
 
 describe.each([
   ['trucking', truckingStates()],
   ['employee-benefits', benefitsStates()],
+  ['contractor-licenses', licenseStates()],
 ] as const)('llms.txt data lines for %s', (family, states) => {
   const urls = (txt: string) => new Set([...txt.matchAll(new RegExp(`${SITE}/data/${family}/([a-z]{2})(?:\\.md|\\.csv)?\\b`, 'g'))].map((m) => m[1]))
 

@@ -50,4 +50,6 @@ next-env.d.ts
 /public/data/employee-benefits.md
 /public/data/trucking-insurers/
 /public/data/trucking-insurers.md
+/public/data/contractor-licenses/
+/public/data/contractor-licenses.md
 /public/research/*.md
