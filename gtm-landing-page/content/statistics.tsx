@@ -11,6 +11,10 @@ import { CASE_STUDIES, CASE_STUDIES_PATH, AGGREGATE } from '@/content/case-studi
 import { dataPages as truckingDataPages } from '@/content/data/trucking'
 import { dataPages as benefitsDataPages } from '@/content/data/employee-benefits'
 import { dataPages as insurerDataPages } from '@/content/data/trucking-insurers'
+import { dataPages as carrierDataPages } from '@/content/data/benefits-carriers'
+import { dataPages as industryDataPages } from '@/content/data/benefits-industry'
+import { benefitsCarriers, type BenefitsCarrier } from '@/lib/benefits-carriers-data'
+import { benefitsIndustries, type BenefitsIndustry } from '@/lib/benefits-industry-data'
 import { truckingInsurers, type TruckingInsurer } from '@/lib/trucking-insurers-data'
 import { truckingStates, monthLabel, type TruckingState } from '@/lib/trucking-data'
 import { benefitsStates, monthName, type BenefitsState } from '@/lib/benefits-data'
@@ -111,8 +115,55 @@ const insurers: DataFamily<TruckingInsurer> = {
     `FMCSA active insurance filings and filing history on data.transportation.gov, pulled ${list[0].pulled_at.slice(0, 10)}. Insurer names are grouped as on each insurer page. Every number is in the CSV on each insurer page.`,
 }
 
+/** Carrier pages: plans on a carrier's Schedule A and the shares read from the same headline paths the page tests pin. */
+const benefitsCarriersFamily: DataFamily<BenefitsCarrier> = {
+  id: 'benefits-carriers',
+  heading: 'Employee benefits carriers, by carrier',
+  pages: carrierDataPages,
+  states: benefitsCarriers,
+  date: (s) => s.pulled_at.slice(0, 10),
+  hubLabel: (n) => `Employee benefits plans on the Schedule A of the ${n} carriers covered, counted once per carrier`,
+  label: (s, path) => {
+    const n = s.carrier_name.split(' (')[0]
+    const m = s.metrics
+    return {
+      'metrics.plans.value': `Employee benefits plans with a ${n} contract on the Schedule A, plan year ${s.plan_year}`,
+      'metrics.plans.persons': `Persons covered on ${n} contracts, counted once per contract`,
+      'metrics.states.top.0.share_pct': `Share of ${n} plans in ${m.states.top[0]?.state_name}, its top state`,
+      'metrics.renewal_months.peak_pct': `Share of ${n} plans whose plan year starts in ${monthName(m.renewal_months.peak_month)}`,
+      'metrics.broker_compensation.share_reporting_pct': `Share of ${n} plans reporting broker commissions or fees on its contracts`,
+      'metrics.broker_compensation.median_per_reporting_plan': `Median broker commissions and fees per reporting ${n} plan`,
+    }[path]
+  },
+  method: (list) =>
+    `Department of Labor Form 5500 and Schedule A bulk files (EFAST2), plan year ${list[0].plan_year}, pulled ${list[0].pulled_at.slice(0, 10)}. Carrier names are normalised and spellings of one carrier group merged. Six headline numbers per carrier are listed here. Every number is in the CSV on each carrier page.`,
+}
+
+const benefitsIndustryFamily: DataFamily<BenefitsIndustry> = {
+  id: 'benefits-industry',
+  heading: 'Employee benefits plans, by industry',
+  pages: industryDataPages,
+  states: benefitsIndustries,
+  date: (s) => s.pulled_at.slice(0, 10),
+  hubLabel: (n) => `Health and welfare plans filing a Form 5500, across the ${n} industry sectors covered`,
+  label: (s, path) => {
+    const n = s.sector_short.toLowerCase()
+    const m = s.metrics
+    return {
+      'metrics.welfare_plans.value': `Health and welfare plans filing a Form 5500, ${n} sector, plan year ${s.plan_year}`,
+      'metrics.renewal_months.peak_pct': `Share of ${n} plans whose plan year starts in ${monthName(m.renewal_months.peak_month)}`,
+      'metrics.broker_compensation.share_reporting_pct': `Share of ${n} plans with a Schedule A that report broker commissions or fees`,
+      'metrics.broker_compensation.median_per_reporting_plan': `Median broker commissions and fees per reporting plan, ${n}`,
+      'metrics.carriers.by_plans.0.plans': `${n} plans with ${m.carriers.by_plans[0]?.carrier} on the Schedule A`,
+      'metrics.states.top.0.share_pct': `Share of ${n} plans in ${m.states.top[0]?.state_name}, its top state`,
+    }[path]
+  },
+  method: (list) =>
+    `Department of Labor Form 5500 bulk files (EFAST2), plan year ${list[0].plan_year}, pulled ${list[0].pulled_at.slice(0, 10)}. Sector is the first two digits of the NAICS code the plan sponsor typed on the form. Six headline numbers per sector are listed here. Every number is in the CSV on each sector page.`,
+}
+
 /** Every programmatic data family. A new family under content/data/ adds one entry here (test/statistics-hub.test.tsx enforces it). */
-export const DATA_FAMILIES: DataFamily<any>[] = [trucking, benefits, insurers]
+export const DATA_FAMILIES: DataFamily<any>[] = [trucking, benefits, insurers, benefitsCarriersFamily, benefitsIndustryFamily]
 
 function dataFamily<S>(f: DataFamily<S>): StatFamily | null {
   const states = f.states()

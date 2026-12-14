@@ -123,7 +123,7 @@ describe(STATS_PATH, () => {
       const has = existsSync(join(root, f.id)) && readdirSync(join(root, f.id)).some((x) => x.endsWith('.json') && !x.startsWith('_'))
       expect(families.some((x) => x.id === f.id), f.id).toBe(has)
     }
-    if (benefitsStates().length === 0) expect(all.some((s) => s.href.startsWith('/data/employee-benefits'))).toBe(false)
+    if (benefitsStates().length === 0) expect(all.some((s) => s.href.startsWith('/data/employee-benefits') && !s.href.startsWith('/data/employee-benefits/industry'))).toBe(false)
   })
 
   it('every family has a methodology note, a Dataset node, and the ItemList names every source page once', () => {
