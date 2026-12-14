@@ -295,6 +295,10 @@ export const CONTENT: AnswerPageProps = {
             <a href="/research/insurance-agency-ai-shelf" className="text-accent hover:underline underline-offset-4">
               the insurance agency AI shelf study
             </a>
+            . Why so many owners stop trusting setters, counted from my own sales calls:{' '}
+            <a href="/research/why-agency-owners-distrust-appointment-setters" className="text-accent hover:underline underline-offset-4">
+              why agency owners distrust appointment setters
+            </a>
             .
           </p>
         </>

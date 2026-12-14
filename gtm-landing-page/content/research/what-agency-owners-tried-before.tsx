@@ -52,7 +52,7 @@ export const PAGE: SitePage = {
 export const METHODOLOGY =
   '25 recorded sales calls with owners, partners and senior producers at US independent insurance agencies (commercial lines and employee benefits), October to December 2026, anonymised. Everyone on these calls had replied to our cold outreach, so this is agencies looking for new business, not every agency. A finding is listed only if 3 or more calls raised it. Some recordings cut off early, so counts are a floor.'
 
-/** Re-measured 2026-12-13. Call ids are on MAX-738 only. */
+/** Re-measured 2026-12-13. Call ids are on MAX-738 only. how-meeting 11 -> 12 on 2026-12-14 (Fable 5.2, MAX-738): packet 034 asks whether appointments are set by calling or emailing. */
 export const FINDINGS = [
   { id: 'referrals', calls: 14 },
   { id: 'paid-before', calls: 14 },
@@ -61,7 +61,7 @@ export const FINDINGS = [
   { id: 'ads-agencies', calls: 3 },
   { id: 'proof-first', calls: 12 },
   { id: 'no-lock-in', calls: 7 },
-  { id: 'how-meeting', calls: 11 },
+  { id: 'how-meeting', calls: 12 },
   { id: 'peer-proof', calls: 5 },
   { id: 'shared', calls: 3 },
   { id: 'pitched', calls: 5 },
@@ -205,6 +205,11 @@ export function buildContent(): AnswerPageProps {
             <li {...F('pitched')}>
               <strong>Why are you different from everyone else pitching me? ({of('pitched')})</strong> They said lead and marketing companies pitch them constantly, so a new one starts from zero trust.
               <Ex finding="pitched" />
+              Why that trust is gone in the first place has its own page,{' '}
+              <a href="/research/why-agency-owners-distrust-appointment-setters" className={LINK}>
+                why agency owners distrust appointment setters
+              </a>
+              .
             </li>
             <li {...F('shared')}>
               <strong>Who else gets this lead? ({of('shared')})</strong> For them a shared lead is a dealbreaker, or it's exactly how they got burned before.

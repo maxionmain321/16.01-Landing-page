@@ -2,6 +2,7 @@ import type { SitePage } from '@/lib/site-pages'
 import type { AnswerPageProps } from '@/components/answer/AnswerPage'
 import { DataTable, BarChart } from '@/components/answer/DataTable'
 import { SITE_URL } from '@/content/about'
+import liveFamilies from '@/content/data/live-families.json'
 import {
   BENEFITS_PATH, benefitsStates, benefitsStatePath, benefitsCsvPath, monthName, longDate,
   type BenefitsState,
@@ -13,18 +14,18 @@ import {
  * one equals the JSON. No Maxionlabs price, rate, term, client name or result appears on these pages, and no plan sponsor is named.
  */
 
-const LINK = 'underline underline-offset-2'
+export const LINK = 'underline underline-offset-2'
 export const HUB_PATH = BENEFITS_PATH
 
 /** A number shown on a page: where it came from in the JSON (path), or how it was derived from other paths. */
 export type Claim = { path: string; value: number; text: string; op?: 'sum' | 'pct' | 'abs' | 'usd'; parts?: string[]; of?: string }
 
-const fi = (v: number) => v.toLocaleString('en-US')
-const fp = (v: number) => `${v.toFixed(1)}%`
-const fd = (v: number) => `$${fi(v)}`
+export const fi = (v: number) => v.toLocaleString('en-US')
+export const fp = (v: number) => `${v.toFixed(1)}%`
+export const fd = (v: number) => `$${fi(v)}`
 
 /** Reads numbers out of a JSON document and records each one that reaches the page. */
-function recorder(doc: unknown) {
+export function recorder(doc: unknown) {
   const claims: Claim[] = []
   const get = (p: string) => p.split('.').reduce<any>((o, k) => o?.[k], doc)
   const num = (p: string): number => {
@@ -52,7 +53,7 @@ function recorder(doc: unknown) {
   }
 }
 
-const SOURCE_LINKS = [
+export const SOURCE_LINKS = [
   { label: 'US Department of Labor, EBSA, Form 5500 datasets (main form and Schedule A, EFAST2 bulk files)', url: 'https://www.dol.gov/agencies/ebsa/about-ebsa/our-activities/public-disclosure/foia/form-5500-datasets' },
   { label: 'US Department of Labor, EBSA, Form 5500 series: who files and what the form reports', url: 'https://www.dol.gov/agencies/ebsa/employers-and-advisers/plan-administration-and-compliance/reporting-and-filing/form-5500' },
   { label: 'US Department of Labor, EBSA, Form 5500 datasets guide (field definitions)', url: 'https://www.dol.gov/agencies/ebsa/about-ebsa/our-activities/public-disclosure/foia/form-5500-datasets-guide' },
@@ -60,7 +61,7 @@ const SOURCE_LINKS = [
 
 export type DataPage = { path: string; PAGE: SitePage; CONTENT: AnswerPageProps; claims: Claim[]; headline: string[] }
 
-const dateOf = (d: BenefitsState) => d.pulled_at.slice(0, 10)
+export const dateOf = (d: { pulled_at: string }) => d.pulled_at.slice(0, 10)
 
 export function statePage(d: BenefitsState): DataPage {
   const r = recorder(d)
@@ -349,6 +350,14 @@ export function hubPage(states: BenefitsState[]): DataPage {
               <a href="/commercial-insurance-appointment-setting" className={LINK}>commercial insurance appointment setting</a> and{' '}
               <a href="/employee-benefits-prospecting-switch-brokers" className={LINK}>employee benefits prospecting for groups ready to switch brokers</a>.
             </p>
+            {liveFamilies['benefits-carriers'] > 0 || liveFamilies['benefits-industry'] > 0 ? (
+              <p>
+                The same Form 5500 data, cut other ways:{' '}
+                {liveFamilies['benefits-carriers'] > 0 ? <a href="/data/benefits-carriers" className={LINK}>benefits carriers by plans insured</a> : null}
+                {liveFamilies['benefits-carriers'] > 0 && liveFamilies['benefits-industry'] > 0 ? ' and ' : null}
+                {liveFamilies['benefits-industry'] > 0 ? <a href="/data/employee-benefits/industry" className={LINK}>employee benefits plans by industry</a> : null}.
+              </p>
+            ) : null}
           </>
         ),
       },
