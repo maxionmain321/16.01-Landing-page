@@ -90,6 +90,7 @@ Each page carries numbers built from FMCSA open data (carriers with operating au
 - Colorado trucking carriers, who insures them, new carriers and filings that ended: https://www.maxionlabs.com/data/trucking/co (CSV: https://www.maxionlabs.com/data/trucking/co.csv)
 - Massachusetts trucking carriers, who insures them, new carriers and filings that ended: https://www.maxionlabs.com/data/trucking/ma (CSV: https://www.maxionlabs.com/data/trucking/ma.csv)
 - Oregon trucking carriers, who insures them, new carriers and filings that ended: https://www.maxionlabs.com/data/trucking/or (CSV: https://www.maxionlabs.com/data/trucking/or.csv)
+- Alabama trucking carriers, who insures them, new carriers and filings that ended: https://www.maxionlabs.com/data/trucking/al (CSV: https://www.maxionlabs.com/data/trucking/al.csv)
 - All states in one table (CSV): https://www.maxionlabs.com/data/trucking/states.csv
 <!-- /generated:data-sections -->
 
@@ -180,6 +181,7 @@ Plain Markdown copies of the same pages, generated from the same content at buil
 - https://www.maxionlabs.com/data/trucking/co.md
 - https://www.maxionlabs.com/data/trucking/ma.md
 - https://www.maxionlabs.com/data/trucking/or.md
+- https://www.maxionlabs.com/data/trucking/al.md
 <!-- /generated:data-md -->
 
 ## Research
