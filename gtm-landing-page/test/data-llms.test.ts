@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { truckingStates } from '@/lib/trucking-data'
 import { benefitsStates } from '@/lib/benefits-data'
-import { truckingInsurers } from '@/lib/trucking-insurers-data'
+import { truckingGroups, truckingInsurers } from '@/lib/trucking-insurers-data'
 import liveFamilies from '@/content/data/live-families.json'
 
 /**
@@ -44,8 +44,9 @@ describe('llms.txt data lines for trucking-insurers', () => {
   const slugs = (txt: string) => new Set([...txt.matchAll(new RegExp(`${SITE}/data/trucking-insurers/([a-z0-9-]+?)(?:\\.md|\\.csv)?(?=[\\s)]|$)`, 'g'))].map((m) => m[1]).filter((s) => s !== 'insurers'))
 
   it('lists the page, its CSV and its .md copy for every insurer JSON file, and no other insurer', () => {
-    expect([...slugs(llms)].sort()).toEqual(insurers.map((s) => s.slug).sort())
-    for (const s of insurers) {
+    const groups = truckingGroups()
+    expect([...slugs(llms)].sort()).toEqual([...insurers, ...groups].map((s) => s.slug).sort())
+    for (const s of [...insurers, ...groups]) {
       for (const u of [`${SITE}/data/trucking-insurers/${s.slug} (CSV: ${SITE}/data/trucking-insurers/${s.slug}.csv)`, `- ${SITE}/data/trucking-insurers/${s.slug}.md`]) expect(llms).toContain(u)
     }
   })

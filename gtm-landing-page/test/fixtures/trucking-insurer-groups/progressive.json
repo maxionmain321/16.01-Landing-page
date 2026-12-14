@@ -1,0 +1,414 @@
+{
+ "kind": "group",
+ "slug": "progressive",
+ "group": "Progressive",
+ "naic_group_code": "155",
+ "pulled_at": "2026-12-14T00:21:43Z",
+ "last_full_month": "2026-11",
+ "verified_on": "2026-12-14",
+ "rank_if_one_insurer": 1,
+ "insurers_ranked": 643,
+ "entities": [
+  {
+   "name": "United Financial Casualty Company",
+   "slug": "united-financial-casualty-company",
+   "naic_company_code": "11770",
+   "carriers": 12676,
+   "states": 48,
+   "top_state": "CA",
+   "top_state_name": "California",
+   "top_state_carriers": 3078,
+   "share_of_group_pct": 57.4,
+   "sources": [
+    {
+     "label": "Texas Department of Insurance, Texas Catastrophe Event Statistical Plan, admitted companies sorted by group and company number (bulletin B-0040-20, 2020)",
+     "url": "https://www.tdi.texas.gov/bulletins/2020/documents/b004020admitted.pdf"
+    }
+   ]
+  },
+  {
+   "name": "Progressive County Mutual",
+   "slug": "progressive-county-mutual",
+   "naic_company_code": "29203",
+   "carriers": 3527,
+   "states": 24,
+   "top_state": "TX",
+   "top_state_name": "Texas",
+   "top_state_carriers": 3486,
+   "share_of_group_pct": 16.0,
+   "sources": [
+    {
+     "label": "Texas Department of Insurance, Texas Catastrophe Event Statistical Plan, admitted companies sorted by group and company number (bulletin B-0040-20, 2020)",
+     "url": "https://www.tdi.texas.gov/bulletins/2020/documents/b004020admitted.pdf"
+    }
+   ]
+  },
+  {
+   "name": "Progressive Northern Insurance Company",
+   "slug": "progressive-northern-insurance-company",
+   "naic_company_code": "38628",
+   "carriers": 3131,
+   "states": 29,
+   "top_state": "SC",
+   "top_state_name": "South Carolina",
+   "top_state_carriers": 774,
+   "share_of_group_pct": 14.2,
+   "sources": [
+    {
+     "label": "Illinois Department of Insurance, market conduct examination report, Progressive group (group code 155), June 2022",
+     "url": "https://idoi.illinois.gov/content/dam/soi/en/web/insurance/companies/documents/progressive-casualty-group-code-155.pdf"
+    }
+   ]
+  },
+  {
+   "name": "Progressive Casualty Insurance Company",
+   "slug": "progressive-casualty-insurance-company",
+   "naic_company_code": "24260",
+   "carriers": 2752,
+   "states": 42,
+   "top_state": "MO",
+   "top_state_name": "Missouri",
+   "top_state_carriers": 846,
+   "share_of_group_pct": 12.5,
+   "sources": [
+    {
+     "label": "Texas Department of Insurance, Texas Catastrophe Event Statistical Plan, admitted companies sorted by group and company number (bulletin B-0040-20, 2020)",
+     "url": "https://www.tdi.texas.gov/bulletins/2020/documents/b004020admitted.pdf"
+    }
+   ]
+  },
+  {
+   "name": "Progressive Direct Insurance Company",
+   "slug": null,
+   "naic_company_code": "16322",
+   "carriers": 15,
+   "states": 1,
+   "top_state": "NY",
+   "top_state_name": "New York",
+   "top_state_carriers": 15,
+   "share_of_group_pct": 0.1,
+   "sources": [
+    {
+     "label": "Illinois Department of Insurance, market conduct examination report, Progressive group (group code 155), June 2022",
+     "url": "https://idoi.illinois.gov/content/dam/soi/en/web/insurance/companies/documents/progressive-casualty-group-code-155.pdf"
+    }
+   ]
+  }
+ ],
+ "unverified": [
+  {
+   "name": "Progressive Southeastern Insurance Company",
+   "slug": "progressive-southeastern-insurance-company",
+   "carriers": 3187
+  },
+  {
+   "name": "Progressive Preferred Insurance Co.",
+   "slug": "progressive-preferred-insurance-co",
+   "carriers": 2598
+  },
+  {
+   "name": "Progressive Express Insurance Company",
+   "slug": "progressive-express-insurance-company",
+   "carriers": 2121
+  },
+  {
+   "name": "Progressive Mountain Insurance Company of Ohio",
+   "slug": null,
+   "carriers": 1772
+  },
+  {
+   "name": "Progressive Michigan Insurance Company",
+   "slug": null,
+   "carriers": 1014
+  },
+  {
+   "name": "Progressive Hawaii Insurance Corp",
+   "slug": null,
+   "carriers": 938
+  },
+  {
+   "name": "Progressive Specialty Ins. Co.",
+   "slug": null,
+   "carriers": 856
+  },
+  {
+   "name": "Progressive Northwestern Ins. Co.",
+   "slug": null,
+   "carriers": 438
+  },
+  {
+   "name": "Progressive Classic Insurance Company",
+   "slug": null,
+   "carriers": 194
+  },
+  {
+   "name": "Progressive Paloverde Insurance Company",
+   "slug": null,
+   "carriers": 19
+  },
+  {
+   "name": "Progressive Gulf Insurance Company",
+   "slug": null,
+   "carriers": 13
+  },
+  {
+   "name": "Progressive Casualty Lines Co, under Marble Tower Captive Insurance Company",
+   "slug": null,
+   "carriers": 5
+  },
+  {
+   "name": "Progressive American Insurance Company",
+   "slug": null,
+   "carriers": 1
+  }
+ ],
+ "metrics": {
+  "carriers_insured": {
+   "value": 22088,
+   "entity_count": 5,
+   "multi_entity_carriers": 13,
+   "us_filings": 165097,
+   "share_of_us_pct": 13.4,
+   "distinct_insurers": 643,
+   "datasets": [
+    "c5y8-a4uz",
+    "az4n-8mr2"
+   ],
+   "query": "active filings ins_type_code='1' AND ins_form_code in (BMC-91,BMC-91X), excess class E dropped; carriers deduped by USDOT across the group's verified legal entities",
+   "pulled_at": "2026-12-14T00:21:43Z"
+  },
+  "states": {
+   "total_states": 51,
+   "top": [
+    {
+     "state": "TX",
+     "state_name": "Texas",
+     "carriers": 3554,
+     "state_filings": 17945,
+     "pct": 19.8
+    },
+    {
+     "state": "CA",
+     "state_name": "California",
+     "carriers": 3094,
+     "state_filings": 25380,
+     "pct": 12.2
+    },
+    {
+     "state": "PA",
+     "state_name": "Pennsylvania",
+     "carriers": 1881,
+     "state_filings": 7789,
+     "pct": 24.1
+    },
+    {
+     "state": "WA",
+     "state_name": "Washington",
+     "carriers": 1570,
+     "state_filings": 3935,
+     "pct": 39.9
+    },
+    {
+     "state": "AZ",
+     "state_name": "Arizona",
+     "carriers": 1082,
+     "state_filings": 2795,
+     "pct": 38.7
+    },
+    {
+     "state": "MN",
+     "state_name": "Minnesota",
+     "carriers": 1007,
+     "state_filings": 3717,
+     "pct": 27.1
+    },
+    {
+     "state": "MO",
+     "state_name": "Missouri",
+     "carriers": 857,
+     "state_filings": 2656,
+     "pct": 32.3
+    },
+    {
+     "state": "MD",
+     "state_name": "Maryland",
+     "carriers": 846,
+     "state_filings": 2463,
+     "pct": 34.3
+    },
+    {
+     "state": "SC",
+     "state_name": "South Carolina",
+     "carriers": 781,
+     "state_filings": 2347,
+     "pct": 33.3
+    },
+    {
+     "state": "KY",
+     "state_name": "Kentucky",
+     "carriers": 692,
+     "state_filings": 1869,
+     "pct": 37.0
+    }
+   ],
+   "top3_carriers": 8529,
+   "top3_pct": 38.6,
+   "datasets": [
+    "c5y8-a4uz",
+    "az4n-8mr2"
+   ],
+   "query": "same filings, group carriers grouped by census phy_state on USDOT; share = group carriers in the state over all active liability filings in the state",
+   "pulled_at": "2026-12-14T00:21:43Z"
+  },
+  "fleet_mix": {
+   "total": 14281,
+   "bands": [
+    {
+     "band": "1",
+     "count": 8305,
+     "pct": 58.2
+    },
+    {
+     "band": "2-5",
+     "count": 4833,
+     "pct": 33.8
+    },
+    {
+     "band": "6-20",
+     "count": 969,
+     "pct": 6.8
+    },
+    {
+     "band": "21-100",
+     "count": 57,
+     "pct": 0.4
+    },
+    {
+     "band": "101+",
+     "count": 3,
+     "pct": 0.0
+    },
+    {
+     "band": "not reported",
+     "count": 114,
+     "pct": 0.8
+    }
+   ],
+   "datasets": [
+    "az4n-8mr2",
+    "6eyk-hxee",
+    "c5y8-a4uz"
+   ],
+   "query": "power_units bands over the group's deduped carriers that are in the active carrier set",
+   "pulled_at": "2026-12-14T00:21:43Z"
+  },
+  "ended_filings": {
+   "month": "2026-11",
+   "ended": 1996,
+   "cancelled": 621,
+   "replaced": 1375,
+   "cancelled_still_in_group": 47,
+   "cancelled_insured_elsewhere": 89,
+   "cancelled_no_active_filing": 485,
+   "replaced_same_entity": 865,
+   "replaced_switched_within_group": 14,
+   "replaced_left_group": 496,
+   "replaced_no_active_filing": 24,
+   "destinations": [
+    {
+     "insurer": "GEICO Marine Insurance Company",
+     "count": 40
+    },
+    {
+     "insurer": "Great West Casualty Co",
+     "count": 40
+    },
+    {
+     "insurer": "Canal Insurance Company",
+     "count": 37
+    },
+    {
+     "insurer": "Northland Insurance Company",
+     "count": 28
+    },
+    {
+     "insurer": "Universal Casualty Risk Retention Group, Inc",
+     "count": 27
+    }
+   ],
+   "destinations_multiple": 1,
+   "won": {
+    "total": 396,
+    "sources": [
+     {
+      "insurer": "Great West Casualty Co",
+      "count": 71
+     },
+     {
+      "insurer": "GEICO Marine Insurance Company",
+      "count": 57
+     },
+     {
+      "insurer": "GEICO County Mutual Insurance Company",
+      "count": 28
+     },
+     {
+      "insurer": "Canal Insurance Company",
+      "count": 23
+     },
+     {
+      "insurer": "Northland Insurance Company",
+      "count": 21
+     }
+    ]
+   },
+   "datasets": [
+    "3uet-3z4i",
+    "c5y8-a4uz"
+   ],
+   "query": "history liability filings with cancl_effective_date in 2026-11 at any group entity, one carrier counted once per type; stayed or moved compares with the carrier's current active filings",
+   "pulled_at": "2026-12-14T00:21:43Z"
+  },
+  "trend": {
+   "months": [
+    {
+     "month": "2026-07",
+     "ended": 1235,
+     "cancelled": 1078,
+     "replaced": 157
+    },
+    {
+     "month": "2026-08",
+     "ended": 1456,
+     "cancelled": 570,
+     "replaced": 886
+    },
+    {
+     "month": "2026-09",
+     "ended": 1770,
+     "cancelled": 457,
+     "replaced": 1313
+    },
+    {
+     "month": "2026-10",
+     "ended": 1889,
+     "cancelled": 560,
+     "replaced": 1329
+    },
+    {
+     "month": "2026-11",
+     "ended": 1996,
+     "cancelled": 621,
+     "replaced": 1375
+    }
+   ],
+   "total": 8346,
+   "dense_from": "2026-07",
+   "datasets": [
+    "3uet-3z4i"
+   ],
+   "query": "history liability filings at any group entity by cancl_effective_date month, 2026-07 to 2026-11, CANCEL plus TERM/REPL, one carrier counted once per month and type",
+   "pulled_at": "2026-12-14T00:21:43Z"
+  }
+ }
+}

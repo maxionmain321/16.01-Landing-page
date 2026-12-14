@@ -5,7 +5,7 @@
  * Bundled with esbuild because the app router refuses to import react-dom/server inside the Next build.
  */
 import { build } from 'esbuild'
-import { mkdirSync, writeFileSync, rmSync, readFileSync } from 'node:fs'
+import { mkdirSync, writeFileSync, rmSync, readFileSync, readdirSync, existsSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -16,7 +16,7 @@ const out = join(tmpdir(), `md-bundle-${process.pid}.cjs`)
 
 await build({
   stdin: {
-    contents: `export { markdownFor } from './lib/markdown/render'\nexport { MD_PATHS, mdUrlPath } from './lib/markdown/paths'\nexport { truckingStates, csvFor, hubCsv } from './lib/trucking-data'\nexport { benefitsStates, benefitsCsvFor, benefitsHubCsv } from './lib/benefits-data'\nexport { truckingInsurers, insurerCsvFor, insurersHubCsv } from './lib/trucking-insurers-data'`,
+    contents: `export { markdownFor } from './lib/markdown/render'\nexport { MD_PATHS, mdUrlPath } from './lib/markdown/paths'\nexport { truckingStates, csvFor, hubCsv } from './lib/trucking-data'\nexport { benefitsStates, benefitsCsvFor, benefitsHubCsv } from './lib/benefits-data'\nexport { truckingInsurers, truckingGroups, insurerCsvFor, groupCsvFor, insurersHubCsv } from './lib/trucking-insurers-data'`,
     resolveDir: root,
     loader: 'ts',
   },
@@ -30,7 +30,7 @@ await build({
   define: { 'process.env.NODE_ENV': '"production"' },
 })
 
-const { markdownFor, MD_PATHS, mdUrlPath, truckingStates, csvFor, hubCsv, benefitsStates, benefitsCsvFor, benefitsHubCsv, truckingInsurers, insurerCsvFor, insurersHubCsv } = createRequire(import.meta.url)(out)
+const { markdownFor, MD_PATHS, mdUrlPath, truckingStates, csvFor, hubCsv, benefitsStates, benefitsCsvFor, benefitsHubCsv, truckingInsurers, truckingGroups, insurerCsvFor, groupCsvFor, insurersHubCsv } = createRequire(import.meta.url)(out)
 rmSync(out, { force: true })
 
 const SITE = 'https://www.maxionlabs.com'
@@ -66,14 +66,17 @@ console.log(`employee benefits data: wrote ${benefitsList.length} state CSVs and
 // /data/trucking-insurers/<slug>.csv: same pattern from lib/trucking-insurers-data.ts, plus insurers.csv for the hub. Generated, gitignored.
 const insurersDir = join(root, 'public', 'data', 'trucking-insurers')
 const insurersList = truckingInsurers()
+const groupsList = truckingGroups()
 // With no insurer file nothing is written, so /data/trucking-insurers/insurers.csv is a 404 like the hub.
-rmSync(insurersDir, { recursive: true, force: true })
+// Only stale CSVs are removed: the .md copies of the insurer pages were written into this same folder just above, and a recursive rm would delete them (test/link-headers.test.ts).
+for (const f of existsSync(insurersDir) ? readdirSync(insurersDir) : []) if (f.endsWith('.csv')) rmSync(join(insurersDir, f), { force: true })
 if (insurersList.length > 0) {
   mkdirSync(insurersDir, { recursive: true })
   for (const d of insurersList) writeFileSync(join(insurersDir, `${d.slug}.csv`), insurerCsvFor(d))
+  for (const g of groupsList) writeFileSync(join(insurersDir, `${g.slug}.csv`), groupCsvFor(g))
   writeFileSync(join(insurersDir, 'insurers.csv'), insurersHubCsv(insurersList))
 }
-console.log(`trucking insurers data: wrote ${insurersList.length} insurer CSVs (and insurers.csv when there is one) to public/data/trucking-insurers/`)
+console.log(`trucking insurers data: wrote ${insurersList.length} insurer CSVs, ${groupsList.length} group CSVs (and insurers.csv when there is one) to public/data/trucking-insurers/`)
 console.log(`markdown copies: wrote ${MD_PATHS.length} files and llms-full.txt (${full.length} sections) to public/`)
 
 // public/llms.txt: every data-page line is GENERATED from the state JSON files, never hand-written (MAX-738 drip publishing: one
@@ -102,10 +105,12 @@ const families = [
     line: (d) => `- ${d.state_name} employee benefits plans, renewal months, carriers and broker pay: ${SITE}/data/employee-benefits/${d.state.toLowerCase()} (CSV: ${SITE}/data/employee-benefits/${d.state.toLowerCase()}.csv)`,
   },
   {
-    path: '/data/trucking-insurers', states: insurersList, csvDir: 'trucking-insurers', slug: (d) => d.slug, all: 'insurers.csv', allLabel: 'All insurers in one table',
+    path: '/data/trucking-insurers', states: [...groupsList, ...insurersList], csvDir: 'trucking-insurers', slug: (d) => d.slug, all: 'insurers.csv', allLabel: 'All insurers in one table',
     hub: `- Trucking insurers ranked by carriers on file, states, fleet size, filings that ended last month and carriers won, from FMCSA open data (hub, CSV per insurer): ${SITE}/data/trucking-insurers`,
     head: '## Trucking insurer data\nEach page carries numbers built from FMCSA open data for one liability insurer (carriers insured, top states and share of filings, fleet size mix, filings ended last month and where carriers went, carriers won, filings ended by month), with a CSV of every number on the page.',
-    line: (d) => `- ${d.insurer} trucking carriers, states, fleet size and filings that ended: ${SITE}/data/trucking-insurers/${d.slug} (CSV: ${SITE}/data/trucking-insurers/${d.slug}.csv)`,
+    line: (d) => d.kind === 'group'
+      ? `- ${d.group} insurance group trucking carriers counted once across its legal entities, states, fleet size and filings that ended: ${SITE}/data/trucking-insurers/${d.slug} (CSV: ${SITE}/data/trucking-insurers/${d.slug}.csv)`
+      : `- ${d.insurer} trucking carriers, states, fleet size and filings that ended: ${SITE}/data/trucking-insurers/${d.slug} (CSV: ${SITE}/data/trucking-insurers/${d.slug}.csv)`,
   },
 ].filter((f) => f.states.length > 0)
 // Footer link switch: how many state files each family has. Committed, regenerated on every build, checked by test/data-llms.test.ts.
