@@ -34,12 +34,16 @@ import { PAGE as bestLeadGeneration } from '@/content/answers/best-lead-generati
 import { BEST_PAGES } from '@/content/answers/best-pages'
 import { PAGE as aiShelf } from '@/content/research/insurance-agency-ai-shelf'
 import { PAGE as triedBefore } from '@/content/research/what-agency-owners-tried-before'
+import { PAGE as distrustSetters } from '@/content/research/why-agency-owners-distrust-appointment-setters'
+import { STATS_HUB } from '@/content/statistics'
 import { PRICING_PAGE } from '@/content/answers/pricing'
 import { RESULTS_HUB, caseStudyPages } from '@/content/case-studies'
 import { BEST_HUB } from '@/content/best-hub'
 import { PRIVACY_PAGE, TERMS_PAGE } from '@/content/legal'
 import { dataPages as truckingDataPages } from '@/content/data/trucking'
 import { dataPages as benefitsDataPages } from '@/content/data/employee-benefits'
+import { dataPages as carriersDataPages } from '@/content/data/benefits-carriers'
+import { dataPages as industryDataPages } from '@/content/data/benefits-industry'
 import { dataPages as insurerDataPages } from '@/content/data/trucking-insurers'
 import { dataPages as licenseDataPages } from '@/content/data/contractor-licenses'
 
@@ -91,11 +95,11 @@ export const ANSWER_PAGES: SitePage[] = [appointmentSetting, hireProducer, leads
 export const RESULTS_PAGES: SitePage[] = [RESULTS_HUB, ...caseStudyPages()]
 
 /** The programmatic data pages (MAX-738): the trucking hub and its state pages, then the employee-benefits hub and its state pages (one page per state JSON file). Not answer pages: no search-targets row, no guide-link per state. */
-export const DATA_PAGES: SitePage[] = [...truckingDataPages(), ...benefitsDataPages(), ...insurerDataPages(), ...licenseDataPages()].map((p) => p.PAGE)
+export const DATA_PAGES: SitePage[] = [...truckingDataPages(), ...benefitsDataPages(), ...carriersDataPages(), ...industryDataPages(), ...insurerDataPages(), ...licenseDataPages()].map((p) => p.PAGE)
 
 /** Original-data research pages. Not answer pages: no search target, so they sit outside ANSWER_PAGES and the demand gate. */
-export const RESEARCH_PAGES: SitePage[] = [aiShelf, triedBefore]
+export const RESEARCH_PAGES: SitePage[] = [aiShelf, triedBefore, distrustSetters]
 
 export function allPages(): SitePage[] {
-  return [...STATIC_PAGES, ...ANSWER_PAGES, ...RESEARCH_PAGES, BEST_HUB, about, reviews, PRIVACY_PAGE, TERMS_PAGE, ...RESULTS_PAGES, ...DATA_PAGES, ...marketPages()]
+  return [...STATIC_PAGES, ...ANSWER_PAGES, ...RESEARCH_PAGES, BEST_HUB, STATS_HUB, about, reviews, PRIVACY_PAGE, TERMS_PAGE, ...RESULTS_PAGES, ...DATA_PAGES, ...marketPages()]
 }

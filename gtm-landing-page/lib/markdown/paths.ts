@@ -8,6 +8,7 @@ export const MD_PATHS: string[] = [
   '/about',
   '/reviews',
   '/best',
+  '/statistics',
   CASE_STUDIES_PATH,
   ...CASE_STUDIES.map((c) => `${CASE_STUDIES_PATH}/${c.slug}`),
   ...ANSWER_PAGES.map((p) => p.path),

@@ -53,3 +53,5 @@ next-env.d.ts
 /public/data/contractor-licenses/
 /public/data/contractor-licenses.md
 /public/research/*.md
+/public/data/benefits-carriers/
+/public/data/benefits-carriers.md

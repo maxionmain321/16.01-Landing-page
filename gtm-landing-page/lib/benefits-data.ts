@@ -74,7 +74,7 @@ export const monthName = (m: number) => MONTH_NAMES[m - 1]
 /** "2026-11-24" to "November 24, 2026". */
 export const longDate = (iso: string) => `${MONTH_NAMES[Number(iso.slice(5, 7)) - 1]} ${Number(iso.slice(8, 10))}, ${iso.slice(0, 4)}`
 
-const cell = (v: string | number) => {
+export const cell = (v: string | number) => {
   const s = String(v)
   return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s
 }

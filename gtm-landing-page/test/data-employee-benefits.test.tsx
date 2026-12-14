@@ -90,7 +90,7 @@ describe('the data pages are registered', () => {
   it('has a hub plus one page per state JSON file, in the sitemap list and the Markdown list', () => {
     // Count-agnostic: pages arrive one at a time (seo_drip_publish.py). With no state file there is no hub and no page at all.
     expect(new Set(states.map((s) => s.state)).size).toBe(states.length)
-    const trucking = DATA_PAGES.filter((p) => p.path.startsWith('/data/employee-benefits'))
+    const trucking = DATA_PAGES.filter((p) => /^\/data\/employee-benefits(\/[a-z]{2})?$/.test(p.path))
     expect(trucking.length).toBe(states.length === 0 ? 0 : states.length + 1)
     if (states.length > 0) expect(trucking[0].path).toBe('/data/employee-benefits')
     for (const p of trucking) {
