@@ -1,0 +1,188 @@
+{
+ "slug": "roofing-contractors",
+ "naics": "238160",
+ "title": "Roofing Contractors",
+ "data_year": 2023,
+ "pulled_at": "2026-12-14T00:32:42Z",
+ "metrics": {
+  "totals": {
+   "establishments": 25519,
+   "employees": 215242,
+   "annual_payroll_usd": 15185724000,
+   "payroll_per_employee": 70552,
+   "employees_per_establishment": 8.4,
+   "datasets": [
+    "cbp23us",
+    "cbp23st"
+   ],
+   "query": "CBP 2023 national file, lfo '-' (all legal forms), NAICS 238160: est, emp (flag G), ap in $1,000 times 1,000; payroll per employee = ap over emp",
+   "pulled_at": "2026-12-14T00:32:42Z"
+  },
+  "size": {
+   "bands": [
+    {
+     "band": "1 to 4",
+     "establishments": 16661,
+     "pct": 65.3
+    },
+    {
+     "band": "5 to 9",
+     "establishments": 3826,
+     "pct": 15.0
+    },
+    {
+     "band": "10 to 19",
+     "establishments": 2566,
+     "pct": 10.1
+    },
+    {
+     "band": "20 to 49",
+     "establishments": 1715,
+     "pct": 6.7
+    },
+    {
+     "band": "50 to 99",
+     "establishments": 533,
+     "pct": 2.1
+    },
+    {
+     "band": "100 to 249",
+     "establishments": 190,
+     "pct": 0.7
+    },
+    {
+     "band": "250 to 499",
+     "establishments": 20,
+     "pct": 0.1
+    },
+    {
+     "band": "500 to 999",
+     "establishments": 6,
+     "pct": 0.0
+    },
+    {
+     "band": "1,000 or more",
+     "establishments": 2,
+     "pct": 0.0,
+     "derived": true
+    }
+   ],
+   "under_20": {
+    "establishments": 23053,
+    "pct": 90.3
+   },
+   "band_20_99": {
+    "establishments": 2248,
+    "pct": 8.8
+   },
+   "band_100_plus": {
+    "establishments": 218,
+    "pct": 0.9
+   },
+   "employment_20_99": {
+    "employees": 88498,
+    "pct": 41.1
+   },
+   "datasets": [
+    "cbp23us",
+    "cbp23st"
+   ],
+   "query": "CBP 2023 national file, NAICS 238160: establishments by employment size class (n columns, no noise flag); employment in the 20 to 99 band from e20_49 + e50_99 over emp, shown only when all three are flag G",
+   "pulled_at": "2026-12-14T00:32:42Z"
+  },
+  "states": {
+   "states_with_establishments": 51,
+   "top": [
+    {
+     "state": "CA",
+     "state_name": "California",
+     "establishments": 2926,
+     "share_pct": 11.5,
+     "employees": 23903,
+     "payroll_per_employee": 72025
+    },
+    {
+     "state": "TX",
+     "state_name": "Texas",
+     "establishments": 2442,
+     "share_pct": 9.6,
+     "employees": 16007,
+     "payroll_per_employee": 73222
+    },
+    {
+     "state": "FL",
+     "state_name": "Florida",
+     "establishments": 2215,
+     "share_pct": 8.7,
+     "employees": 30080,
+     "payroll_per_employee": 54663
+    },
+    {
+     "state": "IL",
+     "state_name": "Illinois",
+     "establishments": 1026,
+     "share_pct": 4.0,
+     "employees": 6354,
+     "payroll_per_employee": 91086
+    },
+    {
+     "state": "WA",
+     "state_name": "Washington",
+     "establishments": 990,
+     "share_pct": 3.9,
+     "employees": 8985,
+     "payroll_per_employee": 68361
+    },
+    {
+     "state": "CO",
+     "state_name": "Colorado",
+     "establishments": 920,
+     "share_pct": 3.6,
+     "employees": 5576,
+     "payroll_per_employee": 76166
+    },
+    {
+     "state": "OH",
+     "state_name": "Ohio",
+     "establishments": 908,
+     "share_pct": 3.6,
+     "employees": 7454,
+     "payroll_per_employee": 76153
+    },
+    {
+     "state": "PA",
+     "state_name": "Pennsylvania",
+     "establishments": 876,
+     "share_pct": 3.4,
+     "employees": 9729,
+     "payroll_per_employee": 78260
+    },
+    {
+     "state": "NY",
+     "state_name": "New York",
+     "establishments": 838,
+     "share_pct": 3.3,
+     "employees": 6069,
+     "payroll_per_employee": 79842
+    },
+    {
+     "state": "NC",
+     "state_name": "North Carolina",
+     "establishments": 816,
+     "share_pct": 3.2,
+     "employees": 6139,
+     "payroll_per_employee": 69718
+    }
+   ],
+   "top3_pct": 29.7,
+   "datasets": [
+    "cbp23us",
+    "cbp23st"
+   ],
+   "query": "CBP 2023 state file, lfo '-', NAICS 238160: top 10 of the 50 states and DC by est; employees and payroll per employee only when the cell flag is G, else not published",
+   "pulled_at": "2026-12-14T00:32:42Z"
+  }
+ },
+ "rank_by_establishments": 18,
+ "industries_ranked": 20
+}

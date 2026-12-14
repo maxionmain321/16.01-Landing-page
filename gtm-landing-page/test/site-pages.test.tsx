@@ -8,6 +8,7 @@ import { marketPages } from '@/lib/markets'
 import { benefitsStates } from '@/lib/benefits-data'
 import { truckingInsurers } from '@/lib/trucking-insurers-data'
 import { licenseStates } from '@/lib/licenses-data'
+import { businessCounts } from '@/lib/business-counts-data'
 import { AnswerPage } from '@/components/answer/AnswerPage'
 import { assertCleanCopy, CLIENT_NAMES_BLOCKED, CLIENT_NAMES_ALLOWED, EM_DASH, EN_DASH, LABEL_OPENER } from './helpers/copy-guards'
 import PricingPage from '@/app/pricing/page'
@@ -165,7 +166,7 @@ describe('assertCleanCopy', () => {
     const { GUIDE_LINKS } = await import('@/lib/guide-links')
     const { HomeFooter } = await import('@/components/home/HomeFooter')
     // The /data/trucking and /data/employee-benefits hubs are the data pages in the footer; their state pages are reached through the hubs (test/data-*.test.tsx).
-    const answerPaths = [...allPages().filter((p) => p.kind === 'answer' || p.kind === 'research').map((p) => p.path), '/data/trucking', ...(benefitsStates().length > 0 ? ['/data/employee-benefits'] : []), ...(truckingInsurers().length > 0 ? ['/data/trucking-insurers'] : []), ...(licenseStates().length > 0 ? ['/data/contractor-licenses'] : [])].sort()
+    const answerPaths = [...allPages().filter((p) => p.kind === 'answer' || p.kind === 'research').map((p) => p.path), '/data/trucking', ...(benefitsStates().length > 0 ? ['/data/employee-benefits'] : []), ...(truckingInsurers().length > 0 ? ['/data/trucking-insurers'] : []), ...(licenseStates().length > 0 ? ['/data/contractor-licenses'] : []), ...(businessCounts().length > 0 ? ['/data/business-counts'] : [])].sort()
     expect(GUIDE_LINKS.map((g) => g.path).sort()).toEqual(answerPaths)
     const { container } = render(<HomeFooter />)
     const hrefs = [...container.querySelectorAll('[data-testid="footer-guides"] a')].map((a) => a.getAttribute('href'))

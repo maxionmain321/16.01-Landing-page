@@ -49,6 +49,7 @@ export const GUIDE_LINKS: { path: string; label: string }[] = [
   { path: '/best/telemarketing-companies-for-insurance-agencies', label: 'Telemarketing companies compared' },
   // The benefits hub exists only once its first state JSON file does (drip publisher), so its footer link appears with it, never as a dead link. content/data/live-families.json is written by scripts/build-markdown.mjs (no node:fs here: the footer ships in client bundles).
   ...(liveFamilies['trucking-insurers'] > 0 ? [{ path: '/data/trucking-insurers', label: 'Trucking insurers by carriers on file' }] : []),
+  ...(liveFamilies['business-counts'] > 0 ? [{ path: '/data/business-counts', label: 'Business counts by industry, Census' }] : []),
   ...(liveFamilies['contractor-licenses'] > 0 ? [{ path: '/data/contractor-licenses', label: 'Contractor license data by state' }] : []),
   ...(liveFamilies['employee-benefits'] > 0 ? [{ path: '/data/employee-benefits', label: 'Benefits plan data by state, Form 5500' }] : []),
 ]

@@ -7,6 +7,7 @@ import { benefitsCarriers } from '@/lib/benefits-carriers-data'
 import { benefitsIndustries } from '@/lib/benefits-industry-data'
 import { truckingGroups, truckingInsurers } from '@/lib/trucking-insurers-data'
 import { licenseStates } from '@/lib/licenses-data'
+import { businessCounts } from '@/lib/business-counts-data'
 import liveFamilies from '@/content/data/live-families.json'
 
 /**
@@ -18,7 +19,7 @@ const SITE = 'https://www.maxionlabs.com'
 
 describe('content/data/live-families.json', () => {
   it('counts the state JSON files per family (it switches the footer link)', () => {
-    expect(liveFamilies).toEqual({ trucking: truckingStates().length, 'employee-benefits': benefitsStates().length, 'trucking-insurers': truckingInsurers().length, 'benefits-carriers': benefitsCarriers().length, 'benefits-industry': benefitsIndustries().length, 'contractor-licenses': licenseStates().length })
+    expect(liveFamilies).toEqual({ trucking: truckingStates().length, 'employee-benefits': benefitsStates().length, 'trucking-insurers': truckingInsurers().length, 'benefits-carriers': benefitsCarriers().length, 'benefits-industry': benefitsIndustries().length, 'contractor-licenses': licenseStates().length, 'business-counts': businessCounts().length })
   })
 })
 
@@ -75,5 +76,20 @@ describe.each([
   it('names the hub and its table only when at least one file exists', () => {
     expect(llms.includes(`${SITE}${path}.md`)).toBe(slugs.length > 0)
     expect(llms.includes(`${SITE}${path}/${table}`)).toBe(slugs.length > 0)
+  })
+})
+
+describe('llms.txt data lines for business-counts', () => {
+  const list = businessCounts()
+  const slugs = (txt: string) => new Set([...txt.matchAll(new RegExp(`${SITE}/data/business-counts/([a-z0-9-]+?)(?:\\.md|\\.csv)?(?=[\\s)]|$)`, 'g'))].map((m) => m[1]).filter((s) => s !== 'industries'))
+
+  it('lists the page, its CSV and its .md copy for every industry JSON file, and no other industry', () => {
+    expect([...slugs(llms)].sort()).toEqual(list.map((s) => s.slug).sort())
+    for (const s of list) for (const u of [`${SITE}/data/business-counts/${s.slug} (CSV: ${SITE}/data/business-counts/${s.slug}.csv)`, `- ${SITE}/data/business-counts/${s.slug}.md`]) expect(llms).toContain(u)
+  })
+
+  it('names the hub only when at least one industry file exists', () => {
+    expect(llms.includes(`${SITE}/data/business-counts.md`)).toBe(list.length > 0)
+    expect(llms.includes(`: ${SITE}/data/business-counts\n`)).toBe(list.length > 0)
   })
 })

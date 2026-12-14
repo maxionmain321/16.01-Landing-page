@@ -15,11 +15,13 @@ import { dataPages as carrierDataPages } from '@/content/data/benefits-carriers'
 import { dataPages as industryDataPages } from '@/content/data/benefits-industry'
 import { benefitsCarriers, type BenefitsCarrier } from '@/lib/benefits-carriers-data'
 import { benefitsIndustries, type BenefitsIndustry } from '@/lib/benefits-industry-data'
-import { truckingInsurers, INSURER_STAT_LABELS, type TruckingInsurer } from '@/lib/trucking-insurers-data'
+import { truckingInsurers, truckingGroups, groupPath, INSURER_STAT_LABELS, type TruckingInsurer } from '@/lib/trucking-insurers-data'
 import { truckingStates, monthLabel, type TruckingState } from '@/lib/trucking-data'
 import { benefitsStates, monthName, type BenefitsState } from '@/lib/benefits-data'
 import { dataPages as licenseDataPages } from '@/content/data/contractor-licenses'
 import { licenseStates, monthLabel as licenseMonthLabel, type LicenseState } from '@/lib/licenses-data'
+import { dataPages as countsDataPages } from '@/content/data/business-counts'
+import { businessCounts, type BusinessCount } from '@/lib/business-counts-data'
 
 /**
  * /statistics, "Commercial insurance agency prospecting statistics" (MAX-738, 2026-12-13). Every unique number we already publish,
@@ -106,7 +108,8 @@ const benefits: DataFamily<BenefitsState> = {
 const insurers: DataFamily<TruckingInsurer> = {
   id: 'trucking-insurers',
   heading: 'Trucking liability insurers, by insurer',
-  pages: insurerDataPages,
+  // The insurance group pages sit between the hub and the insurer pages in dataPages(); this family lists per insurer, so they are left out and the pages stay aligned with the insurer files.
+  pages: () => insurerDataPages().filter((p) => !truckingGroups().some((g) => groupPath(g.slug) === p.path)),
   states: truckingInsurers,
   date: (s) => s.pulled_at.slice(0, 10),
   hubLabel: (n) => `Active trucking carriers on the liability filings of the ${n} insurers covered`,
@@ -186,8 +189,30 @@ const licenses: DataFamily<LicenseState> = {
     `Each state licensing board's own public file, pulled ${states[0].pulled_at.slice(0, 10)}. Boards license different trades and publish different fields, so counts are not comparable across states. Four headline numbers per state are listed here. Every number is in the CSV on each state page.`,
 }
 
+/** Business counts: five headline numbers per industry, each in the Census population it comes from. Payroll per employee is full-year payroll over employees at the March pay period. */
+const businessCountsFamily: DataFamily<BusinessCount> = {
+  id: 'business-counts',
+  heading: 'Business counts, by industry',
+  pages: countsDataPages,
+  states: businessCounts,
+  date: (s) => s.pulled_at.slice(0, 10),
+  hubLabel: (n) => `Industries covered by Census County Business Patterns establishment counts: ${n}`,
+  label: (s, path) => {
+    const n = s.title.toLowerCase()
+    return {
+      'metrics.totals.establishments': `US establishments, ${n}, ${s.data_year}`,
+      'metrics.totals.employees': `Employees at ${n} establishments, pay period including March 12, ${s.data_year}`,
+      'metrics.totals.payroll_per_employee': `Annual payroll per employee, ${n}, ${s.data_year}`,
+      'metrics.size.under_20.pct': `Share of ${n} establishments with fewer than 20 employees`,
+      'metrics.size.band_20_99.establishments': `${s.title} establishments with 20 to 99 employees`,
+    }[path]
+  },
+  method: (list) =>
+    `Census County Business Patterns ${list[0].data_year}, the latest year Census has published, national bulk file, pulled ${list[0].pulled_at.slice(0, 10)}. An establishment is one location with paid employees. Employment and payroll are shown only where Census puts the noise under 2%. Five headline numbers per industry are listed here. Every number is in the CSV on each industry page.`,
+}
+
 /** Every programmatic data family. A new family under content/data/ adds one entry here (test/statistics-hub.test.tsx enforces it). */
-export const DATA_FAMILIES: DataFamily<any>[] = [trucking, benefits, insurers, benefitsCarriersFamily, benefitsIndustryFamily, licenses]
+export const DATA_FAMILIES: DataFamily<any>[] = [trucking, benefits, insurers, benefitsCarriersFamily, benefitsIndustryFamily, licenses, businessCountsFamily]
 export const INSURER_FAMILY = insurers
 
 export function dataFamily<S>(f: DataFamily<S>, states: S[] = f.states(), pages: FamilyPage[] = f.pages()): StatFamily | null {

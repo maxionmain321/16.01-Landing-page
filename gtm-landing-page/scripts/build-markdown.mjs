@@ -16,7 +16,7 @@ const out = join(tmpdir(), `md-bundle-${process.pid}.cjs`)
 
 await build({
   stdin: {
-    contents: `export { markdownFor } from './lib/markdown/render'\nexport { MD_PATHS, mdUrlPath } from './lib/markdown/paths'\nexport { truckingStates, csvFor, hubCsv } from './lib/trucking-data'\nexport { benefitsStates, benefitsCsvFor, benefitsHubCsv } from './lib/benefits-data'\nexport { truckingInsurers, truckingGroups, insurerCsvFor, groupCsvFor, insurersHubCsv } from './lib/trucking-insurers-data'\nexport { benefitsCarriers, carrierCsvFor, carriersHubCsv } from './lib/benefits-carriers-data'\nexport { benefitsIndustries, industryCsvFor, industryHubCsv } from './lib/benefits-industry-data'\nexport { licenseStates, licenseCsvFor, licenseHubCsv } from './lib/licenses-data'`,
+    contents: `export { markdownFor } from './lib/markdown/render'\nexport { MD_PATHS, mdUrlPath } from './lib/markdown/paths'\nexport { truckingStates, csvFor, hubCsv } from './lib/trucking-data'\nexport { benefitsStates, benefitsCsvFor, benefitsHubCsv } from './lib/benefits-data'\nexport { truckingInsurers, truckingGroups, insurerCsvFor, groupCsvFor, insurersHubCsv } from './lib/trucking-insurers-data'\nexport { benefitsCarriers, carrierCsvFor, carriersHubCsv } from './lib/benefits-carriers-data'\nexport { benefitsIndustries, industryCsvFor, industryHubCsv } from './lib/benefits-industry-data'\nexport { licenseStates, licenseCsvFor, licenseHubCsv } from './lib/licenses-data'\nexport { businessCounts, countsCsvFor, countsHubCsv } from './lib/business-counts-data'`,
     resolveDir: root,
     loader: 'ts',
   },
@@ -30,7 +30,7 @@ await build({
   define: { 'process.env.NODE_ENV': '"production"' },
 })
 
-const { markdownFor, MD_PATHS, mdUrlPath, truckingStates, csvFor, hubCsv, benefitsStates, benefitsCsvFor, benefitsHubCsv, truckingInsurers, truckingGroups, insurerCsvFor, groupCsvFor, insurersHubCsv, benefitsCarriers, carrierCsvFor, carriersHubCsv, benefitsIndustries, industryCsvFor, industryHubCsv , licenseStates, licenseCsvFor, licenseHubCsv } = createRequire(import.meta.url)(out)
+const { markdownFor, MD_PATHS, mdUrlPath, truckingStates, csvFor, hubCsv, benefitsStates, benefitsCsvFor, benefitsHubCsv, truckingInsurers, truckingGroups, insurerCsvFor, groupCsvFor, insurersHubCsv, benefitsCarriers, carrierCsvFor, carriersHubCsv, benefitsIndustries, industryCsvFor, industryHubCsv , licenseStates, licenseCsvFor, licenseHubCsv, businessCounts, countsCsvFor, countsHubCsv } = createRequire(import.meta.url)(out)
 rmSync(out, { force: true })
 
 const SITE = 'https://www.maxionlabs.com'
@@ -104,6 +104,16 @@ if (licensesList.length > 0) {
   for (const d of licensesList) writeFileSync(join(licensesDir, `${d.state.toLowerCase()}.csv`), licenseCsvFor(d))
   writeFileSync(join(licensesDir, 'states.csv'), licenseHubCsv(licensesList))
 }
+// /data/business-counts/<slug>.csv: same pattern from lib/business-counts-data.ts, plus industries.csv for the hub. Only stale CSVs are removed (the .md copies share the folder).
+const countsDir = join(root, 'public', 'data', 'business-counts')
+const countsList = businessCounts()
+for (const f of existsSync(countsDir) ? readdirSync(countsDir) : []) if (f.endsWith('.csv')) rmSync(join(countsDir, f), { force: true })
+if (countsList.length > 0) {
+  mkdirSync(countsDir, { recursive: true })
+  for (const d of countsList) writeFileSync(join(countsDir, `${d.slug}.csv`), countsCsvFor(d))
+  writeFileSync(join(countsDir, 'industries.csv'), countsHubCsv(countsList))
+}
+console.log(`business counts data: wrote ${countsList.length} industry CSVs (and industries.csv when there is one) to public/data/business-counts/`)
 console.log(`contractor licenses data: wrote ${licensesList.length} state CSVs (and states.csv when there is one) to public/data/contractor-licenses/`)
 console.log(`trucking insurers data: wrote ${insurersList.length} insurer CSVs, ${groupsList.length} group CSVs (and insurers.csv when there is one) to public/data/trucking-insurers/`)
 console.log(`markdown copies: wrote ${MD_PATHS.length} files and llms-full.txt (${full.length} sections) to public/`)
@@ -159,9 +169,15 @@ const families = [
     head: '## Contractor license data by state\nEach page carries numbers built from one state licensing board public file (active licences by class, licences expiring in 90 days, new licences by month, bond and insurance where published), with a CSV of every number on the page.',
     line: (d) => `- ${d.state_name} contractor licenses by class, expiring and new: ${SITE}/data/contractor-licenses/${d.state.toLowerCase()} (CSV: ${SITE}/data/contractor-licenses/${d.state.toLowerCase()}.csv)`,
   },
+  {
+    path: '/data/business-counts', states: countsList, csvDir: 'business-counts', slug: (d) => d.slug, all: 'industries.csv', allLabel: 'All industries in one table',
+    hub: `- Business counts by industry, establishments, employees, payroll per employee and size classes for 20 industries commercial agencies write, from Census County Business Patterns (hub, CSV per industry): ${SITE}/data/business-counts`,
+    head: '## Business counts by industry\nEach page carries numbers built from Census County Business Patterns for one industry (establishments, employees, annual payroll, establishments by employee size class, top states), with a CSV of every number on the page.',
+    line: (d) => `- ${d.title} business counts, employees, payroll and size classes: ${SITE}/data/business-counts/${d.slug} (CSV: ${SITE}/data/business-counts/${d.slug}.csv)`,
+  },
 ].filter((f) => f.states.length > 0)
 // Footer link switch: how many state files each family has. Committed, regenerated on every build, checked by test/data-llms.test.ts.
-writeFileSync(join(root, 'content', 'data', 'live-families.json'), `${JSON.stringify({ trucking: states.length, 'employee-benefits': benefitsList.length, 'trucking-insurers': insurersList.length, 'benefits-carriers': carriersList.length, 'benefits-industry': industryList.length, 'contractor-licenses': licensesList.length }, null, 2)}\n`)
+writeFileSync(join(root, 'content', 'data', 'live-families.json'), `${JSON.stringify({ trucking: states.length, 'employee-benefits': benefitsList.length, 'trucking-insurers': insurersList.length, 'benefits-carriers': carriersList.length, 'benefits-industry': industryList.length, 'contractor-licenses': licensesList.length, 'business-counts': countsList.length }, null, 2)}\n`)
 let llms = readFileSync(llmsPath, 'utf8')
 llms = fill(llms, 'data-hubs', families.map((f) => f.hub).join('\n'))
 llms = fill(
