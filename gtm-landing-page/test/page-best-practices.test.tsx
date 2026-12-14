@@ -44,7 +44,17 @@ const SITE = 'https://www.maxionlabs.com'
 /** Answer pages plus the programmatic /data/trucking pages (hub and one per state): the same 36 checks run on all of them. */
 const GATED_PAGES = [...ANSWER_PAGES, ...DATA_PAGES]
 /** A /data/<family>/<state> page: reached through its hub (test/data-trucking.test.tsx and test/data-employee-benefits.test.tsx assert the hub links every one), not the footer. */
-const isDataStatePage = (path: string) => /^\/data\/(trucking|employee-benefits)\/[a-z]{2}$/.test(path)
+const isDataStatePage = (path: string) => /^\/data\/(trucking|employee-benefits)\/[a-z]{2}$/.test(path) || /^\/data\/benefits-carriers\/[a-z0-9-]+$/.test(path) || /^\/data\/employee-benefits\/industry\/[a-z-]+$/.test(path)
+/** The benefits carriers and industry hubs are linked from the employee benefits hub (once live), not the footer (the footer labels were decided in MAX-928). */
+const isBenefitsSubHub = (path: string) => path === '/data/benefits-carriers' || path === '/data/employee-benefits/industry'
+/** The dynamic route file and param key behind a data page: [state] for trucking and benefits states, [carrier], [sector]. */
+const dynamicRoute = (path: string): { file: string; key: string; value: string } | undefined => {
+  if (!isDataStatePage(path)) return undefined
+  const value = path.split('/').pop()!
+  if (path.startsWith('/data/benefits-carriers/')) return { file: '../app/data/benefits-carriers/[carrier]/page.tsx', key: 'carrier', value }
+  if (path.startsWith('/data/employee-benefits/industry/')) return { file: '../app/data/employee-benefits/industry/[sector]/page.tsx', key: 'sector', value }
+  return { file: `../app/data/${path.split('/')[2]}/[state]/page.tsx`, key: 'state', value }
+}
 /** The site's reader-copy cap (plain-book band, seo-guide gate 4 and the per-page tests: 900 to 1,500 words). */
 const MAX_READER_WORDS = 1500
 /**
@@ -487,7 +497,7 @@ export const CHECKS: Check[] = [
     kind: 'seo',
     rule: 'page is linked from the footer guide links',
     run: (c) =>
-      isDataStatePage(c.path) || c.doc.querySelector(`[data-testid="footer-guides"] a[href="${c.path}"]`) ? [] : [`no footer-guides link to ${c.path} (add it to lib/guide-links.ts)`],
+      isDataStatePage(c.path) || isBenefitsSubHub(c.path) || c.doc.querySelector(`[data-testid="footer-guides"] a[href="${c.path}"]`) ? [] : [`no footer-guides link to ${c.path} (add it to lib/guide-links.ts)`],
   },
   {
     id: 'markdown-copy',
@@ -764,14 +774,14 @@ beforeAll(async () => {
   const sitemapLastmod = Object.fromEntries(sitemap().map((s) => [s.url, String(s.lastModified ?? '').slice(0, 10)]))
   for (const p of GATED_PAGES) {
     // Dynamic data routes: app/data/<family>/[state]/page.tsx with params { state }.
-    const state = isDataStatePage(p.path) ? p.path.split('/').pop() : undefined
-    const load = loaders[state ? `../app/data/${p.path.split('/')[2]}/[state]/page.tsx` : `../app${p.path}/page.tsx`]
+    const dyn = dynamicRoute(p.path)
+    const load = loaders[dyn ? dyn.file : `../app${p.path}/page.tsx`]
     if (!load) throw new Error(`no app route for ${p.path}`)
     const mod = await load()
-    const params = state ? Promise.resolve({ state }) : undefined
+    const params = dyn ? Promise.resolve({ [dyn.key]: dyn.value }) : undefined
     const m = mod.metadata ?? (await mod.generateMetadata?.({ params }))
-    const Page = mod.default as (props?: { params?: Promise<{ state: string }> }) => React.ReactElement | Promise<React.ReactElement>
-    const element = state ? await Page({ params }) : <Page />
+    const Page = mod.default as (props?: { params?: Promise<Record<string, string>> }) => React.ReactElement | Promise<React.ReactElement>
+    const element = dyn ? await Page({ params }) : <Page />
     realFacts.set(p.path, {
       path: p.path,
       site: { title: p.title, description: p.description, updated: p.updated, targetQuery: p.targetQuery },

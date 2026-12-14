@@ -3,6 +3,8 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { truckingStates } from '@/lib/trucking-data'
 import { benefitsStates } from '@/lib/benefits-data'
+import { benefitsCarriers } from '@/lib/benefits-carriers-data'
+import { benefitsIndustries } from '@/lib/benefits-industry-data'
 import liveFamilies from '@/content/data/live-families.json'
 
 /**
@@ -14,7 +16,7 @@ const SITE = 'https://www.maxionlabs.com'
 
 describe('content/data/live-families.json', () => {
   it('counts the state JSON files per family (it switches the footer link)', () => {
-    expect(liveFamilies).toEqual({ trucking: truckingStates().length, 'employee-benefits': benefitsStates().length })
+    expect(liveFamilies).toEqual({ trucking: truckingStates().length, 'employee-benefits': benefitsStates().length, 'benefits-carriers': benefitsCarriers().length, 'benefits-industry': benefitsIndustries().length })
   })
 })
 
@@ -35,5 +37,22 @@ describe.each([
   it('names the hub only when at least one state file exists', () => {
     expect(llms.includes(`${SITE}/data/${family}.md`)).toBe(states.length > 0)
     expect(llms.includes(`: ${SITE}/data/${family}\n`)).toBe(states.length > 0)
+  })
+})
+
+describe.each([
+  ['/data/benefits-carriers', benefitsCarriers().map((c) => c.carrier_slug), 'carriers.csv'],
+  ['/data/employee-benefits/industry', benefitsIndustries().map((c) => c.sector_slug), 'sectors.csv'],
+] as const)('llms.txt data lines for %s', (path, slugs, table) => {
+  const found = (txt: string) => new Set([...txt.matchAll(new RegExp(`${SITE}${path}/([a-z0-9-]+)(?:\\.md|\\.csv)?(?![a-z0-9-])`, 'g'))].map((m) => m[1]).filter((x) => x !== table.replace('.csv', '')))
+
+  it('lists the page, its CSV and its .md copy for every JSON file, and no other', () => {
+    expect([...found(llms)].sort()).toEqual([...slugs].sort())
+    for (const sl of slugs) for (const u of [`${SITE}${path}/${sl} (CSV: ${SITE}${path}/${sl}.csv)`, `- ${SITE}${path}/${sl}.md`]) expect(llms).toContain(u)
+  })
+
+  it('names the hub and its table only when at least one file exists', () => {
+    expect(llms.includes(`${SITE}${path}.md`)).toBe(slugs.length > 0)
+    expect(llms.includes(`${SITE}${path}/${table}`)).toBe(slugs.length > 0)
   })
 })

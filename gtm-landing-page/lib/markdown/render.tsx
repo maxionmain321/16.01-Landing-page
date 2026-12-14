@@ -45,6 +45,8 @@ import { BEST_PAGES } from '@/content/answers/best-pages'
 import { AnswerPage } from '@/components/answer/AnswerPage'
 import { dataPages as truckingDataPages } from '@/content/data/trucking'
 import { dataPages as benefitsDataPages } from '@/content/data/employee-benefits'
+import { dataPages as carriersDataPages } from '@/content/data/benefits-carriers'
+import { dataPages as industryDataPages } from '@/content/data/benefits-industry'
 
 /**
  * Path to the element the live page renders: the same components and content objects, so the Markdown copy cannot
@@ -90,7 +92,7 @@ const ELEMENTS: Record<string, () => ReactElement> = {
   '/research/insurance-agency-ai-shelf': () => <AiShelfPage />,
   '/research/what-agency-owners-tried-before': () => <TriedBeforePage />,
   ...Object.fromEntries(BEST_PAGES.map((b) => [b.path, () => <AnswerPage {...b.CONTENT} />])),
-  ...Object.fromEntries([...truckingDataPages(), ...benefitsDataPages()].map((p) => [p.path, () => <AnswerPage {...p.CONTENT} />])),
+  ...Object.fromEntries([...truckingDataPages(), ...benefitsDataPages(), ...carriersDataPages(), ...industryDataPages()].map((p) => [p.path, () => <AnswerPage {...p.CONTENT} />])),
   ...Object.fromEntries(CASE_STUDIES.map((c) => [`${CASE_STUDIES_PATH}/${c.slug}`, () => <CaseStudyPage study={c} />])),
 }
 
