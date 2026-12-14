@@ -178,8 +178,8 @@ const licenses: DataFamily<LicenseState> = {
       'metrics.active.value': `Active ${s.board.noun} on the state board file, ${name}`,
       'metrics.expiring.total': `Active ${s.board.noun} expiring within ${m.expiring.window_days} days of the pull, ${name}`,
       'metrics.new.last_full_month.count': `${s.board.noun.charAt(0).toUpperCase()}${s.board.noun.slice(1)} issued in ${licenseMonthLabel(s.last_full_month)}, ${name}`,
-      'metrics.places.top.0.count': `Active records in ${m.places.top[0]?.place}${m.places.kind === 'county' ? ' County' : ''}, the largest ${m.places.kind} on the file, ${name}`,
-      'metrics.active.classes.0.pct': `Share of active ${name} records in the largest class, ${m.active.classes[0]?.label}`,
+      'metrics.places.top.0.count': `Active records in ${m.places.top[0]?.place}${m.places.kind === 'county' ? ' County' : ''}, the ${m.places.kind} with the most records, ${name}`,
+      'metrics.active.classes.0.pct': `Share of active ${name} records in the most common class, ${m.active.classes[0]?.label}`,
     }[path]
   },
   method: (states) =>

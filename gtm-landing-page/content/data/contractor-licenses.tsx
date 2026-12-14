@@ -72,12 +72,12 @@ export function statePage(d: LicenseState): DataPage {
   const classes = m.active.classes
   const place = m.places.kind
 
-  const activeText = `${name} has ${N(`${A}.value`)} active ${noun} on the ${d.board.name} file, spread over ${N(`${A}.class_count`)} classes. The largest is ${str(`${A}.classes.0.label`)} at ${P(`${A}.classes.0.pct`)}.`
+  const activeText = `${name} has ${N(`${A}.value`)} active ${noun} on the ${d.board.name} file, spread over ${N(`${A}.class_count`)} classes. The most common is ${str(`${A}.classes.0.label`)} at ${P(`${A}.classes.0.pct`)}.`
   const expText = `${N(`${EX}.total`)} of them (${P(`${EX}.pct_of_active`)}) expire within ${N(`${EX}.window_days`)} days of ${pulled}: ${N(`${EX}.buckets.0.count`)} in the next 30 days, ${N(`${EX}.buckets.1.count`)} in days 31 to 60 and ${N(`${EX}.buckets.2.count`)} in days 61 to 90.`
   const newText = m.new
     ? `${N(`${NW}.last_full_month.count`)} ${unit} carry an issue date in ${mo}, and ${N(`${NW}.total`)} in the last 12 full months against ${N(`${NW}.prior_total`)} in the 12 months before that.`
     : ''
-  const lede = `${name} has ${N(`${A}.value`)} active ${noun} on the ${d.board.name} file. ${N(`${EX}.total`)} (${P(`${EX}.pct_of_active`)}) expire within ${N(`${EX}.window_days`)} days of ${pulled}.${m.new ? ` ${N(`${NW}.last_full_month.count`)} were issued in ${mo}.` : ` The largest class is ${str(`${A}.classes.0.label`)} at ${P(`${A}.classes.0.pct`)}.`}`
+  const lede = `${name} has ${N(`${A}.value`)} active ${noun} on the ${d.board.name} file. ${N(`${EX}.total`)} (${P(`${EX}.pct_of_active`)}) expire within ${N(`${EX}.window_days`)} days of ${pulled}.${m.new ? ` ${N(`${NW}.last_full_month.count`)} were issued in ${mo}.` : ` The most common class is ${str(`${A}.classes.0.label`)} at ${P(`${A}.classes.0.pct`)}.`}`
 
   const placeText = `${N(`${PL}.distinct`)} ${place === 'county' ? 'counties' : 'cities'} appear on the records. ${str(`${PL}.top.0.place`)} ${place === 'county' ? 'County ' : ''}leads with ${N(`${PL}.top.0.count`)} (${P(`${PL}.top.0.pct`)}).`
   const insText = m.insurance?.insurers?.length
@@ -87,7 +87,7 @@ export function statePage(d: LicenseState): DataPage {
   const faq: { q: string; a: string }[] = [
     { q: `How many licensed contractors are there in ${name}?`, a: `${activeText} Counts are records on the ${d.board.name} public file, pulled ${pulled}. One business can hold more than one record.` },
     { q: `How many ${noun} expire soon in ${name}?`, a: `${expText} Source: ${d.board.name}, pulled ${pulled}.` },
-    { q: `What is the most common contractor licence type in ${name}?`, a: `${str(`${A}.classes.0.label`)} is the largest class with ${N(`${A}.classes.0.count`)} records (${P(`${A}.classes.0.pct`)}), then ${str(`${A}.classes.1.label`)} with ${N(`${A}.classes.1.count`)} (${P(`${A}.classes.1.pct`)}). Source: ${d.board.name}, pulled ${pulled}.` },
+    { q: `What is the most common contractor licence type in ${name}?`, a: `${str(`${A}.classes.0.label`)} is the most common class with ${N(`${A}.classes.0.count`)} records (${P(`${A}.classes.0.pct`)}), then ${str(`${A}.classes.1.label`)} with ${N(`${A}.classes.1.count`)} (${P(`${A}.classes.1.pct`)}). Source: ${d.board.name}, pulled ${pulled}.` },
   ]
   if (m.new) faq.push({ q: `How many new contractor licences were issued in ${name} in ${mo}?`, a: `${newText} Licences issued and since lapsed are not in the file, so each month reads as a floor. Source: ${d.board.name}, pulled ${pulled}.` })
   else faq.push({ q: `Where are ${name} licensed contractors based?`, a: `${placeText} Source: ${d.board.name}, pulled ${pulled}.` })
@@ -358,7 +358,7 @@ export function hubPage(states: LicenseState[]): DataPage {
           <>
             <DataTable
               caption={`Active records on each board's public file, and how many expire within 90 days of the pull. Source: state licensing boards, pulled ${pulled}.`}
-              columns={['State', 'What the file lists', 'Active records', 'Expiring in 90 days', 'Largest class (share)']}
+              columns={['State', 'What the file lists', 'Active records', 'Expiring in 90 days', 'Most common class (share)']}
               numeric={[2, 3]}
               rows={rows}
             />
