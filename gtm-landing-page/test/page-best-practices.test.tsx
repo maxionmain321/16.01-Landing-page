@@ -44,13 +44,14 @@ const SITE = 'https://www.maxionlabs.com'
 /** Answer pages plus the programmatic /data/trucking pages (hub and one per state): the same 36 checks run on all of them. */
 const GATED_PAGES = [...ANSWER_PAGES, ...DATA_PAGES]
 /** A /data/<family>/<state> page: reached through its hub (test/data-trucking.test.tsx and test/data-employee-benefits.test.tsx assert the hub links every one), not the footer. */
-const isDataStatePage = (path: string) => /^\/data\/(trucking|employee-benefits)\/[a-z]{2}$/.test(path) || /^\/data\/benefits-carriers\/[a-z0-9-]+$/.test(path) || /^\/data\/employee-benefits\/industry\/[a-z-]+$/.test(path)
+const isDataStatePage = (path: string) => /^\/data\/(trucking|employee-benefits)\/[a-z]{2}$/.test(path) || /^\/data\/trucking-insurers\/[a-z0-9-]+$/.test(path) || /^\/data\/benefits-carriers\/[a-z0-9-]+$/.test(path) || /^\/data\/employee-benefits\/industry\/[a-z-]+$/.test(path)
 /** The benefits carriers and industry hubs are linked from the employee benefits hub (once live), not the footer (the footer labels were decided in MAX-928). */
 const isBenefitsSubHub = (path: string) => path === '/data/benefits-carriers' || path === '/data/employee-benefits/industry'
 /** The dynamic route file and param key behind a data page: [state] for trucking and benefits states, [carrier], [sector]. */
 const dynamicRoute = (path: string): { file: string; key: string; value: string } | undefined => {
   if (!isDataStatePage(path)) return undefined
   const value = path.split('/').pop()!
+  if (path.startsWith('/data/trucking-insurers/')) return { file: '../app/data/trucking-insurers/[insurer]/page.tsx', key: 'insurer', value }
   if (path.startsWith('/data/benefits-carriers/')) return { file: '../app/data/benefits-carriers/[carrier]/page.tsx', key: 'carrier', value }
   if (path.startsWith('/data/employee-benefits/industry/')) return { file: '../app/data/employee-benefits/industry/[sector]/page.tsx', key: 'sector', value }
   return { file: `../app/data/${path.split('/')[2]}/[state]/page.tsx`, key: 'state', value }

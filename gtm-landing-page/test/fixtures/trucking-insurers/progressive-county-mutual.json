@@ -1,0 +1,257 @@
+{
+ "slug": "progressive-county-mutual",
+ "insurer": "Progressive County Mutual",
+ "legal_names": [
+  "PROGRESSIVE COUNTY MUTUAL"
+ ],
+ "pulled_at": "2026-12-13T20:18:57Z",
+ "last_full_month": "2026-11",
+ "rank_by_carriers": 8,
+ "insurers_ranked": 643,
+ "metrics": {
+  "carriers_insured": {
+   "value": 3527,
+   "us_filings": 165097,
+   "share_of_us_pct": 2.1,
+   "distinct_insurers": 643,
+   "datasets": [
+    "c5y8-a4uz",
+    "az4n-8mr2"
+   ],
+   "query": "active filings ins_type_code='1' AND ins_form_code in (BMC-91,BMC-91X), excess class E dropped, one row per carrier and legal-entity insurer name, carriers with a US census state",
+   "pulled_at": "2026-12-13T20:18:57Z"
+  },
+  "states": {
+   "total_states": 24,
+   "top": [
+    {
+     "state": "TX",
+     "state_name": "Texas",
+     "carriers": 3486,
+     "state_filings": 17945,
+     "pct": 19.4
+    },
+    {
+     "state": "CA",
+     "state_name": "California",
+     "carriers": 5,
+     "state_filings": 25380,
+     "pct": 0.0
+    },
+    {
+     "state": "IL",
+     "state_name": "Illinois",
+     "carriers": 5,
+     "state_filings": 11003,
+     "pct": 0.0
+    },
+    {
+     "state": "FL",
+     "state_name": "Florida",
+     "carriers": 3,
+     "state_filings": 9400,
+     "pct": 0.0
+    },
+    {
+     "state": "LA",
+     "state_name": "Louisiana",
+     "carriers": 3,
+     "state_filings": 857,
+     "pct": 0.4
+    },
+    {
+     "state": "NM",
+     "state_name": "New Mexico",
+     "carriers": 3,
+     "state_filings": 933,
+     "pct": 0.3
+    },
+    {
+     "state": "AZ",
+     "state_name": "Arizona",
+     "carriers": 2,
+     "state_filings": 2795,
+     "pct": 0.1
+    },
+    {
+     "state": "MI",
+     "state_name": "Michigan",
+     "carriers": 2,
+     "state_filings": 3238,
+     "pct": 0.1
+    },
+    {
+     "state": "NE",
+     "state_name": "Nebraska",
+     "carriers": 2,
+     "state_filings": 1374,
+     "pct": 0.1
+    },
+    {
+     "state": "TN",
+     "state_name": "Tennessee",
+     "carriers": 2,
+     "state_filings": 2917,
+     "pct": 0.1
+    }
+   ],
+   "top3_carriers": 3496,
+   "top3_pct": 99.1,
+   "datasets": [
+    "c5y8-a4uz",
+    "az4n-8mr2"
+   ],
+   "query": "same filings, grouped by census phy_state on USDOT; share = insurer carriers in the state over all active liability filings in the state",
+   "pulled_at": "2026-12-13T20:18:57Z"
+  },
+  "fleet_mix": {
+   "total": 2074,
+   "bands": [
+    {
+     "band": "1",
+     "count": 1215,
+     "pct": 58.6
+    },
+    {
+     "band": "2-5",
+     "count": 712,
+     "pct": 34.3
+    },
+    {
+     "band": "6-20",
+     "count": 120,
+     "pct": 5.8
+    },
+    {
+     "band": "21-100",
+     "count": 3,
+     "pct": 0.1
+    },
+    {
+     "band": "101+",
+     "count": 0,
+     "pct": 0.0
+    },
+    {
+     "band": "not reported",
+     "count": 24,
+     "pct": 1.2
+    }
+   ],
+   "datasets": [
+    "az4n-8mr2",
+    "6eyk-hxee",
+    "c5y8-a4uz"
+   ],
+   "query": "power_units bands over this insurer's carriers that are in the active carrier set (census active MC plus authority common or contract active)",
+   "pulled_at": "2026-12-13T20:18:57Z"
+  },
+  "ended_filings": {
+   "month": "2026-11",
+   "ended": 398,
+   "cancelled": 122,
+   "replaced": 276,
+   "name_change": 0,
+   "replaced_same_insurer": 175,
+   "replaced_other_insurer": 101,
+   "replaced_no_active_filing": 3,
+   "cancelled_insured_elsewhere": 21,
+   "cancelled_no_active_filing": 101,
+   "destinations": [
+    {
+     "insurer": "GEICO County Mutual Insurance Company",
+     "count": 21
+    },
+    {
+     "insurer": "Accredited Specialty Insurance Company",
+     "count": 8
+    },
+    {
+     "insurer": "Northland Insurance Company",
+     "count": 7
+    },
+    {
+     "insurer": "Great West Casualty Co",
+     "count": 6
+    },
+    {
+     "insurer": "CarrierGuard Transportation Risk Retention Group, Inc.",
+     "count": 5
+    }
+   ],
+   "destinations_multiple": 0,
+   "won": {
+    "total": 62,
+    "sources": [
+     {
+      "insurer": "GEICO County Mutual Insurance Company",
+      "count": 28
+     },
+     {
+      "insurer": "Great West Casualty Co",
+      "count": 4
+     },
+     {
+      "insurer": "Berkshire Hathaway Homestate Insurance Company",
+      "count": 3
+     },
+     {
+      "insurer": "United Financial Casualty Company",
+      "count": 3
+     },
+     {
+      "insurer": "Artisan & Truckers Casualty Company",
+      "count": 2
+     }
+    ]
+   },
+   "datasets": [
+    "3uet-3z4i",
+    "c5y8-a4uz"
+   ],
+   "query": "history liability filings with cancl_effective_date in 2026-11; stayed or moved compares with the carrier's current active filings in c5y8-a4uz",
+   "pulled_at": "2026-12-13T20:18:57Z"
+  },
+  "trend": {
+   "months": [
+    {
+     "month": "2026-07",
+     "ended": 263,
+     "cancelled": 233,
+     "replaced": 30
+    },
+    {
+     "month": "2026-08",
+     "ended": 313,
+     "cancelled": 129,
+     "replaced": 184
+    },
+    {
+     "month": "2026-09",
+     "ended": 365,
+     "cancelled": 100,
+     "replaced": 265
+    },
+    {
+     "month": "2026-10",
+     "ended": 374,
+     "cancelled": 118,
+     "replaced": 256
+    },
+    {
+     "month": "2026-11",
+     "ended": 398,
+     "cancelled": 122,
+     "replaced": 276
+    }
+   ],
+   "total": 1713,
+   "dense_from": "2026-07",
+   "datasets": [
+    "3uet-3z4i"
+   ],
+   "query": "history liability filings by cancl_effective_date month, 2026-07 to 2026-11, CANCEL plus TERM/REPL, excess dropped; the file is dense only from about May 2026",
+   "pulled_at": "2026-12-13T20:18:57Z"
+  }
+ }
+}

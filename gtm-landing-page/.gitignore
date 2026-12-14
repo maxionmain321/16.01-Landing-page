@@ -48,4 +48,8 @@ next-env.d.ts
 /public/data/trucking.md
 /public/data/employee-benefits/
 /public/data/employee-benefits.md
+/public/data/trucking-insurers/
+/public/data/trucking-insurers.md
 /public/research/*.md
+/public/data/benefits-carriers/
+/public/data/benefits-carriers.md
