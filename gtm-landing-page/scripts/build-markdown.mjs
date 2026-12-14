@@ -65,15 +65,22 @@ writeFileSync(join(benefitsDir, 'states.csv'), benefitsHubCsv(benefitsList))
 console.log(`employee benefits data: wrote ${benefitsList.length} state CSVs and states.csv to public/data/employee-benefits/`)
 // /data/benefits-carriers/<slug>.csv and /data/employee-benefits/industry/<slug>.csv: same pattern. Generated, gitignored.
 const carriersDir = join(root, 'public', 'data', 'benefits-carriers')
-mkdirSync(carriersDir, { recursive: true })
 const carriersList = benefitsCarriers()
-for (const d of carriersList) writeFileSync(join(carriersDir, `${d.carrier_slug}.csv`), carrierCsvFor(d))
-writeFileSync(join(carriersDir, 'carriers.csv'), carriersHubCsv(carriersList))
+// With no JSON file nothing is written, so the hub CSVs are a 404 like the hubs.
+rmSync(carriersDir, { recursive: true, force: true })
+if (carriersList.length > 0) {
+  mkdirSync(carriersDir, { recursive: true })
+  for (const d of carriersList) writeFileSync(join(carriersDir, `${d.carrier_slug}.csv`), carrierCsvFor(d))
+  writeFileSync(join(carriersDir, 'carriers.csv'), carriersHubCsv(carriersList))
+}
 const industryDir = join(root, 'public', 'data', 'employee-benefits', 'industry')
-mkdirSync(industryDir, { recursive: true })
 const industryList = benefitsIndustries()
-for (const d of industryList) writeFileSync(join(industryDir, `${d.sector_slug}.csv`), industryCsvFor(d))
-writeFileSync(join(industryDir, 'sectors.csv'), industryHubCsv(industryList))
+rmSync(industryDir, { recursive: true, force: true })
+if (industryList.length > 0) {
+  mkdirSync(industryDir, { recursive: true })
+  for (const d of industryList) writeFileSync(join(industryDir, `${d.sector_slug}.csv`), industryCsvFor(d))
+  writeFileSync(join(industryDir, 'sectors.csv'), industryHubCsv(industryList))
+}
 console.log(`benefits carriers and industry data: wrote ${carriersList.length} carrier CSVs and ${industryList.length} sector CSVs`)
 // /data/trucking-insurers/<slug>.csv: same pattern from lib/trucking-insurers-data.ts, plus insurers.csv for the hub. Generated, gitignored.
 const insurersDir = join(root, 'public', 'data', 'trucking-insurers')
