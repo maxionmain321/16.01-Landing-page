@@ -15,7 +15,7 @@ import { dataPages as carrierDataPages } from '@/content/data/benefits-carriers'
 import { dataPages as industryDataPages } from '@/content/data/benefits-industry'
 import { benefitsCarriers, type BenefitsCarrier } from '@/lib/benefits-carriers-data'
 import { benefitsIndustries, type BenefitsIndustry } from '@/lib/benefits-industry-data'
-import { truckingInsurers, type TruckingInsurer } from '@/lib/trucking-insurers-data'
+import { truckingInsurers, INSURER_STAT_LABELS, type TruckingInsurer } from '@/lib/trucking-insurers-data'
 import { truckingStates, monthLabel, type TruckingState } from '@/lib/trucking-data'
 import { benefitsStates, monthName, type BenefitsState } from '@/lib/benefits-data'
 
@@ -49,6 +49,8 @@ type DataFamily<S> = {
   states: () => S[]
   date: (s: S) => string
   hubLabel: (n: number) => string
+  /** Paths to list per page; defaults to the page's headline. */
+  paths?: (s: S) => string[]
   /** Label for one headline path on a state page. undefined = not listed (an unknown path is never guessed at). */
   label: (s: S, path: string) => string | undefined
   method: (states: S[]) => string
@@ -98,7 +100,7 @@ const benefits: DataFamily<BenefitsState> = {
     `Department of Labor Form 5500 bulk files (EFAST2), plan year ${states[0].plan_year}, pulled ${states[0].pulled_at.slice(0, 10)}. Five headline numbers per state are listed here. Every number is in the CSV on each state page.`,
 }
 
-/** Only the two headline numbers whose wording is unambiguous on the insurer page; the other headline paths are skipped, never guessed. */
+/** Fable 5.2 (2026-12-14): five fields per insurer, each with a clear population; fleet mix and trend are skipped. Labels are the shared constant in lib/trucking-insurers-data.ts. */
 const insurers: DataFamily<TruckingInsurer> = {
   id: 'trucking-insurers',
   heading: 'Trucking liability insurers, by insurer',
@@ -106,11 +108,8 @@ const insurers: DataFamily<TruckingInsurer> = {
   states: truckingInsurers,
   date: (s) => s.pulled_at.slice(0, 10),
   hubLabel: (n) => `Active trucking carriers on the liability filings of the ${n} insurers covered`,
-  label: (s, path) =>
-    ({
-      'metrics.carriers_insured.value': `Active trucking carriers on ${s.insurer} liability filings`,
-      'metrics.ended_filings.ended': `${s.insurer} liability filings that ended in ${monthLabel(s.last_full_month)}`,
-    })[path],
+  paths: () => Object.keys(INSURER_STAT_LABELS),
+  label: (s, path) => INSURER_STAT_LABELS[path]?.(s),
   method: (list) =>
     `FMCSA active insurance filings and filing history on data.transportation.gov, pulled ${list[0].pulled_at.slice(0, 10)}. Insurer names are grouped as on each insurer page. Every number is in the CSV on each insurer page.`,
 }
@@ -164,16 +163,16 @@ const benefitsIndustryFamily: DataFamily<BenefitsIndustry> = {
 
 /** Every programmatic data family. A new family under content/data/ adds one entry here (test/statistics-hub.test.tsx enforces it). */
 export const DATA_FAMILIES: DataFamily<any>[] = [trucking, benefits, insurers, benefitsCarriersFamily, benefitsIndustryFamily]
+export const INSURER_FAMILY = insurers
 
-function dataFamily<S>(f: DataFamily<S>): StatFamily | null {
-  const states = f.states()
+export function dataFamily<S>(f: DataFamily<S>, states: S[] = f.states(), pages: FamilyPage[] = f.pages()): StatFamily | null {
   if (states.length === 0) return null
-  const [hub, ...statePages] = f.pages()
+  const [hub, ...statePages] = pages
   const stats: Stat[] = []
   const total = hub.claims.find((c) => c.op === 'sum')
   if (total) stats.push({ label: f.hubLabel(states.length), value: total.text, date: f.date(states[0]), href: hub.path })
   statePages.forEach((p, i) => {
-    for (const h of p.headline) {
+    for (const h of f.paths ? f.paths(states[i]) : p.headline) {
       const claim = p.claims.find((c) => c.path === h)
       const label = f.label(states[i], h)
       if (claim && label) stats.push({ label, value: claim.text, date: f.date(states[i]), href: p.path })
@@ -198,7 +197,6 @@ const TRIED_LABELS: Record<(typeof TRIED)[number]['id'], string> = {
 }
 const DISTRUST_LABELS: Partial<Record<(typeof DISTRUST)[number]['id'], string>> = {
   doubted: 'Calls where they said out loud they did not believe it would work',
-  'who-reaches-out': 'Calls where they asked whether a real person, AI or a call center would be talking to their prospects',
 }
 /** The answer page that prints each call-data box finding (Fable 5.2's map, content/research/call-findings.tsx). */
 const CALL_FINDING_PAGE: Record<CallFindingId, string> = {
@@ -255,6 +253,8 @@ function shelfFamily(): StatFamily {
     { label: `Answered runs counted, ${per} runs per question`, value: `${S.answeredRuns}`, date, href: SHELF_PATH },
     { label: 'Answered runs that named no company from the list', value: `${S.noCompanyRuns} of ${S.answeredRuns}`, date, href: SHELF_PATH },
     { label: 'Answered runs that named Maxionlabs', value: `${S.maxionlabs.runs} of ${S.answeredRuns}`, date, href: SHELF_PATH },
+    // Fable 5.2 (2026-12-14): one rival row, the most-named company, read from the shelf ranking (never typed). No top-ten list here.
+    ...(S.companies[0] ? [{ label: `Answered runs that named the most-named company, ${S.companies[0].company}`, value: `${S.companies[0].runs} of ${S.answeredRuns}`, date, href: SHELF_PATH }] : []),
     { label: 'URLs cited across the answered runs', value: `${S.citedUrls}`, date, href: SHELF_PATH },
   ]
   const when = S.firstRun === S.lastRun ? S.firstRun : `${S.firstRun} to ${S.lastRun}`

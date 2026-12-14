@@ -117,6 +117,14 @@ describe(PATH, () => {
     expect(ANSWER_PAGES.some((p) => ((htmlFor(p.path) ?? '').split('<article')[1] ?? '').includes(`href="${PATH}"`))).toBe(true)
   })
 
+  it('has the 8 findings Fable kept (who reaches out dropped 2026-12-14), and how the meeting is made is 12 on both pages', () => {
+    expect(FINDINGS.map((f) => f.id)).not.toContain('who-reaches-out')
+    expect(FINDINGS).toHaveLength(8)
+    expect(FINDINGS.find((f) => f.id === 'how-meeting')!.calls).toBe(12)
+    expect(tried.FINDINGS.find((f) => f.id === 'how-meeting')!.calls).toBe(12)
+    expect(text()).not.toMatch(/talking to (my|their) prospects/i)
+  })
+
   it('shares counts with the tried-before page where the finding is the same, and repeats none of its examples', () => {
     for (const f of FINDINGS) {
       const same = tried.FINDINGS.find((x) => x.id === f.id)

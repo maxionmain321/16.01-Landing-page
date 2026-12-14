@@ -4,7 +4,9 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import Page, { metadata } from '@/app/statistics/page'
-import { STATS_PATH, STATS_HUB, STATS_UPDATED, CITE_LINE, DATA_FAMILIES, statFamilies, LICENSED_FAMILY } from '@/content/statistics'
+import { STATS_PATH, STATS_HUB, STATS_UPDATED, CITE_LINE, DATA_FAMILIES, statFamilies, LICENSED_FAMILY, dataFamily, INSURER_FAMILY } from '@/content/statistics'
+import { insurerPage, hubPage as insurerHubPage } from '@/content/data/trucking-insurers'
+import { INSURER_STAT_LABELS, type TruckingInsurer } from '@/lib/trucking-insurers-data'
 import { allPages } from '@/lib/site-pages'
 import sitemap from '@/app/sitemap'
 import { MD_PATHS } from '@/lib/markdown/paths'
@@ -113,6 +115,39 @@ describe(STATS_PATH, () => {
     const t = flat(article().textContent!)
     expect(t.match(/CC BY 4\.0/g)?.length).toBe(1)
     expect(t).toContain(CITE_LINE)
+  })
+
+  it('lists one rival row, the company at the top of the shelf ranking, read from the shelf data', () => {
+    const S = computeShelf()
+    const shelf = families.find((f) => f.id === LICENSED_FAMILY)!
+    const top = S.companies[0]
+    const rows = shelf.stats.filter((s) => s.label.startsWith('Answered runs that named the most-named company'))
+    expect(rows).toHaveLength(1)
+    expect(rows[0].label).toBe(`Answered runs that named the most-named company, ${top.company}`)
+    expect(rows[0].value).toBe(`${top.runs} of ${S.answeredRuns}`)
+    // No other rival is named: the second company in the ranking appears nowhere on the page.
+    expect(flat(article().textContent!)).not.toContain(S.companies[1].company)
+  })
+
+  it('lists the five insurer fields per trucking insurer, each equal to the JSON and naming its population (fixtures)', () => {
+    const dir = join(process.cwd(), 'test/fixtures/trucking-insurers')
+    const docs = readdirSync(dir).filter((f) => f.endsWith('.json')).map((f) => JSON.parse(readFileSync(join(dir, f), 'utf8')) as TruckingInsurer)
+    const fam = dataFamily(INSURER_FAMILY, docs, [insurerHubPage(docs), ...docs.map(insurerPage)])!
+    const get = (d: unknown, path: string) => path.split('.').reduce<any>((o, k) => o?.[k], d)
+    expect(Object.keys(INSURER_STAT_LABELS)).toHaveLength(5)
+    for (const d of docs) {
+      const page = insurerPage(d)
+      const rows = fam.stats.filter((s) => s.href === page.path)
+      expect(rows, d.slug).toHaveLength(5)
+      for (const [path, label] of Object.entries(INSURER_STAT_LABELS)) {
+        const claim = page.claims.find((c) => c.path === path)!
+        expect(claim.value, `${d.slug} ${path}`).toBe(get(d, path))
+        const row = rows.find((r) => r.label === label(d))!
+        expect(row.value).toBe(claim.text)
+        expect(row.label).toContain(d.insurer)
+      }
+      expect(rows.some((r) => /ended in [A-Z][a-z]+ \d{4}$/.test(r.label))).toBe(true)
+    }
   })
 
   it('a data family appears only when its JSON files exist, and every data folder with JSON is registered', () => {

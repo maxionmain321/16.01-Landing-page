@@ -9,7 +9,6 @@
  *   setters-1 -> 046
  *   shared-1 -> 012
  *   how-meeting-1 -> 013
- *   who-reaches-out-1 -> 028
  *   peer-proof-1 -> 029
  *   proof-first-1 -> 051
  *   no-lock-in-1 -> 034
@@ -28,13 +27,13 @@ import { CALLS, METHODOLOGY, FINDINGS as TRIED, PATH as TRIED_PATH } from '@/con
  *   doubted 4: 019 022 051 052 (said out loud they did not believe it, or that the proof could be made up)
  *   setters 5: 012 029 036 046 047 (meetings set but not real: no-show, phone instead of sit-down, prospect not expecting it)
  *   shared 3: 012 023 034 (047 left out: he said his leads were not supposed to be shared and he saw no sign they were)
- *   how-meeting 11: 002 009 012 013 028 029 035 036 040 049 051
- *   who-reaches-out 4: 009 028 034 049 (real person, AI, offshore call center, or posing as the agency)
+ *   how-meeting 12: 002 009 012 013 028 029 034 035 036 040 049 051 (034 added 2026-12-14, Fable 5.2)
+ *   Dropped 2026-12-14 (Fable 5.2): who reaches out, 4 calls, but only 009 is clean; 028 and 034 react to us, 049 is about our assistant.
  *   peer-proof 5: 012 028 029 036 049
  *   proof-first 12: 009 012 013 019 022 023 028 036 043 049 051 052 (029 asked how payment works, not counted)
  *   no-lock-in 7: 010 022 028 029 034 036 043
  * The seven ids the tried-before page also prints recount to the same number, so their counts are read from that page's
- * FINDINGS (one source, test/research-distrust-setters.test.tsx). Only doubted and who-reaches-out are new here.
+ * FINDINGS (one source, test/research-distrust-setters.test.tsx). Only doubted is new here.
  *
  * Same rules as the tried-before page: denominator 25, "N of 25", no percentages, no verbatim quotes, no person, agency,
  * carrier, city or state, no Maxionlabs price or term. A research page: RESEARCH_PAGES, not ANSWER_PAGES.
@@ -64,7 +63,6 @@ export const FINDINGS = [
   { id: 'setters', calls: shared('setters') },
   { id: 'shared', calls: shared('shared') },
   { id: 'how-meeting', calls: shared('how-meeting') },
-  { id: 'who-reaches-out', calls: 4 },
   { id: 'peer-proof', calls: shared('peer-proof') },
   { id: 'proof-first', calls: shared('proof-first') },
   { id: 'no-lock-in', calls: shared('no-lock-in') },
@@ -82,7 +80,6 @@ export const EXAMPLES: { id: string; finding: FindingId; text: string }[] = [
   { id: 'setters-1', finding: 'setters', text: 'A business development VP at a commercial agency said the appointments cold callers set for them years ago closed far less often. People took the meeting just to see if they could save a few hundred dollars.' },
   { id: 'shared-1', finding: 'shared', text: 'A benefits partner said the leads they bought years ago were mostly bogus. Wrong numbers, no-shows, or a group that had already heard from several other brokers.' },
   { id: 'how-meeting-1', finding: 'how-meeting', text: 'A commercial P&C managing partner wanted to know who actually makes the calls, whether real people phone to set the meeting, and how anyone confirms the owner shows up.' },
-  { id: 'who-reaches-out-1', finding: 'who-reaches-out', text: 'A commercial agency president asked straight out whether it is software, AI or human beings, and how someone from outside his region gets his prospects to agree to meet.' },
   { id: 'peer-proof-1', finding: 'peer-proof', text: 'A group benefits owner wanted to talk to two or three current clients who had success with the method before going any further.' },
   { id: 'proof-first-1', finding: 'proof-first', text: 'A regional president at a large multi-state agency said he does not usually believe in this stuff. He would not pay the full month up front and wanted a couple of meetings first.' },
   { id: 'no-lock-in-1', finding: 'no-lock-in', text: 'A commercial principal who writes mostly workers comp asked how long he would have to commit, or whether he could just go month to month.' },
@@ -175,10 +172,6 @@ export function buildContent(): AnswerPageProps {
               <strong>How do you actually get the meeting? ({of('how-meeting')})</strong> Who reaches out, by what channel, and why a busy owner would say yes.
               <Ex finding="how-meeting" />
             </li>
-            <li {...F('who-reaches-out')}>
-              <strong>Who is talking to my prospects? ({of('who-reaches-out')})</strong> A real person, AI, an offshore call center, someone pretending to work for the agency. They care because it&apos;s their name on the line.
-              <Ex finding="who-reaches-out" />
-            </li>
             <li {...F('peer-proof')}>
               <strong>Can I talk to an agency like mine? ({of('peer-proof')})</strong> Not a logo, not a case study from another industry. Someone in insurance they could actually call.
               <Ex finding="peer-proof" />
@@ -256,7 +249,7 @@ export function buildContent(): AnswerPageProps {
     },
     {
       q: 'What do agency owners ask an appointment setter before signing?',
-      a: `How the meeting actually gets made came up on ${of('how-meeting')} calls. After that, who is talking to their prospects, and whether they can speak to an agency like theirs.`,
+      a: `How the meeting actually gets made came up on ${of('how-meeting')} calls. After that, whether they can speak to an agency like theirs.`,
     },
     {
       q: 'Do agency owners want a trial before paying for appointment setting?',

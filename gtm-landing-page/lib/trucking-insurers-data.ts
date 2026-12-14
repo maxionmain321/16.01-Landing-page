@@ -110,3 +110,18 @@ export function insurersHubCsv(list: TruckingInsurer[]): string {
     rows.push([d.slug, d.insurer, d.rank_by_carriers, d.metrics.carriers_insured.value, d.metrics.carriers_insured.share_of_us_pct, d.metrics.states.top[0].state_name, d.metrics.states.top[0].carriers, d.metrics.ended_filings.ended, d.last_full_month, d.pulled_at].map(String))
   return rows.map((r) => r.map(cell).join(',')).join('\n') + '\n'
 }
+
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+const monthOf = (ym: string) => `${MONTHS[Number(ym.slice(5, 7)) - 1]} ${ym.slice(0, 4)}`
+
+/**
+ * The five per-insurer numbers /statistics lists (Fable 5.2 on MAX-738, 2026-12-14), keyed by JSON path. One shared constant, so a
+ * label always names its population (and the month, for ended filings). Fleet mix and trend are left out: different denominators.
+ */
+export const INSURER_STAT_LABELS: Record<string, (d: TruckingInsurer) => string> = {
+  'metrics.carriers_insured.value': (d) => `For-hire trucking carriers with an active liability filing from ${d.insurer}`,
+  'metrics.carriers_insured.share_of_us_pct': (d) => `Share of active US liability filings held by ${d.insurer}`,
+  'metrics.states.total_states': (d) => `States and DC where ${d.insurer} has at least one insured carrier`,
+  'metrics.states.top3_pct': (d) => `Share of ${d.insurer}'s insured carriers based in its top 3 states`,
+  'metrics.ended_filings.ended': (d) => `Liability filings with ${d.insurer} that ended in ${monthOf(d.metrics.ended_filings.month)}`,
+}
