@@ -177,6 +177,10 @@ Plain Markdown copies of the same pages, generated from the same content at buil
 - https://www.maxionlabs.com/research/insurance-agency-ai-shelf.md
 - What insurance agency owners tried before, counted from 25 recorded sales calls (lead vendors, appointment setters, ads, and what they ask now): https://www.maxionlabs.com/research/what-agency-owners-tried-before
 - https://www.maxionlabs.com/research/what-agency-owners-tried-before.md
+- Why insurance agency owners distrust appointment setters, counted from the same 25 recorded sales calls (being pitched constantly, meetings that did not hold, what they ask and want before paying): https://www.maxionlabs.com/research/why-agency-owners-distrust-appointment-setters
+- https://www.maxionlabs.com/research/why-agency-owners-distrust-appointment-setters.md
+- Commercial insurance agency prospecting statistics, every number Maxionlabs publishes in one place, each with its date and source page: https://www.maxionlabs.com/statistics
+- https://www.maxionlabs.com/statistics.md
 
 ## Everything in one file
 - All of the Markdown versions above concatenated in one plain text file, generated at build time: https://www.maxionlabs.com/llms-full.txt

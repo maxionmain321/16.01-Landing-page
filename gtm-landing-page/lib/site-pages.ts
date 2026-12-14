@@ -34,6 +34,8 @@ import { PAGE as bestLeadGeneration } from '@/content/answers/best-lead-generati
 import { BEST_PAGES } from '@/content/answers/best-pages'
 import { PAGE as aiShelf } from '@/content/research/insurance-agency-ai-shelf'
 import { PAGE as triedBefore } from '@/content/research/what-agency-owners-tried-before'
+import { PAGE as distrustSetters } from '@/content/research/why-agency-owners-distrust-appointment-setters'
+import { STATS_HUB } from '@/content/statistics'
 import { PRICING_PAGE } from '@/content/answers/pricing'
 import { RESULTS_HUB, caseStudyPages } from '@/content/case-studies'
 import { BEST_HUB } from '@/content/best-hub'
@@ -93,8 +95,8 @@ export const RESULTS_PAGES: SitePage[] = [RESULTS_HUB, ...caseStudyPages()]
 export const DATA_PAGES: SitePage[] = [...truckingDataPages(), ...benefitsDataPages(), ...insurerDataPages()].map((p) => p.PAGE)
 
 /** Original-data research pages. Not answer pages: no search target, so they sit outside ANSWER_PAGES and the demand gate. */
-export const RESEARCH_PAGES: SitePage[] = [aiShelf, triedBefore]
+export const RESEARCH_PAGES: SitePage[] = [aiShelf, triedBefore, distrustSetters]
 
 export function allPages(): SitePage[] {
-  return [...STATIC_PAGES, ...ANSWER_PAGES, ...RESEARCH_PAGES, BEST_HUB, about, reviews, PRIVACY_PAGE, TERMS_PAGE, ...RESULTS_PAGES, ...DATA_PAGES, ...marketPages()]
+  return [...STATIC_PAGES, ...ANSWER_PAGES, ...RESEARCH_PAGES, BEST_HUB, STATS_HUB, about, reviews, PRIVACY_PAGE, TERMS_PAGE, ...RESULTS_PAGES, ...DATA_PAGES, ...marketPages()]
 }
