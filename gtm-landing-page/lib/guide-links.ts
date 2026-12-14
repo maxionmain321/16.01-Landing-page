@@ -43,6 +43,7 @@ export const GUIDE_LINKS: { path: string; label: string }[] = [
   { path: '/best/appointment-setting-companies-for-workers-comp-agencies', label: 'Workers comp appointment setting compared' },
   { path: '/research/insurance-agency-ai-shelf', label: 'AI shelf: which companies AI tools name' },
   { path: '/research/what-agency-owners-tried-before', label: 'What owners tried before: 25 calls' },
+  { path: '/research/why-agency-owners-distrust-appointment-setters', label: 'Why owners distrust appointment setters' },
   { path: '/data/trucking', label: 'Trucking insurer data by state' },
   { path: '/best/cold-calling-companies-for-insurance-agencies', label: 'Cold calling companies compared' },
   { path: '/best/telemarketing-companies-for-insurance-agencies', label: 'Telemarketing companies compared' },

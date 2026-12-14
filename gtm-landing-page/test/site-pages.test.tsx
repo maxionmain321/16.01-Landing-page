@@ -39,8 +39,8 @@ describe('page registry', () => {
   it('lists the static pages plus every answer page, paths unique, and the market stub is empty', () => {
     expect(STATIC_PAGES.map((p) => p.path)).toEqual(expect.arrayContaining(['/', '/roi']))
     expect(marketPages()).toEqual([])
-    // + /about + /reviews + /privacy + /terms + /best + /case-studies + one page per case study
-    expect(allPages().length).toBe(STATIC_PAGES.length + ANSWER_PAGES.length + RESEARCH_PAGES.length + 4 + 1 + RESULTS_PAGES.length + DATA_PAGES.length)
+    // + /about + /reviews + /privacy + /terms + /best + /statistics + /case-studies + one page per case study
+    expect(allPages().length).toBe(STATIC_PAGES.length + ANSWER_PAGES.length + RESEARCH_PAGES.length + 4 + 1 + 1 + RESULTS_PAGES.length + DATA_PAGES.length)
     expect(allPages().map((p) => p.path)).toContain('/reviews')
     expect(RESULTS_PAGES.length).toBe(CASE_STUDIES.length + 1)
     expect(allPages().map((p) => p.path)).toContain('/about')

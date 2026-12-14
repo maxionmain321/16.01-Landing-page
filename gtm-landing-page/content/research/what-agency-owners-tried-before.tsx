@@ -205,6 +205,11 @@ export function buildContent(): AnswerPageProps {
             <li {...F('pitched')}>
               <strong>Why are you different from everyone else pitching me? ({of('pitched')})</strong> They said lead and marketing companies pitch them constantly, so a new one starts from zero trust.
               <Ex finding="pitched" />
+              Why that trust is gone in the first place has its own page,{' '}
+              <a href="/research/why-agency-owners-distrust-appointment-setters" className={LINK}>
+                why agency owners distrust appointment setters
+              </a>
+              .
             </li>
             <li {...F('shared')}>
               <strong>Who else gets this lead? ({of('shared')})</strong> For them a shared lead is a dealbreaker, or it's exactly how they got burned before.
