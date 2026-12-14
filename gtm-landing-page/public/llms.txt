@@ -86,6 +86,7 @@ Each page carries numbers built from FMCSA open data (carriers with operating au
 - Wisconsin trucking carriers, who insures them, new carriers and filings that ended: https://www.maxionlabs.com/data/trucking/wi (CSV: https://www.maxionlabs.com/data/trucking/wi.csv)
 - Iowa trucking carriers, who insures them, new carriers and filings that ended: https://www.maxionlabs.com/data/trucking/ia (CSV: https://www.maxionlabs.com/data/trucking/ia.csv)
 - Arizona trucking carriers, who insures them, new carriers and filings that ended: https://www.maxionlabs.com/data/trucking/az (CSV: https://www.maxionlabs.com/data/trucking/az.csv)
+- South Carolina trucking carriers, who insures them, new carriers and filings that ended: https://www.maxionlabs.com/data/trucking/sc (CSV: https://www.maxionlabs.com/data/trucking/sc.csv)
 - All states in one table (CSV): https://www.maxionlabs.com/data/trucking/states.csv
 <!-- /generated:data-sections -->
 
@@ -172,6 +173,7 @@ Plain Markdown copies of the same pages, generated from the same content at buil
 - https://www.maxionlabs.com/data/trucking/wi.md
 - https://www.maxionlabs.com/data/trucking/ia.md
 - https://www.maxionlabs.com/data/trucking/az.md
+- https://www.maxionlabs.com/data/trucking/sc.md
 <!-- /generated:data-md -->
 
 ## Research
