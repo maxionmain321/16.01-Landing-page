@@ -18,6 +18,8 @@ import { benefitsIndustries, type BenefitsIndustry } from '@/lib/benefits-indust
 import { truckingInsurers, INSURER_STAT_LABELS, type TruckingInsurer } from '@/lib/trucking-insurers-data'
 import { truckingStates, monthLabel, type TruckingState } from '@/lib/trucking-data'
 import { benefitsStates, monthName, type BenefitsState } from '@/lib/benefits-data'
+import { dataPages as licenseDataPages } from '@/content/data/contractor-licenses'
+import { licenseStates, monthLabel as licenseMonthLabel, type LicenseState } from '@/lib/licenses-data'
 
 /**
  * /statistics, "Commercial insurance agency prospecting statistics" (MAX-738, 2026-12-13). Every unique number we already publish,
@@ -161,8 +163,31 @@ const benefitsIndustryFamily: DataFamily<BenefitsIndustry> = {
     `Department of Labor Form 5500 bulk files (EFAST2), plan year ${list[0].plan_year}, pulled ${list[0].pulled_at.slice(0, 10)}. Sector is the first two digits of the NAICS code the plan sponsor typed on the form. Six headline numbers per sector are listed here. Every number is in the CSV on each sector page.`,
 }
 
+/** Contractor licence pages: four headline numbers per state; the new-licence count is listed only for states whose board file has an issue date. */
+const licenses: DataFamily<LicenseState> = {
+  id: 'contractor-licenses',
+  heading: 'Contractor licences, by state',
+  pages: licenseDataPages,
+  states: licenseStates,
+  date: (s) => s.pulled_at.slice(0, 10),
+  hubLabel: (n) => `Active contractor licence records on the public files of the ${n} states covered`,
+  label: (s, path) => {
+    const name = s.state_name
+    const m = s.metrics
+    return {
+      'metrics.active.value': `Active ${s.board.noun} on the state board file, ${name}`,
+      'metrics.expiring.total': `Active ${s.board.noun} expiring within ${m.expiring.window_days} days of the pull, ${name}`,
+      'metrics.new.last_full_month.count': `${s.board.noun.charAt(0).toUpperCase()}${s.board.noun.slice(1)} issued in ${licenseMonthLabel(s.last_full_month)}, ${name}`,
+      'metrics.places.top.0.count': `Active records in ${m.places.top[0]?.place}${m.places.kind === 'county' ? ' County' : ''}, the largest ${m.places.kind} on the file, ${name}`,
+      'metrics.active.classes.0.pct': `Share of active ${name} records in the largest class, ${m.active.classes[0]?.label}`,
+    }[path]
+  },
+  method: (states) =>
+    `Each state licensing board's own public file, pulled ${states[0].pulled_at.slice(0, 10)}. Boards license different trades and publish different fields, so counts are not comparable across states. Four headline numbers per state are listed here. Every number is in the CSV on each state page.`,
+}
+
 /** Every programmatic data family. A new family under content/data/ adds one entry here (test/statistics-hub.test.tsx enforces it). */
-export const DATA_FAMILIES: DataFamily<any>[] = [trucking, benefits, insurers, benefitsCarriersFamily, benefitsIndustryFamily]
+export const DATA_FAMILIES: DataFamily<any>[] = [trucking, benefits, insurers, benefitsCarriersFamily, benefitsIndustryFamily, licenses]
 export const INSURER_FAMILY = insurers
 
 export function dataFamily<S>(f: DataFamily<S>, states: S[] = f.states(), pages: FamilyPage[] = f.pages()): StatFamily | null {

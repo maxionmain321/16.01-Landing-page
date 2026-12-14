@@ -394,7 +394,7 @@ export function hubPage(states: LicenseState[]): DataPage {
       },
     ],
     faq,
-    sources: states.map((s) => ({ label: `${s.board.name}, public licence file`, url: s.board.url })),
+    sources: [...new Map(states.flatMap((s) => s.board.sources).map((x) => [x.url, x])).values()],
     published: pulled,
     updated: pulled,
     authorRole: 'founder',
