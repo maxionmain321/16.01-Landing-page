@@ -1,0 +1,319 @@
+{
+ "kind": "group",
+ "slug": "geico",
+ "group": "GEICO",
+ "naic_group_code": "31",
+ "scope_note": "NAIC group code 31 also holds other Berkshire Hathaway insurers that are not named GEICO, for example National Liability and Fire Insurance Company in the same Texas list. They are not counted here.",
+ "pulled_at": "2026-12-14T00:21:43Z",
+ "last_full_month": "2026-11",
+ "verified_on": "2026-12-14",
+ "rank_if_one_insurer": 2,
+ "insurers_ranked": 643,
+ "entities": [
+  {
+   "name": "GEICO Marine Insurance Company",
+   "slug": "geico-marine-insurance-company",
+   "naic_company_code": "37923",
+   "carriers": 9527,
+   "states": 49,
+   "top_state": "PA",
+   "top_state_name": "Pennsylvania",
+   "top_state_carriers": 1370,
+   "share_of_group_pct": 67.7,
+   "sources": [
+    {
+     "label": "Texas Department of Insurance, Texas Catastrophe Event Statistical Plan, admitted companies sorted by group and company number (bulletin B-0040-20, 2020)",
+     "url": "https://www.tdi.texas.gov/bulletins/2020/documents/b004020admitted.pdf"
+    }
+   ]
+  },
+  {
+   "name": "GEICO County Mutual Insurance Company",
+   "slug": "geico-county-mutual-insurance-company",
+   "naic_company_code": "29181",
+   "carriers": 3140,
+   "states": 18,
+   "top_state": "TX",
+   "top_state_name": "Texas",
+   "top_state_carriers": 3111,
+   "share_of_group_pct": 22.3,
+   "sources": [
+    {
+     "label": "Texas Department of Insurance, Texas Catastrophe Event Statistical Plan, admitted companies sorted by group and company number (bulletin B-0040-20, 2020)",
+     "url": "https://www.tdi.texas.gov/bulletins/2020/documents/b004020admitted.pdf"
+    }
+   ]
+  },
+  {
+   "name": "GEICO General Insurance Company",
+   "slug": null,
+   "naic_company_code": "35882",
+   "carriers": 1397,
+   "states": 48,
+   "top_state": "FL",
+   "top_state_name": "Florida",
+   "top_state_carriers": 179,
+   "share_of_group_pct": 9.9,
+   "sources": [
+    {
+     "label": "Texas Department of Insurance, Texas Catastrophe Event Statistical Plan, admitted companies sorted by group and company number (bulletin B-0040-20, 2020)",
+     "url": "https://www.tdi.texas.gov/bulletins/2020/documents/b004020admitted.pdf"
+    },
+    {
+     "label": "Illinois Department of Insurance, market conduct examination report, GEICO Insurance Group (group code 31), June 2022",
+     "url": "https://idoi.illinois.gov/content/dam/soi/en/web/insurance/companies/documents/geico-group-code-31.pdf"
+    }
+   ]
+  }
+ ],
+ "unverified": [],
+ "metrics": {
+  "carriers_insured": {
+   "value": 14064,
+   "entity_count": 3,
+   "multi_entity_carriers": 0,
+   "us_filings": 165097,
+   "share_of_us_pct": 8.5,
+   "distinct_insurers": 643,
+   "datasets": [
+    "c5y8-a4uz",
+    "az4n-8mr2"
+   ],
+   "query": "active filings ins_type_code='1' AND ins_form_code in (BMC-91,BMC-91X), excess class E dropped; carriers deduped by USDOT across the group's verified legal entities",
+   "pulled_at": "2026-12-14T00:21:43Z"
+  },
+  "states": {
+   "total_states": 49,
+   "top": [
+    {
+     "state": "TX",
+     "state_name": "Texas",
+     "carriers": 3174,
+     "state_filings": 17945,
+     "pct": 17.7
+    },
+    {
+     "state": "PA",
+     "state_name": "Pennsylvania",
+     "carriers": 1526,
+     "state_filings": 7789,
+     "pct": 19.6
+    },
+    {
+     "state": "FL",
+     "state_name": "Florida",
+     "carriers": 1361,
+     "state_filings": 9400,
+     "pct": 14.5
+    },
+    {
+     "state": "OH",
+     "state_name": "Ohio",
+     "carriers": 1271,
+     "state_filings": 8079,
+     "pct": 15.7
+    },
+    {
+     "state": "IL",
+     "state_name": "Illinois",
+     "carriers": 951,
+     "state_filings": 11003,
+     "pct": 8.6
+    },
+    {
+     "state": "GA",
+     "state_name": "Georgia",
+     "carriers": 705,
+     "state_filings": 5773,
+     "pct": 12.2
+    },
+    {
+     "state": "IN",
+     "state_name": "Indiana",
+     "carriers": 660,
+     "state_filings": 4626,
+     "pct": 14.3
+    },
+    {
+     "state": "SC",
+     "state_name": "South Carolina",
+     "carriers": 444,
+     "state_filings": 2347,
+     "pct": 18.9
+    },
+    {
+     "state": "TN",
+     "state_name": "Tennessee",
+     "carriers": 376,
+     "state_filings": 2917,
+     "pct": 12.9
+    },
+    {
+     "state": "AZ",
+     "state_name": "Arizona",
+     "carriers": 360,
+     "state_filings": 2795,
+     "pct": 12.9
+    }
+   ],
+   "top3_carriers": 6061,
+   "top3_pct": 43.1,
+   "datasets": [
+    "c5y8-a4uz",
+    "az4n-8mr2"
+   ],
+   "query": "same filings, group carriers grouped by census phy_state on USDOT; share = group carriers in the state over all active liability filings in the state",
+   "pulled_at": "2026-12-14T00:21:43Z"
+  },
+  "fleet_mix": {
+   "total": 9141,
+   "bands": [
+    {
+     "band": "1",
+     "count": 4930,
+     "pct": 53.9
+    },
+    {
+     "band": "2-5",
+     "count": 3152,
+     "pct": 34.5
+    },
+    {
+     "band": "6-20",
+     "count": 771,
+     "pct": 8.4
+    },
+    {
+     "band": "21-100",
+     "count": 125,
+     "pct": 1.4
+    },
+    {
+     "band": "101+",
+     "count": 12,
+     "pct": 0.1
+    },
+    {
+     "band": "not reported",
+     "count": 151,
+     "pct": 1.7
+    }
+   ],
+   "datasets": [
+    "az4n-8mr2",
+    "6eyk-hxee",
+    "c5y8-a4uz"
+   ],
+   "query": "power_units bands over the group's deduped carriers that are in the active carrier set",
+   "pulled_at": "2026-12-14T00:21:43Z"
+  },
+  "ended_filings": {
+   "month": "2026-11",
+   "ended": 1426,
+   "cancelled": 410,
+   "replaced": 1016,
+   "cancelled_still_in_group": 53,
+   "cancelled_insured_elsewhere": 49,
+   "cancelled_no_active_filing": 308,
+   "replaced_same_entity": 441,
+   "replaced_switched_within_group": 5,
+   "replaced_left_group": 570,
+   "replaced_no_active_filing": 15,
+   "destinations": [
+    {
+     "insurer": "Artisan & Truckers Casualty Company",
+     "count": 55
+    },
+    {
+     "insurer": "Universal Casualty Risk Retention Group, Inc",
+     "count": 48
+    },
+    {
+     "insurer": "United Financial Casualty Company",
+     "count": 39
+    },
+    {
+     "insurer": "Progressive Preferred Insurance Co.",
+     "count": 35
+    },
+    {
+     "insurer": "Great West Casualty Co",
+     "count": 33
+    }
+   ],
+   "destinations_multiple": 2,
+   "won": {
+    "total": 223,
+    "sources": [
+     {
+      "insurer": "United Financial Casualty Company",
+      "count": 33
+     },
+     {
+      "insurer": "Progressive County Mutual",
+      "count": 22
+     },
+     {
+      "insurer": "Artisan & Truckers Casualty Company",
+      "count": 18
+     },
+     {
+      "insurer": "Progressive Preferred Insurance Co.",
+      "count": 17
+     },
+     {
+      "insurer": "Progressive Mountain Insurance Company of Ohio",
+      "count": 15
+     }
+    ]
+   },
+   "datasets": [
+    "3uet-3z4i",
+    "c5y8-a4uz"
+   ],
+   "query": "history liability filings with cancl_effective_date in 2026-11 at any group entity, one carrier counted once per type; stayed or moved compares with the carrier's current active filings",
+   "pulled_at": "2026-12-14T00:21:43Z"
+  },
+  "trend": {
+   "months": [
+    {
+     "month": "2026-07",
+     "ended": 926,
+     "cancelled": 779,
+     "replaced": 147
+    },
+    {
+     "month": "2026-08",
+     "ended": 1055,
+     "cancelled": 417,
+     "replaced": 638
+    },
+    {
+     "month": "2026-09",
+     "ended": 1167,
+     "cancelled": 256,
+     "replaced": 911
+    },
+    {
+     "month": "2026-10",
+     "ended": 1526,
+     "cancelled": 437,
+     "replaced": 1089
+    },
+    {
+     "month": "2026-11",
+     "ended": 1426,
+     "cancelled": 410,
+     "replaced": 1016
+    }
+   ],
+   "total": 6100,
+   "dense_from": "2026-07",
+   "datasets": [
+    "3uet-3z4i"
+   ],
+   "query": "history liability filings at any group entity by cancl_effective_date month, 2026-07 to 2026-11, CANCEL plus TERM/REPL, one carrier counted once per month and type",
+   "pulled_at": "2026-12-14T00:21:43Z"
+  }
+ }
+}

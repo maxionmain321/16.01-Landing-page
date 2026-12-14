@@ -1,0 +1,264 @@
+{
+ "slug": "geico-marine-insurance-company",
+ "insurer": "GEICO Marine Insurance Company",
+ "legal_names": [
+  "GEICO MARINE INSURANCE COMPANY",
+  "GEiCO Marine Insurance Company"
+ ],
+ "pulled_at": "2026-12-14T00:21:43Z",
+ "last_full_month": "2026-11",
+ "rank_by_carriers": 3,
+ "insurers_ranked": 643,
+ "metrics": {
+  "carriers_insured": {
+   "value": 9527,
+   "us_filings": 165097,
+   "share_of_us_pct": 5.8,
+   "distinct_insurers": 643,
+   "datasets": [
+    "c5y8-a4uz",
+    "az4n-8mr2"
+   ],
+   "query": "active filings ins_type_code='1' AND ins_form_code in (BMC-91,BMC-91X), excess class E dropped, one row per carrier and legal-entity insurer name, carriers with a US census state",
+   "pulled_at": "2026-12-14T00:21:43Z"
+  },
+  "states": {
+   "total_states": 49,
+   "top": [
+    {
+     "state": "PA",
+     "state_name": "Pennsylvania",
+     "carriers": 1370,
+     "state_filings": 7789,
+     "pct": 17.6
+    },
+    {
+     "state": "FL",
+     "state_name": "Florida",
+     "carriers": 1177,
+     "state_filings": 9400,
+     "pct": 12.5
+    },
+    {
+     "state": "OH",
+     "state_name": "Ohio",
+     "carriers": 1133,
+     "state_filings": 8079,
+     "pct": 14.0
+    },
+    {
+     "state": "IL",
+     "state_name": "Illinois",
+     "carriers": 879,
+     "state_filings": 11003,
+     "pct": 8.0
+    },
+    {
+     "state": "GA",
+     "state_name": "Georgia",
+     "carriers": 597,
+     "state_filings": 5773,
+     "pct": 10.3
+    },
+    {
+     "state": "IN",
+     "state_name": "Indiana",
+     "carriers": 596,
+     "state_filings": 4626,
+     "pct": 12.9
+    },
+    {
+     "state": "SC",
+     "state_name": "South Carolina",
+     "carriers": 375,
+     "state_filings": 2347,
+     "pct": 16.0
+    },
+    {
+     "state": "TN",
+     "state_name": "Tennessee",
+     "carriers": 313,
+     "state_filings": 2917,
+     "pct": 10.7
+    },
+    {
+     "state": "AZ",
+     "state_name": "Arizona",
+     "carriers": 298,
+     "state_filings": 2795,
+     "pct": 10.7
+    },
+    {
+     "state": "OK",
+     "state_name": "Oklahoma",
+     "carriers": 229,
+     "state_filings": 1713,
+     "pct": 13.4
+    }
+   ],
+   "top3_carriers": 3680,
+   "top3_pct": 38.6,
+   "datasets": [
+    "c5y8-a4uz",
+    "az4n-8mr2"
+   ],
+   "query": "same filings, grouped by census phy_state on USDOT; share = insurer carriers in the state over all active liability filings in the state",
+   "pulled_at": "2026-12-14T00:21:43Z"
+  },
+  "fleet_mix": {
+   "total": 6219,
+   "bands": [
+    {
+     "band": "1",
+     "count": 3224,
+     "pct": 51.8
+    },
+    {
+     "band": "2-5",
+     "count": 2167,
+     "pct": 34.8
+    },
+    {
+     "band": "6-20",
+     "count": 612,
+     "pct": 9.8
+    },
+    {
+     "band": "21-100",
+     "count": 113,
+     "pct": 1.8
+    },
+    {
+     "band": "101+",
+     "count": 9,
+     "pct": 0.1
+    },
+    {
+     "band": "not reported",
+     "count": 94,
+     "pct": 1.5
+    }
+   ],
+   "datasets": [
+    "az4n-8mr2",
+    "6eyk-hxee",
+    "c5y8-a4uz"
+   ],
+   "query": "power_units bands over this insurer's carriers that are in the active carrier set (census active MC plus authority common or contract active)",
+   "pulled_at": "2026-12-14T00:21:43Z"
+  },
+  "ended_filings": {
+   "month": "2026-11",
+   "ended": 1025,
+   "cancelled": 277,
+   "replaced": 748,
+   "name_change": 0,
+   "replaced_same_insurer": 296,
+   "replaced_other_insurer": 452,
+   "replaced_no_active_filing": 12,
+   "cancelled_insured_elsewhere": 73,
+   "cancelled_no_active_filing": 204,
+   "destinations": [
+    {
+     "insurer": "Artisan & Truckers Casualty Company",
+     "count": 49
+    },
+    {
+     "insurer": "Universal Casualty Risk Retention Group, Inc",
+     "count": 41
+    },
+    {
+     "insurer": "United Financial Casualty Company",
+     "count": 33
+    },
+    {
+     "insurer": "Progressive Preferred Insurance Co.",
+     "count": 31
+    },
+    {
+     "insurer": "Progressive Express Insurance Company",
+     "count": 26
+    }
+   ],
+   "destinations_multiple": 1,
+   "won": {
+    "total": 171,
+    "sources": [
+     {
+      "insurer": "United Financial Casualty Company",
+      "count": 26
+     },
+     {
+      "insurer": "Artisan & Truckers Casualty Company",
+      "count": 16
+     },
+     {
+      "insurer": "Progressive Preferred Insurance Co.",
+      "count": 15
+     },
+     {
+      "insurer": "Progressive Mountain Insurance Company of Ohio",
+      "count": 14
+     },
+     {
+      "insurer": "Canal Insurance Company",
+      "count": 11
+     }
+    ]
+   },
+   "datasets": [
+    "3uet-3z4i",
+    "c5y8-a4uz"
+   ],
+   "query": "history liability filings with cancl_effective_date in 2026-11; stayed or moved compares with the carrier's current active filings in c5y8-a4uz",
+   "pulled_at": "2026-12-14T00:21:43Z"
+  },
+  "trend": {
+   "months": [
+    {
+     "month": "2026-07",
+     "ended": 635,
+     "cancelled": 529,
+     "replaced": 106
+    },
+    {
+     "month": "2026-08",
+     "ended": 713,
+     "cancelled": 263,
+     "replaced": 450
+    },
+    {
+     "month": "2026-09",
+     "ended": 869,
+     "cancelled": 175,
+     "replaced": 694
+    },
+    {
+     "month": "2026-10",
+     "ended": 1096,
+     "cancelled": 294,
+     "replaced": 802
+    },
+    {
+     "month": "2026-11",
+     "ended": 1025,
+     "cancelled": 277,
+     "replaced": 748
+    }
+   ],
+   "total": 4338,
+   "dense_from": "2026-07",
+   "datasets": [
+    "3uet-3z4i"
+   ],
+   "query": "history liability filings by cancl_effective_date month, 2026-07 to 2026-11, CANCEL plus TERM/REPL, excess dropped; the file is dense only from about May 2026",
+   "pulled_at": "2026-12-14T00:21:43Z"
+  }
+ },
+ "group": {
+  "slug": "geico",
+  "name": "GEICO",
+  "naic_group_code": "31",
+  "verified": true
+ }
+}

@@ -4,7 +4,7 @@ import { DataTable, BarChart } from '@/components/answer/DataTable'
 import { SITE_URL } from '@/content/about'
 import type { Claim, DataPage } from '@/content/data/trucking'
 import { truckingStates } from '@/lib/trucking-data'
-import { INSURERS_PATH, truckingInsurers, insurerPath, insurerCsvPath, type TruckingInsurer } from '@/lib/trucking-insurers-data'
+import { INSURERS_PATH, truckingInsurers, truckingGroups, insurerPath, insurerCsvPath, groupPath, type TruckingInsurer, type TruckingGroup } from '@/lib/trucking-insurers-data'
 
 /**
  * /data/trucking-insurers and /data/trucking-insurers/<insurer> (MAX-738). Every number is read from
@@ -60,7 +60,9 @@ function titleFor(name: string) {
   return `${name} trucking insurance`.slice(0, 60)
 }
 
-export function insurerPage(d: TruckingInsurer): DataPage {
+export function insurerPage(d: TruckingInsurer, groupList: TruckingGroup[] = truckingGroups()): DataPage {
+  // Array.map passes the index as the second argument (docs.map(insurerPage) in test/statistics-hub.test.tsx), so anything but an array means the live groups.
+  const groups = Array.isArray(groupList) ? groupList : truckingGroups()
   const r = recorder(d)
   const { N, P, SUM, PCT, str } = r
   const name = d.insurer
@@ -76,6 +78,17 @@ export function insurerPage(d: TruckingInsurer): DataPage {
   const e = d.metrics.ended_filings
   const srcLine = `Source: FMCSA open data, pulled ${pulled}.`
   const liveStates = new Set(truckingStates().map((s) => s.state))
+  // The group line appears only once the group page exists (the drip publisher puts it out before the first entity of its brand), so it never links a missing page.
+  const grp = d.group && groups.some((g) => g.slug === d.group!.slug) ? d.group : undefined
+  const grpLine = !grp ? null : grp.verified ? (
+    <p>
+      {name} is a member of the {grp.name} insurance group (NAIC group code {grp.naic_group_code}), shown in a state insurance department record. <a href={groupPath(grp.slug)} className={LINK}>See the {grp.name} group page</a> for carriers counted once across its legal entities.
+    </p>
+  ) : (
+    <p>
+      {name} files under the {grp.name} name. <a href={groupPath(grp.slug)} className={LINK}>The {grp.name} group page</a> lists the {grp.name}-named legal entities and which of them are counted as one group.
+    </p>
+  )
 
   const bookText = `${name} is on ${N(`${CI}.value`)} active trucking carriers' liability filings, number ${N('rank_by_carriers')} of ${N('insurers_ranked')} insurer names and ${P(`${CI}.share_of_us_pct`)} of the ${N(`${CI}.us_filings`)} active liability filings in the US.`
   const stateText = `Its carriers are based in ${N(`${ST}.total_states`)} states and DC. ${states[0].state_name} holds ${N(`${ST}.top.0.carriers`)} of them, ${P(`${ST}.top.0.pct`)} of all active liability filings in that state, and the top 3 states hold ${P(`${ST}.top3_pct`)} of its carriers.`
@@ -105,6 +118,7 @@ export function insurerPage(d: TruckingInsurer): DataPage {
           <p>
             The count is carriers with an active BMC-91 or BMC-91X liability filing naming {name}, excess layers dropped, one filing per carrier. A carrier insured by two companies counts once for each. {srcLine}
           </p>
+          {grpLine}
         </>
       ),
     },
@@ -294,9 +308,10 @@ export function insurerPage(d: TruckingInsurer): DataPage {
   return { path, PAGE, CONTENT, claims: r.claims, headline }
 }
 
-export function hubPage(list: TruckingInsurer[]): DataPage {
+export function hubPage(list: TruckingInsurer[], groups: TruckingGroup[] = []): DataPage {
   const first = list[0]
-  const r = recorder({ list })
+  const r = recorder({ list, groups })
+  const groupLive = (slug: string) => groups.some((g) => g.slug === slug)
   const pulled = dateOf(first)
   const mo = monthLabel(first.last_full_month)
   const total = r.SUM(list.map((_, i) => `list.${i}.metrics.carriers_insured.value`))
@@ -305,6 +320,7 @@ export function hubPage(list: TruckingInsurer[]): DataPage {
     const b = `list.${i}.metrics`
     return [
       <a key={s.slug} href={insurerPath(s.slug)} className={LINK}>{s.insurer}</a>,
+      s.group?.verified && groupLive(s.group.slug) ? <a key={`${s.slug}-g`} href={groupPath(s.group.slug)} className={LINK}>{s.group.name}</a> : '',
       r.N(`${b}.carriers_insured.value`),
       r.P(`${b}.carriers_insured.share_of_us_pct`),
       `${r.str(`${b}.states.top.0.state_name`)} (${r.N(`${b}.states.top.0.carriers`)})`,
@@ -337,18 +353,44 @@ export function hubPage(list: TruckingInsurer[]): DataPage {
           <>
             <DataTable
               caption={`Active liability filings by insurer, share of all US active liability filings, the state with the most of its carriers, and its liability filings that ended in ${mo}. Source: FMCSA open data, pulled ${pulled}.`}
-              columns={['Insurer', 'Carriers insured', 'Share of US filings', 'Top state (carriers)', `Filings ended, ${mo}`]}
-              numeric={[1, 2, 4]}
+              columns={['Insurer', 'Group', 'Carriers insured', 'Share of US filings', 'Top state (carriers)', `Filings ended, ${mo}`]}
+              numeric={[2, 3, 5]}
               rows={rows}
             />
             <p>
-              Download the table as <a href={`${HUB_PATH}/insurers.csv`} className={LINK} data-testid="csv-link">a CSV</a>. Insurers are ranked by carriers insured. Definitions are on each insurer page. If you write commercial trucking, see{' '}
+              Download the table as <a href={`${HUB_PATH}/insurers.csv`} className={LINK} data-testid="csv-link">a CSV</a>. Insurers are ranked by carriers insured, one row per legal entity, so a group with several entities appears several times here. Definitions are on each insurer page. If you write commercial trucking, see{' '}
               <a href="/commercial-insurance-appointment-setting" className={LINK}>commercial insurance appointment setting</a> and{' '}
               <a href="/commercial-insurance-leads" className={LINK}>whether commercial insurance leads are worth it</a>.
             </p>
           </>
         ),
       },
+      ...(groups.length === 0
+        ? []
+        : [
+            {
+              id: 'groups',
+              heading: 'Which insurance groups have the most trucking carriers on file?',
+              body: (
+                <>
+                  <DataTable
+                    caption={`Insurance groups ranked by carriers on file, each carrier counted once across the group's legal entities. Only entities whose NAIC group code a state insurance department document shows are counted. Source: FMCSA open data, pulled ${pulled}.`}
+                    columns={['Group', 'NAIC group code', 'Legal entities counted', 'Carriers insured', 'Share of US filings', 'Top state (carriers)']}
+                    numeric={[2, 3, 4]}
+                    rows={groups.map((g, i) => [
+                      <a key={g.slug} href={groupPath(g.slug)} className={LINK}>{g.group}</a>,
+                      r.str(`groups.${i}.naic_group_code`),
+                      r.N(`groups.${i}.metrics.carriers_insured.entity_count`),
+                      r.N(`groups.${i}.metrics.carriers_insured.value`),
+                      r.P(`groups.${i}.metrics.carriers_insured.share_of_us_pct`),
+                      `${r.str(`groups.${i}.metrics.states.top.0.state_name`)} (${r.N(`groups.${i}.metrics.states.top.0.carriers`)})`,
+                    ])}
+                  />
+                  <p>This ranking is separate from the insurer table above: the table above is one row per legal entity, this one is one row per group, and the two are never added together.</p>
+                </>
+              ),
+            },
+          ]),
       {
         id: 'on-each-page',
         heading: 'What is on each insurer page?',
@@ -381,15 +423,293 @@ export function hubPage(list: TruckingInsurer[]): DataPage {
     extraGraph: [
       {
         '@type': 'ItemList',
-        itemListElement: list.map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: `${s.insurer} trucking data`, url: `${SITE_URL}${insurerPath(s.slug)}` })),
+        itemListElement: [...list.map((s) => ({ name: `${s.insurer} trucking data`, url: `${SITE_URL}${insurerPath(s.slug)}` })), ...groups.map((g) => ({ name: `${g.group} group trucking data`, url: `${SITE_URL}${groupPath(g.slug)}` }))].map((x, i) => ({ '@type': 'ListItem', position: i + 1, ...x })),
       },
     ],
   }
   return { path: HUB_PATH, PAGE, CONTENT, claims: r.claims, headline: [] }
 }
 
-/** Nothing with no insurer file; otherwise the hub first, then one page per insurer file in content/data/trucking-insurers/, ranked. */
+/** Nothing with no insurer file; otherwise the hub first, then the insurance group pages, then one page per insurer file in content/data/trucking-insurers/, ranked. */
 export function dataPages(): DataPage[] {
   const list = truckingInsurers()
-  return list.length === 0 ? [] : [hubPage(list), ...list.map(insurerPage)]
+  const groups = truckingGroups()
+  return list.length === 0 ? [] : [hubPage(list, groups), ...groups.map((g) => groupPage(g, list)), ...list.map((d) => insurerPage(d, groups))]
+}
+
+/** One insurance group page: carriers deduped by USDOT across the entities whose NAIC group code a state insurance department document shows. */
+export function groupPage(g: TruckingGroup, insurers: TruckingInsurer[] = truckingInsurers()): DataPage {
+  const r = recorder(g)
+  const { N, P, SUM, PCT, str } = r
+  const name = g.group
+  const path = groupPath(g.slug)
+  const mo = monthLabel(g.last_full_month)
+  const pulled = g.pulled_at.slice(0, 10)
+  const CI = 'metrics.carriers_insured'
+  const ST = 'metrics.states'
+  const FM = 'metrics.fleet_mix'
+  const EF = 'metrics.ended_filings'
+  const TR = 'metrics.trend'
+  const states = g.metrics.states.top
+  const e = g.metrics.ended_filings
+  const srcLine = `Source: FMCSA open data, pulled ${pulled}.`
+  const liveStates = new Set(truckingStates().map((x) => x.state))
+  const liveSlugs = new Set(insurers.map((x) => x.slug))
+  const entityLink = (slug: string | null, label: string) => (slug && liveSlugs.has(slug) ? <a href={insurerPath(slug)} className={LINK}>{label}</a> : label)
+  const docs = [...new Map(g.entities.flatMap((x) => x.sources).map((x) => [x.url, x])).values()]
+
+  const bookText = `${name} has ${N(`${CI}.value`)} active trucking carriers on liability filings across its ${N(`${CI}.entity_count`)} counted legal entities, each carrier counted once. That is ${P(`${CI}.share_of_us_pct`)} of the ${N(`${CI}.us_filings`)} active liability filings in the US.`
+  const dedupText = `${N(`${CI}.multi_entity_carriers`)} of those carriers have filings at 2 or more ${name} entities, which is why the entity rows below do not add up to the group total. Counted as one insurer, ${name} would rank number ${N('rank_if_one_insurer')} of ${N('insurers_ranked')} insurer names.`
+  const stateText = `Its carriers are based in ${N(`${ST}.total_states`)} states (DC counted as one). ${states[0].state_name} holds ${N(`${ST}.top.0.carriers`)} of them, ${P(`${ST}.top.0.pct`)} of all active liability filings in that state, and the top 3 states hold ${P(`${ST}.top3_pct`)} of its carriers.`
+  const lede = `${bookText} ${N(`${CI}.multi_entity_carriers`)} carriers sit on 2 or more of its entities, so the entity rows add up to more than this total.`
+  const endedText = `In ${mo}, ${N(`${EF}.ended`)} carriers had a liability filing end at a ${name} entity: ${N(`${EF}.cancelled`)} cancelled and ${N(`${EF}.replaced`)} replaced. Of the replaced carriers, ${N(`${EF}.replaced_same_entity`)} stayed on the same entity, ${N(`${EF}.replaced_switched_within_group`)} moved to another ${name} entity and ${N(`${EF}.replaced_left_group`)} left the group. ${N(`${EF}.cancelled_still_in_group`)} of the cancelled carriers still have a ${name} filing today.`
+  const wonText = `${N(`${EF}.won.total`)} carriers had a filing from an insurer outside the group end in ${mo} and have a ${name} entity on file today.`
+  const smallShare = PCT([`${FM}.bands.0.count`, `${FM}.bands.1.count`], `${FM}.total`)
+  const bigCount = SUM([`${FM}.bands.3.count`, `${FM}.bands.4.count`])
+  const verifiedLine = `Only entities whose NAIC group code ${str('naic_group_code')} appears in a state insurance department document we read on ${g.verified_on} are counted. Those documents are in the sources list.`
+  const named = g.unverified.length
+
+  const faq = [
+    { q: `How many trucking companies does ${name} insure?`, a: `${bookText} ${dedupText} Source: FMCSA insurance filings, pulled ${pulled}.` },
+    { q: `Which ${name} companies write trucking insurance?`, a: `${N(`${CI}.entity_count`)} legal entities are counted, led by ${str('entities.0.name')} with ${N('entities.0.carriers')} carriers. ${verifiedLine}` },
+    { q: `Which states does ${name} write trucking insurance in?`, a: `${stateText} Source: FMCSA insurance filings joined to the company census, pulled ${pulled}.` },
+    { q: `How many ${name} trucking policies were cancelled last month?`, a: `${endedText} A filing ending is a record at FMCSA, not always a policy lapse. Source: FMCSA insurance filing history, pulled ${pulled}.` },
+    { q: `Where do carriers go when they leave ${name}?`, a: `${N(`${EF}.replaced_left_group`)} replaced carriers in ${mo} left the group. ${e.destinations.length ? `The most common single destination is ${str(`${EF}.destinations.0.insurer`)}, with ${N(`${EF}.destinations.0.count`)} carriers.` : 'No single destination insurer stands out in the file.'} ${N(`${EF}.destinations_multiple`)} carriers now file with more than one other insurer. Source: FMCSA, pulled ${pulled}.` },
+    { q: `What is the NAIC group code for ${name}?`, a: `${verifiedLine} ${g.scope_note ?? ''}`.trim() },
+  ]
+
+  const sections: AnswerPageProps['sections'] = [
+    {
+      id: 'book',
+      heading: `How many trucking carriers does ${name} insure?`,
+      body: (
+        <>
+          <p>{bookText}</p>
+          <p>{dedupText} {srcLine}</p>
+        </>
+      ),
+    },
+    {
+      id: 'entities',
+      heading: `Which ${name} legal entities write trucking insurance?`,
+      body: (
+        <>
+          <p>{verifiedLine}{g.scope_note ? ` ${g.scope_note}` : ''}</p>
+          <DataTable
+            caption={`${name} legal entities counted in the group, with their NAIC company code, carriers on file and share of the group total. A carrier on two entities appears in both rows and once in the group total. ${srcLine}`}
+            columns={['Legal entity', 'NAIC company code', 'Carriers', 'States', 'Top state (carriers)', 'Share of group']}
+            numeric={[2, 3, 5]}
+            rows={g.entities.map((x, i) => [
+              entityLink(x.slug, x.name),
+              str(`entities.${i}.naic_company_code`),
+              N(`entities.${i}.carriers`),
+              N(`entities.${i}.states`),
+              `${x.top_state_name} (${N(`entities.${i}.top_state_carriers`)})`,
+              P(`entities.${i}.share_of_group_pct`),
+            ])}
+          />
+        </>
+      ),
+    },
+    ...(named === 0
+      ? []
+      : [
+          {
+            id: 'named',
+            heading: `Which other legal entities carry the ${name} name?`,
+            body: (
+              <>
+                <p>
+                  {N('unverified.length')} other legal entity names on FMCSA filings start with {name}. We did not read a state record showing their NAIC group code, so this page makes no group claim for them and does not count them.
+                </p>
+                <DataTable
+                  caption={`${name}-named legal entities not counted in the group totals, with the carriers on their own filings. ${srcLine}`}
+                  columns={['Legal entity name', 'Carriers']}
+                  numeric={[1]}
+                  rows={g.unverified.map((x, i) => [entityLink(x.slug, x.name), N(`unverified.${i}.carriers`)])}
+                />
+              </>
+            ),
+          },
+        ]),
+    {
+      id: 'states',
+      heading: `Where does ${name} write trucking?`,
+      body: (
+        <>
+          <p>{stateText}</p>
+          <BarChart title={`${name} carriers by state, top ${states.length}`} bars={states.map((x, i) => ({ label: x.state, value: g.metrics.states.top[i].carriers }))} />
+          <DataTable
+            caption={`Top ${states.length} states by ${name} carriers, deduped across entities. Share is the group's carriers over all active liability filings in the state, any insurer. ${srcLine}`}
+            columns={['State', 'Carriers', 'Liability filings in the state', 'Share']}
+            numeric={[1, 2, 3]}
+            rows={states.map((x, i) => [
+              liveStates.has(x.state) ? <a key={x.state} href={`/data/trucking/${x.state.toLowerCase()}`} className={LINK}>{x.state_name}</a> : x.state_name,
+              N(`${ST}.top.${i}.carriers`), N(`${ST}.top.${i}.state_filings`), P(`${ST}.top.${i}.pct`),
+            ])}
+          />
+        </>
+      ),
+    },
+    {
+      id: 'fleet',
+      heading: `What size are the fleets ${name} insures?`,
+      body: (
+        <>
+          <p>
+            {smallShare} of the {N(`${FM}.total`)} active carriers on {name} entities run 5 or fewer power units. {bigCount} run 21 or more.
+          </p>
+          <DataTable
+            caption={`${name} carriers by power units (trucks, tractors and buses), deduped across entities. ${srcLine}`}
+            columns={['Power units', 'Carriers', 'Share of its active carriers']}
+            numeric={[1, 2]}
+            rows={g.metrics.fleet_mix.bands.map((b, i) => [b.band, N(`${FM}.bands.${i}.count`), P(`${FM}.bands.${i}.pct`)])}
+          />
+        </>
+      ),
+    },
+    {
+      id: 'ended',
+      heading: `How many ${name} trucking filings ended in ${mo}?`,
+      body: (
+        <>
+          <p>{endedText}</p>
+          {e.destinations.length > 0 && (
+            <DataTable
+              caption={`Where carriers went after leaving ${name} in ${mo}: the one outside insurer on file today. ${N(`${EF}.destinations_multiple`)} carriers now file with more than one other insurer and ${N(`${EF}.replaced_no_active_filing`)} have no active liability filing. ${srcLine}`}
+              columns={['Insurer on file today', 'Carriers']}
+              numeric={[1]}
+              rows={e.destinations.map((x, i) => [str(`${EF}.destinations.${i}.insurer`), N(`${EF}.destinations.${i}.count`)])}
+            />
+          )}
+        </>
+      ),
+    },
+    {
+      id: 'won',
+      heading: `Which carriers is ${name} winning from other insurers?`,
+      body: (
+        <>
+          <p>{wonText}</p>
+          {e.won.sources.length > 0 && (
+            <DataTable
+              caption={`Insurers outside the group whose filing ended in ${mo} for carriers that now have a ${name} entity on file. ${srcLine}`}
+              columns={['Previous insurer', 'Carriers']}
+              numeric={[1]}
+              rows={e.won.sources.map((x, i) => [str(`${EF}.won.sources.${i}.insurer`), N(`${EF}.won.sources.${i}.count`)])}
+            />
+          )}
+        </>
+      ),
+    },
+    {
+      id: 'trend',
+      heading: `How has the number of ${name} filings ending changed by month?`,
+      body: (
+        <>
+          <p>
+            {N(`${TR}.total`)} carrier filings ended from {monthLabel(g.metrics.trend.dense_from)} to {mo}. The history file is dense only from about {monthLabel(g.metrics.trend.dense_from)}, so this is five months, not a long series.
+          </p>
+          <BarChart title={`${name} carriers with a filing ended by month, ${monthShort(g.metrics.trend.months[0].month)} to ${monthShort(g.last_full_month)}`} bars={g.metrics.trend.months.map((m) => ({ label: monthShort(m.month), value: m.ended }))} />
+          <DataTable
+            caption={`Carriers with a liability filing ended by month. ${srcLine}`}
+            columns={['Month', 'Carriers', 'Cancelled', 'Replaced']}
+            numeric={[1, 2, 3]}
+            rows={g.metrics.trend.months.map((m, i) => [monthLabel(m.month), N(`${TR}.months.${i}.ended`), N(`${TR}.months.${i}.cancelled`), N(`${TR}.months.${i}.replaced`)])}
+          />
+        </>
+      ),
+    },
+    {
+      id: 'agency',
+      heading: `What this means for a commercial agency writing trucking against ${name}`,
+      body: (
+        <>
+          <ul className="list-disc pl-5 flex flex-col gap-2">
+            <li>
+              One name, several filings. {N(`${CI}.multi_entity_carriers`)} carriers sit on 2 or more {name} entities, so a quote request can meet the same company under a different legal name. Check the entity table before you treat two filings as two prospects.
+            </li>
+            <li>
+              Where it is concentrated, it is on record. {P(`${ST}.top3_pct`)} of its carriers sit in {states.slice(0, 3).map((x) => x.state_name).join(', ')}, and in {states[0].state_name} it holds {P(`${ST}.top.0.pct`)} of filings. Source: the state table above.
+            </li>
+            <li>
+              {smallShare} of its carriers run 5 or fewer power units: small fleets, not fleet accounts.
+            </li>
+            <li>
+              {N(`${EF}.replaced_left_group`)} carriers left {name} on a replaced filing in {mo}, and {N(`${EF}.cancelled_no_active_filing`)} cancelled carriers have no active liability filing today. Each recently had its coverage come up for decision.
+            </li>
+          </ul>
+          <p>
+            Turning a public list like this into booked producer calendars is what{' '}
+            <a href="/commercial-insurance-appointment-setting" className={LINK}>commercial insurance appointment setting</a> does. For timing on accounts already written elsewhere, see{' '}
+            <a href="/win-commercial-accounts-before-renewal" className={LINK}>how to win commercial accounts before renewal</a>. Other insurers are in the{' '}
+            <a href={HUB_PATH} className={LINK}>trucking insurer data</a> hub.
+          </p>
+        </>
+      ),
+    },
+    {
+      id: 'method',
+      heading: `How was this ${name} group data built?`,
+      body: (
+        <>
+          <p>
+            Every number comes from FMCSA open data on data.transportation.gov, pulled {pulled} UTC. Download them all as{' '}
+            <a href={`${path}.csv`} className={LINK} data-testid="csv-link">a CSV</a>. Each row carries its dataset ids and pull time.
+          </p>
+          <ul className="list-disc pl-5 flex flex-col gap-2">
+            <li>Group membership: a legal entity is counted only if a state insurance department document shows its NAIC group code ({str('naic_group_code')}). The documents are in the sources list, read on {g.verified_on}. FMCSA spells some names differently from the department record, and the match is on the name.</li>
+            <li>Carriers insured: active BMC-91 and BMC-91X filings with insurance type liability (c5y8-a4uz), excess layers dropped. A carrier with filings at several group entities is counted once, by USDOT number. State comes from the census (az4n-8mr2).</li>
+            <li>Fleet size: power units from the census for those carriers that are active with common or contract authority in force (6eyk-hxee).</li>
+            <li>Filings ended: liability filings in the history file (3uet-3z4i) whose cancellation effective date falls in {mo} at any counted entity, compared with the carrier&apos;s current active filings. A switch to another counted entity is staying in the group.</li>
+            <li>Won: carriers with a filing from an insurer outside the group that ended in {mo} and whose current active filings include a counted entity.</li>
+          </ul>
+          <p>
+            Caveats. Insurance filings exist only for carriers with operating authority, so private fleets and intrastate-only carriers are not here. A filing ending is a record at FMCSA, not always a lapse. The group total counts only the entities listed above, so it is a floor. The history file is dense only from about {monthLabel(g.metrics.trend.dense_from)}. The group code is the code a legal entity files under at the NAIC. It says nothing about who holds the entity&apos;s shares or members&apos; interests.
+          </p>
+        </>
+      ),
+    },
+  ]
+
+  const title = `${name} group trucking insurance: carriers and states`.length <= 60 ? `${name} group trucking insurance: carriers and states` : `${name} group trucking insurance`
+  const description = `${fi(g.metrics.carriers_insured.value)} trucking carriers across ${name} entities, counted once: states, fleet size and filings ended in ${mo}. FMCSA data.`
+  const PAGE: SitePage = {
+    path, title, description: description.length <= 160 ? description : `${fi(g.metrics.carriers_insured.value)} trucking carriers across ${name} entities, counted once. FMCSA data.`,
+    kind: 'data', changeFrequency: 'monthly', updated: pulled,
+    targetQuery: `${name.toLowerCase()} trucking insurance`,
+  }
+  const lastDay = new Date(Date.UTC(Number(g.last_full_month.slice(0, 4)), Number(g.last_full_month.slice(5, 7)), 0)).toISOString().slice(0, 10)
+  const dataset = {
+    '@type': 'Dataset',
+    name: `${name} group trucking carriers, entities, states, fleet size and liability filing changes, FMCSA open data`,
+    description: `Carriers on active liability filings across ${name} legal entities counted once, their states and fleet size, filings ended and carriers won in ${mo}, from FMCSA open data pulled ${pulled}.`,
+    url: `${SITE_URL}${path}`,
+    creator: { '@type': 'Organization', '@id': `${SITE_URL}/#org`, name: 'Maxionlabs', url: SITE_URL },
+    datePublished: '2026-12-14',
+    dateModified: pulled,
+    temporalCoverage: `${g.metrics.trend.months[0].month}-01/${lastDay}`,
+    spatialCoverage: { '@type': 'Place', name: 'United States' },
+    isBasedOn: [...SOURCE_LINKS.map((x) => x.url), ...docs.map((x) => x.url)],
+    keywords: ['trucking', 'FMCSA', 'commercial auto liability', 'BMC-91X', 'NAIC group code', name],
+    variableMeasured: ['carriers insured, deduped across entities', 'share of liability filings by state', 'fleet size', 'liability filings ended', 'carriers won from other insurers'],
+    distribution: [{ '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: `${SITE_URL}${path}.csv` }],
+  }
+  const CONTENT: AnswerPageProps = {
+    eyebrow: `Trucking insurer group data, ${name}`,
+    h1: `${name} group trucking insurance: carriers insured across its legal entities`,
+    lede,
+    sections,
+    faq,
+    faqHeading: `Questions about ${name} group trucking data`,
+    sources: [...SOURCE_LINKS, ...docs],
+    published: '2026-12-14',
+    updated: pulled,
+    authorRole: 'founder',
+    path,
+    breadcrumbs: [{ name: 'Trucking insurer data', path: HUB_PATH }],
+    extraGraph: [dataset],
+  }
+  const headline = [`${CI}.value`, `${CI}.multi_entity_carriers`, `${ST}.top.0.pct`, `${EF}.ended`, `${EF}.won.total`]
+  return { path, PAGE, CONTENT, claims: r.claims, headline }
 }

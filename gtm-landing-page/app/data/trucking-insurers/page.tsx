@@ -3,13 +3,13 @@ import { notFound } from 'next/navigation'
 import { mdAlternate } from '@/lib/markdown/paths'
 import { AnswerPage } from '@/components/answer/AnswerPage'
 import { hubPage } from '@/content/data/trucking-insurers'
-import { truckingInsurers } from '@/lib/trucking-insurers-data'
+import { truckingGroups, truckingInsurers } from '@/lib/trucking-insurers-data'
 
 /** The hub exists only once at least one insurer JSON file does (the drip publisher adds them one at a time); until then this route is a 404. */
 export function generateMetadata(): Metadata {
   const list = truckingInsurers()
   if (list.length === 0) return {}
-  const hub = hubPage(list)
+  const hub = hubPage(list, truckingGroups())
   const canonical = `https://www.maxionlabs.com${hub.PAGE.path}`
   return {
     title: hub.PAGE.title,
@@ -23,5 +23,5 @@ export function generateMetadata(): Metadata {
 export default function Page() {
   const list = truckingInsurers()
   if (list.length === 0) notFound()
-  return <AnswerPage {...hubPage(list).CONTENT} />
+  return <AnswerPage {...hubPage(list, truckingGroups()).CONTENT} />
 }
