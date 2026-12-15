@@ -95,6 +95,7 @@ Each page carries numbers built from FMCSA open data (carriers with operating au
 - Kansas trucking carriers, who insures them, new carriers and filings that ended: https://www.maxionlabs.com/data/trucking/ks (CSV: https://www.maxionlabs.com/data/trucking/ks.csv)
 - Nebraska trucking carriers, who insures them, new carriers and filings that ended: https://www.maxionlabs.com/data/trucking/ne (CSV: https://www.maxionlabs.com/data/trucking/ne.csv)
 - Oklahoma trucking carriers, who insures them, new carriers and filings that ended: https://www.maxionlabs.com/data/trucking/ok (CSV: https://www.maxionlabs.com/data/trucking/ok.csv)
+- Utah trucking carriers, who insures them, new carriers and filings that ended: https://www.maxionlabs.com/data/trucking/ut (CSV: https://www.maxionlabs.com/data/trucking/ut.csv)
 - All states in one table (CSV): https://www.maxionlabs.com/data/trucking/states.csv
 <!-- /generated:data-sections -->
 
@@ -190,6 +191,7 @@ Plain Markdown copies of the same pages, generated from the same content at buil
 - https://www.maxionlabs.com/data/trucking/ks.md
 - https://www.maxionlabs.com/data/trucking/ne.md
 - https://www.maxionlabs.com/data/trucking/ok.md
+- https://www.maxionlabs.com/data/trucking/ut.md
 <!-- /generated:data-md -->
 
 ## Research
