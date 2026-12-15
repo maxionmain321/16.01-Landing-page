@@ -42,7 +42,7 @@ import { AbstraktTwoRoutes, AbstraktTwoClocks, AbstraktPriceStack } from '@/comp
 
 /** First commit of this file (git log --diff-filter=A) and the last content change. Article datePublished / dateModified, sitemap lastmod. */
 export const PUBLISHED = '2026-11-16'
-export const UPDATED = '2026-12-13'
+export const UPDATED = '2026-12-15'
 
 export const PAGE: SitePage = {
   path: '/abstrakt-alternative',
@@ -211,7 +211,7 @@ export const CONTENT: AnswerPageProps = {
           />
           <ol className="list-decimal pl-5 flex flex-col gap-2">
             <li>Who do they serve, and how do they reach the owner? One industry or 45, phone or email.</li>
-            <li>What counts as qualified, and who&apos;s in the room, the owner or a gatekeeper?</li>
+            <li><a href="/commercial-insurance-appointment-glossary" className="text-accent hover:underline underline-offset-4">What counts as qualified</a>, and who&apos;s in the room, the owner or a gatekeeper?</li>
             <li>When is the count checked, and can you leave after one month?</li>
             <li>What comes back if they miss in month two? Cash, free work, or a conversation.</li>
             <li>Is a price published, and what exactly does it cover?</li>

@@ -23,7 +23,7 @@ export const BEST = buildBest({
   fit: (
     <>
       Maxionlabs fits a commercial agency that writes workers comp and wants owner meetings with the date and payroll in the brief. It
-      is a monthly plan, not a per-appointment price, so it suits an agency with producers to hold every meeting. It does not sell workers comp appointments one at a time.
+      is a monthly plan, not a per-appointment price, so it suits an <a href="/hire-producer-or-book-meetings" className={LINK}>agency with producers to hold every meeting</a>. It does not sell workers comp appointments one at a time.
     </>
   ),
   rivals: [
@@ -58,7 +58,7 @@ export const BEST = buildBest({
       <>
         <p>
           A workers comp buyer shops once a year, so the useful question for any provider is how it finds the date. A renewal on a list
-          is a guess. A date an owner says on the phone is a fact. Ask each provider whether the meeting definition includes the
+          is a guess. A date an owner says on the phone is a fact. Ask each provider whether the <a href="/commercial-insurance-appointment-setting" className={LINK}>meeting definition</a> includes the
           renewal window and where the date comes from.
         </p>
         <p>

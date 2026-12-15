@@ -72,7 +72,7 @@ export const BEST = buildBest({
         </p>
         <p>
           So the questions for any vendor are three. What group size does it call into, who on the group does it speak to, and does the
-          meeting definition include the plan renewal. In the table, CFE Marketing says renewal timing is asked during qualification and
+          <a href="/commercial-insurance-appointment-setting" className={LINK}>meeting definition</a> include the plan renewal. In the table, CFE Marketing says renewal timing is asked during qualification and
           LeadSureX says it verifies the renewal window.
         </p>
       </>

@@ -23,7 +23,7 @@ export const BEST = buildBest({
   listName: 'Telemarketing companies for insurance agencies',
   fit: (
     <>
-      Maxionlabs fits an agency that wants a result priced as a monthly plan, not hours on a phone. It does not sell call center hours for a program you design yourself.
+      Maxionlabs fits an agency that wants <a href="/commercial-insurance-appointment-setting" className={LINK}>a result priced as a monthly plan</a>, not hours on a phone. It does not sell call center hours for a program you design yourself.
     </>
   ),
   rivals: [
@@ -64,7 +64,7 @@ export const BEST = buildBest({
             and you carry the list, the script and the result.
           </li>
           <li>
-            <strong>By the month for a team.</strong> A fixed fee for people working your territory. CFE Marketing, Superhuman
+            <strong>By the month for a team.</strong> A fixed fee for people working your territory. <a href="/cfe-marketing-alternative" className={LINK}>CFE Marketing</a>, Superhuman
             Prospecting, Abstrakt and Maxionlabs sell this way.
           </li>
           <li>

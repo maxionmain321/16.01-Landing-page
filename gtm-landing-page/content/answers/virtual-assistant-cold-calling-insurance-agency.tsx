@@ -17,7 +17,7 @@ import { ComparisonTable, type AnswerPageProps } from '@/components/answer/Answe
  */
 
 export const PUBLISHED = '2026-11-30'
-export const UPDATED = '2026-11-30'
+export const UPDATED = '2026-12-15'
 
 export const PAGE: SitePage = {
   path: '/virtual-assistant-cold-calling-insurance-agency',
@@ -165,7 +165,7 @@ export const CONTENT: AnswerPageProps = {
             meetings. Then the VA is only the phone, and the phone was never the hard part.
           </p>
           <p>
-            Skip it if you don&apos;t have those, or if your producers are full. More meetings only help when someone is free to
+            Skip it if you don&apos;t have those, or if <a href="/hire-producer-or-book-meetings" className={LINK}>your producers are full</a>. More meetings only help when someone is free to
             sit in them. I laid out that math on{' '}
             <a href="/commercial-insurance-appointment-setting" className={LINK}>
               the appointment setting page

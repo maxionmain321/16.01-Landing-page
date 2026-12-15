@@ -60,7 +60,7 @@ export const BEST = buildBest({
           <li>Who writes the target list, and does it start from your carriers&apos; appetite and your counties, or from a generic industry code?</li>
           <li>Is your client list blocked before the first send, and does mail leave from domains that are not yours?</li>
           <li>Who answers the yes? A reply forwarded to your inbox is a lead. A meeting a producer holds is a different thing.</li>
-          <li>What is a qualified meeting in writing, and what happens on a no-show?</li>
+          <li>What is a <a href="/commercial-insurance-appointment-setting" className={LINK}>qualified meeting</a> in writing, and what happens on a no-show?</li>
         </ul>
         <p>
           The table answers the last one for every provider. The first three are in our{' '}

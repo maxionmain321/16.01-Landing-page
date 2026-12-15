@@ -167,9 +167,9 @@ export const CONTENT: AnswerPageProps = {
             who did not go looking and agreed to talk, which is what the other four providers and ours sell.
           </p>
           <p>
-            Ours is the third kind. Maxionlabs sells qualified meetings held live with your producers, not leads. If you want to work
+            Ours is the third kind. Maxionlabs sells <a href="/commercial-insurance-appointment-setting" className={LINK}>qualified meetings</a> held live with your producers, not leads. If you want to work
             names yourself, the first two kinds are what you are comparing and our row is not a like for like. If you want the owner in a
-            meeting, compare the Published price, Guarantee and Written meeting definition columns for the four meeting sellers and us.
+            meeting, compare the Published price, Guarantee and <a href="/commercial-insurance-appointment-glossary" className={LINK}>Written meeting definition</a> columns for the four meeting sellers and us.
           </p>
         </>
       ),

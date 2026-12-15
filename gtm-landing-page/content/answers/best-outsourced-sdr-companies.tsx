@@ -179,7 +179,7 @@ export const CONTENT: AnswerPageProps = {
           <p>
             &ldquo;Outsourced SDR&rdquo; covers four different purchases, and the table rows fall into them. Hours of setter time are sold by Quality
             Contact Solutions and Aptix. Sets and Shows sells weekly plans and dial-count agency plans. A seat is InsureLeads. A program with
-            a team and a target is CFE Marketing and Abstrakt. Ours is a monthly plan sized to your agency, built on a qualified meeting that is defined in writing on{' '}
+            a team and a target is CFE Marketing and Abstrakt. Ours is a monthly plan sized to your agency, built on a <a href="/commercial-insurance-appointment-setting" className={LINK}>qualified meeting</a> that is defined in writing on{' '}
             <a href="/pricing#qualified" className={LINK}>our pricing page</a>.
           </p>
           <p>

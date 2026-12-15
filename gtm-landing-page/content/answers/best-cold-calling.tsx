@@ -24,7 +24,7 @@ export const BEST = buildBest({
   fit: (
     <>
       Maxionlabs fits an agency that does not want to own the calling at all. We start with email, call every owner who says yes, and
-      hand a producer a meeting with a written brief. If you want a team that dials a cold list from the first day, that is not how we work.
+      hand a producer <a href="/commercial-insurance-appointment-setting" className={LINK}>a meeting with a written brief</a>. If you want a team that dials a cold list from the first day, that is not how we work.
     </>
   ),
   rivals: [
