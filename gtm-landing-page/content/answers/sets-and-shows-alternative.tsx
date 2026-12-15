@@ -37,7 +37,7 @@ import { RivalLink } from '@/components/answer/RivalLink'
  */
 
 export const PUBLISHED = '2026-12-05'
-export const UPDATED = '2026-12-13'
+export const UPDATED = '2026-12-19'
 
 export const PAGE: SitePage = {
   path: '/sets-and-shows-alternative',
@@ -230,7 +230,7 @@ export const CONTENT: AnswerPageProps = {
         <>
           <p>
             Maxionlabs wrote this page and is one of the two providers on it, so read this as our pick, not a verdict. Four
-            checks to ask any provider for in writing: commercial insurance only, a price, a written meeting definition and a
+            checks to ask any provider for in writing: commercial insurance only, a price, <a href="/commercial-insurance-appointment-setting" className={LINK}>a written meeting definition</a> and a
             no-show policy.
           </p>
           <p>
