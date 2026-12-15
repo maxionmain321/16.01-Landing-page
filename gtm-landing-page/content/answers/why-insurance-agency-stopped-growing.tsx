@@ -53,7 +53,7 @@ import { CallDataBox } from '@/components/answer/CallDataBox'
 
 /** First commit of this file (git log --diff-filter=A) and the last content change. Article datePublished / dateModified, sitemap lastmod. */
 export const PUBLISHED = '2026-11-15'
-export const UPDATED = '2026-12-13'
+export const UPDATED = '2026-12-27'
 
 export const PAGE: SitePage = {
   path: '/why-insurance-agency-stopped-growing',
@@ -206,7 +206,7 @@ export const CONTENT: AnswerPageProps = {
           <Idea>Real revenue, none of it repeatable on purpose.</Idea>
           <p>
             Yours when producers have open calendars and the few sales meetings you hold close well, they&apos;re
-            warm. The fix is a seat that owns new business, you, a caller you hire, or an outside firm.
+            warm. The fix is a seat that owns new business, you, a caller you hire, or <a href="/best-appointment-setting-companies-commercial-insurance" className="text-accent hover:underline underline-offset-4">an outside firm</a>.
             The one cause Maxionlabs is built for.
           </p>
           <CallDataBox findings={['referrals', 'one-seller', 'names-no-door', 'outbound-stopped']} />
@@ -318,7 +318,7 @@ export const CONTENT: AnswerPageProps = {
           </p>
           <p>
             Cancel any month, no share of your commission, held live, no-shows replaced.
-            Plans are sized to your agency: the standard is 15 qualified appointments a month, with smaller starting plans and plans for fewer, larger accounts. Credit for
+            Plans are sized to your agency: the standard is 15 <a href="/commercial-insurance-appointment-setting" className="text-accent hover:underline underline-offset-4">qualified appointments</a> a month, with smaller starting plans and plans for fewer, larger accounts. Credit for
             every meeting we miss, your counties never resold.
           </p>
           <p>

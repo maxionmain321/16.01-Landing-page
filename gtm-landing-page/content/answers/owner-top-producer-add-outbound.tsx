@@ -21,7 +21,7 @@ import { CallDataBox } from '@/components/answer/CallDataBox'
  */
 
 export const PUBLISHED = '2026-11-30'
-export const UPDATED = '2026-12-13'
+export const UPDATED = '2026-12-27'
 
 export const PAGE: SitePage = {
   path: '/owner-top-producer-add-outbound',
@@ -60,7 +60,7 @@ export const CONTENT: AnswerPageProps = {
             is doing the part before the meeting, so the calendar goes quiet the moment you step out.
           </p>
           <p>
-            Hiring another producer doesn&apos;t fix that on its own, because that person needs meetings too. I wrote up the
+            <a href="/new-commercial-producer-validation" className={LINK}>Hiring another producer</a> doesn&apos;t fix that on its own, because that person needs meetings too. I wrote up the
             three causes of flat growth on{' '}
             <a href="/why-insurance-agency-stopped-growing" className={LINK}>
               why an agency stops growing

@@ -18,12 +18,16 @@ const loaders: Record<string, () => Promise<{ default: () => React.ReactElement 
   'best/telemarketing-companies-for-insurance-agencies': () => import('../app/best/telemarketing-companies-for-insurance-agencies/page'),
   'virtual-assistant-cold-calling-insurance-agency': () => import('../app/virtual-assistant-cold-calling-insurance-agency/page'),
   'abstrakt-alternative': () => import('../app/abstrakt-alternative/page'),
+  'why-insurance-agency-stopped-growing': () => import('../app/why-insurance-agency-stopped-growing/page'),
+  'owner-top-producer-add-outbound': () => import('../app/owner-top-producer-add-outbound/page'),
 }
 
 const APPT = '/commercial-insurance-appointment-setting'
 const GLOSS = '/commercial-insurance-appointment-glossary'
 const CFE = '/cfe-marketing-alternative'
 const HIRE = '/hire-producer-or-book-meetings'
+const BEST = '/best-appointment-setting-companies-commercial-insurance'
+const VALID = '/new-commercial-producer-validation'
 
 // [page, target, anchor text]. Link 2 (FAQ answer, plain string prop) is intentionally absent (the FAQ answer cannot hold JSX). The glossary link on abstrakt-alternative is a body link; the template's glossary link is in the related-pages nav.
 const LINKS: [string, string, string][] = [
@@ -40,6 +44,10 @@ const LINKS: [string, string, string][] = [
   ['best/telemarketing-companies-for-insurance-agencies', CFE, 'CFE Marketing'],
   ['abstrakt-alternative', GLOSS, 'What counts as qualified'],
   ['virtual-assistant-cold-calling-insurance-agency', HIRE, 'your producers are full'],
+  // Held links, unlock 2026-12-27
+  ['why-insurance-agency-stopped-growing', APPT, 'qualified appointments'],
+  ['why-insurance-agency-stopped-growing', BEST, 'an outside firm'],
+  ['owner-top-producer-add-outbound', VALID, 'Hiring another producer'],
 ]
 
 const htmlCache = new Map<string, string>()
