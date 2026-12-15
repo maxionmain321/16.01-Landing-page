@@ -19,7 +19,7 @@ import { ComparisonTable, type AnswerPageProps } from '@/components/answer/Answe
  */
 
 export const PUBLISHED = '2026-11-30'
-export const UPDATED = '2026-11-30'
+export const UPDATED = '2026-12-15'
 
 export const PAGE: SitePage = {
   path: '/workers-comp-appointment-setting',
@@ -74,20 +74,23 @@ export const CONTENT: AnswerPageProps = {
       heading: 'When to send, by days before renewal',
       body: (
         <>
-          <Idea>Most of the money is in the 90 to 30 days before renewal.</Idea>
+          <Idea>Start the first conversation about 120 days before renewal, and quote later, inside the 60 days or so a quote holds.</Idea>
           <ComparisonTable
             caption="My estimate, no study behind it. Set your own windows from your last 20 workers comp wins."
             columns={['What the owner is doing', 'What to do']}
             rows={[
               {
-                label: '120+ days before renewal',
-                cells: ['Not looking. The renewal quote is a long way off.', 'Do not send. Put the account on a watch list.'],
+                label: '120 to 90 days before renewal',
+                cells: [
+                  'Not comparing yet, but this is when a first conversation fits.',
+                  'Start the talking. Ask what they want from the renewal and whether payroll has changed. The quote comes later, since quotes hold for about 60 days.',
+                ],
               },
               {
                 label: '90 to 60 days before renewal',
                 cells: [
                   'The incumbent is about to send the renewal. Open to hearing about a better one.',
-                  'Start sending. Ask for last year payroll and the current carrier, nothing else.',
+                  'Keep the conversation going. Ask for last year payroll and the current carrier, nothing else.',
                 ],
               },
               {
@@ -202,7 +205,7 @@ export const CONTENT: AnswerPageProps = {
   faq: [
     {
       q: 'When should I contact a business about workers comp?',
-      a: 'My estimate is 90 to 30 days before renewal, with 60 to 30 the best window. Big I also says to reach insureds mid-year to update payroll. Treat a predicted renewal date as a guess until the owner confirms it.',
+      a: 'My estimate is to start the conversation about 120 days before renewal and quote later, inside the 60 days or so a quote holds. The best window to quote is 60 to 30 days, when the owner has the renewal in hand. Big I also says to reach insureds mid-year to update payroll. Treat a predicted renewal date as a guess until the owner confirms it.',
     },
     {
       q: 'Will cold email hurt my agency reputation?',
