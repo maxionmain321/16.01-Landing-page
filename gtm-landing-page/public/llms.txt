@@ -100,6 +100,7 @@ Each page carries numbers built from FMCSA open data (carriers with operating au
 - Idaho trucking carriers, who insures them, new carriers and filings that ended: https://www.maxionlabs.com/data/trucking/id (CSV: https://www.maxionlabs.com/data/trucking/id.csv)
 - Connecticut trucking carriers, who insures them, new carriers and filings that ended: https://www.maxionlabs.com/data/trucking/ct (CSV: https://www.maxionlabs.com/data/trucking/ct.csv)
 - Nevada trucking carriers, who insures them, new carriers and filings that ended: https://www.maxionlabs.com/data/trucking/nv (CSV: https://www.maxionlabs.com/data/trucking/nv.csv)
+- Arkansas trucking carriers, who insures them, new carriers and filings that ended: https://www.maxionlabs.com/data/trucking/ar (CSV: https://www.maxionlabs.com/data/trucking/ar.csv)
 - All states in one table (CSV): https://www.maxionlabs.com/data/trucking/states.csv
 <!-- /generated:data-sections -->
 
@@ -200,6 +201,7 @@ Plain Markdown copies of the same pages, generated from the same content at buil
 - https://www.maxionlabs.com/data/trucking/id.md
 - https://www.maxionlabs.com/data/trucking/ct.md
 - https://www.maxionlabs.com/data/trucking/nv.md
+- https://www.maxionlabs.com/data/trucking/ar.md
 <!-- /generated:data-md -->
 
 ## Research
