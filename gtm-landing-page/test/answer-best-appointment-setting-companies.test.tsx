@@ -71,7 +71,8 @@ describe('/best-appointment-setting-companies-commercial-insurance (comparison p
     const { container } = render(<Page />)
     const items = [...container.querySelectorAll('[data-testid="source-item"] a')]
     expect(items.length).toBeGreaterThanOrEqual(PROVIDERS.length)
-    for (const a of items) expect(a.textContent).toMatch(/read 2026-12-13/)
+    // Every source carries the date it was read; the Insurance Software Hub source was added and read on 2026-12-15 (MAX-910).
+    for (const a of items) expect(a.textContent).toMatch(/read 2026-12-1[35]/)
     const hosts = items.map((a) => new URL(a.getAttribute('href')!).hostname)
     for (const h of ['www.abstraktmg.com', 'cfemarketingservices.com', 'www.leadsurex.com', 'www.getinsureleads.com', 'go.everquote.com', 'leadorchard.com', 'filedtoday.com', 'www.insuranceleadreviews.com', 'www.maxionlabs.com']) {
       expect(hosts).toContain(h)
@@ -141,7 +142,7 @@ describe('/best-appointment-setting-companies-commercial-insurance (comparison p
     expect(t).toMatch(/19 qualified meetings held in one month/)
     expect(t).toMatch(/reference call/i)
     expect(t).toMatch(/held/i)
-    expect(PAGE.updated).toBe('2026-12-13')
+    expect(PAGE.updated).toBe('2026-12-15')
     // The comparison table's competitor cells are untouched.
     expect(PROVIDERS.map((p) => p.name)).toEqual(['Maxionlabs', 'Abstrakt Marketing Group', 'CFE Marketing', 'LeadSureX', 'InsureLeads (getinsureleads.com)', 'EverQuote', 'Lead Orchard'])
   })

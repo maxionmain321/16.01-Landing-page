@@ -28,7 +28,7 @@ import { WhatEachPutsInWriting } from '@/components/drawings'
  */
 
 export const PUBLISHED = '2026-11-21'
-export const UPDATED = '2026-12-13'
+export const UPDATED = '2026-12-15'
 const READ = '2026-12-13'
 
 export const PAGE: SitePage = {
@@ -62,6 +62,7 @@ const SRC = {
   loTerms: 'https://leadorchard.com/terms-of-service',
   filedToday: 'https://filedtoday.com/guides/commercial-insurance-lead-companies',
   ilReviews: 'https://www.insuranceleadreviews.com/insurance-lead-companies/',
+  ishProviders: 'https://insurancesoftwarehub.com/insurance-leads/providers/',
   gilPricing: 'https://www.getinsureleads.com/pricing',
   gilReplacement: 'https://www.getinsureleads.com/lead-replacement-policy',
   eqAgents: 'https://go.everquote.com/pro',
@@ -277,7 +278,11 @@ export const CONTENT: AnswerPageProps = {
             <a href={SRC.ilReviews} target="_blank" rel="nofollow noopener noreferrer" className="text-accent hover:underline underline-offset-4">
               Insurance Lead Reviews&apos; list
             </a>{' '}
-            (read {READ}).
+            (read {READ}) and in the{' '}
+            <a href={SRC.ishProviders} target="_blank" rel="nofollow noopener noreferrer" className="text-accent hover:underline underline-offset-4">
+              Insurance Software Hub directory
+            </a>{' '}
+            (read 2026-12-15).
           </p>
           <p>
             New to this? Start with{' '}
@@ -412,6 +417,7 @@ export const CONTENT: AnswerPageProps = {
     { label: `Lead Orchard, terms of service: pricing in a separate client agreement, billed in advance (read ${READ})`, url: SRC.loTerms, nofollow: true },
     { label: `FiledToday, commercial insurance lead companies compared: appointments next to quote requests, calls and lists (read ${READ})`, url: SRC.filedToday, nofollow: true },
     { label: `Insurance Lead Reviews, insurance lead companies: the lead-seller side (read ${READ})`, url: SRC.ilReviews, nofollow: true },
+    { label: 'Insurance Software Hub, insurance lead providers directory: the lead-seller side (read 2026-12-15)', url: SRC.ishProviders, nofollow: true },
     { label: `EverQuote for Agents: lead sources, up to three agents per lead (read ${READ})`, url: SRC.eqAgents, nofollow: true },
   ],
 }
