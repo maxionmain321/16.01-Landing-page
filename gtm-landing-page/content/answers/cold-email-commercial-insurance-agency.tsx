@@ -23,7 +23,7 @@ import { ComparisonTable, type AnswerPageProps } from '@/components/answer/Answe
  */
 
 export const PUBLISHED = '2026-12-05'
-export const UPDATED = '2026-12-05'
+export const UPDATED = '2026-12-19'
 
 export const PAGE: SitePage = {
   path: '/cold-email-commercial-insurance-agency',
@@ -212,7 +212,7 @@ export const CONTENT: AnswerPageProps = {
             <li>Watch what anyone sending for you does. The company promoted in the email and the company sending it can both be held responsible.</li>
           </ul>
           <p>
-            Each email that breaks the law can cost up to $53,088 in penalties, per the FTC. If you hire someone to send, their
+            Each email that breaks the law can cost up to $53,088 in penalties, per the FTC. If you <a href="/outsourced-sdr-insurance-agency" className={LINK}>hire someone to send</a>, their
             mistake is your problem too. This is a summary of the FTC guide, not legal advice.
           </p>
         </>

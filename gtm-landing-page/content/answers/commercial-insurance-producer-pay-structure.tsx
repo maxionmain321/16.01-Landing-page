@@ -38,7 +38,7 @@ import { ComparisonTable, type AnswerPageProps } from '@/components/answer/Answe
  */
 
 export const PUBLISHED = '2026-12-05'
-export const UPDATED = '2026-12-05'
+export const UPDATED = '2026-12-19'
 
 export const PAGE: SitePage = {
   path: '/commercial-insurance-producer-pay-structure',
@@ -197,7 +197,7 @@ export const CONTENT: AnswerPageProps = {
           <Idea>You are paying $5,190 a month for their time. It pays back only if their calendar fills with owners.</Idea>
           <p>
             Every month in the table above where they aren&apos;t in front of owners is a month of pay with nothing written
-            against it. That part you can buy. Ours are qualified sales meetings, held live, 12 in month one and 15 a month
+            against it. That part you can buy. Ours are <a href="/commercial-insurance-appointment-setting" className={LINK}>qualified sales meetings</a>, held live, 12 in month one and 15 a month
             after, so the draw goes on meetings instead of on building a list.
           </p>
           <p>
