@@ -13,7 +13,7 @@ import { CallDataBox } from '@/components/answer/CallDataBox'
  *    study behind them, and the page says so and tells the owner to count their own week.
  *  - "About an hour a week for approvals" is RECORDED in 00_foundation/offer-v3.md section 3 (the honest ask); the page
  *    labels it our estimate.
- *  - Offer facts (12 then 15 qualified sales meetings, four tests, domains we own, client list blocked first, a miss is
+ *  - Offer facts (8 qualified sales meetings a month, four tests, domains we own, client list blocked first, a miss is
  *    replaced) match /workers-comp-appointment-setting and 00_foundation/offer-v3.md. No price.
  *  - Proof: none. No insurance row in funnel-tracker.md is QUOTABLE (read 2026-11-30), so none is quoted.
  *  - Call data box (MAX-738, 2026-12-13, Max lifted the page locks): more meetings than they can work. Counts, examples and the methodology line come
@@ -172,7 +172,7 @@ export const CONTENT: AnswerPageProps = {
             </li>
           </ul>
           <p>
-            Ours are qualified sales meetings held live, 12 in month one and 15 a month after. About an hour a week of your time
+            Ours are qualified sales meetings held live, 8 a month. About an hour a week of your time
             goes on approvals (our estimate), plus the meetings you sit in. The four tests are explained on the{' '}
             <a href="/commercial-insurance-appointment-setting" className={LINK}>
               appointment setting page

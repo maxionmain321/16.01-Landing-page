@@ -42,8 +42,8 @@ function Stack({ x, w, price, boxes, color }: { x: number; w: number; price: str
 }
 
 /**
- * $5,000 against $4,725, and what sits under each price. Abstrakt's appointment number is in the agreement, by industry,
- * so it is drawn dashed. Ours is 15 qualified sales meetings a month, 12 in month one.
+ * $5,000 against our plans from $2,880, and what sits under each price. Abstrakt's appointment number is in the agreement, by industry,
+ * so it is drawn dashed. Ours is 8 qualified sales meetings a month, no month-one ramp.
  */
 export function AbstraktPriceStack() {
   const abstrakt: Box[] = [

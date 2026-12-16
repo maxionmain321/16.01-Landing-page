@@ -49,7 +49,7 @@ const jsonLd = {
       offers: {
         '@type': 'Offer',
         url: 'https://www.maxionlabs.com/pricing',
-        description: 'Plans are sized to your agency: the standard is 15 qualified appointments a month, with smaller starting plans and plans built around fewer, larger accounts.',
+        description: 'Plans are sized to your agency: they start at 8 qualified meetings a month, and larger markets are scoped on a call.',
       },
     },
   ],

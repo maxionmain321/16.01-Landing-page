@@ -105,7 +105,7 @@ export const CONTENT: AnswerPageProps = {
                 cells: [
                   'Hire, train and give them a list first. I put it at 3 to 6 months, my estimate.',
                   'Ask how long to the first one and who is on the phone.',
-                  '12 qualified sales meetings held live in month one, 15 a month after.',
+                  '8 qualified sales meetings held live a month.',
                 ],
               },
               {
@@ -113,7 +113,7 @@ export const CONTENT: AnswerPageProps = {
                 cells: [
                   'You paid the salary anyway.',
                   'Ask whether a no-show or a wrong-size account is replaced or refunded.',
-                  'A no-show is replaced, and a credit comes off for every meeting under the number.',
+                  'A no-show does not count, and $360 comes back in cash for every meeting under the 8.',
                 ],
               },
               {
@@ -137,7 +137,7 @@ export const CONTENT: AnswerPageProps = {
           <Idea>It wins when your producers close fine and run out of owners to sit with.</Idea>
           <p>
             If your producers close and don&apos;t have enough owners to sit across from, outsourced is faster than a hire and
-            the miss is on the vendor. If your setter already lands 15 qualified meetings a month, keep them.
+            the miss is on the vendor. If your setter already lands 8 qualified meetings a month, keep them.
           </p>
           <p>
             If the producers themselves are the limit, you need a seat filled, not meetings. I laid out that math on{' '}
@@ -224,7 +224,7 @@ export const CONTENT: AnswerPageProps = {
     },
     {
       q: 'Is an outsourced SDR cheaper than hiring one?',
-      a: 'A hire averages $53,192 base (Payscale, 2026) before data, tools and your hours, and runs whether 15 meetings land or 3. An outsourced plan is a monthly fee sized to your agency with a credit per miss. The pricing page has the terms.',
+      a: 'A hire averages $53,192 base (Payscale, 2026) before data, tools and your hours, and runs whether 8 meetings land or 3. An outsourced plan is a monthly fee sized to your agency with a credit per miss. The pricing page has the terms.',
     },
     {
       q: 'What counts as a qualified meeting?',

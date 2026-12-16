@@ -20,7 +20,7 @@ import { CallDataBox } from '@/components/answer/CallDataBox'
  *  - Small employer "generally one with 1-50 employees" on the SHOP side: MEASURED, HealthCare.gov small business page,
  *    opened 2026-11-30. Only used to say check your own state's definition.
  *  - The signals table's "how much to trust it" column and the renewal window are OUR OWN ESTIMATE. The page says so.
- *  - Offer facts (12 then 15 qualified sales meetings, four tests) match /workers-comp-appointment-setting and
+ *  - Offer facts (8 qualified sales meetings a month, four tests) match /workers-comp-appointment-setting and
  *    00_foundation/offer-v3.md. No price.
  *  - Proof: none. No insurance row in funnel-tracker.md is QUOTABLE (Cosmo and Heritage are PENDING MAX).
  *  - Call data box (MAX-738, 2026-12-13, Max lifted the page locks): benefits cut only, 9 benefits calls: group size or participation floor, incumbent broker relationship; open enrollment finding skipped (Q4 bias). Counts, examples and the methodology line come
@@ -195,7 +195,7 @@ export const CONTENT: AnswerPageProps = {
           <p>
             A 20-minute call with me, no sales rep. Bring your counties, your size band and your floor, and I&apos;ll show you
             how many groups in your state fit and how we ask for the renewal date. Ours are qualified sales meetings held live,
-            12 in month one and 15 a month after. The{' '}
+            8 a month. The{' '}
             <a href="/pricing" className={LINK}>
               pricing page
             </a>{' '}

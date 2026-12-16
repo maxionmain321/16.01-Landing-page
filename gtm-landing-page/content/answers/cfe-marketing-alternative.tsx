@@ -135,8 +135,7 @@ export const CONTENT: AnswerPageProps = {
             &ldquo;40+ shown meetings a month, depending on the market&rdquo;, CFE-reported.
           </p>
           <p>
-            Ours is a credit off the next invoice for every meeting short of the monthly number, unused credit in cash when you
-            cancel, and a no-show is replaced. $25,000 in premium or 20 lives is a floor for what counts. Both of us are month to month, and the risk sits in different places.
+            Ours is cash back at month end for every meeting short of the monthly number, and a no-show does not count. $25,000 in premium or 20 lives is a floor for what counts. Both of us are month to month, and the risk sits in different places.
           </p>
         </>
       ),
@@ -151,7 +150,7 @@ export const CONTENT: AnswerPageProps = {
           rows={[
             {
               label: 'What you buy',
-              cells: ['Meetings from US based cold calling and cold email. "We book meetings rather than selling leads."', 'Qualified sales meetings held live with your producers, 15 a month, 12 in month one.'],
+              cells: ['Meetings from US based cold calling and cold email. "We book meetings rather than selling leads."', 'Qualified sales meetings held live with your producers, 8 a month.'],
             },
             {
               label: 'Who they serve',

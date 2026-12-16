@@ -10,7 +10,7 @@ import { ComparisonTable, type AnswerPageProps } from '@/components/answer/Answe
  * Facts, each with its tier:
  *  - The "why the VA failed" table is OUR OWN READ of how owners describe it on calls (RECORDED, anonymised, no counts
  *    quoted: small counts stay off sales surfaces, Max 2026-11-27). No study behind it. The page says so.
- *  - Offer facts (12 then 15 qualified sales meetings, four tests, domains we own, a person phones every yes) match
+ *  - Offer facts (8 qualified sales meetings a month, four tests, domains we own, a person phones every yes) match
  *    /outsourced-sdr-insurance-agency, /workers-comp-appointment-setting and 00_foundation/offer-v3.md. No price.
  *  - No external number and no claim about any VA company or vendor.
  *  - Proof: none. No insurance row in funnel-tracker.md is QUOTABLE (Cosmo and Heritage are PENDING MAX).
@@ -40,7 +40,7 @@ export const CONTENT: AnswerPageProps = {
   eyebrow: 'For owners of commercial P&C and benefits agencies with 2 or more producers. Not for solo agents or personal lines shops.',
   h1: 'I hired a VA to call for my insurance agency and it did not work. What should an independent agency do differently?',
   lede:
-    "A VA usually doesn't fail at cold calling because VAs are bad at it. It fails because nobody gave them a renewal date, nobody checked the yes against your premium floor, and they got paid for dials. Call by renewal date and payroll, have someone check every yes before a producer sees it, and pay for qualified sales meetings held, ours are 12 in month one and 15 a month after. Solo agent or personal lines shop, this page isn't for you.",
+    "A VA usually doesn't fail at cold calling because VAs are bad at it. It fails because nobody gave them a renewal date, nobody checked the yes against your premium floor, and they got paid for dials. Call by renewal date and payroll, have someone check every yes before a producer sees it, and pay for qualified sales meetings held, ours are 8 a month. Solo agent or personal lines shop, this page isn't for you.",
   published: PUBLISHED,
   updated: UPDATED,
   sections: [

@@ -161,15 +161,15 @@ describe('answer page: should I hire another insurance producer, or get my produ
       expect(markup, leak).not.toContain(leak)
   })
 
-  it('shows the money over 3 months as an illustration: 42 meetings, about 8 accounts, the 3 months of fees without a number, gross commission before producer pay, no lifetime total', () => {
+  it('shows the money over 3 months as an illustration: 24 meetings, about 5 accounts, the 3 months of fees without a number, gross commission before producer pay, no lifetime total', () => {
     const { articleText } = renderPage()
-    expect(articleText).toMatch(/42 qualified sales meetings/)
-    expect(articleText).toMatch(/about 8 bound accounts/)
+    expect(articleText).toMatch(/24 qualified sales meetings/)
+    expect(articleText).toMatch(/about 5 bound accounts/)
     expect(articleText).toMatch(/3 months of (plan )?fees/i)
     expect(articleText).not.toMatch(/\$12,500/)
-    expect(articleText).toMatch(/about \$25,000 of (gross )?commission/)
+    expect(articleText).toMatch(/about \$14,400 of (gross )?commission/)
     expect(articleText).toMatch(/84%/)
-    expect(articleText).toMatch(/\$21,000/)
+    expect(articleText).toMatch(/\$12,000/)
     expect(articleText).toMatch(/before producer pay/i)
     expect(articleText).toMatch(/illustration/i)
     expect(articleText).not.toMatch(/lifetime/i)

@@ -46,7 +46,7 @@ export const H1 = "I'm Max Pidvalnyi. Maxionlabs is my company, and I'm the one 
 
 /** The answer paragraph. What, who, for whom, what it costs, when it was last checked. */
 export const LEDE =
-  'Maxionlabs is an outsourced outbound agency that sets up qualified live sales meetings with business owners for independent commercial P&C and employee benefits agencies. Max Pidvalnyi founded it and runs it. It is for agency owners with producers who have room for more meetings. Plans are sized to your agency: the standard is 15 qualified appointments a month, with smaller starting plans and plans built around fewer, larger accounts. Month to month, cancel any month. Updated ' +
+  'Maxionlabs is an outsourced outbound agency that sets up qualified live sales meetings with business owners for independent commercial P&C and employee benefits agencies. Max Pidvalnyi founded it and runs it. It is for agency owners with producers who have room for more meetings. Plans are sized to your agency: they start at 8 qualified meetings a month, and larger markets are scoped on a call. Month to month, cancel any month. Updated ' +
   UPDATED_LABEL +
   '.'
 
@@ -88,7 +88,7 @@ export const SECTIONS: AboutSection[] = [
       <>
         What you buy is a qualified live sales meeting. An owner in your territory and carrier appetite, above the
         floor in your agreement, with a reason to talk now or inside 3 months, on a call with your producer.{' '}
-        Plans are sized to your agency: the standard is 15 qualified appointments a month, with smaller starting plans and plans built around fewer, larger accounts. Month to month, cancel any month.
+        Plans are sized to your agency: they start at 8 qualified meetings a month, and larger markets are scoped on a call. Month to month, cancel any month.
       </>,
     ],
   },
@@ -121,11 +121,11 @@ export const SECTIONS: AboutSection[] = [
       </>,
       <>
         I don&apos;t put small accounts on your calendar. Under the floor in your agreement it doesn&apos;t count towards
-        the 15 and it doesn&apos;t go on, even when the owner is keen. I could hit the number with accounts that
+        the 8 and it doesn&apos;t go on, even when the owner is keen. I could hit the number with accounts that
         aren&apos;t worth your service time, but that&apos;s your producer&apos;s afternoon gone, so the floor is hard.
       </>,
       <>
-        If I don&apos;t think your territory can carry 15 a month at your floor, I&apos;ll say so on the call. Either a
+        If I don&apos;t think your territory can carry 8 a month at your floor, I&apos;ll say so on the call. Either a
         smaller count of bigger accounts, or we don&apos;t sign.
       </>,
     ],
@@ -199,7 +199,7 @@ export const JSON_LD = {
       url: SITE_URL,
       email: EMAIL,
       description:
-        'Outsourced outbound agency. Qualified live sales meetings with business owners for independent commercial P&C and employee benefits agencies. Plans are sized to your agency: the standard is 15 qualified appointments a month, with smaller starting plans and plans built around fewer, larger accounts.',
+        'Outsourced outbound agency. Qualified live sales meetings with business owners for independent commercial P&C and employee benefits agencies. Plans are sized to your agency: they start at 8 qualified meetings a month, and larger markets are scoped on a call.',
       disambiguatingDescription: 'Maxionlabs (maxionlabs.com) is not affiliated with Maxion Research or any similarly named company.',
       founder: { '@id': PERSON_ID, '@type': 'Person', name: 'Max Pidvalnyi' },
       foundingDate: FOUNDING_DATE,

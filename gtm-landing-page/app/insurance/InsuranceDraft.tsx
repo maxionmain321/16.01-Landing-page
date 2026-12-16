@@ -49,7 +49,7 @@ export default function InsurancePage() {
           <div className="rounded-2xl bg-[#122b4b] p-7 text-white shadow-[0_20px_45px_-25px_rgba(18,43,75,0.6)] sm:p-9">
             <p className="text-sm text-[#b9cbe3]">Your appointment plan</p>
             <p className="mt-3 text-[27px] font-semibold leading-snug tracking-tight">Plans sized to your agency.</p>
-            <p className="mt-5 border-t border-white/20 pt-5 text-base font-medium leading-relaxed text-[#b8f2de]">Plans are sized to your agency: the standard is 15 qualified appointments a month, with smaller starting plans and plans built around fewer, larger accounts.</p>
+            <p className="mt-5 border-t border-white/20 pt-5 text-base font-medium leading-relaxed text-[#b8f2de]">Plans are sized to your agency: they start at 8 qualified meetings a month, and larger markets are scoped on a call.</p>
             <p className="mt-3 text-sm leading-relaxed text-[#c0cde0]">Paid upfront monthly. Work starts on payment. Month to month.</p>
             <button type="button" onClick={openCalendar} className="mt-6 w-full rounded-lg bg-[#b8f2de] px-6 py-4 font-semibold text-[#122b4b] transition-colors hover:bg-[#d5faed] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#b8f2de]">Book your intro call <span aria-hidden className="ml-2">↗</span></button>
             <p className="mt-3 text-xs leading-relaxed text-[#c0cde0]">We will look at your market and whether the numbers work for your agency.</p>
@@ -57,8 +57,8 @@ export default function InsurancePage() {
         </section>
 
         <section className="rounded-2xl border border-[#d9e3f1] bg-white p-6 sm:p-9">
-          <div className="flex flex-wrap items-end justify-between gap-4"><div><p className="text-sm font-medium text-[#235be8]">Month one</p><h2 className="mt-2 text-3xl font-semibold tracking-tight">Build the market. Then book the meetings.</h2></div><span className="rounded-full bg-[#e9f7f0] px-4 py-2 text-sm font-medium text-[#1d6047]">12 appointments in month one</span></div>
-          <p className="mt-3 max-w-3xl leading-relaxed text-[#52647b]">Month one includes agreeing your rules and building the campaign as outreach gets going. That is why the first-month guarantee is 12, then 15 from month two.</p>
+          <div className="flex flex-wrap items-end justify-between gap-4"><div><p className="text-sm font-medium text-[#235be8]">Month one</p><h2 className="mt-2 text-3xl font-semibold tracking-tight">Build the market. Then book the meetings.</h2></div><span className="rounded-full bg-[#e9f7f0] px-4 py-2 text-sm font-medium text-[#1d6047]">8 qualified meetings a month</span></div>
+          <p className="mt-3 max-w-3xl leading-relaxed text-[#52647b]">Month one includes agreeing your rules and building the campaign as outreach gets going. The count is the same 8 qualified meetings a month from month one, and each one short is $360 back in cash at month end.</p>
           <ol className="mt-8 grid gap-7 sm:grid-cols-2 lg:grid-cols-4">
             {[
               ['Agree your appetite', 'Assess your carrier appetite, serviceable geography and premium or group-size floor together.'],
@@ -72,7 +72,7 @@ export default function InsurancePage() {
 
         <section className="grid gap-6 py-8 lg:grid-cols-2">
           <div className="rounded-2xl bg-[#e8effb] p-6 sm:p-8"><h2 className="text-2xl font-semibold tracking-tight">What counts as qualified?</h2><ul className="mt-5 space-y-3 text-[#243d5c]"><li>In your territory and carrier appetite.</li><li>Above the premium or group-size floor you set.</li><li>A need now or within three months.</li><li>The decision maker is in the meeting: the business owner or the person who decides on the purchase.</li></ul><details className="mt-5 border-t border-[#c6d5eb] pt-4"><summary className="cursor-pointer text-sm font-medium text-[#153e75]">Group size, local meetings &amp; timing</summary><p className="mt-3 text-sm leading-relaxed text-[#52647b]">For benefits, total headcount and enrolled members are different numbers. We agree which matters for your agency. Travel radius and meeting format are discussed on the intro call. We ask about timing and confirm what we can; a renewal date does not establish willingness to switch brokers.</p></details></div>
-          <div className="rounded-2xl border border-[#d9e3f1] bg-white p-6 sm:p-8"><h2 className="text-2xl font-semibold tracking-tight">If we miss the guarantee</h2><p className="mt-5 leading-relaxed text-[#52647b]">For each appointment short of your monthly guarantee, you receive a credit against the next month. Any unused credit is refunded if you cancel.</p><p className="mt-4 font-medium text-[#153e75]">No-shows are replaced.</p><p className="mt-3 text-sm leading-relaxed text-[#52647b]">We do not guarantee a quote, a bound policy or a sale.</p></div>
+          <div className="rounded-2xl border border-[#d9e3f1] bg-white p-6 sm:p-8"><h2 className="text-2xl font-semibold tracking-tight">If we miss the guarantee</h2><p className="mt-5 leading-relaxed text-[#52647b]">For each appointment short of your monthly guarantee, you get $360 back in cash at month end.</p><p className="mt-4 font-medium text-[#153e75]">No-shows are replaced.</p><p className="mt-3 text-sm leading-relaxed text-[#52647b]">We do not guarantee a quote, a bound policy or a sale.</p></div>
         </section>
 
         <section className="grid gap-8 rounded-2xl bg-[#122b4b] p-6 text-white sm:p-9 lg:grid-cols-[1fr_1.1fr]">

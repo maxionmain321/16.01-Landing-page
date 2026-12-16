@@ -20,10 +20,11 @@ const WAVE1 = [
   '/best',
   '/outsourced-sdr-insurance-agency',
   '/commercial-insurance-leads',
+  '/target-list-nobody-to-call',
 ]
-// '/' is 71 chars with the suffix; '/target-list-nobody-to-call' is 74 (its proposed shortened title drops the
-// 'make' and 'phone' stems that test/seo-gates.test.tsx requires from its target query).
-const WAVE1_SKIPPED_TOO_LONG = ['/', '/target-list-nobody-to-call']
+// '/' is skipped by decision (the only version that fits breaks 'qualified sales meetings').
+// '/target-list-nobody-to-call' moved to WAVE1 (Max 2026-12-16): 'A target list and nobody to make the phone calls | Maxionlabs' is 61 chars.
+const WAVE1_SKIPPED_TOO_LONG = ['/']
 const WAVE2 = [
   '/statistics',
   '/research/what-agency-owners-tried-before',

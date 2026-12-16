@@ -53,7 +53,7 @@ it('uses documented Cal embed config metadata and existing prefill keys without 
  const ledger=preserveAttribution(null,{channel:'youtube',sourceId:'video-123',variant:'video'},'2026-10-03');const config=bookingEmbedConfig(ledger,{name:'Owner',email:'owner@agency.example',website:'https://agency.example',lineOfBusiness:'commercial',geography:'Texas'});expect(config['metadata[sourceId]']).toBe('video-123');expect(config['metadata[bookingRoute]']).toBe('self');expect(config.email).toBe('owner@agency.example');expect(config.website).toBe('https://agency.example');expect(config['metadata[variant]']).toBe('video');
 });
 it('shows only the current main offer, shows the missed-volume credit',()=>{
- render(React.createElement(InsurancePage));expect(screen.getByText('Plans sized to your agency.')).toBeVisible();expect(screen.getByText(/credit against the next month/)).toBeVisible();expect(screen.queryByText(/4,725/)).toBeNull();expect(screen.queryByText(/within 7 days of payment/)).toBeNull();expect(screen.queryByText(/\$3,400|\$5,900|Month one: 8 appointments/)).toBeNull();cleanup()
+ render(React.createElement(InsurancePage));expect(screen.getByText('Plans sized to your agency.')).toBeVisible();expect(screen.getByText(/you get \$360 back in cash at month end/)).toBeVisible();expect(screen.queryByText(/4,725/)).toBeNull();expect(screen.queryByText(/within 7 days of payment/)).toBeNull();expect(screen.queryByText(/\$3,400|\$5,900|Month one: 8 appointments/)).toBeNull();cleanup()
 });
 
 import { captureAttribution as captureX } from './insurance-attribution'

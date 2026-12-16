@@ -59,10 +59,10 @@ describe('/best-appointment-setting-companies-commercial-insurance (comparison p
       (tr) => tr.querySelector('th')?.textContent?.trim() === '1. Maxionlabs (our pick)',
     )!
     const text = row.textContent ?? ''
-    expect(text).toContain('Standard 4,725 USD/mo for 15, smaller and custom plans')
+    expect(text).toContain('From 2,880 USD/mo for 8 qualified meetings held')
     expect(text).toContain('Month to month')
-    expect(text).toMatch(/no-show does not count and is replaced/i)
-    expect(text).toContain('$315 credit per missed appointment')
+    expect(text).toMatch(/no-show does not count toward the 8/i)
+    expect(text).toContain('$360 back in cash per missed meeting')
     expect(text).toContain('Outsourced outbound agency')
     expect(row.querySelector('a[href="/pricing#qualified"]')).not.toBeNull()
   })

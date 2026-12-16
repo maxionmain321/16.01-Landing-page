@@ -80,9 +80,9 @@ export const STATIC_PAGES: SitePage[] = [
   },
   {
     path: '/pricing',
-    title: 'Maxionlabs pricing: $4,725 a month, how it compares',
+    title: 'Maxionlabs pricing: from $2,880 a month, how it compares',
     description:
-      'What Maxionlabs costs, what qualified means, the credit guarantee, and how it compares to hiring a producer, buying leads or an in-house SDR.',
+      'Plans start at $2,880 a month, month to month, for 8 qualified sales meetings held. $360 back per miss. Compared with a producer, leads or a setter.',
     kind: 'answer',
     changeFrequency: 'monthly',
     updated: PRICING_PAGE.updated,

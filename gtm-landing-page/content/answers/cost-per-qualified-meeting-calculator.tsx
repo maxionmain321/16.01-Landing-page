@@ -13,7 +13,7 @@ import { CallDataBox } from '@/components/answer/CallDataBox'
  *
  * Every number on the page is an illustration of the arithmetic and says so. No market benchmark is shown: a typical
  * commission rate or close rate would need a source opened live, and none was. The close rate of 1 in 5 is the
- * assumption the other guides use (offer-v3: 42 meetings, about 8 accounts), assumed, not measured.
+ * assumption the other guides use (offer-v3: 24 meetings, about 5 accounts), assumed, not measured.
  * First-year break-even on NET contribution (offer-v3 First-year break-even), no gross or multi-year total. No price is quoted;
  * PRICE_FLEX_LINE is the canonical line and the number lives on /pricing.
  *  - Call data box (MAX-738, 2026-12-13, Max lifted the page locks): run the ROI out loud, money personal or unplanned. No Maxionlabs price in the box. Counts, examples and the methodology line come

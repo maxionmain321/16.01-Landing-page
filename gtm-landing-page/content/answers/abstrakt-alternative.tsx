@@ -32,8 +32,8 @@ import { AbstraktTwoRoutes, AbstraktTwoClocks, AbstraktPriceStack } from '@/comp
  *                                                    the qualified definition, x-date line, $79K / $2.0M / 34 deals (2 yrs)
  *   abstraktmg.com/appointment-setting-for-insurance-agencies/        life, health, P&C and commercial on one page
  *
- * Our side: 00_foundation/offer-v3.md CURRENT INSURANCE OFFER only. 15 qualified sales meetings a month held live, 12 in
- * month one, $4,725 month to month, $315 per miss, territory lock, never resold. $25,000 in premium or 20 lives is a floor. Money over 3 months, gross before
+ * Our side: 00_foundation/offer-v3.md CURRENT INSURANCE OFFER only. 8 qualified sales meetings a month held live, no
+ * month-one ramp, from $2,880 month to month, $360 back in cash per miss (re-cut 2026-12-16), territory lock, never resold. $25,000 in premium or 20 lives is a floor. Money over 3 months, gross before
  * producer pay, no lifetime total. "Leads" and "appointment setting" appear only as the search phrase or as Abstrakt's words.
  *
  * Voice pass 2026-11-16: prose re-said in Max's register (brand/voice-core.md), colon setups removed, concessions to
@@ -156,13 +156,13 @@ const COMPARISON_ROWS: React.ReactNode[][] = [
   [
     'Price published',
     <>Yes. Outbound BDR &ldquo;starting at $5,000 per month&rdquo;; bundle from $6,500</>,
-    'Yes, a standard plan plus smaller and custom plans, month to month',
+    'Yes, plans start at 8 meetings a month, month to month',
   ],
   ['When the count is checked', <>At year end; &ldquo;outbound pipeline builds over 6 to 12 months&rdquo;</>, 'Every month'],
   [
     'What happens on a miss',
     <>&ldquo;We work for free until we hit it.&rdquo; A refund is not published</>,
-    'A credit off the next invoice per meeting short. No-shows replaced',
+    'Cash back at month end per meeting short. No-shows do not count',
   ],
   ['Exclusivity', <>&ldquo;One client per trade per territory&rdquo;</>, 'Your counties locked to you, never resold'],
 ]
@@ -282,8 +282,8 @@ export const CONTENT: AnswerPageProps = {
            
           </p>
           <p>
-            Our plans lock your counties, never resold, with no setup fee and no share of commission. The three-month math, 42
-            meetings, 1 in 5, about 8 accounts, is on <A href="/pricing">the pricing page</A>, and <A href="/roi">the ROI calculator</A> runs it on your numbers.
+            Our plans lock your counties, never resold, with no setup fee and no share of commission. The three-month math, 24
+            meetings, 1 in 5, about 5 accounts, is on <A href="/pricing">the pricing page</A>, and <A href="/roi">the ROI calculator</A> runs it on your numbers.
           </p>
           <AbstraktPriceStack />
           <p>
@@ -429,7 +429,7 @@ export const CONTENT: AnswerPageProps = {
     },
     {
       label:
-        'Maxionlabs, pricing page: the standard plan, smaller plans and terms',
+        'Maxionlabs, pricing page: the plan, the miss terms and how to cancel',
       url: 'https://www.maxionlabs.com/#price',
     },
   ],

@@ -34,10 +34,10 @@ import { AppointmentSettingRecordToCalendar } from '@/components/drawings/Appoin
  *  - $53,192 average base for a sales development rep, 2026: Payscale (source 3)
  *  - "Each shared lead is sold to no more than four buyers": MediaAlpha for Agents FAQ (source 4)
  *  - average agency retention around 84%: IA Magazine, Liberty Mutual study (source 5)
- *  - offer facts from 00_foundation/offer-v3.md only, never the price (Max 2026-11-21: the number lives on /pricing): 12 then 15 qualified sales meetings held live,
+ *  - offer facts from 00_foundation/offer-v3.md only, never the price (Max 2026-11-21: the number lives on /pricing): 8 qualified sales meetings a month held live,
  *    a credit per miss, no commission share, territory lock included.
- *  Money over 3 months (offer-v3 rule): 12 + 15 + 15 = 42 meetings, 1 in 5 close, about 8 accounts, about $25,000 of
- *  gross commission a year before producer pay, year two about $21,000 at 84%. No lifetime totals.
+ *  Money over 3 months (offer-v3 rule, re-cut 2026-12-16): 8 + 8 + 8 = 24 meetings, 1 in 5 close, about 5 accounts (24 / 5 = 4.8), about $14,400 (4.8 x $25,000 x 12%) of
+ *  gross commission a year before producer pay, year two about $12,000 at 84% (14,400 x 0.84 = 12,096). No lifetime totals.
  *  The $500 appointment fee in the Schwantz column is a retired term on this site, so the page says "a few hundred
  *  dollars" and quotes the $1,000 line only.
  * "Appointment setting" and "leads" appear only as the search phrase or the name of an alternative, never as what we sell.
@@ -225,7 +225,7 @@ export const CONTENT: AnswerPageProps = {
                 'Per appointment or per hour',
                 'Per lead, shared unless you pay for exclusive',
                 'About $53,192 base, plus tools and your time',
-                'A monthly plan sized to your agency, credit per miss',
+                'A monthly plan sized to your agency, cash back per miss',
               ],
             ]}
           />
@@ -282,7 +282,7 @@ export const CONTENT: AnswerPageProps = {
           <Idea>I&apos;d rather lose the call than dance around a number.</Idea>
           <p>
             Month to month, cancel any month, no share of your commission, held live with the owner or the decider.
-            Plans are sized to your agency: the standard is 15 qualified appointments a month, with smaller starting plans and plans built around fewer, larger accounts. A credit per meeting under the number,
+            Plans are sized to your agency: they start at 8 qualified meetings a month, and larger markets are scoped on a call. $360 back in cash per meeting under the 8,
             full terms on the{' '}
             <a href="/pricing" className="underline underline-offset-2">
               pricing page
@@ -291,10 +291,10 @@ export const CONTENT: AnswerPageProps = {
           </p>
           <p>
             Over 3 months, one month is a sample, three is a book that renews, only an illustration. A
-            $25,000 account at 12% commission is about $3,000 of agency commission a year, so 42 qualified sales
-            meetings at 1 in 5 is about 8 bound accounts, about $25,000 of gross commission a year before producer pay
+            $25,000 account at 12% commission is about $3,000 of agency commission a year, so 24 qualified sales
+            meetings at 1 in 5 is about 5 bound accounts, about $14,400 of gross commission a year before producer pay
             and servicing, against 3 months of plan fees. At 84% retention, the Liberty Mutual
-            figure in IA Magazine, year two is about $21,000 for nothing more.
+            figure in IA Magazine, year two is about $12,000 for nothing more.
           </p>
           <MeetingsFunnel paid={null} />
         </>
@@ -406,7 +406,7 @@ export const CONTENT: AnswerPageProps = {
       url: 'https://www.osha.gov/data',
     },
     {
-      label: 'Maxionlabs, pricing page: the standard plan, smaller plans and terms',
+      label: 'Maxionlabs, pricing page: the plan, the miss terms and how to cancel',
       url: 'https://www.maxionlabs.com/#price',
     },
   ],

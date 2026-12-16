@@ -165,7 +165,7 @@ export const CONTENT: AnswerPageProps = {
             rows={[
               {
                 label: 'What you buy',
-                cells: ['A week of setter time on a plan of 11 to 40 appointments', 'Qualified sales meetings held live with your producers, 15 a month, 12 in month one'],
+                cells: ['A week of setter time on a plan of 11 to 40 appointments', 'Qualified sales meetings held live with your producers, 8 a month'],
               },
               {
                 label: 'Who finds the prospects',
@@ -185,7 +185,7 @@ export const CONTENT: AnswerPageProps = {
               },
               {
                 label: 'Refunds',
-                cells: ['All payments are non-refundable, no refunds under any circumstances', 'Every meeting short is a credit on the next invoice, paid back in cash when you cancel'],
+                cells: ['All payments are non-refundable, no refunds under any circumstances', 'Every meeting short is cash back at month end'],
               },
               {
                 label: 'Show rate and no-shows',
@@ -203,7 +203,7 @@ export const CONTENT: AnswerPageProps = {
             <R href={SAS.pricing}>pricing page</R>). Its Terms of Agreement call it a one-week agreement that does not renew.
           </p>
           <p>
-            Ours is a credit for every meeting short, and a no-show is replaced. $25,000 in premium or 20 enrolled lives is a floor for what counts.
+            Ours is cash back for every meeting short of the monthly number, and a no-show does not count. $25,000 in premium or 20 enrolled lives is a floor for what counts.
           </p>
         </>
       ),

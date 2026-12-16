@@ -46,7 +46,7 @@ describe('/virtual-assistant-cold-calling-insurance-agency (AI-check zero-citati
     const { article } = renderPage()
     const first = words(firstScreen(article))
     const first100 = first.slice(0, 100).join(' ')
-    expect(first100).toMatch(/\b15\b/)
+    expect(first100).toMatch(/\b8 a month/)
     expect(first100.toLowerCase()).toContain('renewal date')
     expect(first100).toMatch(/\bVA\b/)
     expect(first.slice(0, 200).join(' ').toLowerCase()).toMatch(/solo agent|personal lines/)

@@ -28,8 +28,7 @@ import { ValuationCalculator } from '@/components/answer/ValuationCalculator'
  *    years before a transition (source 5)
  * The arithmetic is ours and labelled an illustration: $3M revenue x 27% = $810,000 EBITDA; x 8.5 = about $6.9M; one
  * turn = $810,000; 8 accounts and $25,000 of commission a year x 27% = $6,750, x 8.5 = $57,375, about $57,000. The 8
- * accounts and $25,000 are the same illustration as /why-insurance-agency-stopped-growing (offer-v3: 42 meetings, 1 in 5
- * close, assumed). No published figure says how much a year of growth moves the multiple; the page says that.
+ * accounts and $25,000 are a standalone round-number hypothetical (they were the 3-month funnel result before the 2026-12-16 re-cut to 24 meetings, about 5 accounts, and are deliberately not re-derived). No published figure says how much a year of growth moves the multiple; the page says that.
  * No client result is claimed. No price is quoted; PRICE_FLEX_LINE is the canonical line.
  */
 
@@ -317,7 +316,7 @@ export const CONTENT: AnswerPageProps = {
       url: 'https://iwins.com/blog/building-an-agency-perpetuation-plan-that-ensures-long-term-operations',
     },
     {
-      label: 'Maxionlabs, pricing page: the standard plan, smaller plans and terms',
+      label: 'Maxionlabs, pricing page: the plan, the miss terms and how to cancel',
       url: 'https://www.maxionlabs.com/pricing',
     },
   ],

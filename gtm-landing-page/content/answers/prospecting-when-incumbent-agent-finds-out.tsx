@@ -13,7 +13,7 @@ import { CallDataBox } from '@/components/answer/CallDataBox'
  *    /workers-comp-appointment-setting), no study behind it, and the page says so.
  *  - The say / do not say table and the timing table are OUR VIEW, labelled as such. They are not scripts.
  *  - Non-solicitation: no legal advice. The page only says to ask a lawyer in your state.
- *  - Offer facts (12 then 15 qualified sales meetings, four tests, domains we own, client list blocked first) match
+ *  - Offer facts (8 qualified sales meetings a month, four tests, domains we own, client list blocked first) match
  *    /workers-comp-appointment-setting, /outsourced-sdr-insurance-agency and 00_foundation/offer-v3.md. No price.
  *  - Q4 section (MAX-903, 2026-12-13): five calls (3 benefits brokers 2026-10-02/05/07, 2 commercial P&C owners 2026-12-03), counts from
  *    the SEO Desk proposal 2026-12-08 (nugget N6, Fireflies, read-only). No external claim, no rival fact. The 120-day timing is Max's view.
@@ -210,7 +210,7 @@ export const CONTENT: AnswerPageProps = {
             Most owners who ask this have two jobs, selling and servicing, and no time for a patient first message. We run the
             outreach from domains we own, never one with your agency name, and your client list is blocked before anything
             sends. The owner says yes to a conversation about their renewal, and a phone call confirms it before it lands on
-            your producer&apos;s calendar. Ours are qualified sales meetings held live, 12 in month one and 15 a month after.
+            your producer&apos;s calendar. Ours are qualified sales meetings held live, 8 a month.
           </p>
           <p className={MUTED}>
             The four tests for a qualified meeting are on the{' '}

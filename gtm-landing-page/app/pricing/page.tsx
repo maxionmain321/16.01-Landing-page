@@ -3,9 +3,9 @@ import { mdAlternate } from '@/lib/markdown/paths'
 import { AnswerPage } from '@/components/answer/AnswerPage'
 import { PRICING_PAGE } from '@/content/answers/pricing'
 
-const TITLE = 'Maxionlabs pricing: $4,725 a month, how it compares'
+const TITLE = 'Maxionlabs pricing: from $2,880 a month, how it compares'
 const DESCRIPTION =
-  'Standard plan $4,725 a month for 15 qualified live sales meetings, $315 back per miss, smaller and custom plans. Compared with a producer, leads or a setter.'
+  'Plans start at $2,880 a month, month to month, for 8 qualified sales meetings held. $360 back per miss. Compared with a producer, leads or a setter.'
 
 export const metadata: Metadata = {
   title: TITLE,

@@ -156,10 +156,10 @@ describe('/abstrakt-alternative (plain-book format, v2)', () => {
     expect(text).toMatch(/the owner or a gatekeeper/)
     expect(text).toMatch(/leave after one month/)
     expect(text).toMatch(/miss in month two/)
-    expect(text).toMatch(/42\s+meetings, 1 in 5, about 8 accounts/)
+    expect(text).toMatch(/24\s+meetings, 1 in 5, about 5 accounts/)
     expect(container.querySelector('a[href="/roi"]')).not.toBeNull()
     // The $25,000-a-year figure stays on /pricing; here it is a pointer, not a repeat.
-    expect(text).not.toContain('$14,175')
+    expect(text).not.toContain('$8,640')
   })
 
   // The plain-book format: drawings a crawler can read, and short paragraphs.

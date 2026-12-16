@@ -196,13 +196,13 @@ describe("answer page: are commercial insurance leads worth it, judged on who wo
       expect(markup, leak).not.toContain(leak);
   })
 
-  it("shows the money over 3 months as an illustration: 42 meetings, about 8 accounts, the 3 months of fees without a number, gross before producer pay, no lifetime total", () => {
+  it("shows the money over 3 months as an illustration: 24 meetings, about 5 accounts, the 3 months of fees without a number, gross before producer pay, no lifetime total", () => {
     const { articleText } = renderPage();
-    expect(articleText).toMatch(/42 qualified sales meetings/);
-    expect(articleText).toMatch(/about 8 bound accounts/);
+    expect(articleText).toMatch(/24 qualified sales meetings/);
+    expect(articleText).toMatch(/about 5 bound accounts/);
     expect(articleText).toMatch(/3 months of (plan )?fees/i);
     expect(articleText).not.toMatch(/\$12,500/);
-    expect(articleText).toMatch(/about \$25,000 of (gross )?commission/);
+    expect(articleText).toMatch(/about \$14,400 of (gross )?commission/);
     expect(articleText).toMatch(/before producer pay/i);
     expect(articleText).toMatch(/illustration/i);
     expect(articleText).not.toMatch(/lifetime/i);

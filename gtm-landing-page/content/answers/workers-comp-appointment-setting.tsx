@@ -13,7 +13,7 @@ import { ComparisonTable, type AnswerPageProps } from '@/components/answer/Answe
  *  - Contact insureds mid-year or quarterly to update payroll and avoid a year-end shock audit: MEASURED, Big I
  *    "Back to Basics, Lead with Workers Compensation Coverage", page opened 2026-11-30. The page gives no renewal lead time.
  *  - The renewal-window table (days before renewal) is OUR OWN ESTIMATE, no study behind it. It says so on the page.
- *  - Offer facts (12 then 15 qualified sales meetings, four tests, domains we own) match /outsourced-sdr-insurance-agency
+ *  - Offer facts (8 qualified sales meetings a month, four tests, domains we own) match /outsourced-sdr-insurance-agency
  *    and 00_foundation/offer-v3.md. No price (Max 2026-11-21).
  *  - Proof: none. No insurance row in funnel-tracker.md is QUOTABLE (Cosmo and Heritage are PENDING MAX), so none is quoted.
  */
@@ -42,7 +42,7 @@ export const CONTENT: AnswerPageProps = {
   eyebrow: 'For owners of commercial P&C and benefits agencies with 2 or more producers. Not for solo agents or personal lines shops.',
   h1: 'Workers comp appointment setting for 5 to 200 employee businesses, without burning your agency name',
   lede:
-    "To get workers comp meetings with 5 to 200 employee businesses without burning your agency's name, go after owners by renewal date and payroll, send from domains that are not yours, and count a meeting as qualified only when the decider is in the room. Keep Gmail spam complaints under 0.3%, Google's hard line, and under 0.10% if you can, so one bad week never reaches your own inbox. Ours are qualified sales meetings held live, 12 in month one and 15 a month after. Solo agent or personal lines shop, this page isn't for you.",
+    "To get workers comp meetings with 5 to 200 employee businesses without burning your agency's name, go after owners by renewal date and payroll, send from domains that are not yours, and count a meeting as qualified only when the decider is in the room. Keep Gmail spam complaints under 0.3%, Google's hard line, and under 0.10% if you can, so one bad week never reaches your own inbox. Ours are qualified sales meetings held live, 8 a month. Solo agent or personal lines shop, this page isn't for you.",
   published: PUBLISHED,
   updated: UPDATED,
   sections: [

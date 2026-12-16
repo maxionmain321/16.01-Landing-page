@@ -45,8 +45,8 @@ import { CallDataBox } from '@/components/answer/CallDataBox'
  *  bigger accounts and the renewal date, so the section says that. The Florida owner quote is from buyer-voice
  *  2026-10-24 (Gilbert 10-02, 16:31). No new research numbers; the ones used were already on the page.
  * Offer numbers come from 00_foundation/offer-v3.md only. The money is shown over 3 months (Max, 2026-11-16):
- * 12 + 15 + 15 = 42 meetings, 1 in 5 close, about 8 accounts, about $25,000 of gross commission a year before producer
- * pay, year two about $21,000 at 84%, against 3 months of plan fees. Never a lifetime total.
+ * 8 + 8 + 8 = 24 meetings, 1 in 5 close, about 5 accounts, about $14,400 of gross commission a year before producer
+ * pay, year two about $12,000 at 84%, against 3 months of plan fees. Never a lifetime total.
  *  - Call data box (MAX-738, 2026-12-13, Max lifted the page locks): referrals, one person does all the selling, names but no door, own outbound stopped. Counts, examples and the methodology line come
  *    from content/research/call-findings.tsx, recounted from the 25 qualifying packets; call ids only there and on MAX-738.
  */
@@ -307,8 +307,8 @@ export const CONTENT: AnswerPageProps = {
       body: (
         <>
           <p>
-            12 + 15 + 15 is 42 qualified sales meetings, close 1 in 5, about 8 bound accounts, about
-            $25,000 of gross commission a year before producer pay, against 3 months of plan fees. Agencies keep about 84% of accounts, Liberty Mutual&apos;s figure, so year two on the same book is about $21,000.
+            8 + 8 + 8 is 24 qualified sales meetings, close 1 in 5, about 5 bound accounts, about
+            $14,400 of gross commission a year before producer pay, against 3 months of plan fees. Agencies keep about 84% of accounts, Liberty Mutual&apos;s figure, so year two on the same book is about $12,000.
           </p>
           <MeetingsFunnel paid={null} />
           <p>
@@ -318,11 +318,11 @@ export const CONTENT: AnswerPageProps = {
           </p>
           <p>
             Cancel any month, no share of your commission, held live, no-shows replaced.
-            Plans are sized to your agency: the standard is 15 qualified appointments a month, with smaller starting plans and plans for fewer, larger accounts. Credit for
+            Plans are sized to your agency: they start at 8 qualified meetings a month, and larger markets are scoped on a call. Cash back for
             every meeting we miss, your counties never resold.
           </p>
           <p>
-            If your cause is the service trap we&apos;ll make it worse, 15 meetings on producers who can&apos;t get to
+            If your cause is the service trap we&apos;ll make it worse, 8 meetings a month on producers who can&apos;t get to
             their renewals. Run the check,{' '}
             <a href="/#book-call" className="underline underline-offset-2">
               book a call
@@ -403,7 +403,7 @@ export const CONTENT: AnswerPageProps = {
     },
     {
       label:
-        'Maxionlabs, pricing page: the standard plan, smaller plans and terms',
+        'Maxionlabs, pricing page: the plan, the miss terms and how to cancel',
       url: 'https://www.maxionlabs.com/#price',
     },
   ],

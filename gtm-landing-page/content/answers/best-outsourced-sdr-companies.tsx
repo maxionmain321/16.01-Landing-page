@@ -246,7 +246,7 @@ export const CONTENT: AnswerPageProps = {
   faq: [
     {
       q: 'How much does an outsourced SDR for an insurance agency cost?',
-      a: 'It depends what is sold. Abstrakt starts at $5,000 a month for its Outbound BDR program, InsureLeads sells a setter seat from $2,500 a month, Aptix charges $149 for a one-week 20-hour pilot, and Quality Contact Solutions says to expect about $35 an hour under 1,000 hours a month. Maxionlabs is $4,725 a month for 15 qualified appointments as standard, with smaller and custom plans. CFE Marketing prices on a call. All read 2026-12-13.',
+      a: 'It depends what is sold. Abstrakt starts at $5,000 a month for its Outbound BDR program, InsureLeads sells a setter seat from $2,500 a month, Aptix charges $149 for a one-week 20-hour pilot, and Quality Contact Solutions says to expect about $35 an hour under 1,000 hours a month. Maxionlabs plans start at $2,880 a month for 8 qualified meetings held, with larger plans scoped on a call. CFE Marketing prices on a call. All read 2026-12-13.',
     },
     {
       q: 'Does the outsourced SDR use my list or build one?',

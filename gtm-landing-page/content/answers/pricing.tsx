@@ -1,6 +1,7 @@
 import { ComparisonTable } from '@/components/answer/AnswerPage'
 import type { AnswerPageProps } from '@/components/answer/AnswerPage'
 import { MUTED, INK, SERIF } from '@/components/home/InsuranceHome'
+import { PRICE_STANDARD_LINE, PRICE_FLEX_LINE, PAY_SENTENCE } from '@/lib/pricing-copy'
 import { PricingOneNumber, PricingFourChecks, PricingFloorNotTarget, SetVsHeld, MeetingsFunnel } from '@/components/drawings'
 
 /**
@@ -17,10 +18,10 @@ import { PricingOneNumber, PricingFourChecks, PricingFloorNotTarget, SetVsHeld, 
  * appointment-cost folds into this page; its "set is not held, held is not qualified" section and SetVsHeld drawing
  * live here now.
  *
- * Wording (Max, 2026-11-16): 15 qualified LIVE sales meetings a month, 12 in month one, never "booked". A no-show does
+ * Wording (Max, 2026-11-16, re-cut 2026-12-16 MAX-948): 8 qualified LIVE sales meetings a month, no month-one ramp, never "booked". A no-show does
  * not count and is replaced. $25K premium or 20 enrolled lives is the FLOOR; a $75K or $100K account counts the same,
- * no extra charge. Money over 3 months only: 12 + 15 + 15 = 42 meetings, 1 in 5 close, about 8 accounts, about $25,000
- * of gross commission a year before producer pay, year two about $21,000 at 84%, against $14,175 month to month. Year one and year two, never a lifetime total.
+ * no extra charge. Money over 3 months only: 8 + 8 + 8 = 24 meetings, 1 in 5 close, about 5 accounts (24 / 5 = 4.8), about $14,400
+ * of gross commission a year before producer pay (4.8 x $25,000 x 12%), year two about $12,000 at 84% (14,400 x 0.84 = 12,096), against $8,640 month to month (3 x 2,880). Year one and year two, never a lifetime total.
  *
  * Every external number opened live on 2026-11-16, URL in SOURCES:
  *  - BLS, insurance sales agents, median annual wage $62,280 (May 2025). The OOH page refuses curl, so the figure was
@@ -62,29 +63,26 @@ export const PRICING_PAGE: AnswerPageProps = {
   eyebrow: 'Pricing, for owners of commercial P&C and benefits agencies with 2 or more producers. Not for solo agents or personal lines shops.',
   path: '/pricing',
   seeAlso: [{ path: '/case-studies', label: 'Case studies' }],
-  h1: 'What does Maxionlabs cost, and what do you get for the $4,725 a month?',
+  h1: 'What does Maxionlabs cost, and what do you get for the $2,880 a month?',
   lede:
-    "As of November 2026, Maxionlabs' standard plan is 4,725 USD a month, month to month, for 15 qualified appointments. Plans are sized to your agency: the standard is 15 qualified appointments a month, with smaller starting plans and plans built around fewer, larger accounts. You get 15 qualified live sales meetings a month between your producers and decision makers of commercial accounts above your floor, 12 in month one because of ramp up. A no-show doesn't count, we replace it. Paid upfront monthly through Stripe, $4,725 a month, month to month, cancel any month, and every meeting we come in short is credited, with any credit we owe you paid back in cash if you cancel.",
+    `${PRICE_STANDARD_LINE} ${PRICE_FLEX_LINE} You get 8 qualified live sales meetings a month between your producers and decision makers of commercial accounts above your floor. A no-show doesn't count toward the 8. ${PAY_SENTENCE}`,
   published: '2026-11-15',
-  updated: '2026-11-20',
+  updated: '2026-12-16',
   sections: [
     {
       id: 'cost',
-      heading: 'Maxionlabs costs $4,725 a month, leave any month',
+      heading: 'Maxionlabs plans start at $2,880 a month, leave any month',
       body: (
         <>
           <Idea>One number, nothing behind it.</Idea>
           <p>
-            $4,725 a month, paid upfront, auto-renews. No setup fee, no cut of your commission or premium, nothing per
-            meeting on top.
+            $2,880 a month, paid upfront, renews monthly until you cancel. Nothing per meeting on top. Larger plans are
+            scoped on a call.
+          </p>
+          <p>
+            Month to month. Cancel any month. No setup fee, no contract term, no share of your commission.
           </p>
           <PricingOneNumber />
-          <p data-testid="price-option">
-            <strong>For agencies that want one big new account a month, not a full calendar:</strong> 5 qualified
-            appointments a month at $450 each, $2,250 a month, for businesses with 30+ enrolled lives or $40K+ in annual
-            premium. Month one guarantees 4. $450 credit per miss, paid back in cash on cancellation. Counties locked,
-            no commission share.
-          </p>
           <p>
             Your producer runs the meeting and closes it. Your side is an hour a week on copy and targeting.
           </p>
@@ -93,7 +91,7 @@ export const PRICING_PAGE: AnswerPageProps = {
     },
     {
       id: 'qualified',
-      heading: 'Qualified is four things in writing, and every miss is $315 back',
+      heading: 'Qualified is four things in writing, and every miss is $360 back',
       body: (
         <>
           <Idea>Set isn&apos;t held, held isn&apos;t qualified, so I write qualified down.</Idea>
@@ -115,7 +113,7 @@ export const PRICING_PAGE: AnswerPageProps = {
           <p>Every yes gets a call from us first, and we check it against what you wrote.</p>
           <PricingFourChecks />
           <SetVsHeld />
-          <p>$315 is $4,725 divided by 15.</p>
+          <p>Every meeting short of the 8 that month is $360 back in cash, paid at month end. $360 is $2,880 divided by 8.</p>
           <PricingFloorNotTarget />
         </>
       ),
@@ -127,22 +125,22 @@ export const PRICING_PAGE: AnswerPageProps = {
         <>
           <Idea>Judge the fee on the book 3 months leaves behind.</Idea>
           <p>
-            Three months is 12 + 15 + 15, 42 qualified sales meetings. Close 1 in 5, about 8 bound accounts, at $25,000
-            premium and 12% commission about $25,000 of gross commission a year before producer pay, against $14,175
+            Three months is 8 + 8 + 8, 24 qualified sales meetings. Close 1 in 5, about 5 bound accounts, at $25,000
+            premium and 12% commission about $14,400 of gross commission a year before producer pay, against $8,640
             month to month. An illustration, I&apos;m not quoting a result.
           </p>
           <p>
             It renews. The average agency keeps about 84% of its accounts (Liberty Mutual, IA Magazine), so year two on
-            the same book is about $21,000 for nothing more.
+            the same book is about $12,000 for nothing more.
           </p>
-          <MeetingsFunnel paid="$14,175" />
+          <MeetingsFunnel paid="$8,640" />
           <p>And 1 in 5 is the low end, it can easily be more.</p>
           <p>
             Better close rate. Owners on my calls tell me they close 50% and up once the decision maker is actually in the
-            room. At 1 in 2 the same 42 meetings are about 21 accounts, like $63,000 a year.
+            room. At 1 in 2 the same 24 meetings are about 12 accounts, like $36,000 a year.
           </p>
           <p>Bigger accounts. A $75,000 account is 3x the commission and still counts as one meeting.</p>
-          <p>More meetings. If we land more than 15 in a month, you don&apos;t pay more for them.</p>
+          <p>More meetings. If we land more than 8 in a month, you don&apos;t pay more for them.</p>
           <Quote text="better producers are closing 75%, newer, younger producers 20%." who="Owner, commercial P&C agency, Tennessee" />
           <p>
             Put your own premium, commission and close rate into the{' '}
@@ -217,10 +215,10 @@ export const PRICING_PAGE: AnswerPageProps = {
           <p>
             Payscale puts the average SDR at $53,192 in 2026, Built In at $57,921 base and $83,110 total. Add data, a
             dialer, domains, a CRM seat and your hours managing them, call it $7,000 to $8,000 a month, my estimate, and
-            it runs whether 15 meetings land or 3.
+            it runs whether 8 meetings land or 3.
           </p>
           <p>
-            We&apos;re that seat without the hire, with the shortfall on us. If your setter already hits 15 qualified a
+            We&apos;re that seat without the hire, with the shortfall on us. If your setter already hits 8 qualified a
             month, keep them.
           </p>
         </>
@@ -241,7 +239,7 @@ export const PRICING_PAGE: AnswerPageProps = {
                   '$5,190 at the median salary, before draw and benefits (BLS, May 2025).',
                   'Per lead. $1,000 of setting cost per sale at a 50% close (Insurance Journal, 2018).',
                   '$4,400 to $4,800 base, about $6,900 with commission (Payscale, Built In, 2026), plus tools.',
-                  '$4,725, month to month.',
+                  'From $2,880, month to month.',
                 ],
               },
               {
@@ -250,7 +248,7 @@ export const PRICING_PAGE: AnswerPageProps = {
                   'Two or three years to significant results (Reagan Consulting).',
                   'Days to a list, then your dial time.',
                   'Two to four months to hire and ramp (our estimate).',
-                  '12 in the first 30 days from the first email.',
+                  'No month-one ramp: 8 qualified meetings a month from month one.',
                 ],
               },
               {
@@ -263,7 +261,7 @@ export const PRICING_PAGE: AnswerPageProps = {
                   'The salary and the draw. 43 in 100 never validate (IA Magazine).',
                   'Paid per lead whether anyone picked up.',
                   'Salary runs regardless. The process leaves with the person.',
-                  '$315 back per missed meeting, cancel any month.',
+                  '$360 back in cash per missed meeting, cancel any month.',
                 ],
               },
               {
@@ -287,11 +285,11 @@ export const PRICING_PAGE: AnswerPageProps = {
         <>
           <Idea>About half the owners I&apos;ve talked to since October were never our buyer.</Idea>
           <ul className="list-disc pl-5 flex flex-col gap-1.5">
-            <li>If you&apos;re a solo agent, 15 live meetings a month on top of your service book is a second job.</li>
+            <li>If you&apos;re a solo agent, 8 live meetings a month on top of your service book is a second job.</li>
             <li>If you&apos;re personal lines led or captive, the commission per account won&apos;t pay the fee back.</li>
             <li>If nobody besides you can take a sales meeting, the credits make us cheaper, they don&apos;t make us useful.</li>
             <li>If you want free samples or pay on close, the credits are the risk we carry.</li>
-            <li>If you&apos;re shopping on price, the $4,725 doesn&apos;t move.</li>
+            <li>If you&apos;re shopping on price, the $2,880 doesn&apos;t move.</li>
           </ul>
           <p>
             Everyone else, 20 minutes with me,{' '}
@@ -307,7 +305,7 @@ export const PRICING_PAGE: AnswerPageProps = {
   faq: [
     {
       q: 'How much does Maxionlabs cost per month?',
-      a: '$4,725 a month, month to month, for 15 qualified live sales meetings, 12 in month one. No setup fee, no commission share. For one big new account a month instead of a full calendar: 5 appointments at $450 each, $2,250 a month.',
+      a: 'Plans start at $2,880 a month, month to month, for 8 qualified live sales meetings a month. No setup fee, no commission share, cancel any month. Larger plans are scoped on a call.',
     },
     {
       q: 'Is $25,000 in premium the size of account you go after?',
@@ -318,8 +316,8 @@ export const PRICING_PAGE: AnswerPageProps = {
       a: '$62,280 median wage in May 2025 (Bureau of Labor Statistics), before benefits and the draw. Validation takes three years and 57% get there (IA Magazine).',
     },
     {
-      q: 'What happens if you deliver fewer than 15 meetings?',
-      a: 'Each meeting short of 15 (12 in month one) is a $315 credit on the next invoice. A no-show is replaced, a meeting that fails the four conditions does not count.',
+      q: 'What happens if you deliver fewer than 8 meetings?',
+      a: 'Each meeting short of 8 is $360 back in cash at month end. $360 is $2,880 divided by 8. A no-show does not count toward the 8, and a meeting that fails the four conditions does not count.',
     },
   ],
   sources: [

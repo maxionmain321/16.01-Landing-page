@@ -47,8 +47,8 @@ import { TwoBuckets, CalendarTest, ProducerTimeline, StackedCost, MeetingsFunnel
  *  - pay structures in use, 2012 benchmark of 451 commercial producers: Insurance Business, Jan 2015 (source 8)
  *  - 84% average agency retention, Liberty Mutual study: IA Magazine, Jul 2026 (source 9, already cited on the
  *    appointment-cost page)
- * The money is shown over 3 months (Max, 2026-11-16): 12 + 15 + 15 = 42 meetings, 1 in 5 close, about 8 accounts, about
- * $25,000 of gross commission a year before producer pay, year two about $21,000 at 84%, against 3 months of plan fees (no price on this page, Max 2026-11-21: the number lives on /pricing). Year one and year two only, never a lifetime total.
+ * The money is shown over 3 months (Max, 2026-11-16): 8 + 8 + 8 = 24 meetings, 1 in 5 close, about 5 accounts, about
+ * $14,400 of gross commission a year before producer pay, year two about $12,000 at 84%, against 3 months of plan fees (no price on this page, Max 2026-11-21: the number lives on /pricing). Year one and year two only, never a lifetime total.
  * Offer numbers come from 00_foundation/offer-v3.md only. The 52% figure in the ops research file could not be traced
  * to a live page, so it is not used here.
  *
@@ -219,7 +219,7 @@ export const CONTENT: AnswerPageProps = {
                 'Time to the first qualified sales meeting',
                 'Weeks to months, licensing, onboarding, dials',
                 'A few weeks, if you write the list',
-                'Inside 30 days, 12 in month one, 15 a month after',
+                '8 qualified meetings a month from month one',
               ],
               [
                 'Risk if it fails',
@@ -334,9 +334,9 @@ export const CONTENT: AnswerPageProps = {
         <>
           <Idea>One month is a sample, three months is a book that renews.</Idea>
           <p>
-            A $25,000 account at 12% commission is about $3,000 of agency commission a year, gross, before producer pay, only an illustration. 12 + 15 + 15 is 42 qualified sales meetings, close 1 in 5, about 8
-            bound accounts, about $25,000 of gross commission a year against 3 months of plan fees. At 84% retention, the Liberty Mutual figure in IA Magazine, year
-            two is about $21,000 for nothing more.
+            A $25,000 account at 12% commission is about $3,000 of agency commission a year, gross, before producer pay, only an illustration. 8 + 8 + 8 is 24 qualified sales meetings, close 1 in 5, about 5
+            bound accounts, about $14,400 of gross commission a year against 3 months of plan fees. At 84% retention, the Liberty Mutual figure in IA Magazine, year
+            two is about $12,000 for nothing more.
           </p>
           <MeetingsFunnel paid={null} />
           <p>The floor is only a floor, a $75,000 or $100,000 account counts as one meeting, no extra charge.</p>
@@ -356,7 +356,7 @@ export const CONTENT: AnswerPageProps = {
             <a href="/pricing" className="underline underline-offset-2">
               what qualified sales meetings cost
             </a>
-            . Plans are sized to your agency: the standard is 15 qualified appointments a month, with smaller starting plans and plans built around fewer, larger accounts. Held live, no-shows replaced, credit per meeting we miss, counties locked.
+            . Plans are sized to your agency: they start at 8 qualified meetings a month, and larger markets are scoped on a call. Held live, no-shows replaced, credit per meeting we miss, counties locked.
           </p>
           <p>
             <a href="/commercial-insurance-appointment-setting" className="underline underline-offset-2">
@@ -448,7 +448,7 @@ export const CONTENT: AnswerPageProps = {
     },
     {
       label:
-        'Maxionlabs, pricing page: the standard plan, smaller plans and terms',
+        'Maxionlabs, pricing page: the plan, the miss terms and how to cancel',
       url: 'https://www.maxionlabs.com/#price',
     },
   ],

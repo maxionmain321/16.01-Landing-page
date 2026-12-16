@@ -27,8 +27,8 @@ function Bar({ x, value, label, sub, fill, amber }: { x: number; value: number; 
 }
 
 /**
- * Three months of the service against the book it leaves behind, as an illustration: $14,175 paid month to month
- *, about $25,000 of gross commission in year one, about $21,000 in year two at 84% retention.
+ * Three months of the service against the book it leaves behind, as an illustration: $8,640 paid month to month (3 x 2,880)
+ * , about $14,400 of gross commission in year one (4.8 accounts x $25,000 x 12%), about $12,000 in year two at 84% retention (14,400 x 0.84 = 12,096).
  */
 export function ThreeMonthsPaidVsBook() {
   return (
@@ -36,13 +36,13 @@ export function ThreeMonthsPaidVsBook() {
       id="three-months-paid-vs-book"
       viewBox="0 0 640 290"
       title="3 months paid against the book it leaves"
-      desc="Three bars on one baseline. The first, outlined in amber, is $14,175 paid for 3 months,. The second, shaded indigo, is about $25,000 of gross commission in year one from about 8 bound accounts. The third, also shaded, is about $21,000 in year two at 84% retention, with nothing more paid."
-      caption="Three months, as an illustration. $14,175 paid month to month, against about $25,000 of gross commission in year one from about 8 bound accounts and about $21,000 in year two at 84% retention, nothing more paid. Gross, before producer pay."
+      desc="Three bars on one baseline. The first, outlined in amber, is $8,640 paid for 3 months. The second, shaded indigo, is about $14,400 of gross commission in year one from about 5 bound accounts. The third, also shaded, is about $12,000 in year two at 84% retention, with nothing more paid."
+      caption="Three months, as an illustration. $8,640 paid month to month, against about $14,400 of gross commission in year one from about 5 bound accounts and about $12,000 in year two at 84% retention, nothing more paid. Gross, before producer pay."
     >
       <path d="M 40 240 Q 320 243 600 239" {...STROKE} />
-      <Bar x={80} value={14175} label="$14,175 paid" sub="3 months, month to month" amber />
-      <Bar x={260} value={25000} label="about $25,000" sub="year one, about 8 accounts" fill />
-      <Bar x={440} value={21000} label="about $21,000" sub="year two, 84% kept" fill />
+      <Bar x={80} value={8640} label="$8,640 paid" sub="3 months, month to month" amber />
+      <Bar x={260} value={14400} label="about $14,400" sub="year one, about 5 accounts" fill />
+      <Bar x={440} value={12000} label="about $12,000" sub="year two, 84% kept" fill />
       <Label x={320} y={282} anchor="middle" size={12} fill={MUTED_HEX}>
         gross commission, before producer pay. an illustration, not a quote
       </Label>

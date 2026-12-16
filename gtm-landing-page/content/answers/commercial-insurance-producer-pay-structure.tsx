@@ -30,7 +30,7 @@ import { ComparisonTable, type AnswerPageProps } from '@/components/answer/Answe
  *    nonsolicitation: Lagos and Tatum, Insurance Journal, April 3, 2017.
  *  - The first-year table is OUR EXAMPLE, built from the BLS median and the 40% commercial new-business split. Labelled
  *    so on the page. Payroll tax and benefits left out.
- *  - Offer facts (12 then 15 qualified sales meetings) from 00_foundation/offer-v3.md via the validation page. No price.
+ *  - Offer facts (8 qualified sales meetings a month) from 00_foundation/offer-v3.md via the validation page. No price.
  *  - Proof: none quoted; no insurance row in funnel-tracker.md is QUOTABLE.
  *  - Not used: thehartford.com producer-compensation pages are carrier-to-agency commission, not agency-to-producer pay.
  *    ilbigi.org Agency Compensation 360 page has no figures (results to participants only); its employment-law page
@@ -197,8 +197,7 @@ export const CONTENT: AnswerPageProps = {
           <Idea>You are paying $5,190 a month for their time. It pays back only if their calendar fills with owners.</Idea>
           <p>
             Every month in the table above where they aren&apos;t in front of owners is a month of pay with nothing written
-            against it. That part you can buy. Ours are qualified sales meetings, held live, 12 in month one and 15 a month
-            after, so the draw goes on meetings instead of on building a list.
+            against it. That part you can buy. Ours are qualified sales meetings, held live, 8 a month, so the draw goes on meetings instead of on building a list.
           </p>
           <p>
             Whether to hire first or buy meetings first is on{' '}

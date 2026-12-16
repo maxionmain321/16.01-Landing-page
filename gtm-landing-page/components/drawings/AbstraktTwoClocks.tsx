@@ -32,7 +32,7 @@ function Strip({ y, ticks, color }: { y: number; ticks: number[]; color: string 
 
 /**
  * When the count gets checked. Abstrakt: the agreed number is measured at the end of the year, and a miss means they work
- * free until they hit it. Maxionlabs: 15 is checked every month, $315 back per miss, and the owner can leave any month.
+ * free until they hit it. Maxionlabs: 8 is checked every month, $360 back per miss, and the owner can leave any month.
  */
 export function AbstraktTwoClocks() {
   const topY = 62
@@ -60,7 +60,7 @@ export function AbstraktTwoClocks() {
         Maxionlabs
       </Label>
       <Label x={X0 + 110} y={bottomY - 30} size={11} fill={MUTED_HEX}>
-        15 qualified sales meetings, measured every month
+        8 qualified sales meetings, measured every month
       </Label>
       <Strip y={bottomY} ticks={[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]} color={ACCENT_HEX} />
       <Label x={X0} y={bottomY + BOX + 38} size={12} fill={ACCENT_HEX} weight={600}>

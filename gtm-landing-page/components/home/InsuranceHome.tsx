@@ -976,7 +976,7 @@ function Price() {
             <div>
               <p className={`${SERIF} text-[40px] lg:text-[48px] ${INK} leading-none`}>Plans sized to your agency</p>
               <p data-testid="price-flex" className={`mt-3 text-sm ${MUTED} max-w-xl`}>
-                Plans are sized to your agency: the standard is 15 qualified appointments a month, with smaller starting plans and plans built around fewer, larger accounts.
+                Plans are sized to your agency: they start at 8 qualified meetings a month, and larger markets are scoped on a call.
               </p>
               <p className={`mt-2 text-sm ${MUTED}`}>
                 Month to month, cancel anytime. No share of your commission.{' '}

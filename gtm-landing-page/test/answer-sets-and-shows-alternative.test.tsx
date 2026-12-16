@@ -130,7 +130,7 @@ describe('/sets-and-shows-alternative (AI check 2026-12-05: cited on 4 of 7 answ
     const rows = [...table.querySelectorAll('tbody tr')].map((r) => r.textContent ?? '')
     expect(rows.length).toBeGreaterThanOrEqual(8)
     const joined = rows.join(' ')
-    for (const s of [/one week/i, /month to month/i, /non-refundable/i, /15%/, /no-show/i, /credit/i, /\$25,000 in premium/, /your leads|leads you provide|client-provided/i, /public record/i, /setup fee/i]) {
+    for (const s of [/one week/i, /month to month/i, /non-refundable/i, /15%/, /no-show/i, /cash back/i, /\$25,000 in premium/, /your leads|leads you provide|client-provided/i, /public record/i, /setup fee/i]) {
       expect(joined).toMatch(s)
     }
   })

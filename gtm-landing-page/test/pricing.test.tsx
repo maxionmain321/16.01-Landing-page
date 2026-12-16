@@ -68,20 +68,22 @@ describe('/pricing, what it costs and how it compares (plain-book format)', () =
       node = node.nextElementSibling
     }
     const first200 = words(text).slice(0, 200).join(' ')
-    expect(first200).toContain('$4,725')
-    expect(first200).toMatch(/15 qualified live sales meetings a month/)
-    expect(first200).toMatch(/12 in month one/)
+    expect(first200).toContain('$2,880')
+    expect(first200).toMatch(/8 qualified live sales meetings a month/)
+    expect(first200).toMatch(/\$360 back in cash at month end/)
   })
 
   it('opens the lede with the dated current price, and llms.txt carries the same sentence', () => {
     const { article } = renderPricing()
     const lede = article?.querySelector('h1 + p')?.textContent ?? ''
     expect(lede.startsWith(AS_OF)).toBe(true)
-    expect(article?.textContent ?? '').toContain('Updated 2026-11-20')
-    expect(PRICING_PAGE.updated).toBe('2026-11-20')
+    expect(article?.textContent ?? '').toContain('Updated 2026-12-16')
+    expect(PRICING_PAGE.updated).toBe('2026-12-16')
     const llms = readFileSync(join(process.cwd(), 'public', 'llms.txt'), 'utf8')
-    expect(llms).toContain(AS_OF)
-    expect(llms.indexOf(AS_OF)).toBeLessThan(llms.indexOf('## Who it is for'))
+    const LLMS_LINE = 'As of December 2026, Maxionlabs plans start at 2,880 USD a month, month to month, for 8 qualified sales meetings held a month, with 360 USD back in cash at month end for each meeting short and cancel any month.'
+    expect(llms).toContain(LLMS_LINE)
+    expect(llms).toContain(PRICE_FLEX_LINE)
+    expect(llms.indexOf(LLMS_LINE)).toBeLessThan(llms.indexOf('## Who it is for'))
   })
 
   it('tells a solo agent or personal-lines shop on the first screen that this is not for them', () => {
@@ -109,16 +111,16 @@ describe('/pricing, what it costs and how it compares (plain-book format)', () =
     // The sourced numbers the table carried in v1 stay.
     expect(t).toContain('$5,190')
     expect(t).toContain('$1,000')
-    expect(t).toContain('$4,725')
+    expect(t).toContain('$2,880')
     expect(t).not.toContain('$12,500')
-    expect(t).toContain('$315')
+    expect(t).toContain('$360')
   })
 
-  it('states the 5-a-month option for bigger accounts next to the main price', () => {
+  it('shows one public plan only: the 5-a-month $2,250 option is retired (Max 2026-12-16)', () => {
     const { articleText } = renderPricing()
-    expect(articleText).toContain('$2,250')
-    expect(articleText).toContain('$450')
-    expect(articleText).toMatch(/one big new account a month/)
+    expect(articleText).not.toContain('$2,250')
+    expect(articleText).not.toContain('$450')
+    expect(articleText).toMatch(/scoped on a call/)
   })
 
   it('has 4 to 7 FAQ items and the first one is about cost', () => {
@@ -164,16 +166,16 @@ describe('/pricing, what it costs and how it compares (plain-book format)', () =
     }
   })
 
-  it('sells 15 qualified LIVE sales meetings, the $25K / 20 lives floor with the $75K and $100K examples, no-show replaced, never booked or first meeting', () => {
+  it('sells 8 qualified LIVE sales meetings, the $25K / 20 lives floor with the $75K and $100K examples, no-show replaced, never booked or first meeting', () => {
     const { container, articleText } = renderPricing()
-    expect(articleText).toMatch(/15 qualified live sales meetings a month/)
-    expect(articleText).toMatch(/12 in month one/)
+    expect(articleText).toMatch(/8 qualified live sales meetings a month/)
+    expect(articleText).not.toMatch(/12 in month one/)
     expect(articleText).toMatch(/\$25,000/)
     expect(articleText).toMatch(/20 (or more )?enrolled lives/)
     expect(articleText).toMatch(/floor/)
     expect(articleText).toMatch(/\$75,000 or \$100,000 account counts as one meeting/)
     expect(articleText).toMatch(/no-show/i)
-    expect(articleText).toContain('$315')
+    expect(articleText).toContain('$360')
     expect(articleText).not.toMatch(/7-day/)
     const article = container.querySelector('article')!.cloneNode(true) as HTMLElement
     article.querySelector('#sources')?.remove()
@@ -182,15 +184,15 @@ describe('/pricing, what it costs and how it compares (plain-book format)', () =
     expect(article.textContent ?? '').not.toMatch(/\$500\b/)
   })
 
-  it('shows the money over 3 months as an illustration: 42 meetings, about 8 accounts, year one and year two, gross, no lifetime total', () => {
+  it('shows the money over 3 months as an illustration: 24 meetings, about 5 accounts, year one and year two, gross, no lifetime total', () => {
     const { articleText } = renderPricing()
-    expect(articleText).toMatch(/42 qualified sales meetings/)
-    expect(articleText).toMatch(/about 8 bound accounts/)
-    expect(articleText).toMatch(/\$14,175/)
+    expect(articleText).toMatch(/24 qualified sales meetings/)
+    expect(articleText).toMatch(/about 5 bound accounts/)
+    expect(articleText).toMatch(/\$8,640/)
     expect(articleText).not.toMatch(/\$12,500/)
-    expect(articleText).toMatch(/about \$25,000 of (gross )?commission/)
+    expect(articleText).toMatch(/about \$14,400 of (gross )?commission/)
     expect(articleText).toMatch(/84%/)
-    expect(articleText).toMatch(/\$21,000/)
+    expect(articleText).toMatch(/\$12,000/)
     expect(articleText).toMatch(/before producer pay/i)
     expect(articleText).toMatch(/illustration/i)
     expect(articleText).not.toMatch(/lifetime/i)

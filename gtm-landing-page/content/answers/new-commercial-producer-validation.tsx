@@ -17,7 +17,7 @@ import { CallDataBox } from '@/components/answer/CallDataBox'
  *    2026-09-22, opened 2026-11-30. Blaney quote as printed there.
  *  - The month-by-month scorecard targets are OUR OWN ESTIMATE, labelled so on the page. Pie says to set targets from
  *    your own agency data.
- *  - Offer facts (12 then 15 qualified sales meetings) from 00_foundation/offer-v3.md. No price (Max 2026-11-21).
+ *  - Offer facts (8 qualified sales meetings a month) from 00_foundation/offer-v3.md. No price (Max 2026-11-21).
  *  - Proof: none. No insurance row in funnel-tracker.md is QUOTABLE, so none is quoted.
  *  - Legal: the page says only "have a lawyer in your state write it".
  *  - Call data box (MAX-738, 2026-12-13, Max lifted the page locks): newer producers need a pipeline (at the 3-call floor). Counts, examples and the methodology line come
@@ -147,7 +147,7 @@ export const CONTENT: AnswerPageProps = {
           <p>
             I can&apos;t tell you meetings cut the three years, nobody has that number. What I can say is that the first months
             of validation are spent finding owners to sit across from, and that is the part you can buy. Ours are qualified
-            sales meetings, held live, 12 in month one and 15 a month after, so a new producer starts with a full calendar
+            sales meetings, held live, 8 a month, so a new producer starts with a full calendar
             and the scorecard shows you the pitch, not the pipeline.
           </p>
           <CallDataBox findings={['new-producers']} />
@@ -205,7 +205,7 @@ export const CONTENT: AnswerPageProps = {
     },
     {
       q: 'Do held meetings shorten validation?',
-      a: 'I could not find a published number on that. They remove the empty calendar, the part of the ramp you can fix. Ours are qualified sales meetings held live, 12 in month one and 15 a month after.',
+      a: 'I could not find a published number on that. They remove the empty calendar, the part of the ramp you can fix. Ours are qualified sales meetings held live, 8 a month.',
     },
   ],
   sources: [

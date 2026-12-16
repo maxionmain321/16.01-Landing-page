@@ -143,8 +143,7 @@ export const CONTENT: AnswerPageProps = {
             months (<R href={LSX.terms}>terms page</R>). Contract length and notice to cancel are not published on any page we read.
           </p>
           <p>
-            Ours is a credit off the next invoice for every meeting short of the monthly number, unused credit in cash when you
-            cancel, and a no-show is replaced. $25,000 in premium or 20 lives is a floor for what counts. Both of us may be month to month, you can only check that for us.
+            Ours is cash back at month end for every meeting short of the monthly number, and a no-show does not count. $25,000 in premium or 20 lives is a floor for what counts. Both of us may be month to month, you can only check that for us.
           </p>
         </>
       ),
@@ -159,7 +158,7 @@ export const CONTENT: AnswerPageProps = {
           rows={[
             {
               label: 'What you buy',
-              cells: ['A calling service for agencies, or appointments sold one at a time to agents', 'Qualified sales meetings held live with your producers, 15 a month, 12 in month one.'],
+              cells: ['A calling service for agencies, or appointments sold one at a time to agents', 'Qualified sales meetings held live with your producers, 8 a month.'],
             },
             {
               label: 'Who they serve',

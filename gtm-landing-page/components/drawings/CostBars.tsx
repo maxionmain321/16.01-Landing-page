@@ -22,29 +22,29 @@ function Bar({ x, value, label, filled }: { x: number; value: number; label: str
   )
 }
 
-/** Cash out over 12 and 36 months: a $60,000 producer draw against the $4,725 a month fee. */
+/** Cash out over 12 and 36 months: a $60,000 producer draw against the $2,880 a month fee. */
 export function CostBars() {
   return (
     <Drawing
       id="cost-bars"
       viewBox="0 0 640 320"
       title="Cash over 12 and 36 months"
-      desc="Four bars on one baseline. Over 12 months, a producer draw of about $60,000 next to Maxionlabs at $56,700. Over 36 months, a producer draw of up to $180,000 next to Maxionlabs at $170,100. The producer bars are white with an ink outline, the Maxionlabs bars are shaded indigo. The two bars in each pair are nearly the same height."
-      caption="The cash is close. About $60,000 of draw against $56,700 over 12 months, and up to $180,000 against $170,100 over 36."
+      desc="Four bars on one baseline. Over 12 months, a producer draw of about $60,000 next to Maxionlabs at $34,560 (12 x 2,880). Over 36 months, a producer draw of up to $180,000 next to Maxionlabs at $103,680 (36 x 2,880). The producer bars are white with an ink outline, the Maxionlabs bars are shaded indigo. In each pair the Maxionlabs bar is the shorter one."
+      caption="The cash is lower. About $60,000 of draw against $34,560 over 12 months, and up to $180,000 against $103,680 over 36."
     >
       {/* baseline */}
       <path d="M 40 262 Q 320 265 600 261" {...STROKE} />
 
       {/* 12 months */}
       <Bar x={96} value={60000} label="~$60,000" filled={false} />
-      <Bar x={184} value={56700} label="$56,700" filled />
+      <Bar x={184} value={34560} label="$34,560" filled />
       <Label x={172} y={288} anchor="middle" size={14} weight={600}>
         12 months
       </Label>
 
       {/* 36 months */}
       <Bar x={372} value={180000} label="up to $180,000" filled={false} />
-      <Bar x={460} value={170100} label="$170,100" filled />
+      <Bar x={460} value={103680} label="$103,680" filled />
       <Label x={448} y={288} anchor="middle" size={14} weight={600}>
         36 months
       </Label>
@@ -56,7 +56,7 @@ export function CostBars() {
       </Label>
       <path d="M 40 50 L 62 50 L 62 66 L 40 66 Z" {...STROKE} fill={ACCENT_HEX} fillOpacity={0.18} />
       <Label x={70} y={62} size={12} fill={MUTED_HEX}>
-        Maxionlabs standard plan, cancel any month
+        Maxionlabs from $2,880 a month, cancel any month
       </Label>
     </Drawing>
   )

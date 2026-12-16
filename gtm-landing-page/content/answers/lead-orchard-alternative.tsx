@@ -144,8 +144,7 @@ export const CONTENT: AnswerPageProps = {
             <R href={LO.terms}>terms page</R>). Notice to cancel and what happens to money billed in advance are not published.
           </p>
           <p>
-            Ours is a credit off the next invoice for every meeting short of the monthly number, unused credit in cash when you
-            cancel, and a no-show is replaced. $25,000 in premium or 20 lives is a floor for what counts. Both of us may be month to month, you can only check that for us.
+            Ours is cash back at month end for every meeting short of the monthly number, and a no-show does not count. $25,000 in premium or 20 lives is a floor for what counts. Both of us may be month to month, you can only check that for us.
           </p>
         </>
       ),
@@ -160,7 +159,7 @@ export const CONTENT: AnswerPageProps = {
           rows={[
             {
               label: 'What you buy',
-              cells: ['Exclusive, confirmed appointments set by phone, each replaced if it misses the guarantee', 'Qualified sales meetings held live with your producers, 15 a month, 12 in month one.'],
+              cells: ['Exclusive, confirmed appointments set by phone, each replaced if it misses the guarantee', 'Qualified sales meetings held live with your producers, 8 a month.'],
             },
             {
               label: 'Who they serve',
@@ -180,7 +179,7 @@ export const CONTENT: AnswerPageProps = {
             },
             {
               label: 'When a meeting misses',
-              cells: ['A replacement for a wrong class, a wrong territory or a cancellation', 'A credit per meeting short, cash when you cancel, no-shows replaced'],
+              cells: ['A replacement for a wrong class, a wrong territory or a cancellation', 'Cash back per meeting short, no-shows do not count'],
             },
             {
               label: 'Exclusivity',

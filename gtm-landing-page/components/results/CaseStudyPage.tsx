@@ -14,7 +14,7 @@ const A = 'text-accent hover:underline underline-offset-4'
  */
 export const COST_FAQ = {
   q: 'What would the same work cost a commercial insurance agency today?',
-  a: 'Qualified sales meetings with business owners above your premium floor, month to month. Plans are sized to your agency: the standard is 15 qualified appointments a month, with smaller starting plans and plans built around fewer, larger accounts.',
+  a: 'Qualified sales meetings with business owners above your premium floor, month to month. Plans are sized to your agency: they start at 8 qualified meetings a month, and larger markets are scoped on a call.',
 }
 
 export const NAMING_FAQ = {

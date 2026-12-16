@@ -16,10 +16,9 @@ const PERSON_ID = 'https://www.maxionlabs.com/about#max'
  */
 const ALLOWED_NUMBERS: Record<string, string> = {
   // offer-v3.md CURRENT INSURANCE OFFER
-  '4,725': 'price per month',
-  '15': 'qualified meetings a month from month two',
-  '12': 'month one',
-  '315': 'credit per meeting short',
+  '2,880': 'price per month',
+  '8': 'qualified meetings a month, the starting plan',
+  '360': 'cash back per meeting short',
   '7': 'Slipstream guaranteed count',
   '3': 'months, renewal window in the qualified definition',
   '20': 'minute call; also $20K contract ceiling',

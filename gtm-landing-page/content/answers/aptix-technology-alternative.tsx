@@ -169,8 +169,8 @@ export const CONTENT: AnswerPageProps = {
             The same page says &ldquo;We never promise a number of meetings&rdquo;, and its pilot page says &ldquo;No guaranteed bookings&rdquo; (<R href={APTIX.insurance}>insurance page</R>).
           </p>
           <p>
-            No page we read gives a notice to cancel the weekly package or a minimum number of weeks. Ours is a credit off the next
-            invoice for every meeting short of the monthly number, paid in cash when you cancel, and a no-show is replaced. $25,000
+            No page we read gives a notice to cancel the weekly package or a minimum number of weeks. Ours is cash back at month
+            end for every meeting short of the monthly number, and a no-show does not count. $25,000
             in premium or 20 lives is a floor for what counts.
           </p>
         </>
@@ -186,7 +186,7 @@ export const CONTENT: AnswerPageProps = {
           rows={[
             {
               label: 'What you buy',
-              cells: ['Setter hours, 20 to 56 a week, or a $149 one-week pilot', 'Qualified sales meetings held live with your producers, 15 a month, 12 in month one'],
+              cells: ['Setter hours, 20 to 56 a week, or a $149 one-week pilot', 'Qualified sales meetings held live with your producers, 8 a month'],
             },
             {
               label: 'Who finds the prospects',
@@ -218,7 +218,7 @@ export const CONTENT: AnswerPageProps = {
             },
             {
               label: 'Guarantee',
-              cells: ['None. Volume and show rates not guaranteed', 'A credit per meeting short, paid in cash when you cancel'],
+              cells: ['None. Volume and show rates not guaranteed', 'Cash back at month end per meeting short'],
             },
             {
               label: 'No-shows',
@@ -230,7 +230,7 @@ export const CONTENT: AnswerPageProps = {
             },
             {
               label: 'Refund',
-              cells: ['The $100 advance, only before onboarding begins', 'No refund on a payment, credits owed paid in cash'],
+              cells: ['The $100 advance, only before onboarding begins', 'No refund on a payment, cash back per meeting short'],
             },
             {
               label: 'Exclusivity',

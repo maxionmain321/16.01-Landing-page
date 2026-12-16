@@ -46,8 +46,8 @@ import {
  *    "willing to get a quote from anyone", fixed)
  * Owner quotes are anonymized owners and executives from our own discovery calls (OPS buyer-voice-2026-10-24.md,
  * research-2026-11-14/frame-calls.md and the lead files). Offer numbers from 00_foundation/offer-v3.md only, and never the price (Max, 2026-11-21: the number lives
- * on /pricing): 15 qualified sales meetings held live, 12 in month one, credit per miss, $25,000 premium
- * or 20 lives as a floor. Money shown over 3 months (12 + 15 + 15 = 42), gross before producer pay, year one, no
+ * on /pricing): 8 qualified sales meetings held live, cash back per miss, $25,000 premium
+ * or 20 lives as a floor. Money shown over 3 months (8 + 8 + 8 = 24), gross before producer pay, year one, no
  * lifetime total. The producer-cost comparison lives on /hire-producer-or-book-meetings and is linked, not repeated.
  */
 
@@ -362,17 +362,16 @@ export const CONTENT: AnswerPageProps = {
           </p>
           <p>
             Month to month, no share of your commission, held live, a no-show
-            replaced, credit for every meeting we miss, your counties locked.
-            Plans are sized to your agency, the standard is 15 qualified
-            appointments a month. Full terms on the{" "}
+            replaced, cash back for every meeting we miss, your counties locked.
+            Plans start at 8 qualified meetings a month. Terms on the{" "}
             <a href="/pricing" className={A}>
               pricing page
             </a>
             .
           </p>
           <p>
-            Over 3 months that&apos;s 42 qualified sales meetings, close 1 in 5
-            for about 8 bound accounts, about $25,000 of gross commission a year
+            Over 3 months that&apos;s 24 qualified sales meetings, close 1 in 5
+            for about 5 bound accounts, about $14,400 of gross commission a year
             before producer pay, against 3 months of plan fees. An illustration, your book will differ.
           </p>
           <MeetingsFunnel paid={null} />
@@ -433,7 +432,7 @@ export const CONTENT: AnswerPageProps = {
     },
     {
       label:
-        "Maxionlabs, pricing page: the standard plan, smaller plans and terms",
+        "Maxionlabs, pricing page: the plan, the miss terms and how to cancel",
       url: SRC.price,
     },
   ],

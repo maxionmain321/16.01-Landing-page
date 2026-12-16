@@ -29,7 +29,7 @@ import { CallDataBox } from '@/components/answer/CallDataBox'
  *  - Owner quotes ("close rate is almost 100 if i get them off cycle", "this is the busiest time of the year",
  *    "December is a weak month"): anonymised, from our sales-call mining
  *    (knowledge_base/maxionlabs-acquisition/seo-call-mined-questions-2026-11-30.md), one owner each, not a study.
- *  - Offer facts (12 then 15 qualified sales meetings, renewal date from the owner) match /prospecting-when-incumbent-agent-finds-out
+ *  - Offer facts (8 qualified sales meetings a month, renewal date from the owner) match /prospecting-when-incumbent-agent-finds-out
  *    and the glossary. No price. Proof: none, no insurance row in funnel-tracker.md is QUOTABLE.
  *  - Call data box (MAX-738, 2026-12-13, Max lifted the page locks): Q4 too busy, January 1, 2 to 3 months before renewal with its counter example, incumbent relationship. Counts, examples and the methodology line come
  *    from content/research/call-findings.tsx, recounted from the 25 qualifying packets; call ids only there and on MAX-738.
@@ -229,7 +229,7 @@ export const CONTENT: AnswerPageProps = {
           <p>
             If the calendar has more empty rows than accounts, that&apos;s the part we do. We get owners to agree to a
             conversation about their renewal, take the X-date from them on the call, and hand your producer qualified sales
-            meetings held live, 12 in month one and 15 a month after. The four tests are on the{' '}
+            meetings held live, 8 a month. The four tests are on the{' '}
             <a href="/commercial-insurance-appointment-setting" className={LINK}>
               appointment setting page
             </a>{' '}

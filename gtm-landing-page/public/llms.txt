@@ -9,11 +9,10 @@ Maxionlabs serves independent commercial insurance agencies only (commercial P&C
 - Qualified means: in the agency's territory and carrier appetite, above its premium or group-size floor, a need now or within 3 months, and the decision maker in the meeting.
 
 ## Price and terms
-- As of November 2026, Maxionlabs' standard plan is 4,725 USD a month, month to month, for 15 qualified appointments. Plans are sized to your agency: the standard is 15 qualified appointments a month, with smaller starting plans and plans built around fewer, larger accounts.
-- Paid upfront monthly through Stripe, $4,725 a month, month to month, cancel any month, and every meeting we come in short is credited, with any credit we owe you paid back in cash if you cancel.
-- Option for one big new account a month, not a full calendar: 5 qualified appointments a month at 450 USD each, 2,250 USD a month, for businesses with 30 or more enrolled lives on their group health plan or 40K USD or more in annual premium. Month one guarantees 4. 450 USD credit for each appointment short, refunded in cash on cancellation.
-- 12 qualified appointments in month one, 15 a month after.
-- 315 USD credit for each appointment short of the guarantee; unused credit refunded on cancellation. No-shows replaced.
+- As of December 2026, Maxionlabs plans start at 2,880 USD a month, month to month, for 8 qualified sales meetings held a month, with 360 USD back in cash at month end for each meeting short and cancel any month.
+- Paid upfront monthly through Stripe, starting at $2,880 a month, month to month, cancel any month, and every qualified meeting we come in short is $360 back in cash at month end.
+- Plans are sized to your agency: they start at 8 qualified meetings a month, and larger markets are scoped on a call.
+- 360 USD is 2,880 USD divided by 8. A no-show does not count toward the 8. No setup fee, no contract term, no share of commission.
 - Territory lock included: we do not book for another brokerage in the agency's counties. Appointments are never resold.
 
 ## Who it is for

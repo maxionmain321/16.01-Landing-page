@@ -2,23 +2,23 @@ import { Drawing, Label, STROKE, ACCENT_HEX, AMBER_HEX, MUTED_HEX } from './Draw
 
 /**
  * The price as one box, with what is inside it on the left and what is not on the invoice on the right.
- * Numbers drawn: $4,725, 15, 12.
+ * Numbers drawn: $2,880, 8.
  */
 export function PricingOneNumber() {
-  const inside = ['15 qualified live sales meetings a month', '12 in month one', 'a brief before each meeting', 'your market as CSV files you keep', 'the renewal calendar', 'your counties locked']
+  const inside = ['8 qualified live sales meetings a month', 'a brief before each meeting', 'your market as CSV files you keep', 'the renewal calendar', 'your counties locked']
   const notOn = ['no setup fee', 'no share of commission', 'no per-meeting invoice', 'no contract term']
   return (
     <Drawing
       id="pricing-one-number"
       viewBox="0 0 640 320"
-      title="One number, $4,725 a month"
-      desc="A big box in the middle reads $4,725 a month, month to month, cancel any month. Six lines on the left, each with a tick, list what is inside the price: 15 qualified live sales meetings a month, 12 in month one, a brief before each meeting, your market as CSV files you keep, the renewal calendar, your counties locked. Four lines on the right, each with a cross, list what is not on the invoice: no setup fee, no share of commission, no per-meeting invoice, no contract term."
-      caption="One number. $4,725 a month buys 15 qualified live sales meetings a month, 12 in month one, with the brief, the CSV files, the renewal calendar and your counties locked. Nothing else on the invoice."
+      title="One number, from $2,880 a month"
+      desc="A big box in the middle reads $2,880 a month, month to month, cancel any month. Five lines on the left, each with a tick, list what is inside the price: 8 qualified live sales meetings a month, a brief before each meeting, your market as CSV files you keep, the renewal calendar, your counties locked. Four lines on the right, each with a cross, list what is not on the invoice: no setup fee, no share of commission, no per-meeting invoice, no contract term."
+      caption="One number. $2,880 a month buys 8 qualified live sales meetings a month, with the brief, the CSV files, the renewal calendar and your counties locked. Nothing else on the invoice."
     >
       {/* the price box */}
       <path d="M 232 96 L 410 94 L 412 180 L 230 182 Z" {...STROKE} fill={ACCENT_HEX} fillOpacity={0.1} />
       <Label x={321} y={132} anchor="middle" size={24} weight={600}>
-        $4,725
+        $2,880
       </Label>
       <Label x={321} y={154} anchor="middle" size={12} fill={MUTED_HEX}>
         a month, month to month

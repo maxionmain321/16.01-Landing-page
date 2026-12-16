@@ -14,7 +14,7 @@ import { ComparisonTable, type AnswerPageProps } from '@/components/answer/Answe
  *  - The 90-day pilot length, the week-by-week scorecard and every "pass" line are OUR VIEW, no study behind them. The page says so.
  *  - How pilots are usually structured (fixed term, monthly fee or a fee per meeting held, credit or refund on a miss) is
  *    described as what to ask, not as a market survey. No vendor price is quoted. No price of ours (Max 2026-11-21): /pricing owns it.
- *  - Offer facts (12 then 15 qualified sales meetings, four tests, no-shows replaced, credit per miss, domains we own)
+ *  - Offer facts (8 qualified sales meetings a month, four tests, no-shows replaced, credit per miss, domains we own)
  *    match /outsourced-sdr-insurance-agency and 00_foundation/offer-v3.md.
  *  - Proof: none. No insurance row in funnel-tracker.md is QUOTABLE, so none is quoted.
  */
@@ -43,7 +43,7 @@ export const CONTENT: AnswerPageProps = {
   eyebrow: 'For owners of commercial P&C and benefits agencies with 2 or more producers. Not for solo agents or personal lines shops.',
   h1: 'What should an appointment setting pilot for an insurance agency include, and what should it cost?',
   lede:
-    "An appointment setting pilot for an insurance agency should include a written definition of a qualified meeting, a fixed term of about 90 days (our view), a count of qualified sales meetings held live with a credit for every one short, and a scorecard you read every week. What it should cost is a fee you can defend against the commission on one account, paid upfront for a written count, with a credit back for every meeting short. Ours is 12 qualified sales meetings held live in month one, then 15 a month, and this page is the checklist I would use on any vendor, us included. Solo agent or personal lines shop, this isn't for you.",
+    "An appointment setting pilot for an insurance agency should include a written definition of a qualified meeting, a fixed term of about 90 days (our view), a count of qualified sales meetings held live with a credit for every one short, and a scorecard you read every week. What it should cost is a fee you can defend against the commission on one account, paid upfront for a written count, with a credit back for every meeting short. Ours is 8 qualified sales meetings held live a month, and this page is the checklist I would use on any vendor, us included. Solo agent or personal lines shop, this isn't for you.",
   published: PUBLISHED,
   updated: UPDATED,
   sections: [

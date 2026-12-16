@@ -13,7 +13,7 @@ import { ComparisonTable, type AnswerPageProps } from '@/components/answer/Answe
  *    MEASURED, page opened 2026-11-30. All insurance sales agents, personal lines included, so it is context, not a commercial producer figure.
  *  - Every "weeks to the first meeting" and every cost line for a virtual assistant is OUR OWN ESTIMATE and says so on the page.
  *    No VA price is quoted: none was opened live.
- *  - Offer facts (12 then 15 qualified sales meetings, four tests, domains we own, every yes phoned) match
+ *  - Offer facts (8 qualified sales meetings a month, four tests, domains we own, every yes phoned) match
  *    /outsourced-sdr-insurance-agency and 00_foundation/offer-v3.md. No price (Max 2026-11-21).
  *  - Proof: none. No insurance row in funnel-tracker.md is QUOTABLE, so none is quoted.
  */
@@ -23,7 +23,7 @@ export const UPDATED = '2026-11-30'
 
 export const PAGE: SitePage = {
   path: '/target-list-nobody-to-call',
-  title: 'A target list and nobody to make the phone calls: what to do',
+  title: 'A target list and nobody to make the phone calls | Maxionlabs',
   description:
     'You know who you want to write but nobody has time to call them. Four ways to get the calls made, what each needs to work, and where each one breaks.',
   kind: 'answer',
@@ -104,7 +104,7 @@ export const CONTENT: AnswerPageProps = {
                   '1 to 2 weeks, but it stops the first time a renewal lands.',
                   'My estimate is 12 to 24 weeks: hire, train, feed them a list.',
                   'My estimate is 3 to 6 weeks to a first call, and a yes is not a qualified meeting yet.',
-                  'Weeks, not months. Ours is 12 qualified sales meetings held live in month one, then 15 a month.',
+                  'Weeks, not months. Ours is 8 qualified sales meetings held live a month.',
                 ],
               },
               {

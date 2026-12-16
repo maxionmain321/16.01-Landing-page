@@ -13,9 +13,9 @@ vi.mock('@calcom/embed-react', () => ({
   getCalApi: vi.fn().mockResolvedValue(vi.fn()),
 }))
 
-// MAX-920: Max picked option 4 on 2026-12-13, one sentence, verbatim, everywhere.
+// MAX-920: one sentence, verbatim, everywhere. Re-cut 2026-12-16 (Max, Fable 5.2, MAX-948 floor).
 const MAX_SENTENCE =
-  'Paid upfront monthly through Stripe, $4,725 a month, month to month, cancel any month, and every meeting we come in short is credited, with any credit we owe you paid back in cash if you cancel.'
+  'Paid upfront monthly through Stripe, starting at $2,880 a month, month to month, cancel any month, and every qualified meeting we come in short is $360 back in cash at month end.'
 const OLD = ['Money back for every', 'taken off your next invoice', 'money-back guarantee']
 const pub = (f: string) => readFileSync(join(__dirname, '..', 'public', f), 'utf8')
 
