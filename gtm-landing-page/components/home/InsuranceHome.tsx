@@ -288,7 +288,13 @@ function Hero() {
           >
             Get in the room with accounts <Underline>$25,000+</Underline> in premium or 20+ enrolled lives.
           </h1>
-          <p className={`mt-6 text-lg md:text-xl ${MUTED} leading-relaxed max-w-2xl`}>{HERO_SUB}</p>
+          <p data-testid="hero-what-is" className={`mt-6 text-base md:text-lg ${INK} leading-relaxed max-w-2xl`}>
+            Maxionlabs is an outsourced outbound team for independent commercial P&amp;C and employee benefits agencies in
+            the US. We find owners of the businesses your agency already writes, email them about something that just
+            changed in their business, call every owner who says yes, check them against your appetite, and book the
+            meeting on your producer&apos;s calendar with a brief. Your producers run the meeting and close.
+          </p>
+          <p className={`mt-4 text-lg md:text-xl ${MUTED} leading-relaxed max-w-2xl`}>{HERO_SUB}</p>
           <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
             <a href="#book-call" className={CTA}>
               Book a 20 minute call with Max

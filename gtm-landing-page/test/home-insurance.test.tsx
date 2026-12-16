@@ -361,3 +361,19 @@ describe('Homepage v3, proof', () => {
     expect(book?.querySelector('a[href="mailto:maksym@maxionlabs.com"]')).not.toBeNull()
   })
 })
+
+describe('Homepage what-Maxionlabs-is passage (MAX-738)', () => {
+  const PASSAGE =
+    'Maxionlabs is an outsourced outbound team for independent commercial P&C and employee benefits agencies in the US. We find owners of the businesses your agency already writes, email them about something that just changed in their business, call every owner who says yes, check them against your appetite, and book the meeting on your producer\'s calendar with a brief. Your producers run the meeting and close.'
+  it('shows the passage once, directly under the H1, above the buttons, with no dashes', () => {
+    const { container, text } = renderHome()
+    expect(text.split(PASSAGE).length - 1).toBe(1)
+    const p = container.querySelector('[data-testid="hero-what-is"]')
+    expect(p?.textContent).toBe(PASSAGE)
+    expect(p?.previousElementSibling?.tagName).toBe('H1')
+    const cta = container.querySelector('[data-testid="hero-section"] a[href="#book-call"]')!
+    expect(p!.compareDocumentPosition(cta) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(PASSAGE).not.toMatch(/[\u2013\u2014]/)
+  })
+})
+
