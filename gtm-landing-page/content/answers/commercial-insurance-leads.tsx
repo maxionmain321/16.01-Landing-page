@@ -53,11 +53,11 @@ import {
 
 /** First commit of this file (git log --diff-filter=A) and the last content change. Article datePublished / dateModified, sitemap lastmod. */
 export const PUBLISHED = "2026-11-15";
-export const UPDATED = "2026-11-30";
+export const UPDATED = "2026-12-16";
 
 export const PAGE: SitePage = {
   path: "/commercial-insurance-leads",
-  title: "Commercial insurance leads and lead generation, compared",
+  title: "Commercial insurance leads, compared | Maxionlabs",
   description:
     "Shared, exclusive, aged, live transfers, referrals and a lead generation agency, judged on who works the lead and cost per bound account. Every price sourced.",
   kind: "answer",

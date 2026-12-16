@@ -3,7 +3,7 @@ import { mdAlternate } from '@/lib/markdown/paths'
 import { AnswerPage } from '@/components/answer/AnswerPage'
 import { CONTENT, PAGE } from '@/content/answers/outsourced-sdr-insurance-agency'
 
-const TITLE = 'Outsourced SDR for an independent insurance agency'
+const TITLE = 'Outsourced SDR for an independent insurance agency | Maxionlabs'
 const DESCRIPTION =
   'What an outsourced SDR does for a commercial P&C agency, when it beats hiring one in-house, and five questions to ask a vendor before you pay.'
 

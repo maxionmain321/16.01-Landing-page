@@ -30,7 +30,7 @@ export function findCase(slug: string): CaseStudy | undefined {
 export const CASE_STUDIES_PATH = '/case-studies'
 
 /** The latest content change across the hub copy and every case, so the hub's dateModified and lastmod move with them. */
-const HUB_COPY_UPDATED = '2026-12-13'
+const HUB_COPY_UPDATED = '2026-12-16'
 export const RESULTS_UPDATED = [HUB_COPY_UPDATED, ...CASE_STUDIES.map((c) => c.updated)].sort().at(-1)!
 
 /**
@@ -58,7 +58,7 @@ export const AGGREGATE = {
 
 export const RESULTS_HUB: SitePage = {
   path: CASE_STUDIES_PATH,
-  title: 'Case studies: sales meetings we set for clients',
+  title: 'Case studies: sales meetings we set for clients | Maxionlabs',
   description:
     'Six case studies from an outsourced outbound agency. 358 sales meetings set since March 2026, $1.54M in attributed pipeline, with the counts behind each.',
   kind: 'results',

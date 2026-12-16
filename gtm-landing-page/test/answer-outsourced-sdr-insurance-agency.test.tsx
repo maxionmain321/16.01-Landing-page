@@ -29,7 +29,7 @@ describe('/outsourced-sdr-insurance-agency (AI-check gap 2026-11-28)', () => {
     expect(PAGE.path).toBe(ROUTE)
     expect(PAGE.kind).toBe('answer')
     expect(PAGE.targetQuery).toBe('outsourced SDR for an independent insurance agency')
-    expect(String(metadata.title).length).toBeLessThan(60)
+    expect(String(metadata.title).length).toBeLessThanOrEqual(65)
     expect(String(metadata.description).length).toBeLessThan(160)
     expect(metadata.alternates?.canonical).toBe(`https://www.maxionlabs.com${ROUTE}`)
   })

@@ -20,11 +20,11 @@ import { ComparisonTable, type AnswerPageProps } from '@/components/answer/Answe
  */
 
 export const PUBLISHED = '2026-11-30'
-export const UPDATED = '2026-11-30'
+export const UPDATED = '2026-12-16'
 
 export const PAGE: SitePage = {
   path: '/outsourced-sdr-insurance-agency',
-  title: 'Outsourced SDR for an independent insurance agency',
+  title: 'Outsourced SDR for an independent insurance agency | Maxionlabs',
   description:
     'What an outsourced SDR does for a commercial P&C agency, when it beats hiring one in-house, and five questions to ask a vendor before you pay.',
   kind: 'answer',

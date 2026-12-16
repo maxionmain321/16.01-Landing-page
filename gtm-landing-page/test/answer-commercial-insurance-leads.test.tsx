@@ -287,6 +287,6 @@ describe("answer page: are commercial insurance leads worth it, judged on who wo
     expect(t).toMatch(/reference/i);
     expect(sec!.querySelector('a[href="/abstrakt-alternative"]')).not.toBeNull();
     expect(CONTENT.sections.some((s) => s.id === "paid-and-got-nothing")).toBe(true);
-    expect(PAGE.updated).toBe("2026-11-30");
+    expect(PAGE.updated).toBe("2026-12-16");
   });
 });

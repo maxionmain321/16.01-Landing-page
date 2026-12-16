@@ -8,7 +8,7 @@ import type { SitePage } from '@/lib/site-pages'
  */
 
 export const BEST_PATH = '/best'
-export const BEST_UPDATED = '2026-12-13'
+export const BEST_UPDATED = '2026-12-16'
 
 export type BestHubEntry = { path: string; label: string; line: string }
 export type BestHubSection = { id: string; heading: string; entries: BestHubEntry[] }
@@ -101,7 +101,7 @@ export const BEST_HUB_SECTIONS: BestHubSection[] = [
 
 export const BEST_HUB: SitePage = {
   path: BEST_PATH,
-  title: 'Insurance agency provider comparisons by topic',
+  title: 'Insurance agency provider comparisons | Maxionlabs',
   description:
     'Every Maxionlabs comparison page for insurance agencies, grouped by topic: appointment setting, lead generation, cold email, SDR and calling, and alternatives.',
   kind: 'hub',
