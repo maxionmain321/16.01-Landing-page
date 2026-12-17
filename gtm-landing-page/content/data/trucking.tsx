@@ -1,3 +1,4 @@
+import { LICENSE_URL } from '@/content/research/insurance-agency-ai-shelf'
 import type { SitePage } from '@/lib/site-pages'
 import type { AnswerPageProps } from '@/components/answer/AnswerPage'
 import { DataTable, BarChart } from '@/components/answer/DataTable'
@@ -251,6 +252,7 @@ export function statePage(d: TruckingState): DataPage {
     description: `Active for-hire carriers, new carrier records by month, insurer share of active liability filings, filings ended and fleet size mix for carriers based in ${name}, from FMCSA open data pulled ${pulled}.`,
     url: `${SITE_URL}${path}`,
     creator: { '@type': 'Organization', '@id': `${SITE_URL}/#org`, name: 'Maxionlabs', url: SITE_URL },
+    license: LICENSE_URL,
     datePublished: '2026-12-13',
     dateModified: pulled,
     temporalCoverage: `${d.metrics.new_carriers.months[0].month}-01/${lastDay}`,

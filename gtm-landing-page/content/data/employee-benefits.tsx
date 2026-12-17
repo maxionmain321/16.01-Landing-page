@@ -1,3 +1,4 @@
+import { LICENSE_URL } from '@/content/research/insurance-agency-ai-shelf'
 import type { SitePage } from '@/lib/site-pages'
 import type { AnswerPageProps } from '@/components/answer/AnswerPage'
 import { DataTable, BarChart } from '@/components/answer/DataTable'
@@ -267,6 +268,7 @@ export function statePage(d: BenefitsState): DataPage {
     description: `Health and welfare plans filing a Form 5500 in ${name}, by size, plan year start month, Schedule A insurance carriers and broker commissions and fees, from Department of Labor bulk files received through ${d.data_through} and pulled ${pulled}.`,
     url: `${SITE_URL}${path}`,
     creator: { '@type': 'Organization', '@id': `${SITE_URL}/#org`, name: 'Maxionlabs', url: SITE_URL },
+    license: LICENSE_URL,
     datePublished: '2026-12-13',
     dateModified: pulled,
     temporalCoverage: `${py}-01-01/${py}-12-31`,

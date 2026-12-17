@@ -3,6 +3,7 @@ import type { AnswerPageProps } from '@/components/answer/AnswerPage'
 import { DataTable, BarChart } from '@/components/answer/DataTable'
 import { SITE_URL } from '@/content/about'
 import { LICENSES_PATH, licenseStates, licenseStatePath, licenseCsvPath, monthLabel, monthShort, type LicenseState } from '@/lib/licenses-data'
+import { LICENSE_URL } from '@/content/research/insurance-agency-ai-shelf'
 
 /**
  * /data/contractor-licenses and /data/contractor-licenses/<state> (MAX-738). Every number is read from
@@ -288,6 +289,7 @@ export function statePage(d: LicenseState): DataPage {
     description: `Active ${noun} by class, expiring in ${m.expiring.window_days} days${m.new ? ', issued by month' : ''}, ${place} counts${m.bond ? ', bond amounts' : ''}${m.insurance ? ', liability insurance' : ''}, from the ${d.board.name} public file pulled ${pulled}.`,
     url: `${SITE_URL}${path}`,
     creator: { '@type': 'Organization', '@id': `${SITE_URL}/#org`, name: 'Maxionlabs', url: SITE_URL },
+    license: LICENSE_URL,
     datePublished: pulled,
     dateModified: pulled,
     spatialCoverage: { '@type': 'Place', name: `${name}, United States` },

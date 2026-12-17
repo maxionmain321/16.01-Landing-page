@@ -5,6 +5,7 @@ import { SITE_URL } from '@/content/about'
 import type { Claim, DataPage } from '@/content/data/trucking'
 import { truckingStates } from '@/lib/trucking-data'
 import { INSURERS_PATH, truckingInsurers, truckingGroups, insurerPath, insurerCsvPath, groupPath, type TruckingInsurer, type TruckingGroup } from '@/lib/trucking-insurers-data'
+import { LICENSE_URL } from '@/content/research/insurance-agency-ai-shelf'
 
 /**
  * /data/trucking-insurers and /data/trucking-insurers/<insurer> (MAX-738). Every number is read from
@@ -279,6 +280,7 @@ export function insurerPage(d: TruckingInsurer, groupList: TruckingGroup[] = tru
     description: `Carriers on ${name} active liability filings, their states and fleet size, filings ended and carriers won in ${mo}, from FMCSA open data pulled ${pulled}.`,
     url: `${SITE_URL}${path}`,
     creator: { '@type': 'Organization', '@id': `${SITE_URL}/#org`, name: 'Maxionlabs', url: SITE_URL },
+    license: LICENSE_URL,
     datePublished: '2026-12-13',
     dateModified: pulled,
     temporalCoverage: `${d.metrics.trend.months[0].month}-01/${lastDay}`,

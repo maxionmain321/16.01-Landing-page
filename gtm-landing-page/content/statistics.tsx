@@ -31,7 +31,7 @@ import { businessCounts, type BusinessCount } from '@/lib/business-counts-data'
  *
  * Data families come from DATA_FAMILIES. A family shows up the moment its first JSON file exists (benefits has none yet, so it
  * shows nothing), and the test fails if a folder in content/data/ holds JSON with no entry here, so a new family cannot go live
- * without its rows. CC BY 4.0 is printed only for the AI shelf family, the one dataset already licensed that way.
+ * without its rows. Every dataset is CC BY 4.0 (Max, 2026-12-17, MAX-738: Search Console flagged Dataset without license).
  */
 
 export const STATS_PATH = '/statistics'
@@ -399,7 +399,7 @@ export function buildStatsContent(families: StatFamily[] = statFamilies()): Answ
 
   const faq = [
     { q: 'Where do these statistics come from?', a: 'From four kinds of our own data: recorded sales calls with agency owners, an AI answer study, public filing data we pulled and counted, and results we counted for our clients. Each row links the page that publishes it.' },
-    { q: 'Can I quote these numbers?', a: 'Yes. Name the page the row links to, or this page, with the date on the row. The AI shelf data is the one dataset under an open licence, and its own page says so.' },
+    { q: 'Can I quote these numbers?', a: 'Yes. Name the page the row links to, or this page, with the date on the row. Every dataset here is under CC BY 4.0, so you can reuse it as long as you credit Maxionlabs.' },
     { q: 'How current is this page?', a: `It changes when a source page changes. The newest number listed is dated ${STATS_UPDATED}. Data families appear here as soon as their first state file is published.` },
   ]
 
@@ -408,7 +408,7 @@ export function buildStatsContent(families: StatFamily[] = statFamilies()): Answ
     { label: 'Maxionlabs research: what insurance agency owners tried before (25 recorded sales calls)', url: `${SITE_URL}${TRIED_PATH}` },
     { label: 'Maxionlabs research: the insurance agency AI shelf study', url: `${SITE_URL}${SHELF_PATH}` },
     { label: 'Maxionlabs case studies', url: `${SITE_URL}${CASE_STUDIES_PATH}` },
-    { label: 'Creative Commons Attribution 4.0 International licence (AI shelf data)', url: LICENSE_URL, nofollow: true },
+    { label: 'Creative Commons Attribution 4.0 International licence', url: LICENSE_URL, nofollow: true },
   ]
 
   const datasets = families.map((f) => ({
@@ -420,7 +420,7 @@ export function buildStatsContent(families: StatFamily[] = statFamilies()): Answ
     creator: { '@type': 'Organization', '@id': `${SITE_URL}/#org`, name: 'Maxionlabs', url: SITE_URL },
     isBasedOn: [...new Set(f.stats.map((s) => `${SITE_URL}${s.href}`))],
     isAccessibleForFree: true,
-    ...(f.license ? { license: f.license } : {}),
+    license: f.license ?? LICENSE_URL,
   }))
   const itemList = {
     '@type': 'ItemList',

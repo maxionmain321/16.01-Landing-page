@@ -103,7 +103,7 @@ describe(STATS_PATH, () => {
     }
   })
 
-  it('AI shelf numbers are recomputed from the committed CSVs, and only that family carries CC BY 4.0', () => {
+  it('AI shelf numbers are recomputed from the committed CSVs, and every dataset carries CC BY 4.0 (MAX-738, 2026-12-17)', () => {
     const S = computeShelf()
     const shelf = families.find((f) => f.id === LICENSED_FAMILY)!
     expect(shelf.license).toBe(LICENSE_URL)
@@ -111,9 +111,8 @@ describe(STATS_PATH, () => {
       expect(shelf.stats.map((s) => s.value), v).toContain(v)
     }
     for (const s of shelf.stats) expect(s.href).toBe(SHELF_PATH)
-    for (const f of families.filter((x) => x.id !== LICENSED_FAMILY)) expect(f.license, f.id).toBeUndefined()
     const t = flat(article().textContent!)
-    expect(t.match(/CC BY 4\.0/g)?.length).toBe(1)
+    expect(t).toContain('Every dataset here is under CC BY 4.0')
     expect(t).toContain(CITE_LINE)
   })
 
@@ -169,6 +168,7 @@ describe(STATS_PATH, () => {
     })
     const datasets = graph.filter((n: Record<string, unknown>) => n['@type'] === 'Dataset')
     expect(datasets.length).toBe(families.length)
+    for (const d of datasets) expect((d as { license?: string }).license).toBe('https://creativecommons.org/licenses/by/4.0/')
     for (const f of families) {
       expect(f.method.length, f.id).toBeGreaterThan(40)
       expect(article().querySelector(`[data-method="${f.id}"]`)?.textContent, f.id).toContain(f.method)

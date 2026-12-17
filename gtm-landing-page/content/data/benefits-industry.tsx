@@ -5,6 +5,7 @@ import { SITE_URL } from '@/content/about'
 import { BENEFITS_PATH, monthName, longDate } from '@/lib/benefits-data'
 import { INDUSTRY_PATH, benefitsIndustries, industryPath, industryCsvPath, type BenefitsIndustry } from '@/lib/benefits-industry-data'
 import { recorder, LINK, SOURCE_LINKS, dateOf, fi, type DataPage } from '@/content/data/employee-benefits'
+import { LICENSE_URL } from '@/content/research/insurance-agency-ai-shelf'
 
 /**
  * /data/employee-benefits/industry and /data/employee-benefits/industry/<sector> (MAX-738, Max approved 2026-12-13). Every number is read
@@ -226,6 +227,7 @@ export function industryPage(d: BenefitsIndustry): DataPage {
     description: `Health and welfare plans filing a Form 5500 with NAICS sector ${d.sector} (${name}), by size, plan year start month, state, Schedule A insurance carriers and broker commissions and fees, from Department of Labor bulk files received through ${d.data_through} and pulled ${pulled}.`,
     url: `${SITE_URL}${path}`,
     creator: { '@type': 'Organization', '@id': `${SITE_URL}/#org`, name: 'Maxionlabs', url: SITE_URL },
+    license: LICENSE_URL,
     datePublished: '2026-12-13',
     dateModified: pulled,
     temporalCoverage: `${py}-01-01/${py}-12-31`,

@@ -4,6 +4,7 @@ import { DataTable, BarChart } from '@/components/answer/DataTable'
 import { SITE_URL } from '@/content/about'
 import type { Claim, DataPage } from '@/content/data/trucking'
 import { COUNTS_PATH, businessCounts, countsPath, countsCsvPath, type BusinessCount } from '@/lib/business-counts-data'
+import { LICENSE_URL } from '@/content/research/insurance-agency-ai-shelf'
 
 /**
  * /data/business-counts and /data/business-counts/<industry> (MAX-738). Every number is read from content/data/business-counts/<slug>.json
@@ -212,6 +213,7 @@ export function industryPage(d: BusinessCount): DataPage {
     description: `Establishments, employees, annual payroll, establishments by employee size class and the top states for NAICS ${d.naics} ${name}, from Census County Business Patterns ${yr}, pulled ${pulled}.`,
     url: `${SITE_URL}${path}`,
     creator: { '@type': 'Organization', '@id': `${SITE_URL}/#org`, name: 'Maxionlabs', url: SITE_URL },
+    license: LICENSE_URL,
     datePublished: '2026-12-14',
     dateModified: pulled,
     temporalCoverage: `${yr}`,

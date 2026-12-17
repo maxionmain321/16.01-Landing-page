@@ -134,6 +134,7 @@ describe.each(fixtures.map((d) => [d.slug, d] as const))('%s', (_slug, doc) => {
     const types = ld.map((n) => n['@type'])
     for (const t of ['Article', 'Dataset', 'FAQPage', 'BreadcrumbList']) expect(types).toContain(t)
     const ds = ld.find((n) => n['@type'] === 'Dataset') as any
+    expect(ds.license).toBe('https://creativecommons.org/licenses/by/4.0/')
     expect(ds.distribution[0].contentUrl).toBe(`https://www.maxionlabs.com${page.path}.csv`)
   })
 

@@ -5,6 +5,7 @@ import { SITE_URL } from '@/content/about'
 import { BENEFITS_PATH, monthName, longDate } from '@/lib/benefits-data'
 import { CARRIERS_PATH, benefitsCarriers, carrierPath, carrierCsvPath, type BenefitsCarrier } from '@/lib/benefits-carriers-data'
 import { recorder, LINK, SOURCE_LINKS, dateOf, fi, type DataPage } from '@/content/data/employee-benefits'
+import { LICENSE_URL } from '@/content/research/insurance-agency-ai-shelf'
 
 /**
  * /data/benefits-carriers and /data/benefits-carriers/<carrier> (MAX-738, Max approved 2026-12-13). Every number is read from
@@ -206,6 +207,7 @@ export function carrierPage(d: BenefitsCarrier): DataPage {
     description: `Plans insured by ${name} per Schedule A of Form 5500, by sponsor state, size, plan year start month and broker commissions and fees, from Department of Labor bulk files received through ${d.data_through} and pulled ${pulled}.`,
     url: `${SITE_URL}${path}`,
     creator: { '@type': 'Organization', '@id': `${SITE_URL}/#org`, name: 'Maxionlabs', url: SITE_URL },
+    license: LICENSE_URL,
     datePublished: '2026-12-13',
     dateModified: pulled,
     temporalCoverage: `${py}-01-01/${py}-12-31`,
