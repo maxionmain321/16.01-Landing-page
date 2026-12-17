@@ -1,0 +1,303 @@
+{
+ "state": "LA",
+ "state_name": "Louisiana",
+ "pulled_at": "2026-12-13T15:41:02Z",
+ "last_full_month": "2026-11",
+ "rank_by_active_carriers": 38,
+ "states_ranked": 51,
+ "metrics": {
+  "active_carriers": {
+   "value": 1956,
+   "share_of_us_pct": 0.6,
+   "us_total": 308806,
+   "census_mc_active_server_count": 6006,
+   "datasets": [
+    "az4n-8mr2",
+    "6eyk-hxee"
+   ],
+   "query": "census status_code='A' AND docket1prefix='MC' (phy_state, dot_number) joined on USDOT to authority file common_stat='A' OR contract_stat='A'",
+   "pulled_at": "2026-12-13T15:41:02Z"
+  },
+  "new_carriers": {
+   "months": [
+    {
+     "month": "2025-12",
+     "count": 80
+    },
+    {
+     "month": "2026-01",
+     "count": 116
+    },
+    {
+     "month": "2026-02",
+     "count": 89
+    },
+    {
+     "month": "2026-03",
+     "count": 131
+    },
+    {
+     "month": "2026-04",
+     "count": 119
+    },
+    {
+     "month": "2026-05",
+     "count": 100
+    },
+    {
+     "month": "2026-06",
+     "count": 106
+    },
+    {
+     "month": "2026-07",
+     "count": 110
+    },
+    {
+     "month": "2026-08",
+     "count": 109
+    },
+    {
+     "month": "2026-09",
+     "count": 99
+    },
+    {
+     "month": "2026-10",
+     "count": 81
+    },
+    {
+     "month": "2026-11",
+     "count": 80
+    }
+   ],
+   "last_full_month": {
+    "month": "2026-11",
+    "count": 80
+   },
+   "total": 1220,
+   "with_mc_docket": {
+    "months": [
+     {
+      "month": "2025-12",
+      "count": 41
+     },
+     {
+      "month": "2026-01",
+      "count": 77
+     },
+     {
+      "month": "2026-02",
+      "count": 44
+     },
+     {
+      "month": "2026-03",
+      "count": 83
+     },
+     {
+      "month": "2026-04",
+      "count": 56
+     },
+     {
+      "month": "2026-05",
+      "count": 46
+     },
+     {
+      "month": "2026-06",
+      "count": 33
+     },
+     {
+      "month": "2026-07",
+      "count": 62
+     },
+     {
+      "month": "2026-08",
+      "count": 56
+     },
+     {
+      "month": "2026-09",
+      "count": 17
+     },
+     {
+      "month": "2026-10",
+      "count": 20
+     },
+     {
+      "month": "2026-11",
+      "count": 7
+     }
+    ],
+    "last_full_month": {
+     "month": "2026-11",
+     "count": 7
+    },
+    "total": 542
+   },
+   "datasets": [
+    "az4n-8mr2"
+   ],
+   "query": "server-side: count(*) group by phy_state, substring(add_date,1,6) where status_code='A' AND add_date in [20251201,20261201); with_mc_docket adds docket1prefix='MC' (understates recent months: the MC docket is assigned weeks after the USDOT record)",
+   "pulled_at": "2026-12-13T15:41:02Z"
+  },
+  "insurer_share": {
+   "total_filings": 857,
+   "carriers": 854,
+   "distinct_insurers": 95,
+   "top": [
+    {
+     "insurer": "BLUE HILL SPECIALTY INSURANCE COMPANY INC",
+     "filings": 214,
+     "pct": 25.0
+    },
+    {
+     "insurer": "Imperium Insurance Company",
+     "filings": 62,
+     "pct": 7.2
+    },
+    {
+     "insurer": "Timber Creek Casualty Insurance Company Inc A Risk Retention Group",
+     "filings": 55,
+     "pct": 6.4
+    },
+    {
+     "insurer": "Professional Transportation Risk Retention Group, Inc.",
+     "filings": 54,
+     "pct": 6.3
+    },
+    {
+     "insurer": "Great West Casualty Co",
+     "filings": 28,
+     "pct": 3.3
+    },
+    {
+     "insurer": "Acceptance Indemnity Insurance Company",
+     "filings": 25,
+     "pct": 2.9
+    },
+    {
+     "insurer": "Trisura Specialty Insurance Company",
+     "filings": 23,
+     "pct": 2.7
+    },
+    {
+     "insurer": "Commodore Risk Retention Group, Inc.",
+     "filings": 22,
+     "pct": 2.6
+    },
+    {
+     "insurer": "Progressive (all Progressive-named entities)",
+     "filings": 22,
+     "pct": 2.6
+    },
+    {
+     "insurer": "CarrierGuard Transportation Risk Retention Group, Inc.",
+     "filings": 21,
+     "pct": 2.5
+    }
+   ],
+   "unmatched_state": 308,
+   "datasets": [
+    "c5y8-a4uz",
+    "az4n-8mr2"
+   ],
+   "query": "active filings ins_type_code='1' AND ins_form_code in (BMC-91,BMC-91X), excess class E dropped, one row per carrier+insurer, state via census phy_state on USDOT",
+   "pulled_at": "2026-12-13T15:41:02Z"
+  },
+  "ended_filings": {
+   "cancelled": 30,
+   "replaced": 72,
+   "name_change": 0,
+   "replaced_same_insurer": 43,
+   "replaced_other_insurer": 29,
+   "cancelled_insured_elsewhere": 14,
+   "cancelled_no_active_filing": 16,
+   "left_insurer": 56,
+   "ended": 102,
+   "top_losing": [
+    {
+     "insurer": "BLUE HILL SPECIALTY INSURANCE COMPANY INC",
+     "ended": 28,
+     "left": 16
+    },
+    {
+     "insurer": "Shelter General Insurance Company",
+     "ended": 8,
+     "left": 7
+    },
+    {
+     "insurer": "Accredited Specialty Insurance Company",
+     "ended": 6,
+     "left": 6
+    },
+    {
+     "insurer": "Trisura Specialty Insurance Company",
+     "ended": 7,
+     "left": 5
+    },
+    {
+     "insurer": "Acceptance Indemnity Insurance Company",
+     "ended": 4,
+     "left": 4
+    }
+   ],
+   "month": "2026-11",
+   "datasets": [
+    "3uet-3z4i",
+    "c5y8-a4uz",
+    "az4n-8mr2"
+   ],
+   "query": "history liability filings with cancl_effective_date in 2026-11; 'stayed' = insurer still on carrier's active filing in c5y8-a4uz",
+   "pulled_at": "2026-12-13T15:41:02Z"
+  },
+  "suspensions": {
+   "carriers": 75,
+   "month": "2026-11",
+   "datasets": [
+    "wb4f-neki",
+    "e67p-xyd5",
+    "az4n-8mr2"
+   ],
+   "query": "distinct carriers with an Involuntary Suspension Notice, motor-carrier authority types, order1_effective_date in 2026-11",
+   "pulled_at": "2026-12-13T15:41:02Z"
+  },
+  "fleet_mix": {
+   "total": 1956,
+   "bands": [
+    {
+     "band": "1",
+     "count": 970,
+     "pct": 49.6
+    },
+    {
+     "band": "2-5",
+     "count": 546,
+     "pct": 27.9
+    },
+    {
+     "band": "6-20",
+     "count": 242,
+     "pct": 12.4
+    },
+    {
+     "band": "21-100",
+     "count": 147,
+     "pct": 7.5
+    },
+    {
+     "band": "101+",
+     "count": 20,
+     "pct": 1.0
+    },
+    {
+     "band": "not reported",
+     "count": 31,
+     "pct": 1.6
+    }
+   ],
+   "datasets": [
+    "az4n-8mr2",
+    "6eyk-hxee"
+   ],
+   "query": "power_units bands over the active_carriers set",
+   "pulled_at": "2026-12-13T15:41:02Z"
+  }
+ }
+}
