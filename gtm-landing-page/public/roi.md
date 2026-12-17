@@ -21,7 +21,7 @@ Choose a line first: Commercial P&C or Group benefits.
 - Close rate on held meetings (%) and annual retention (%).
 - Your costs and payment timing: producer pay and other commission deductions (%), other annual cost per account, months until first commission, and whether commission is spread monthly or paid annually upfront.
 
-The starting values are placeholders for you to overwrite: 8 meetings, 10,000 premium, 12% new and 10% renewal commission, 25% close and 87% retention. Costs start at zero, so until you enter producer pay and servicing costs the result is commission after our fee, not profit.
+The starting values are placeholders for you to overwrite: 8 meetings, 25,000 premium (the qualified floor), 12% new and 10% renewal commission, 25% close and 87% retention. Costs start at zero, so until you enter producer pay and servicing costs the result is commission after our fee, not profit.
 
 ## How to read it
 - With costs left at zero, treat the result as first-year commission after our fee, not as profit.

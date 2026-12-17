@@ -19,6 +19,9 @@ describe('/roi quotes the current plan', () => {
       for (const bad of ['4725', '4,725', '3400', '3,400', '2,250', 'guarantees 15', 'Month 1', 'month 1', '80%']) expect(t, bad).not.toContain(bad)
     })
   }
+  it('defaults premium to the 25,000 qualified floor', () => {
+    expect(pub('roi.html')).toContain('id="premium" value="25000"')
+  })
   it('computes on 2,880 for 8 held meetings with 360 back per miss', () => {
     const r = roiFn()({ line: 'pc', premium: 10000, newPct: 12, renewPct: 10, close: 25, retention: 87, costPct: 0, serviceAnnual: 0, salesLag: 2, payment: 'monthly', appointments: 8 })
     expect(r.price).toBe(2880)
