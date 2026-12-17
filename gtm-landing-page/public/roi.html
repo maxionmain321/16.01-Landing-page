@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Appointment economics for insurance agencies</title><meta property="og:image" content="https://www.maxionlabs.com/opengraph-image"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://www.maxionlabs.com/opengraph-image">
-<meta name="description" content="What 15 qualified commercial appointments a month are worth to your agency: plug in your premium, commission, close and show rates to see first-year commission and payback against your plan.">
+<meta name="description" content="What 8 qualified commercial meetings held a month are worth to your agency: plug in your premium, commission and close rate to see first-year commission and payback against your plan.">
 <link rel="canonical" href="https://www.maxionlabs.com/roi">
 <link rel="alternate" type="text/markdown" href="https://www.maxionlabs.com/roi.md">
 <style>
@@ -45,7 +45,7 @@ h2.sec{font-size:12px;text-transform:uppercase;letter-spacing:1.1px;color:var(--
 <div class="top">
   <div>
     <h1>Would this pay for itself?</h1>
-    <p class="sub">We book qualified appointments with prospects who fit your book. Put in your own numbers and see the profit, break-even point and payback for one month of appointments.</p>
+    <p class="sub">We book qualified meetings with prospects who fit your book. Put in your own numbers and see the profit, break-even point and payback for one month of meetings.</p>
   </div>
   <div class="acts"><button id="copy">Copy link</button><button id="pdf">Save as PDF</button></div>
 </div>
@@ -53,14 +53,13 @@ h2.sec{font-size:12px;text-transform:uppercase;letter-spacing:1.1px;color:var(--
 <div>
   <div class="toggle" id="line"><span data-l="pc" class="on">Commercial P&amp;C</span><span data-l="group">Group benefits</span></div>
 
-  <div class="f"><label for="appointments">Booked appointments per month</label><div class="hint" id="appointmentHint">Main guarantees 15. Try 20 to see a higher-volume scenario.</div><input type="number" min="0" step="1" id="appointments" value="15"></div>
+  <div class="f"><label for="appointments">Qualified meetings held per month</label><div class="hint" id="appointmentHint">We guarantee 8 held. Try more to see a larger plan.</div><input type="number" min="0" step="1" id="appointments" value="8"></div>
   <div class="f" data-for="pc"><label for="premium">Average annual premium per account</label><div class="hint">What a typical new commercial account pays in premium each year</div><input type="number" min="0" id="premium" value="10000"></div>
   <div class="f hide" data-for="group"><label for="employees">Enrolled employees per group</label><div class="hint">Covered employees, not total company headcount</div><input type="number" min="0" id="employees" value="20"></div>
   <div class="f hide" data-for="group"><label for="commPerEmployee">Commission per employee per month (USD)</label><div class="hint">What you earn per enrolled employee, every month</div><input type="number" min="0" id="commPerEmployee" value="25"></div>
   <div class="f" data-for="pc"><label for="newPct">New-business commission (%)</label><div class="hint">Year one</div><input type="number" min="0" max="100" id="newPct" value="12"></div>
   <div class="f" data-for="pc"><label for="renewPct">Renewal commission (%)</label><div class="hint">Each year after that</div><input type="number" min="0" max="100" id="renewPct" value="10"></div>
   <div class="f"><label for="close">Close rate on held meetings (%)</label><div class="hint">Of the meetings that actually happen, how many become accounts</div><input type="number" min="0" max="100" id="close" value="25"></div>
-  <div class="f"><label for="show">Show rate (%)</label><div class="hint">Of the booked appointments, how many show up</div><input type="number" min="0" max="100" id="show" value="80"></div>
   <div class="f"><label for="retention">Annual retention (%)</label><div class="hint">Accounts that renew each year</div><input type="number" min="0" max="99" id="retention" value="87"></div>
   <details open><summary>Your costs and payment timing</summary>
   <div class="f"><label for="costPct">Producer pay and other commission deductions (%)</label><div class="hint">Total share of commission paid out. Start with your own split.</div><input type="number" min="0" max="100" id="costPct" value="0"></div>
@@ -69,19 +68,15 @@ h2.sec{font-size:12px;text-transform:uppercase;letter-spacing:1.1px;color:var(--
   <div class="f"><label for="payment">How commission is paid</label><select id="payment"><option value="monthly">Spread evenly each month</option><option value="upfront">Annual commission paid upfront</option></select></div>
   </details>
   <div class="f chk"><input type="checkbox" id="lock" hidden><label>Territory lock: included. We book for no other brokerage in your counties.</label></div>
-  <div class="f chk"><label><input type="checkbox" id="monthOne"> Show month 1 (guarantee is 80%)</label></div>
 </div>
 <div id="out"></div>
 </div>
 </div>
 <script>
 function computeInsuranceRoi(i) {
-  var TIERS = { 1: { price: 3400, guarantee: 10, illustration: 15, credit: 340 },
-                2: { price: 4725, guarantee: 15, illustration: 20, credit: 315 } };
-  var LOCK = 0;
-  var t = TIERS[i.tier] || TIERS[1];
-  var factor = i.monthOne ? 0.8 : 1;
-  var price = t.price + (i.lock ? LOCK : 0);
+  // The one public plan (Max 2026-12-16): 2,880 a month, 8 qualified meetings held, 360 back in cash per meeting short.
+  var t = { price: 2880, guarantee: 8, illustration: 10, credit: 360 };
+  var price = t.price;
   var yearOnePer, renewalPer;
   if (i.line === 'group') {
     // commission per employee per month is already a dollar amount, same in year one and at renewal
@@ -116,7 +111,7 @@ function computeInsuranceRoi(i) {
   var tail = ret >= 1 ? Infinity : renewalPer * ret / (1 - ret); // renewals in years 2, 3, ... forever, geometric
   var lifePer = yearOnePer + tail;
   function scen(booked) {
-    var held = booked * i.show / 100;
+    var held = booked; // the guarantee counts meetings held; a no-show is replaced
     var accounts = held * i.close / 100;
     var yearOne = accounts * yearOnePer;
     var lifetime = accounts * lifePer;
@@ -126,7 +121,7 @@ function computeInsuranceRoi(i) {
       profitYearOne: accounts * contribution - price,
       paybackMonths: payback(accounts) };
   }
-  var guaranteed = scen(t.guarantee * factor);
+  var guaranteed = scen(t.guarantee);
   var count = i.appointments == null || !Number.isFinite(Number(i.appointments)) ? guaranteed.booked : Math.max(0, Number(i.appointments));
   var scenario = scen(count);
   var held = scenario.held;
@@ -143,20 +138,20 @@ function computeInsuranceRoi(i) {
     },
     perAccount: { yearOne: yearOnePer, renewal: renewalPer, lifetime: lifePer, contribution: contribution },
     guaranteed: guaranteed, scenario: scenario,
-    illustration: scen(t.illustration * factor) };
+    illustration: scen(t.illustration) };
 }
 var $ = function(id){ return document.getElementById(id); };
-var state = { line: 'pc', tier: 2 };
-var NUM = ['premium','employees','commPerEmployee','newPct','renewPct','close','show','retention','costPct','serviceAnnual','salesLag','appointments'];
-var HASH = { l:'line', t:'tier', prem:'premium', emp:'employees', cpe:'commPerEmployee', new:'newPct', ren:'renewPct', close:'close', show:'show', ret:'retention', lock:'lock', m1:'monthOne', cost:'costPct', svc:'serviceAnnual', lag:'salesLag', pay:'payment', appt:'appointments' };
+var state = { line: 'pc' };
+var NUM = ['premium','employees','commPerEmployee','newPct','renewPct','close','retention','costPct','serviceAnnual','salesLag','appointments'];
+var HASH = { l:'line', prem:'premium', emp:'employees', cpe:'commPerEmployee', new:'newPct', ren:'renewPct', close:'close', ret:'retention', cost:'costPct', svc:'serviceAnnual', lag:'salesLag', pay:'payment', appt:'appointments' };
 function money(n){ return isFinite(n) ? '$' + Math.round(n).toLocaleString('en-US') : 'no limit'; }
 function num(n){ return (Math.round(n * 10) / 10).toLocaleString('en-US'); }
 function x(n){ return isFinite(n) ? (Math.round(n * 100) / 100).toLocaleString('en-US') + 'x' : 'no limit'; }
 function mo(n){ return isFinite(n) ? (Math.round(n * 10) / 10).toLocaleString('en-US') + ' months' : 'never'; }
 function inputs(){
-  var o = { line: state.line, tier: state.tier, lock: $('lock').checked, monthOne: $('monthOne').checked, payment: $('payment').value };
+  var o = { line: state.line, payment: $('payment').value };
   NUM.forEach(function(k){ o[k] = Math.max(0, parseFloat($(k).value) || 0); });
-  ['newPct','renewPct','close','show','costPct'].forEach(function(k){ o[k] = Math.min(100, o[k]); });
+  ['newPct','renewPct','close','costPct'].forEach(function(k){ o[k] = Math.min(100, o[k]); });
   o.retention = Math.min(99, o.retention);
   return o;
 }
@@ -165,8 +160,7 @@ function threshold(n, suffix){ return isFinite(n) ? num(n) + (suffix || '') : 'N
 function render(){
   var i = inputs(), r = computeInsuranceRoi(i), s = r.scenario, b = r.breakEven;
   var isMinimum = s.booked === r.guaranteed.booked;
-  $('appointmentHint').textContent = 'We guarantee ' + r.guaranteed.booked + (i.monthOne ? ' in month 1.' : ' per month.') + ' Other counts are scenarios, not promises.';
-  var m1 = i.monthOne ? ' in month 1' : ' per month';
+  $('appointmentHint').textContent = 'We guarantee ' + r.guaranteed.booked + ' held per month. Other counts are scenarios, not promises.';
   var costsEntered = i.costPct > 0 || i.serviceAnnual > 0;
   var positive = s.profitYearOne > 0;
   var profitLabel = costsEntered ? 'estimated first-year profit' : 'first-year commission after our fee';
@@ -177,39 +171,37 @@ function render(){
     row('Average annual premium needed', moneyThreshold(b.premium));
   var impossible = !isFinite(b.closePct) || b.closePct > 100;
   $('out').innerHTML =
-    '<div class="block"><span class="badge ' + (isMinimum ? 'g' : 'i') + '">' + (isMinimum ? 'At the guaranteed appointment count' : 'Scenario: ' + num(s.booked) + ' appointments, not a promise') + '</span>' +
+    '<div class="block"><span class="badge ' + (isMinimum ? 'g' : 'i') + '">' + (isMinimum ? 'At the guaranteed meeting count' : 'Scenario: ' + num(s.booked) + ' meetings, not a promise') + '</span>' +
     '<div class="headline ' + (positive ? 'positive' : 'negative') + '">' + headline + '</div>' +
-    '<p class="vbody">From the accounts won through one month of appointments, earned over their first policy year.</p>' +
+    '<p class="vbody">From the accounts won through one month of meetings, earned over their first policy year.</p>' +
     row('Expected accounts won', num(s.accounts)) +
     row('First-year commission', money(s.yearOne)) +
     (costsEntered ? row('Producer and servicing costs', money(s.yearOne - s.contributionYearOne)) : '') +
     row('One month of our service', money(r.price)) +
     row('Estimated payback of this batch cost', cash, true) +
     '<div class="cap">' + (costsEntered ? 'Profit uses the costs you entered. Excludes tax and any costs you leave out.' : 'Costs are set to zero. Enter producer pay and servicing costs before treating this as profit.') +
-    ' Payback follows your commission timing, includes the sales delay and reserves the annual servicing cost. It covers these appointments only; future monthly fees belong to future batches.</div></div>' +
+    ' Payback follows your commission timing, includes the sales delay and reserves the annual servicing cost. It covers these meetings only; future monthly fees belong to future batches.</div></div>' +
     '<div class="threshold"><h3>What needs to be true to break even?</h3>' +
     row('Accounts needed at your current account value', isFinite(b.wholeAccounts) ? b.wholeAccounts + ' wins' : 'Not achievable') +
     row('Close rate needed at your current account value', threshold(b.closePct, '%')) +
     need +
-    '<p>' + (impossible ? 'Your current account value cannot cover the fee even if every held meeting closes. At this appointment count, you need larger accounts.' :
+    '<p>' + (impossible ? 'Your current account value cannot cover the fee even if every held meeting closes. At this meeting count, you need larger accounts.' :
     'The close-rate threshold keeps your account value fixed. The ' + (i.line === 'group' ? 'group-size' : 'premium') + ' threshold keeps your close rate fixed. Exceed either threshold to add first-year profit.') + '</p></div>' +
-    '<details><summary>Appointment guarantee and long-term assumptions</summary><div class="cap">We guarantee ' + num(r.guaranteed.booked) + ' booked qualified appointments' + m1 +
-    '. No-shows are replaced; this estimate applies your show rate once to the booked count, and does not add replacement upside. Each missing appointment is credited at ' + money(r.creditPerMissed) +
-    '. In this scenario: ' + num(s.booked) + ' booked x ' + num(i.show) + '% show x ' + num(i.close) + '% close = ' + num(s.accounts) + ' expected accounts. Fractional wins are a forecast, not a promise.' +
+    '<details><summary>Meeting guarantee and long-term assumptions</summary><div class="cap">We guarantee ' + num(r.guaranteed.booked) + ' qualified meetings held per month' +
+    '. A no-show is replaced and does not count. Every meeting short is ' + money(r.creditPerMissed) + ' back in cash at month end' +
+    '. In this scenario: ' + num(s.held) + ' held x ' + num(i.close) + '% close = ' + num(s.accounts) + ' expected accounts. Fractional wins are a forecast, not a promise.' +
     '<br>Lifetime gross commission: ' + money(s.lifetime) + '. This assumes constant premiums, commission and annual retention indefinitely, with no discounting or costs deducted. It is excluded from the first-year profit headline. Payback uses renewal retention for up to 10 policy years.</div></details>';
 }
 function moneyThreshold(n){ return isFinite(n) ? '$' + Math.ceil(n - 1e-10).toLocaleString('en-US') : 'Not achievable'; }
 function syncUI(){
   document.querySelectorAll('[data-for]').forEach(function(e){ e.classList.toggle('hide', e.dataset.for !== state.line); });
   document.querySelectorAll('#line span').forEach(function(s){ s.classList.toggle('on', s.dataset.l === state.line); });
-  document.querySelectorAll('#tier span').forEach(function(s){ s.classList.toggle('on', +s.dataset.t === state.tier); });
 }
 function toHash(){
   var o = inputs(), p = [];
-  p.push('l=' + o.line, 't=' + o.tier);
+  p.push('l=' + o.line);
   Object.keys(HASH).forEach(function(k){ var f = HASH[k]; if (NUM.indexOf(f) >= 0) p.push(k + '=' + o[f]); });
   p.push('pay=' + o.payment);
-  if (o.lock) p.push('lock=1'); if (o.monthOne) p.push('m1=1');
   return p.join('&');
 }
 function fromHash(){
@@ -217,20 +209,16 @@ function fromHash(){
   h.split('&').forEach(function(kv){
     var a = kv.split('='), k = a[0], v = a[1], f = HASH[k]; if (!f) return;
     if (f === 'line') state.line = v === 'group' ? 'group' : 'pc';
-    else if (f === 'tier') state.tier = 2;
     else if (f === 'payment') $('payment').value = v === 'upfront' ? 'upfront' : 'monthly';
-    else if (f === 'monthOne') $(f).checked = v === '1';
     else if ($(f)) $(f).value = v;
   });
 }
-function resetAppointments(){ $('appointments').value = (state.tier === 2 ? 15 : 10) * ($('monthOne').checked ? 0.8 : 1); }
+function resetAppointments(){ $('appointments').value = 8; }
 function update(){ syncUI(); render(); try { history.replaceState(null, '', '#' + toHash()); } catch (e) {} }
 document.querySelectorAll('#line span').forEach(function(s){ s.onclick = function(){ state.line = s.dataset.l; update(); }; });
-document.querySelectorAll('#tier span').forEach(function(s){ s.onclick = function(){ state.tier = +s.dataset.t; resetAppointments(); update(); }; });
 document.querySelectorAll('input, select').forEach(function(e){ e.addEventListener('input', update); });
 $('copy').onclick = function(){ var u = location.href.split('#')[0] + '#' + toHash(); if (navigator.clipboard) navigator.clipboard.writeText(u); $('copy').textContent = 'Copied'; setTimeout(function(){ $('copy').textContent = 'Copy link'; }, 1500); };
 $('pdf').onclick = function(){ window.print(); };
 if (!new URLSearchParams(location.hash.slice(1)).has('appt')) { fromHash(); resetAppointments(); } else { fromHash(); }
-$('monthOne').addEventListener('change', function(){ resetAppointments(); update(); });
 update();
 </script></body></html>
