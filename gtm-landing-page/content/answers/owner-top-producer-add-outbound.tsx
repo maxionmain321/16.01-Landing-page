@@ -160,7 +160,7 @@ export const CONTENT: AnswerPageProps = {
           <p>Three things, and only the first one is yours.</p>
           <ul className="list-disc pl-5 space-y-2">
             <li>
-              You decide what counts as qualified, meaning premium above your floor, a need now or a renewal inside 3 months, your counties and
+              You decide what counts as qualified, meaning premium above your floor, a renewal in 30 to 120 days, your counties and
               your carriers&apos; appetite, and the decider in the room.
             </li>
             <li>

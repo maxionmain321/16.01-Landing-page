@@ -119,8 +119,8 @@ describe('/commercial-insurance-appointment-glossary (backlog item 11, 2026-11-3
     const clone = article.cloneNode(true) as Element
     clone.querySelectorAll('[data-call-box]').forEach((b) => b.remove())
     const articleText = clone.textContent ?? ''
-    // 2 is "2 or more producers" (the eyebrow on the sibling guides). 3 is "inside 3 months". $25,000 and 20 are the floor on /pricing.
-    const sourced = new Set(['$25,000', '3', '20', '14', '2'])
+    // 2 is "2 or more producers" (the eyebrow on the sibling guides). 30 and 120 are "a renewal in 30 to 120 days" (was "inside 3 months" until 2026-12-18). $25,000 and 20 are the floor on /pricing.
+    const sourced = new Set(['$25,000', '3', '20', '14', '2', '30', '120'])
     const nums = (articleText.replace(/Updated \d{4}-\d{2}-\d{2}/, '').match(/\$?\d[\d,]*/g) ?? []).filter((n) => !/^\d{4}$/.test(n))
     for (const n of nums) expect(sourced.has(n), `unexpected number ${n}`).toBe(true)
   })

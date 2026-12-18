@@ -161,7 +161,7 @@ export const CONTENT: AnswerPageProps = {
           <ul className="list-disc pl-5 space-y-2">
             <li>Your premium floor in dollars, so nobody books a $3,000 account into a producer&apos;s week.</li>
             <li>Your counties and the classes your carriers will write.</li>
-            <li>A need now, or a renewal inside 3 months, as the test for a yes.</li>
+            <li>A renewal in 30 to 120 days, as the test for a yes.</li>
             <li>The decider is the owner or whoever signs the audit, not the office manager.</li>
             <li>Your client list, so nobody phones the people who already pay you.</li>
           </ul>

@@ -18,9 +18,11 @@ const ALLOWED_NUMBERS: Record<string, string> = {
   // offer-v3.md CURRENT INSURANCE OFFER
   '3,200': 'price per month',
   '8': 'qualified meetings a month, the starting plan',
-  '360': 'cash back per meeting short',
+  '400': 'cash back per meeting short',
   '7': 'Slipstream guaranteed count',
   '3': 'months, renewal window in the qualified definition',
+  '30': 'days, start of the renewal window in the qualified definition (Max 2026-12-18)',
+  '120': 'days, end of the renewal window in the qualified definition (Max 2026-12-18)',
   '20': 'minute call; also $20K contract ceiling',
   '2026': 'dates; also founding month (Verify us block, February 2026)',
   '0': 'the decimal in the Clutch 5.0 rating (Company facts, CLUTCH_REVIEW)',

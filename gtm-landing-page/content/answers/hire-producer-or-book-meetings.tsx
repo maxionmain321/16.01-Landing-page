@@ -362,7 +362,7 @@ export const CONTENT: AnswerPageProps = {
             <a href="/commercial-insurance-appointment-setting" className="underline underline-offset-2">
               Qualified commercial insurance appointment setting
             </a>{' '}
-            means above your floor, inside your appetite, a need inside 3 months, the decider in the room.
+            means above your floor, inside your appetite, a renewal in 30 to 120 days, the decider in the room.
           </p>
           <p>
             Run the test,{' '}

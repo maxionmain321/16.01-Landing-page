@@ -2,7 +2,7 @@ import { Drawing, Label, STROKE, ACCENT_HEX, AMBER_HEX, MUTED_HEX } from './Draw
 
 const TESTS = [
   'above your floor, say $25,000 in premium',
-  'a need now or inside 3 months',
+  'a renewal in 30 to 120 days',
   'your counties, and your carriers write the line',
   'the owner or the decider in the room',
 ]
@@ -21,7 +21,7 @@ export function AppointmentSettingWhatCounts() {
       id="what-counts"
       viewBox="0 0 640 310"
       title="What counts as one qualified sales meeting"
-      desc="A card headed one qualified sales meeting with four ticked boxes down the left. Above your floor, say $25,000 in premium. A need now or inside 3 months. Your counties, and your carriers write the line. The owner or the decider in the room. Under the card a line reads fail any one and it does not count toward the 15, we replace it."
+      desc="A card headed one qualified sales meeting with four ticked boxes down the left. Above your floor, say $25,000 in premium. A renewal in 30 to 120 days. Your counties, and your carriers write the line. The owner or the decider in the room. Under the card a line reads fail any one and it does not count toward the 15, we replace it."
       caption="What counts, drawn as the card we sign before the first email goes out. Every meeting passes all four tests or it does not count toward the 15 and we replace it. The $25,000 floor and the 3 months are yours to set."
     >
       {/* the card */}

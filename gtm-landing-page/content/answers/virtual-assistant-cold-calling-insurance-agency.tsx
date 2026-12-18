@@ -207,7 +207,7 @@ export const CONTENT: AnswerPageProps = {
     },
     {
       q: 'What should I pay for when someone calls for my agency?',
-      a: 'Qualified sales meetings held with the decider, above your floor, with a need now or a renewal inside 3 months. A no-show should not count and should be replaced.',
+      a: 'Qualified sales meetings held with the decider, above your floor, with a renewal in 30 to 120 days. A no-show should not count and should be replaced.',
     },
     {
       q: 'Does this work for a solo agent or a personal lines shop?',

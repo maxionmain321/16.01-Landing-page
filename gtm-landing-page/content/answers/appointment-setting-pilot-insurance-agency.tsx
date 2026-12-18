@@ -58,7 +58,7 @@ export const CONTENT: AnswerPageProps = {
             and the argument starts at month three. Four things fix that before anything sends.
           </p>
           <ul className="list-disc pl-5 space-y-2">
-            <li>A definition of qualified you sign: premium above your floor, a need now or a renewal inside 3 months, your counties and carriers, the decider in the room.</li>
+            <li>A definition of qualified you sign: premium above your floor, a renewal in 30 to 120 days, your counties and carriers, the decider in the room.</li>
             <li>A count, in held meetings, not slots on a calendar.</li>
             <li>A fixed end date and what you can still do before it.</li>
             <li>A scorecard you both read every week, so a miss shows up in week 3, not week 12.</li>

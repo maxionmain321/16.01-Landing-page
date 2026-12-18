@@ -97,7 +97,7 @@ export const CONTENT: AnswerPageProps = {
                 cells: [
                   'Whatever you define and then manage.',
                   'Whatever the contract says. Ask for it in writing, with the premium floor.',
-                  'Four tests you sign before anything sends: premium above your floor, a need now or inside 3 months, your counties and appetite, the decider in the room.',
+                  'Four tests you sign before anything sends: premium above your floor, a renewal in 30 to 120 days, your counties and appetite, the decider in the room.',
                 ],
               },
               {
@@ -228,7 +228,7 @@ export const CONTENT: AnswerPageProps = {
     },
     {
       q: 'What counts as a qualified meeting?',
-      a: 'A meeting that passes four tests: premium above your floor, a need now or inside 3 months, inside your counties and carrier appetite, and the decider in the room. Fail one and it is replaced, same for a no-show.',
+      a: 'A meeting that passes four tests: premium above your floor, a renewal in 30 to 120 days, inside your counties and carrier appetite, and the decider in the room. Fail one and it is replaced, same for a no-show.',
     },
     {
       q: 'Does this work for a solo agent or a personal lines shop?',

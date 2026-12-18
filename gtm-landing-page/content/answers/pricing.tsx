@@ -101,7 +101,7 @@ export const PRICING_PAGE: AnswerPageProps = {
               <strong>Above your floor.</strong> $25,000 in premium, or 20 or more enrolled lives for a benefits shop.
             </li>
             <li>
-              <strong>A need now or inside 3 months,</strong> from the renewal date the owner gives us.
+              <strong>A renewal in 30 to 120 days,</strong> from the renewal date the owner gives us.
             </li>
             <li>
               <strong>Your counties, your carriers.</strong>

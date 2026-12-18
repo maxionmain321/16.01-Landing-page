@@ -134,7 +134,7 @@ export const CONTENT: AnswerPageProps = {
           <p>Four tests, signed before anything sends. A meeting that fails one is replaced, a no-show too.</p>
           <ul className="list-disc pl-5 space-y-2">
             <li>Premium above your floor. Work it out from payroll times your class rate before you accept the meeting.</li>
-            <li>A need now, or a renewal inside 3 months.</li>
+            <li>A renewal in 30 to 120 days.</li>
             <li>Inside your counties and your carriers&apos; appetite for the class.</li>
             <li>The decider in the room, the owner or whoever signs the audit, not the office manager.</li>
           </ul>
@@ -213,7 +213,7 @@ export const CONTENT: AnswerPageProps = {
     },
     {
       q: 'What counts as a qualified workers comp meeting?',
-      a: 'Premium above your floor, a need now or inside 3 months, your counties and carrier appetite, and the decider in the room. Fail one and the meeting is replaced.',
+      a: 'Premium above your floor, a renewal in 30 to 120 days, your counties and carrier appetite, and the decider in the room. Fail one and the meeting is replaced.',
     },
     {
       q: 'Does this work for a solo agent or a personal lines shop?',

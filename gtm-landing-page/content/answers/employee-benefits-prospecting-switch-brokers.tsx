@@ -164,7 +164,7 @@ export const CONTENT: AnswerPageProps = {
           <p>Four tests, written down before anything sends. A meeting that fails one is replaced, and so is a no-show.</p>
           <ul className="list-disc pl-5 space-y-2">
             <li>A group in your size band, enrolled lives above your floor.</li>
-            <li>A need now, or a renewal inside 3 months.</li>
+            <li>A renewal in 30 to 120 days.</li>
             <li>Inside your counties and your carriers&apos; appetite.</li>
             <li>The decider in the room, the owner or whoever signs the renewal, not the office manager.</li>
           </ul>

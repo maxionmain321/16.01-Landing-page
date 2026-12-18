@@ -366,7 +366,7 @@ export const CONTENT: AnswerPageProps = {
     },
     {
       q: 'What counts as a qualified appointment?',
-      a: 'At Maxionlabs, four things in writing. Your counties and carriers, above your floor of $25,000 in premium or 20 lives, a need inside 3 months, and the owner in the room. Abstrakt, CFE Marketing and LeadSureX publish similar tests. Get yours in writing before you sign.',
+      a: 'At Maxionlabs, four things in writing. Your counties and carriers, above your floor of $25,000 in premium or 20 lives, a renewal in 30 to 120 days, and the owner in the room. Abstrakt, CFE Marketing and LeadSureX publish similar tests. Get yours in writing before you sign.',
     },
     {
       q: 'What happens if an appointment is a no-show?',

@@ -9,7 +9,7 @@ import { CallDataBox } from '@/components/answer/CallDataBox'
  *
  * Facts, each with its tier:
  *  - Every definition is our own rule from 00_foundation/offer-v3.md (qualified = counties and carrier appetite, above the
- *    premium or group-size floor, a need now or inside 3 months; the unit is a meeting HELD with the owner or decider, a
+ *    premium or group-size floor, a renewal in 30 to 120 days; the unit is a meeting HELD with the owner or decider, a
  *    no-show does not count and is replaced; exclusive = never resold; territory lock included in the price): RECORDED.
  *  - $25,000 premium or 20 enrolled lives as the example floor: already on /pricing and /why-insurance-agency-stopped-growing.
  *  - "About half of new producers never validate": the heading on /hire-producer-or-book-meetings, sourced there.
@@ -67,7 +67,7 @@ const MEETING_TERMS: Term[] = [
     id: 'qualified-appointment',
     term: 'Qualified appointment',
     definition:
-      'A qualified appointment is a meeting that clears four conditions you write down before anything sends: above your floor, a need now or inside 3 months, your counties and carriers, and the owner or signer in the room. Miss one and it does not count. On this site I say qualified sales meeting, and it means the same thing.',
+      'A qualified appointment is a meeting that clears four conditions you write down before anything sends: above your floor, a renewal in 30 to 120 days, your counties and carriers, and the owner or signer in the room. Miss one and it does not count. On this site I say qualified sales meeting, and it means the same thing.',
     href: '/pricing#qualified',
     label: 'the four conditions in writing',
   },
@@ -134,7 +134,7 @@ const TIMING_TERMS: Term[] = [
     id: 'renewal-window',
     term: 'Renewal window',
     definition:
-      'The renewal window is the stretch before a policy renews when the owner is open to talking to a new broker. Inside it you are usually one of several bids on a desk. Our test is a need now or inside 3 months, from the renewal date the owner gives us.',
+      'The renewal window is the stretch before a policy renews when the owner is open to talking to a new broker. Inside it you are usually one of several bids on a desk. Our test is a renewal in 30 to 120 days, from the renewal date the owner gives us.',
     href: '/commercial-insurance-appointment-setting#four-jobs',
     label: 'why the renewal date matters',
   },
@@ -261,7 +261,7 @@ export const CONTENT: AnswerPageProps = {
   faq: [
     {
       q: 'What is a qualified appointment in commercial insurance?',
-      a: 'A meeting that clears four conditions: above your premium floor, a need now or inside 3 months, your counties and carrier appetite, and the owner or signer in the room. The conditions go in your agreement before anything sends.',
+      a: 'A meeting that clears four conditions: above your premium floor, a renewal in 30 to 120 days, your counties and carrier appetite, and the owner or signer in the room. The conditions go in your agreement before anything sends.',
     },
     {
       q: 'What is the difference between a held and a \u201cbooked\u201d meeting?',

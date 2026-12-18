@@ -314,7 +314,7 @@ export const CONTENT: AnswerPageProps = {
           <p>
             We reach every owner above your floor, confirm fit and timing, and the meeting lands on
             your producer&apos;s calendar with a brief.
-            Qualified means inside your appetite, a need inside 3 months, the decider present.
+            Qualified means inside your appetite, a renewal in 30 to 120 days, the decider present.
           </p>
           <p>
             Cancel any month, no share of your commission, held live, no-shows replaced.

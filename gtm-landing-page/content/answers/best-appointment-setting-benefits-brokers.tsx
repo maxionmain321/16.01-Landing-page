@@ -87,7 +87,7 @@ export const BEST = buildBest({
     },
     {
       q: 'What group size should the meetings be for?',
-      a: 'That is your floor, not the vendor. Set the minimum enrolled lives you will take a meeting for and put it in writing. A qualified meeting at Maxionlabs is above your floor, with a need inside 3 months and the decision maker in the room.',
+      a: 'That is your floor, not the vendor. Set the minimum enrolled lives you will take a meeting for and put it in writing. A qualified meeting at Maxionlabs is above your floor, with a renewal in 30 to 120 days and the decision maker in the room.',
     },
     {
       q: 'Is renewal timing something a vendor can know?',

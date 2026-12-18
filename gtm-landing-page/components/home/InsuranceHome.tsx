@@ -78,7 +78,7 @@ function RenewalStrip() {
     <div className={`rounded-card border ${LINE} bg-white px-4 py-3`}>
       <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
         <Mono>X-date timeline</Mono>
-        <Mono className={`!${XDATE}`}>A need now or within 3 months</Mono>
+        <Mono className={`!${XDATE}`}>A renewal in 30 to 120 days</Mono>
       </div>
       <ol className="mt-3 grid grid-cols-12 gap-1" aria-hidden="true">
         {MONTHS.map((m, i) => {
@@ -764,7 +764,7 @@ const STEPS = [
 /** The four-part qualified test, offer-v3.md. Agreed in writing before anything sends. */
 const QUALIFIED = [
   ['Premium', 'Above the floor you set'],
-  ['Renewal', 'A need now or within 3 months'],
+  ['Renewal', 'A renewal in 30 to 120 days'],
   ['Appetite', 'Your territory and your carriers, by line'],
   ['Decider', 'The owner, or whoever decides, is in the meeting'],
 ]
@@ -947,7 +947,7 @@ const PRICE_ANSWERS: [string, string, string][] = [
   [
     'How you know you got it',
     'Qualified is defined in your signed agreement',
-    'Above your premium or group-size floor, inside your appetite, a need now or within 3 months, and the decider in the meeting. It counts once it happens; no-shows are replaced.',
+    'Above your premium or group-size floor, inside your appetite, a renewal in 30 to 120 days, and the decider in the meeting. It counts once it happens; no-shows are replaced.',
   ],
 ]
 

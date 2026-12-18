@@ -122,7 +122,7 @@ export const CONTENT: AnswerPageProps = {
   eyebrow: 'For owners of commercial P&C and benefits agencies with 2 or more producers. Not for solo agents or personal lines shops.',
   h1: 'Commercial insurance appointment setting services: what you actually get, and what to check before you pay for it',
   lede:
-    "Commercial insurance appointment setting is a service that gets your producers qualified sales meetings with owners of accounts above your floor, and ours are held live, on plans sized to your agency (pricing page). Qualified means premium above your floor, need inside 3 months, your counties and carriers, the decider in the room. Every owner asking me got burned already, a telemarketer, a lead company, somebody's cousin at home. Any service does four jobs, find the businesses, get the owner to say yes, check that yes against your rules, hand the meeting to your producer, most vendors skip job three. Solo agent or personal lines shop, this page isn't for you.",
+    "Commercial insurance appointment setting is a service that gets your producers qualified sales meetings with owners of accounts above your floor, and ours are held live, on plans sized to your agency (pricing page). Qualified means premium above your floor, renewal in 30 to 120 days, your counties and carriers, the decider in the room. Every owner asking me got burned already, a telemarketer, a lead company, somebody's cousin at home. Any service does four jobs, find the businesses, get the owner to say yes, check that yes against your rules, hand the meeting to your producer, most vendors skip job three. Solo agent or personal lines shop, this page isn't for you.",
   published: PUBLISHED,
   updated: UPDATED,
   authorRole: 'founder',
@@ -359,7 +359,7 @@ export const CONTENT: AnswerPageProps = {
     },
     {
       q: 'What is a qualified commercial insurance appointment?',
-      a: 'A meeting that passes four tests, premium above your floor, a need now or inside 3 months, inside your counties and carrier appetite, the decider in the room. Fail any one and it is replaced, same for a no-show.',
+      a: 'A meeting that passes four tests, premium above your floor, renewal in 30 to 120 days, inside your counties and carrier appetite, the decider in the room. Fail one and it is replaced, same for a no-show.',
     },
     {
       q: 'Do you cold call business owners or buy X-date lists?',

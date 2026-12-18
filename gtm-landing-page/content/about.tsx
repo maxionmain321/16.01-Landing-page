@@ -87,7 +87,7 @@ export const SECTIONS: AboutSection[] = [
       </>,
       <>
         What you buy is a qualified live sales meeting. An owner in your territory and carrier appetite, above the
-        floor in your agreement, with a reason to talk now or inside 3 months, on a call with your producer.{' '}
+        floor in your agreement, with a renewal in 30 to 120 days, on a call with your producer.{' '}
         Plans are sized to your agency: they start at 8 qualified meetings a month, and larger markets are scoped on a call. Month to month, cancel any month.
       </>,
     ],

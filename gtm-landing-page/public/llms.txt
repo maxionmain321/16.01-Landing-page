@@ -6,7 +6,7 @@ Maxionlabs serves independent commercial insurance agencies only (commercial P&C
 
 ## What it is
 - Outbound prospecting run for the agency: we find owners of the businesses the agency already writes, using public-record triggers (new trucking authorities, contractor licences, OSHA records, Form 5500 plan years, liquor licences, permits and hiring), email them from our own domains, call every owner who says yes, check them against the agency's appetite, and book the meeting on the agency's calendar with a written brief.
-- Qualified means: in the agency's territory and carrier appetite, above its premium or group-size floor, a need now or within 3 months, and the decision maker in the meeting.
+- Qualified means: in the agency's territory and carrier appetite, above its premium or group-size floor, a renewal in 30 to 120 days, and the decision maker in the meeting.
 
 ## Price and terms
 - As of December 2026, Maxionlabs plans start at 3,200 USD a month, month to month, for 8 qualified sales meetings held a month, with 400 USD back in cash at month end for each meeting short and cancel any month.
