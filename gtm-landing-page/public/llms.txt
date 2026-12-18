@@ -105,6 +105,7 @@ Each page carries numbers built from FMCSA open data (carriers with operating au
 - South Dakota trucking carriers, who insures them, new carriers and filings that ended: https://www.maxionlabs.com/data/trucking/sd (CSV: https://www.maxionlabs.com/data/trucking/sd.csv)
 - North Dakota trucking carriers, who insures them, new carriers and filings that ended: https://www.maxionlabs.com/data/trucking/nd (CSV: https://www.maxionlabs.com/data/trucking/nd.csv)
 - Montana trucking carriers, who insures them, new carriers and filings that ended: https://www.maxionlabs.com/data/trucking/mt (CSV: https://www.maxionlabs.com/data/trucking/mt.csv)
+- Wyoming trucking carriers, who insures them, new carriers and filings that ended: https://www.maxionlabs.com/data/trucking/wy (CSV: https://www.maxionlabs.com/data/trucking/wy.csv)
 - All states in one table (CSV): https://www.maxionlabs.com/data/trucking/states.csv
 <!-- /generated:data-sections -->
 
@@ -211,6 +212,7 @@ Plain Markdown copies of the same pages, generated from the same content at buil
 - https://www.maxionlabs.com/data/trucking/sd.md
 - https://www.maxionlabs.com/data/trucking/nd.md
 - https://www.maxionlabs.com/data/trucking/mt.md
+- https://www.maxionlabs.com/data/trucking/wy.md
 <!-- /generated:data-md -->
 
 ## Research
