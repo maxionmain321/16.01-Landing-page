@@ -1,0 +1,303 @@
+{
+ "state": "NH",
+ "state_name": "New Hampshire",
+ "pulled_at": "2026-12-13T15:41:02Z",
+ "last_full_month": "2026-11",
+ "rank_by_active_carriers": 45,
+ "states_ranked": 51,
+ "metrics": {
+  "active_carriers": {
+   "value": 987,
+   "share_of_us_pct": 0.3,
+   "us_total": 308806,
+   "census_mc_active_server_count": 1892,
+   "datasets": [
+    "az4n-8mr2",
+    "6eyk-hxee"
+   ],
+   "query": "census status_code='A' AND docket1prefix='MC' (phy_state, dot_number) joined on USDOT to authority file common_stat='A' OR contract_stat='A'",
+   "pulled_at": "2026-12-13T15:41:02Z"
+  },
+  "new_carriers": {
+   "months": [
+    {
+     "month": "2025-12",
+     "count": 29
+    },
+    {
+     "month": "2026-01",
+     "count": 38
+    },
+    {
+     "month": "2026-02",
+     "count": 36
+    },
+    {
+     "month": "2026-03",
+     "count": 57
+    },
+    {
+     "month": "2026-04",
+     "count": 59
+    },
+    {
+     "month": "2026-05",
+     "count": 50
+    },
+    {
+     "month": "2026-06",
+     "count": 57
+    },
+    {
+     "month": "2026-07",
+     "count": 50
+    },
+    {
+     "month": "2026-08",
+     "count": 55
+    },
+    {
+     "month": "2026-09",
+     "count": 52
+    },
+    {
+     "month": "2026-10",
+     "count": 37
+    },
+    {
+     "month": "2026-11",
+     "count": 37
+    }
+   ],
+   "last_full_month": {
+    "month": "2026-11",
+    "count": 37
+   },
+   "total": 557,
+   "with_mc_docket": {
+    "months": [
+     {
+      "month": "2025-12",
+      "count": 12
+     },
+     {
+      "month": "2026-01",
+      "count": 11
+     },
+     {
+      "month": "2026-02",
+      "count": 14
+     },
+     {
+      "month": "2026-03",
+      "count": 21
+     },
+     {
+      "month": "2026-04",
+      "count": 22
+     },
+     {
+      "month": "2026-05",
+      "count": 12
+     },
+     {
+      "month": "2026-06",
+      "count": 11
+     },
+     {
+      "month": "2026-07",
+      "count": 22
+     },
+     {
+      "month": "2026-08",
+      "count": 22
+     },
+     {
+      "month": "2026-09",
+      "count": 2
+     },
+     {
+      "month": "2026-10",
+      "count": 4
+     },
+     {
+      "month": "2026-11",
+      "count": 4
+     }
+    ],
+    "last_full_month": {
+     "month": "2026-11",
+     "count": 4
+    },
+    "total": 157
+   },
+   "datasets": [
+    "az4n-8mr2"
+   ],
+   "query": "server-side: count(*) group by phy_state, substring(add_date,1,6) where status_code='A' AND add_date in [20251201,20261201); with_mc_docket adds docket1prefix='MC' (understates recent months: the MC docket is assigned weeks after the USDOT record)",
+   "pulled_at": "2026-12-13T15:41:02Z"
+  },
+  "insurer_share": {
+   "total_filings": 359,
+   "carriers": 359,
+   "distinct_insurers": 69,
+   "top": [
+    {
+     "insurer": "UNITED FINANCIAL CASUALTY COMPANY",
+     "filings": 145,
+     "pct": 40.4
+    },
+    {
+     "insurer": "Safety Insurance Company",
+     "filings": 22,
+     "pct": 6.1
+    },
+    {
+     "insurer": "Acadia Insurance Company",
+     "filings": 20,
+     "pct": 5.6
+    },
+    {
+     "insurer": "Great West Casualty Co",
+     "filings": 15,
+     "pct": 4.2
+    },
+    {
+     "insurer": "ACUITY, A MUTUAL INSURANCE COMPANY",
+     "filings": 13,
+     "pct": 3.6
+    },
+    {
+     "insurer": "GEICO (all GEICO-named entities)",
+     "filings": 11,
+     "pct": 3.1
+    },
+    {
+     "insurer": "Union Insurance",
+     "filings": 10,
+     "pct": 2.8
+    },
+    {
+     "insurer": "National Interstate Insurance Company",
+     "filings": 8,
+     "pct": 2.2
+    },
+    {
+     "insurer": "National Indemnity Company",
+     "filings": 7,
+     "pct": 1.9
+    },
+    {
+     "insurer": "Central Mutual Insurance Company",
+     "filings": 6,
+     "pct": 1.7
+    }
+   ],
+   "unmatched_state": 308,
+   "datasets": [
+    "c5y8-a4uz",
+    "az4n-8mr2"
+   ],
+   "query": "active filings ins_type_code='1' AND ins_form_code in (BMC-91,BMC-91X), excess class E dropped, one row per carrier+insurer, state via census phy_state on USDOT",
+   "pulled_at": "2026-12-13T15:41:02Z"
+  },
+  "ended_filings": {
+   "cancelled": 4,
+   "replaced": 15,
+   "name_change": 0,
+   "replaced_same_insurer": 10,
+   "replaced_other_insurer": 5,
+   "cancelled_insured_elsewhere": 0,
+   "cancelled_no_active_filing": 4,
+   "left_insurer": 9,
+   "ended": 19,
+   "top_losing": [
+    {
+     "insurer": "UNITED FINANCIAL CASUALTY COMPANY",
+     "ended": 8,
+     "left": 4
+    },
+    {
+     "insurer": "National Indemnity Company",
+     "ended": 2,
+     "left": 1
+    },
+    {
+     "insurer": "Amguard Insurance Co; 21873; 42390",
+     "ended": 1,
+     "left": 1
+    },
+    {
+     "insurer": "Great West Casualty Co",
+     "ended": 1,
+     "left": 1
+    },
+    {
+     "insurer": "Great West Casualty Company",
+     "ended": 1,
+     "left": 1
+    }
+   ],
+   "month": "2026-11",
+   "datasets": [
+    "3uet-3z4i",
+    "c5y8-a4uz",
+    "az4n-8mr2"
+   ],
+   "query": "history liability filings with cancl_effective_date in 2026-11; 'stayed' = insurer still on carrier's active filing in c5y8-a4uz",
+   "pulled_at": "2026-12-13T15:41:02Z"
+  },
+  "suspensions": {
+   "carriers": 14,
+   "month": "2026-11",
+   "datasets": [
+    "wb4f-neki",
+    "e67p-xyd5",
+    "az4n-8mr2"
+   ],
+   "query": "distinct carriers with an Involuntary Suspension Notice, motor-carrier authority types, order1_effective_date in 2026-11",
+   "pulled_at": "2026-12-13T15:41:02Z"
+  },
+  "fleet_mix": {
+   "total": 987,
+   "bands": [
+    {
+     "band": "1",
+     "count": 361,
+     "pct": 36.6
+    },
+    {
+     "band": "2-5",
+     "count": 401,
+     "pct": 40.6
+    },
+    {
+     "band": "6-20",
+     "count": 158,
+     "pct": 16.0
+    },
+    {
+     "band": "21-100",
+     "count": 52,
+     "pct": 5.3
+    },
+    {
+     "band": "101+",
+     "count": 3,
+     "pct": 0.3
+    },
+    {
+     "band": "not reported",
+     "count": 12,
+     "pct": 1.2
+    }
+   ],
+   "datasets": [
+    "az4n-8mr2",
+    "6eyk-hxee"
+   ],
+   "query": "power_units bands over the active_carriers set",
+   "pulled_at": "2026-12-13T15:41:02Z"
+  }
+ }
+}

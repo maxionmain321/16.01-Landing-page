@@ -109,6 +109,7 @@ Each page carries numbers built from FMCSA open data (carriers with operating au
 - Wyoming trucking carriers, who insures them, new carriers and filings that ended: https://www.maxionlabs.com/data/trucking/wy (CSV: https://www.maxionlabs.com/data/trucking/wy.csv)
 - West Virginia trucking carriers, who insures them, new carriers and filings that ended: https://www.maxionlabs.com/data/trucking/wv (CSV: https://www.maxionlabs.com/data/trucking/wv.csv)
 - Delaware trucking carriers, who insures them, new carriers and filings that ended: https://www.maxionlabs.com/data/trucking/de (CSV: https://www.maxionlabs.com/data/trucking/de.csv)
+- New Hampshire trucking carriers, who insures them, new carriers and filings that ended: https://www.maxionlabs.com/data/trucking/nh (CSV: https://www.maxionlabs.com/data/trucking/nh.csv)
 - All states in one table (CSV): https://www.maxionlabs.com/data/trucking/states.csv
 <!-- /generated:data-sections -->
 
@@ -218,6 +219,7 @@ Plain Markdown copies of the same pages, generated from the same content at buil
 - https://www.maxionlabs.com/data/trucking/wy.md
 - https://www.maxionlabs.com/data/trucking/wv.md
 - https://www.maxionlabs.com/data/trucking/de.md
+- https://www.maxionlabs.com/data/trucking/nh.md
 <!-- /generated:data-md -->
 
 ## Research
