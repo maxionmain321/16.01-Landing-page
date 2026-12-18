@@ -12,6 +12,7 @@ import { assertCleanCopy, assertOwnerLanguage, LABEL_OPENER } from './helpers/co
 const PROFILE_URLS = [
   'https://clutch.co/profile/maxionlabs',
   'https://www.g2.com/products/maxionlabs/reviews',
+  'https://www.trustpilot.com/review/maxionlabs.com',
   'https://www.crunchbase.com/organization/maxionlabs',
 ]
 

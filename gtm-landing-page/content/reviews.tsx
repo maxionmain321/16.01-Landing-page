@@ -30,6 +30,7 @@ export const REVIEWS_CHECKED = '2026-12-13'
 export const REVIEW_TABLE = [
   { site: 'Clutch', reviews: CLUTCH_REVIEW.reviews, rating: CLUTCH_REVIEW.rating, detail: `${CLUTCH_REVIEW.reviewer}, ${CLUTCH_REVIEW.date}`, url: 'https://clutch.co/profile/maxionlabs' },
   { site: 'G2', reviews: '0', rating: 'No rating yet', detail: 'Profile claimed', url: 'https://www.g2.com/products/maxionlabs/reviews' },
+  { site: 'Trustpilot', reviews: '0', rating: 'No rating yet', detail: 'Profile claimed', url: 'https://www.trustpilot.com/review/maxionlabs.com' },
   { site: 'Crunchbase', reviews: 'Not a review site', rating: '', detail: 'Company listed', url: 'https://www.crunchbase.com/organization/maxionlabs' },
 ]
 export const PRICE_LINE = `${PRICE_STANDARD_LINE} ${PRICE_FLEX_LINE}`

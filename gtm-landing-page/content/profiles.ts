@@ -6,6 +6,7 @@
  *   Clutch      filled in and read back 2026-11-21, 0 reviews (review link provider_id=2774878)
  *   G2          approved 2026-11-19, public page opened in Chrome 2026-11-21, 0/5 (0)
  *   Crunchbase  live 2026-11-19
+ *   Trustpilot  claimed and filled 2026-12-18 (logo, description, categories, contact), 0 reviews
  *   Sortlist    removed 2026-12-13: the profile URL returns 404 (SEO Desk, 2026-12-10)
  * Ratings are never shown here. When a profile has reviews, the page says how many and links them, nothing more.
  */
@@ -15,6 +16,7 @@ export type Profile = { name: string; url: string; what: string }
 export const PROFILES: Profile[] = [
   { name: 'Clutch', url: 'https://clutch.co/profile/maxionlabs', what: 'Agency profile, reviews open' },
   { name: 'G2', url: 'https://www.g2.com/products/maxionlabs/reviews', what: 'Service provider profile, reviews open' },
+  { name: 'Trustpilot', url: 'https://www.trustpilot.com/review/maxionlabs.com', what: 'Business profile, reviews open' },
   { name: 'Crunchbase', url: 'https://www.crunchbase.com/organization/maxionlabs', what: 'Company record' },
 ]
 

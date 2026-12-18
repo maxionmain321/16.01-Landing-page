@@ -139,6 +139,7 @@ describe('about page: a real, checkable person and company behind the site', () 
     expect(org!.sameAs).toEqual([
       'https://clutch.co/profile/maxionlabs',
       'https://www.g2.com/products/maxionlabs/reviews',
+      'https://www.trustpilot.com/review/maxionlabs.com',
       'https://www.crunchbase.com/organization/maxionlabs',
       'https://x.com/maxmaxionlabs',
     ])
