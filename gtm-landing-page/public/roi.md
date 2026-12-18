@@ -27,7 +27,7 @@ The starting values are placeholders for you to overwrite: 8 meetings, 25,000 pr
 - With costs left at zero, treat the result as first-year commission after our fee, not as profit.
 - Fractional wins are a forecast, not a promise.
 - Territory lock is included. We book for no other brokerage in your counties.
-- The plan is 2,880 USD a month for 8 qualified meetings held. A no-show is replaced and does not count, and every meeting short is 360 USD back in cash at month end.
+- The plan is 3,200 USD a month for 8 qualified meetings held. A no-show is replaced and does not count, and every meeting short is 400 USD back in cash at month end.
 - Tax and any costs you leave out are not counted.
 
 ## Related

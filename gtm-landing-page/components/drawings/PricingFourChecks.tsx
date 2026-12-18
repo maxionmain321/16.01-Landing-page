@@ -2,7 +2,7 @@ import { Drawing, Label, Arrow, Person, STROKE, ACCENT_HEX, AMBER_HEX, MUTED_HEX
 
 /**
  * The four checks written into the agreement, between an owner who replied yes and the producer's calendar.
- * Numbers drawn: $25,000, 20, 3, $360.
+ * Numbers drawn: $25,000, 20, 3, $400.
  */
 export function PricingFourChecks() {
   const checks = ['above your floor, $25,000 premium or 20 lives', 'a need now or inside 3 months', 'your counties, your carriers', 'the owner in the room']
@@ -11,8 +11,8 @@ export function PricingFourChecks() {
       id="pricing-four-checks"
       viewBox="0 0 640 320"
       title="The four checks a meeting has to pass"
-      desc="On the left a stick figure labelled an owner who replied yes. An arrow runs into a card in the middle labelled the agreement, with four ticked lines: above your floor, $25,000 premium or 20 lives; a need now or inside 3 months; your counties, your carriers; the owner in the room. An arrow leaves the card to a calendar square on the right labelled your producer's calendar. Under the card two short lines read a miss is $360 back and a no-show is replaced."
-      caption="Four checks, in writing, between an owner who replied yes and your producer's calendar. Above your floor of $25,000 in premium or 20 lives, a need inside 3 months, your counties and carriers, the owner in the room. A miss is $360 back, a no-show is replaced."
+      desc="On the left a stick figure labelled an owner who replied yes. An arrow runs into a card in the middle labelled the agreement, with four ticked lines: above your floor, $25,000 premium or 20 lives; a need now or inside 3 months; your counties, your carriers; the owner in the room. An arrow leaves the card to a calendar square on the right labelled your producer's calendar. Under the card two short lines read a miss is $400 back and a no-show is replaced."
+      caption="Four checks, in writing, between an owner who replied yes and your producer's calendar. Above your floor of $25,000 in premium or 20 lives, a need inside 3 months, your counties and carriers, the owner in the room. A miss is $400 back, a no-show is replaced."
     >
       {/* owner who replied */}
       <Person x={64} y={110} accent />
@@ -59,7 +59,7 @@ export function PricingFourChecks() {
       <path d="M 180 262 L 192 274" {...STROKE} stroke={AMBER_HEX} />
       <path d="M 192 262 L 180 274" {...STROKE} stroke={AMBER_HEX} />
       <Label x={202} y={272} size={12} weight={600} fill={AMBER_HEX}>
-        a miss is $360 back
+        a miss is $400 back
       </Label>
       <path d="M 372 268 Q 379 258 386 268 Q 379 278 372 268" {...STROKE} stroke={AMBER_HEX} />
       <Label x={396} y={272} size={12} weight={600} fill={AMBER_HEX}>

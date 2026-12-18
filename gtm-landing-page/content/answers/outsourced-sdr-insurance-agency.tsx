@@ -113,7 +113,7 @@ export const CONTENT: AnswerPageProps = {
                 cells: [
                   'You paid the salary anyway.',
                   'Ask whether a no-show or a wrong-size account is replaced or refunded.',
-                  'A no-show does not count, and $360 comes back in cash for every meeting under the 8.',
+                  'A no-show does not count, and $400 comes back in cash for every meeting under the 8.',
                 ],
               },
               {

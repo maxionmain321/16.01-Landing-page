@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 
 // /roi must quote the one public plan (Max 2026-12-16, MAX-948; /roi fixed 2026-12-17, MAX-738):
-// 2,880 a month for 8 qualified meetings held, 360 back per meeting short, no month-1 discount.
+// 3,200 a month for 8 qualified meetings held, 400 back per meeting short, no month-1 discount.
 const pub = (f: string) => readFileSync(join(process.cwd(), 'public', f), 'utf8')
 
 function roiFn() {
@@ -22,10 +22,10 @@ describe('/roi quotes the current plan', () => {
   it('defaults premium to the 25,000 qualified floor', () => {
     expect(pub('roi.html')).toContain('id="premium" value="25000"')
   })
-  it('computes on 2,880 for 8 held meetings with 360 back per miss', () => {
+  it('computes on 3,200 for 8 held meetings with 400 back per miss', () => {
     const r = roiFn()({ line: 'pc', premium: 10000, newPct: 12, renewPct: 10, close: 25, retention: 87, costPct: 0, serviceAnnual: 0, salesLag: 2, payment: 'monthly', appointments: 8 })
-    expect(r.price).toBe(2880)
-    expect(r.creditPerMissed).toBe(360)
+    expect(r.price).toBe(3200)
+    expect(r.creditPerMissed).toBe(400)
     expect(r.guaranteed.booked).toBe(8)
     expect(r.scenario.held).toBe(8)
     expect(r.scenario.accounts).toBe(2)

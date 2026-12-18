@@ -6,7 +6,7 @@ import { Drawing, Label, Arrow, STROKE, ACCENT_HEX, AMBER_HEX, MUTED_HEX } from 
  * paid: the 3-month price string, or null on pages that must not show our price (Max, 2026-11-21: the number lives on
  * /pricing, /reviews' price answer and llms.txt). Null draws the box as 3 months of plan fees, no number.
  */
-export function MeetingsFunnel({ paid = '$8,640' }: { paid?: string | null } = {}) {
+export function MeetingsFunnel({ paid = '$9,600' }: { paid?: string | null } = {}) {
   const cost = paid ? `${paid} paid for the 3 months` : '3 months of plan fees'
   const dots: { cx: number; cy: number }[] = []
   for (let r = 0; r < 4; r++) for (let c = 0; c < 6; c++) dots.push({ cx: 48 + c * 24, cy: 84 + r * 22 })

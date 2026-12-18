@@ -80,9 +80,9 @@ export const STATIC_PAGES: SitePage[] = [
   },
   {
     path: '/pricing',
-    title: 'Maxionlabs pricing: from $2,880 a month, how it compares',
+    title: 'Maxionlabs pricing: from $3,200 a month, how it compares',
     description:
-      'Plans start at $2,880 a month, month to month, for 8 qualified sales meetings held. $360 back per miss. Compared with a producer, leads or a setter.',
+      'Plans start at $3,200 a month, month to month, for 8 qualified sales meetings held. $400 back per miss. Compared with a producer, leads or a setter.',
     kind: 'answer',
     changeFrequency: 'monthly',
     updated: PRICING_PAGE.updated,

@@ -282,7 +282,7 @@ export const CONTENT: AnswerPageProps = {
           <Idea>I&apos;d rather lose the call than dance around a number.</Idea>
           <p>
             Month to month, cancel any month, no share of your commission, held live with the owner or the decider.
-            Plans are sized to your agency: they start at 8 qualified meetings a month, and larger markets are scoped on a call. $360 back in cash per meeting under the 8,
+            Plans are sized to your agency: they start at 8 qualified meetings a month, and larger markets are scoped on a call. $400 back in cash per meeting under the 8,
             full terms on the{' '}
             <a href="/pricing" className="underline underline-offset-2">
               pricing page

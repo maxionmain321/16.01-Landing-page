@@ -33,7 +33,7 @@ import { AbstraktTwoRoutes, AbstraktTwoClocks, AbstraktPriceStack } from '@/comp
  *   abstraktmg.com/appointment-setting-for-insurance-agencies/        life, health, P&C and commercial on one page
  *
  * Our side: 00_foundation/offer-v3.md CURRENT INSURANCE OFFER only. 8 qualified sales meetings a month held live, no
- * month-one ramp, from $2,880 month to month, $360 back in cash per miss (re-cut 2026-12-16), territory lock, never resold. $25,000 in premium or 20 lives is a floor. Money over 3 months, gross before
+ * month-one ramp, from $3,200 month to month, $400 back in cash per miss (re-cut 2026-12-16), territory lock, never resold. $25,000 in premium or 20 lives is a floor. Money over 3 months, gross before
  * producer pay, no lifetime total. "Leads" and "appointment setting" appear only as the search phrase or as Abstrakt's words.
  *
  * Voice pass 2026-11-16: prose re-said in Max's register (brand/voice-core.md), colon setups removed, concessions to

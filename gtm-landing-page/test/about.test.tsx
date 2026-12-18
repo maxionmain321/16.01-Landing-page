@@ -16,7 +16,7 @@ const PERSON_ID = 'https://www.maxionlabs.com/about#max'
  */
 const ALLOWED_NUMBERS: Record<string, string> = {
   // offer-v3.md CURRENT INSURANCE OFFER
-  '2,880': 'price per month',
+  '3,200': 'price per month',
   '8': 'qualified meetings a month, the starting plan',
   '360': 'cash back per meeting short',
   '7': 'Slipstream guaranteed count',

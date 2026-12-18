@@ -21,7 +21,7 @@ import { PricingOneNumber, PricingFourChecks, PricingFloorNotTarget, SetVsHeld, 
  * Wording (Max, 2026-11-16, re-cut 2026-12-16 MAX-948): 8 qualified LIVE sales meetings a month, no month-one ramp, never "booked". A no-show does
  * not count and is replaced. $25K premium or 20 enrolled lives is the FLOOR; a $75K or $100K account counts the same,
  * no extra charge. Money over 3 months only: 8 + 8 + 8 = 24 meetings, 1 in 5 close, about 5 accounts (24 / 5 = 4.8), about $14,400
- * of gross commission a year before producer pay (4.8 x $25,000 x 12%), year two about $12,000 at 84% (14,400 x 0.84 = 12,096), against $8,640 month to month (3 x 2,880). Year one and year two, never a lifetime total.
+ * of gross commission a year before producer pay (4.8 x $25,000 x 12%), year two about $12,000 at 84% (14,400 x 0.84 = 12,096), against $9,600 month to month (3 x 3,200). Year one and year two, never a lifetime total.
  *
  * Every external number opened live on 2026-11-16, URL in SOURCES:
  *  - BLS, insurance sales agents, median annual wage $62,280 (May 2025). The OOH page refuses curl, so the figure was
@@ -63,21 +63,21 @@ export const PRICING_PAGE: AnswerPageProps = {
   eyebrow: 'Pricing, for owners of commercial P&C and benefits agencies with 2 or more producers. Not for solo agents or personal lines shops.',
   path: '/pricing',
   seeAlso: [{ path: '/case-studies', label: 'Case studies' }],
-  h1: 'What does Maxionlabs cost, and what do you get for the $2,880 a month?',
+  h1: 'What does Maxionlabs cost, and what do you get for the $3,200 a month?',
   lede:
     `${PRICE_STANDARD_LINE} ${PRICE_FLEX_LINE} You get 8 qualified live sales meetings a month between your producers and decision makers of commercial accounts above your floor. A no-show doesn't count toward the 8. ${PAY_SENTENCE}`,
   published: '2026-11-15',
-  updated: '2026-12-16',
+  updated: '2026-12-18',
   sections: [
     {
       id: 'cost',
-      heading: 'Maxionlabs plans start at $2,880 a month, leave any month',
+      heading: 'Maxionlabs plans start at $3,200 a month, leave any month',
       body: (
         <>
           <Idea>One number, nothing behind it.</Idea>
           <p>
-            $2,880 a month, paid upfront, renews monthly until you cancel. Nothing per meeting on top. Larger plans are
-            scoped on a call.
+            $3,200 a month for 8 qualified meetings, or $6,000 a month for 15. That is $400 a meeting. Paid upfront,
+            renews monthly until you cancel. Nothing per meeting on top.
           </p>
           <p>
             Month to month. Cancel any month. No setup fee, no contract term, no share of your commission.
@@ -91,7 +91,7 @@ export const PRICING_PAGE: AnswerPageProps = {
     },
     {
       id: 'qualified',
-      heading: 'Qualified is four things in writing, and every miss is $360 back',
+      heading: 'Qualified is four things in writing, and every miss is $400 back',
       body: (
         <>
           <Idea>Set isn&apos;t held, held isn&apos;t qualified, so I write qualified down.</Idea>
@@ -113,7 +113,7 @@ export const PRICING_PAGE: AnswerPageProps = {
           <p>Every yes gets a call from us first, and we check it against what you wrote.</p>
           <PricingFourChecks />
           <SetVsHeld />
-          <p>Every meeting short of the 8 that month is $360 back in cash, paid at month end. $360 is $2,880 divided by 8.</p>
+          <p>Every meeting short of the 8 that month is $400 back in cash, paid at month end. $400 is $3,200 divided by 8.</p>
           <PricingFloorNotTarget />
         </>
       ),
@@ -126,14 +126,14 @@ export const PRICING_PAGE: AnswerPageProps = {
           <Idea>Judge the fee on the book 3 months leaves behind.</Idea>
           <p>
             Three months is 8 + 8 + 8, 24 qualified sales meetings. Close 1 in 5, about 5 bound accounts, at $25,000
-            premium and 12% commission about $14,400 of gross commission a year before producer pay, against $8,640
+            premium and 12% commission about $14,400 of gross commission a year before producer pay, against $9,600
             month to month. An illustration, I&apos;m not quoting a result.
           </p>
           <p>
             It renews. The average agency keeps about 84% of its accounts (Liberty Mutual, IA Magazine), so year two on
             the same book is about $12,000 for nothing more.
           </p>
-          <MeetingsFunnel paid="$8,640" />
+          <MeetingsFunnel paid="$9,600" />
           <p>And 1 in 5 is the low end, it can easily be more.</p>
           <p>
             Better close rate. Owners on my calls tell me they close 50% and up once the decision maker is actually in the
@@ -239,7 +239,7 @@ export const PRICING_PAGE: AnswerPageProps = {
                   '$5,190 at the median salary, before draw and benefits (BLS, May 2025).',
                   'Per lead. $1,000 of setting cost per sale at a 50% close (Insurance Journal, 2018).',
                   '$4,400 to $4,800 base, about $6,900 with commission (Payscale, Built In, 2026), plus tools.',
-                  'From $2,880, month to month.',
+                  'From $3,200, month to month.',
                 ],
               },
               {
@@ -261,7 +261,7 @@ export const PRICING_PAGE: AnswerPageProps = {
                   'The salary and the draw. 43 in 100 never validate (IA Magazine).',
                   'Paid per lead whether anyone picked up.',
                   'Salary runs regardless. The process leaves with the person.',
-                  '$360 back in cash per missed meeting, cancel any month.',
+                  '$400 back in cash per missed meeting, cancel any month.',
                 ],
               },
               {
@@ -289,7 +289,7 @@ export const PRICING_PAGE: AnswerPageProps = {
             <li>If you&apos;re personal lines led or captive, the commission per account won&apos;t pay the fee back.</li>
             <li>If nobody besides you can take a sales meeting, the credits make us cheaper, they don&apos;t make us useful.</li>
             <li>If you want free samples or pay on close, the credits are the risk we carry.</li>
-            <li>If you&apos;re shopping on price, the $2,880 doesn&apos;t move.</li>
+            <li>If you&apos;re shopping on price, the $3,200 doesn&apos;t move.</li>
           </ul>
           <p>
             Everyone else, 20 minutes with me,{' '}
@@ -305,7 +305,7 @@ export const PRICING_PAGE: AnswerPageProps = {
   faq: [
     {
       q: 'How much does Maxionlabs cost per month?',
-      a: 'Plans start at $2,880 a month, month to month, for 8 qualified live sales meetings a month. No setup fee, no commission share, cancel any month. Larger plans are scoped on a call.',
+      a: 'Plans start at $3,200 a month, month to month, for 8 qualified live sales meetings a month. No setup fee, no commission share, cancel any month. The larger plan is $6,000 a month for 15 meetings, the same $400 a meeting.',
     },
     {
       q: 'Is $25,000 in premium the size of account you go after?',
@@ -317,7 +317,7 @@ export const PRICING_PAGE: AnswerPageProps = {
     },
     {
       q: 'What happens if you deliver fewer than 8 meetings?',
-      a: 'Each meeting short of 8 is $360 back in cash at month end. $360 is $2,880 divided by 8. A no-show does not count toward the 8, and a meeting that fails the four conditions does not count.',
+      a: 'Each meeting short of 8 is $400 back in cash at month end. $400 is $3,200 divided by 8. A no-show does not count toward the 8, and a meeting that fails the four conditions does not count.',
     },
   ],
   sources: [

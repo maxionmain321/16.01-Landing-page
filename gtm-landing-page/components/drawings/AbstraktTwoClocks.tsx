@@ -32,7 +32,7 @@ function Strip({ y, ticks, color }: { y: number; ticks: number[]; color: string 
 
 /**
  * When the count gets checked. Abstrakt: the agreed number is measured at the end of the year, and a miss means they work
- * free until they hit it. Maxionlabs: 8 is checked every month, $360 back per miss, and the owner can leave any month.
+ * free until they hit it. Maxionlabs: 8 is checked every month, $400 back per miss, and the owner can leave any month.
  */
 export function AbstraktTwoClocks() {
   const topY = 62

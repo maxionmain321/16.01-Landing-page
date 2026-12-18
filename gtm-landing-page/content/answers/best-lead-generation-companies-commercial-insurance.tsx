@@ -237,7 +237,7 @@ export const CONTENT: AnswerPageProps = {
   faq: [
     {
       q: 'How much do commercial insurance leads cost?',
-      a: 'InsureLeads publishes $110 for an exclusive web lead, $150 contact-verified and $225 per live transfer, with fresh orders from $2,500, as of 2026-12-13. Tivly gives pricing by campaign through a partnership contact. Meetings are priced differently: Maxionlabs plans start at $2,880 a month for 8 qualified meetings held, with larger plans scoped on a call, and Abstrakt starts at $5,000 a month.',
+      a: 'InsureLeads publishes $110 for an exclusive web lead, $150 contact-verified and $225 per live transfer, with fresh orders from $2,500, as of 2026-12-13. Tivly gives pricing by campaign through a partnership contact. Meetings are priced differently: Maxionlabs plans start at $3,200 a month for 8 qualified meetings held, with larger plans scoped on a call, and Abstrakt starts at $5,000 a month.',
     },
     {
       q: 'Are commercial insurance leads exclusive or shared?',

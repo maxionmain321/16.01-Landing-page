@@ -94,14 +94,14 @@ export const PROVIDERS: Provider[] = [
     name: 'Maxionlabs',
     what: 'Outsourced outbound agency, email',
     focus: 'Yes. Commercial P&C and benefits agencies only',
-    price: 'From 2,880 USD/mo for 8 qualified meetings held',
+    price: 'From 3,200 USD/mo for 8 qualified meetings held',
     definition: (
       <>
         Yes, four checks in writing on <a href="/pricing#qualified" className="text-accent hover:underline underline-offset-4">our pricing page</a>
       </>
     ),
     noShow: 'Yes. A no-show does not count toward the 8',
-    guarantee: '$360 back in cash per missed meeting, paid at month end',
+    guarantee: '$400 back in cash per missed meeting, paid at month end',
     contract: 'Month to month',
     url: 'https://www.maxionlabs.com/',
     checks: ['yes', 'yes', 'yes', 'yes'],
@@ -362,7 +362,7 @@ export const CONTENT: AnswerPageProps = {
   faq: [
     {
       q: 'How much does insurance appointment setting cost?',
-      a: 'Three of the seven publish a price as of 2026-12-13. Maxionlabs plans start at $2,880 a month for 8 qualified meetings held, with larger plans scoped on a call. Abstrakt starts at $5,000 a month. InsureLeads sells preset appointments at $150 to $575 and setter seats from $2,500 a month. CFE Marketing, LeadSureX, Lead Orchard and EverQuote quote on a call or a form.',
+      a: 'Three of the seven publish a price as of 2026-12-13. Maxionlabs plans start at $3,200 a month for 8 qualified meetings held, with larger plans scoped on a call. Abstrakt starts at $5,000 a month. InsureLeads sells preset appointments at $150 to $575 and setter seats from $2,500 a month. CFE Marketing, LeadSureX, Lead Orchard and EverQuote quote on a call or a form.',
     },
     {
       q: 'What counts as a qualified appointment?',
@@ -370,7 +370,7 @@ export const CONTENT: AnswerPageProps = {
     },
     {
       q: 'What happens if an appointment is a no-show?',
-      a: 'At Maxionlabs a no-show does not count toward the 8, and every meeting short of 8 is $360 back in cash at month end. CFE Marketing rebooks no-shows. LeadSureX adds 5 free if fewer than 7 of your first 10 show. Lead Orchard replaces an appointment the prospect cancels. Abstrakt and EverQuote do not publish a no-show policy.',
+      a: 'At Maxionlabs a no-show does not count toward the 8, and every meeting short of 8 is $400 back in cash at month end. CFE Marketing rebooks no-shows. LeadSureX adds 5 free if fewer than 7 of your first 10 show. Lead Orchard replaces an appointment the prospect cancels. Abstrakt and EverQuote do not publish a no-show policy.',
     },
     {
       q: 'Do I have to sign a long contract?',
