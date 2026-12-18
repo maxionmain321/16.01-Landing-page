@@ -1,0 +1,303 @@
+{
+ "state": "WV",
+ "state_name": "West Virginia",
+ "pulled_at": "2026-12-13T15:41:02Z",
+ "last_full_month": "2026-11",
+ "rank_by_active_carriers": 43,
+ "states_ranked": 51,
+ "metrics": {
+  "active_carriers": {
+   "value": 1139,
+   "share_of_us_pct": 0.4,
+   "us_total": 308806,
+   "census_mc_active_server_count": 2083,
+   "datasets": [
+    "az4n-8mr2",
+    "6eyk-hxee"
+   ],
+   "query": "census status_code='A' AND docket1prefix='MC' (phy_state, dot_number) joined on USDOT to authority file common_stat='A' OR contract_stat='A'",
+   "pulled_at": "2026-12-13T15:41:02Z"
+  },
+  "new_carriers": {
+   "months": [
+    {
+     "month": "2025-12",
+     "count": 34
+    },
+    {
+     "month": "2026-01",
+     "count": 51
+    },
+    {
+     "month": "2026-02",
+     "count": 56
+    },
+    {
+     "month": "2026-03",
+     "count": 60
+    },
+    {
+     "month": "2026-04",
+     "count": 58
+    },
+    {
+     "month": "2026-05",
+     "count": 60
+    },
+    {
+     "month": "2026-06",
+     "count": 78
+    },
+    {
+     "month": "2026-07",
+     "count": 62
+    },
+    {
+     "month": "2026-08",
+     "count": 59
+    },
+    {
+     "month": "2026-09",
+     "count": 61
+    },
+    {
+     "month": "2026-10",
+     "count": 55
+    },
+    {
+     "month": "2026-11",
+     "count": 41
+    }
+   ],
+   "last_full_month": {
+    "month": "2026-11",
+    "count": 41
+   },
+   "total": 675,
+   "with_mc_docket": {
+    "months": [
+     {
+      "month": "2025-12",
+      "count": 6
+     },
+     {
+      "month": "2026-01",
+      "count": 17
+     },
+     {
+      "month": "2026-02",
+      "count": 14
+     },
+     {
+      "month": "2026-03",
+      "count": 18
+     },
+     {
+      "month": "2026-04",
+      "count": 15
+     },
+     {
+      "month": "2026-05",
+      "count": 12
+     },
+     {
+      "month": "2026-06",
+      "count": 14
+     },
+     {
+      "month": "2026-07",
+      "count": 11
+     },
+     {
+      "month": "2026-08",
+      "count": 17
+     },
+     {
+      "month": "2026-09",
+      "count": 8
+     },
+     {
+      "month": "2026-10",
+      "count": 8
+     },
+     {
+      "month": "2026-11",
+      "count": 3
+     }
+    ],
+    "last_full_month": {
+     "month": "2026-11",
+     "count": 3
+    },
+    "total": 143
+   },
+   "datasets": [
+    "az4n-8mr2"
+   ],
+   "query": "server-side: count(*) group by phy_state, substring(add_date,1,6) where status_code='A' AND add_date in [20251201,20261201); with_mc_docket adds docket1prefix='MC' (understates recent months: the MC docket is assigned weeks after the USDOT record)",
+   "pulled_at": "2026-12-13T15:41:02Z"
+  },
+  "insurer_share": {
+   "total_filings": 452,
+   "carriers": 450,
+   "distinct_insurers": 76,
+   "top": [
+    {
+     "insurer": "Progressive (all Progressive-named entities)",
+     "filings": 194,
+     "pct": 42.9
+    },
+    {
+     "insurer": "Great West Casualty Co",
+     "filings": 31,
+     "pct": 6.9
+    },
+    {
+     "insurer": "ERIE INSURANCE PROPERTY AND CASUALTY CO",
+     "filings": 18,
+     "pct": 4.0
+    },
+    {
+     "insurer": "GEICO (all GEICO-named entities)",
+     "filings": 18,
+     "pct": 4.0
+    },
+    {
+     "insurer": "Northland Insurance Company",
+     "filings": 17,
+     "pct": 3.8
+    },
+    {
+     "insurer": "Accelerant National Insurance Company",
+     "filings": 15,
+     "pct": 3.3
+    },
+    {
+     "insurer": "Berkshire Hathaway Homestate Insurance Company",
+     "filings": 10,
+     "pct": 2.2
+    },
+    {
+     "insurer": "Canal Insurance Company",
+     "filings": 10,
+     "pct": 2.2
+    },
+    {
+     "insurer": "Phenix Mutual Fire Insurance Company",
+     "filings": 10,
+     "pct": 2.2
+    },
+    {
+     "insurer": "NATIONAL LIABILITY & FIRE INSURANCE COMPANY",
+     "filings": 7,
+     "pct": 1.5
+    }
+   ],
+   "unmatched_state": 308,
+   "datasets": [
+    "c5y8-a4uz",
+    "az4n-8mr2"
+   ],
+   "query": "active filings ins_type_code='1' AND ins_form_code in (BMC-91,BMC-91X), excess class E dropped, one row per carrier+insurer, state via census phy_state on USDOT",
+   "pulled_at": "2026-12-13T15:41:02Z"
+  },
+  "ended_filings": {
+   "cancelled": 13,
+   "replaced": 32,
+   "name_change": 0,
+   "replaced_same_insurer": 21,
+   "replaced_other_insurer": 11,
+   "cancelled_insured_elsewhere": 6,
+   "cancelled_no_active_filing": 7,
+   "left_insurer": 20,
+   "ended": 45,
+   "top_losing": [
+    {
+     "insurer": "Progressive (all Progressive-named entities)",
+     "ended": 22,
+     "left": 9
+    },
+    {
+     "insurer": "Accelerant National Insurance Company",
+     "ended": 3,
+     "left": 2
+    },
+    {
+     "insurer": "GEICO (all GEICO-named entities)",
+     "ended": 3,
+     "left": 1
+    },
+    {
+     "insurer": "Arch Insurance Company",
+     "ended": 1,
+     "left": 1
+    },
+    {
+     "insurer": "Canal Indemnity Company",
+     "ended": 1,
+     "left": 1
+    }
+   ],
+   "month": "2026-11",
+   "datasets": [
+    "3uet-3z4i",
+    "c5y8-a4uz",
+    "az4n-8mr2"
+   ],
+   "query": "history liability filings with cancl_effective_date in 2026-11; 'stayed' = insurer still on carrier's active filing in c5y8-a4uz",
+   "pulled_at": "2026-12-13T15:41:02Z"
+  },
+  "suspensions": {
+   "carriers": 22,
+   "month": "2026-11",
+   "datasets": [
+    "wb4f-neki",
+    "e67p-xyd5",
+    "az4n-8mr2"
+   ],
+   "query": "distinct carriers with an Involuntary Suspension Notice, motor-carrier authority types, order1_effective_date in 2026-11",
+   "pulled_at": "2026-12-13T15:41:02Z"
+  },
+  "fleet_mix": {
+   "total": 1139,
+   "bands": [
+    {
+     "band": "1",
+     "count": 404,
+     "pct": 35.5
+    },
+    {
+     "band": "2-5",
+     "count": 438,
+     "pct": 38.5
+    },
+    {
+     "band": "6-20",
+     "count": 210,
+     "pct": 18.4
+    },
+    {
+     "band": "21-100",
+     "count": 71,
+     "pct": 6.2
+    },
+    {
+     "band": "101+",
+     "count": 7,
+     "pct": 0.6
+    },
+    {
+     "band": "not reported",
+     "count": 9,
+     "pct": 0.8
+    }
+   ],
+   "datasets": [
+    "az4n-8mr2",
+    "6eyk-hxee"
+   ],
+   "query": "power_units bands over the active_carriers set",
+   "pulled_at": "2026-12-13T15:41:02Z"
+  }
+ }
+}
