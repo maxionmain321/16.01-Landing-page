@@ -111,6 +111,7 @@ Each page carries numbers built from FMCSA open data (carriers with operating au
 - Delaware trucking carriers, who insures them, new carriers and filings that ended: https://www.maxionlabs.com/data/trucking/de (CSV: https://www.maxionlabs.com/data/trucking/de.csv)
 - New Hampshire trucking carriers, who insures them, new carriers and filings that ended: https://www.maxionlabs.com/data/trucking/nh (CSV: https://www.maxionlabs.com/data/trucking/nh.csv)
 - Maine trucking carriers, who insures them, new carriers and filings that ended: https://www.maxionlabs.com/data/trucking/me (CSV: https://www.maxionlabs.com/data/trucking/me.csv)
+- Rhode Island trucking carriers, who insures them, new carriers and filings that ended: https://www.maxionlabs.com/data/trucking/ri (CSV: https://www.maxionlabs.com/data/trucking/ri.csv)
 - All states in one table (CSV): https://www.maxionlabs.com/data/trucking/states.csv
 <!-- /generated:data-sections -->
 
@@ -222,6 +223,7 @@ Plain Markdown copies of the same pages, generated from the same content at buil
 - https://www.maxionlabs.com/data/trucking/de.md
 - https://www.maxionlabs.com/data/trucking/nh.md
 - https://www.maxionlabs.com/data/trucking/me.md
+- https://www.maxionlabs.com/data/trucking/ri.md
 <!-- /generated:data-md -->
 
 ## Research
