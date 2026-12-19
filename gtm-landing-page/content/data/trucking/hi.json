@@ -1,0 +1,283 @@
+{
+ "state": "HI",
+ "state_name": "Hawaii",
+ "pulled_at": "2026-12-13T15:41:02Z",
+ "last_full_month": "2026-11",
+ "rank_by_active_carriers": 50,
+ "states_ranked": 51,
+ "metrics": {
+  "active_carriers": {
+   "value": 80,
+   "share_of_us_pct": 0.0,
+   "us_total": 308806,
+   "census_mc_active_server_count": 250,
+   "datasets": [
+    "az4n-8mr2",
+    "6eyk-hxee"
+   ],
+   "query": "census status_code='A' AND docket1prefix='MC' (phy_state, dot_number) joined on USDOT to authority file common_stat='A' OR contract_stat='A'",
+   "pulled_at": "2026-12-13T15:41:02Z"
+  },
+  "new_carriers": {
+   "months": [
+    {
+     "month": "2025-12",
+     "count": 39
+    },
+    {
+     "month": "2026-01",
+     "count": 48
+    },
+    {
+     "month": "2026-02",
+     "count": 38
+    },
+    {
+     "month": "2026-03",
+     "count": 43
+    },
+    {
+     "month": "2026-04",
+     "count": 44
+    },
+    {
+     "month": "2026-05",
+     "count": 45
+    },
+    {
+     "month": "2026-06",
+     "count": 33
+    },
+    {
+     "month": "2026-07",
+     "count": 45
+    },
+    {
+     "month": "2026-08",
+     "count": 37
+    },
+    {
+     "month": "2026-09",
+     "count": 41
+    },
+    {
+     "month": "2026-10",
+     "count": 42
+    },
+    {
+     "month": "2026-11",
+     "count": 32
+    }
+   ],
+   "last_full_month": {
+    "month": "2026-11",
+    "count": 32
+   },
+   "total": 487,
+   "with_mc_docket": {
+    "months": [
+     {
+      "month": "2025-12",
+      "count": 0
+     },
+     {
+      "month": "2026-01",
+      "count": 0
+     },
+     {
+      "month": "2026-02",
+      "count": 0
+     },
+     {
+      "month": "2026-03",
+      "count": 1
+     },
+     {
+      "month": "2026-04",
+      "count": 0
+     },
+     {
+      "month": "2026-05",
+      "count": 1
+     },
+     {
+      "month": "2026-06",
+      "count": 0
+     },
+     {
+      "month": "2026-07",
+      "count": 0
+     },
+     {
+      "month": "2026-08",
+      "count": 0
+     },
+     {
+      "month": "2026-09",
+      "count": 1
+     },
+     {
+      "month": "2026-10",
+      "count": 0
+     },
+     {
+      "month": "2026-11",
+      "count": 0
+     }
+    ],
+    "last_full_month": {
+     "month": "2026-11",
+     "count": 0
+    },
+    "total": 3
+   },
+   "datasets": [
+    "az4n-8mr2"
+   ],
+   "query": "server-side: count(*) group by phy_state, substring(add_date,1,6) where status_code='A' AND add_date in [20251201,20261201); with_mc_docket adds docket1prefix='MC' (understates recent months: the MC docket is assigned weeks after the USDOT record)",
+   "pulled_at": "2026-12-13T15:41:02Z"
+  },
+  "insurer_share": {
+   "total_filings": 26,
+   "carriers": 26,
+   "distinct_insurers": 15,
+   "top": [
+    {
+     "insurer": "First Insurance Company of Hawaii, LTD",
+     "filings": 6,
+     "pct": 23.1
+    },
+    {
+     "insurer": "ISLAND INSURANCE COMPANY LTD",
+     "filings": 4,
+     "pct": 15.4
+    },
+    {
+     "insurer": "DB INSURANCE CO., LTD (U.S.BRANCH)",
+     "filings": 2,
+     "pct": 7.7
+    },
+    {
+     "insurer": "National Interstate Insurance Company of Hawaii",
+     "filings": 2,
+     "pct": 7.7
+    },
+    {
+     "insurer": "ZURICH AMERICAN INSURANCE COMPANY",
+     "filings": 2,
+     "pct": 7.7
+    },
+    {
+     "insurer": "ACUITY, A MUTUAL INSURANCE COMPANY",
+     "filings": 1,
+     "pct": 3.8
+    },
+    {
+     "insurer": "Crum & Forster Indemnity Company",
+     "filings": 1,
+     "pct": 3.8
+    },
+    {
+     "insurer": "DONGBU INSURANCE CO.",
+     "filings": 1,
+     "pct": 3.8
+    },
+    {
+     "insurer": "Markel Insurance Company",
+     "filings": 1,
+     "pct": 3.8
+    },
+    {
+     "insurer": "NATIONAL LIABILITY & FIRE INSURANCE COMPANY",
+     "filings": 1,
+     "pct": 3.8
+    }
+   ],
+   "unmatched_state": 308,
+   "datasets": [
+    "c5y8-a4uz",
+    "az4n-8mr2"
+   ],
+   "query": "active filings ins_type_code='1' AND ins_form_code in (BMC-91,BMC-91X), excess class E dropped, one row per carrier+insurer, state via census phy_state on USDOT",
+   "pulled_at": "2026-12-13T15:41:02Z"
+  },
+  "ended_filings": {
+   "cancelled": 0,
+   "replaced": 1,
+   "name_change": 0,
+   "replaced_same_insurer": 0,
+   "replaced_other_insurer": 1,
+   "cancelled_insured_elsewhere": 0,
+   "cancelled_no_active_filing": 0,
+   "left_insurer": 1,
+   "ended": 1,
+   "top_losing": [
+    {
+     "insurer": "ALLIANCE OF NONPROFITS FOR INSURANCE. RRG",
+     "ended": 1,
+     "left": 1
+    }
+   ],
+   "month": "2026-11",
+   "datasets": [
+    "3uet-3z4i",
+    "c5y8-a4uz",
+    "az4n-8mr2"
+   ],
+   "query": "history liability filings with cancl_effective_date in 2026-11; 'stayed' = insurer still on carrier's active filing in c5y8-a4uz",
+   "pulled_at": "2026-12-13T15:41:02Z"
+  },
+  "suspensions": {
+   "carriers": 0,
+   "month": "2026-11",
+   "datasets": [
+    "wb4f-neki",
+    "e67p-xyd5",
+    "az4n-8mr2"
+   ],
+   "query": "distinct carriers with an Involuntary Suspension Notice, motor-carrier authority types, order1_effective_date in 2026-11",
+   "pulled_at": "2026-12-13T15:41:02Z"
+  },
+  "fleet_mix": {
+   "total": 80,
+   "bands": [
+    {
+     "band": "1",
+     "count": 9,
+     "pct": 11.2
+    },
+    {
+     "band": "2-5",
+     "count": 22,
+     "pct": 27.5
+    },
+    {
+     "band": "6-20",
+     "count": 27,
+     "pct": 33.8
+    },
+    {
+     "band": "21-100",
+     "count": 16,
+     "pct": 20.0
+    },
+    {
+     "band": "101+",
+     "count": 3,
+     "pct": 3.8
+    },
+    {
+     "band": "not reported",
+     "count": 3,
+     "pct": 3.8
+    }
+   ],
+   "datasets": [
+    "az4n-8mr2",
+    "6eyk-hxee"
+   ],
+   "query": "power_units bands over the active_carriers set",
+   "pulled_at": "2026-12-13T15:41:02Z"
+  }
+ }
+}
