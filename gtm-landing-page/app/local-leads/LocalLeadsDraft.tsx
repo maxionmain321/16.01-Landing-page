@@ -21,8 +21,8 @@ const TOOLS: [string, string, string][] = [
   ['B2B database', 'QuickEnrich', 'subscription'],
   ['Name + domain email finder', 'DiscoLike email-find', '~$0.003 per proven hit'],
   ['Owner names from page text', 'any LLM', 'cents'],
-  ['Verifier', 'Reoon bulk', '~$0.0012 per address'],
-  ['Second verifier for catch-alls', 'OrbiSearch', '~$0.0004 per address'],
+  ['Verifier', 'QuickEnrich verify', 'free on our plan'],
+  ['Second verifier for catch-alls and unknowns', 'OrbiSearch', '~$0.0004 per address'],
   ['Storage', 'Postgres', 'free tier is enough'],
   ['Phone line type (only if you cold call)', 'Twilio Lookup line type intelligence', '~$0.008 per number'],
 ]
@@ -153,9 +153,9 @@ export default function LocalLeadsDraft() {
             <Part n={5} title={PARTS[4][1]}>
               <Card title="Verification">
                 <Ul>
-                  <li>Primary verifier in BULK mode only (we use Reoon bulk; never its quick mode, which misses Office 365 mailboxes). Save the job id before polling so a crash re-pulls for free.</li>
-                  <li><C>safe</C> = deliverable. <C>invalid</C> / <C>disabled</C> = drop.</li>
-                  <li><C>catch_all</C> / <C>unknown</C> on a NAMED address (<C>jane@</C>): send to OrbiSearch, the catch-all verifier. It only resolves a catch-all when it finds a real signal: a guessed address on a catch-all domain comes back <C>risky</C>, so hold it, never count it as verified.</li>
+                  <li>Primary verifier: QuickEnrich verify (free on our plan). Run it in bulk, one call across the whole list. Save the job id before polling so a crash re-pulls for free.</li>
+                  <li><C>deliverable</C> = keep. <C>invalid</C> = drop.</li>
+                  <li><C>catch_all</C> / <C>unknown</C> / no verdict from QuickEnrich on a NAMED address (<C>jane@</C>): send to OrbiSearch, the catch-all verifier. It only resolves a catch-all when it finds a real signal: a guessed address on a catch-all domain comes back <C>risky</C>, so hold it, never count it as verified.</li>
                   <li><C>catch_all</C> on a ROLE address (<C>info@</C>, <C>office@</C>): do NOT pay to verify it. Even the best verifier can&apos;t detect those bounces: tested against 48 addresses that had actually bounced, it passed 31 to 34 of them. Park them in a separate low-confidence column.</li>
                   <li>An address a verifier never returned a verdict for is UNMEASURED, not dead.</li>
                 </Ul>

@@ -114,11 +114,11 @@ guesses: 21 were wrong. Never accept a finder result flagged as a catch-all patt
 ## 5. Which emails to never pay to verify (and never paying twice)
 
 Verification:
-- Primary verifier in BULK mode only (we use Reoon bulk; never its quick mode, which misses
-  Office 365 mailboxes). Save the job id before polling so a crash re-pulls for free.
-- `safe` = deliverable. `invalid` / `disabled` = drop.
-- `catch_all` / `unknown` on a NAMED address (jane@): send to OrbiSearch, the
-  catch-all verifier. It only resolves a catch-all when it finds a real signal: a guessed
+- Primary verifier: QuickEnrich verify (free on our plan). Run it in bulk, one call across the
+  whole list. Save the job id before polling so a crash re-pulls for free.
+- `deliverable` = keep. `invalid` = drop.
+- `catch_all` / `unknown` / no verdict from QuickEnrich on a NAMED address (jane@): send to
+  OrbiSearch, the catch-all verifier. It only resolves a catch-all when it finds a real signal: a guessed
   address on a catch-all domain comes back `risky`, so hold it, never count it as verified.
 - `catch_all` on a ROLE address (info@, office@): do NOT pay to verify it. Even the best
   verifier can't detect those bounces: tested against 48 addresses that had actually bounced,
@@ -158,8 +158,8 @@ attorney general's office.
 | B2B database | QuickEnrich | subscription |
 | Name + domain email finder | DiscoLike email-find | ~$0.003 per proven hit |
 | Owner names from page text | any LLM | cents |
-| Verifier | Reoon bulk | ~$0.0012 per address |
-| Second verifier for catch-alls | OrbiSearch | ~$0.0004 per address |
+| Verifier | QuickEnrich verify | free on our plan |
+| Second verifier for catch-alls and unknowns | OrbiSearch | ~$0.0004 per address |
 | Storage | Postgres | free tier is enough |
 | Phone line type (only if you cold call) | Twilio Lookup line type intelligence | ~$0.008 per number |
 
