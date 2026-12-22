@@ -1,0 +1,65 @@
+{
+ "pulled_at": "2026-12-13T16:19:26Z",
+ "plan_year": 2024,
+ "prior_plan_year": 2023,
+ "data_through": "2026-11-24",
+ "prior_data_through": "2026-11-24",
+ "states": [
+  "CA",
+  "TX",
+  "NY",
+  "PA",
+  "IL",
+  "FL",
+  "OH",
+  "MI",
+  "GA",
+  "MA",
+  "NJ",
+  "NC",
+  "VA",
+  "MN",
+  "WI",
+  "WA",
+  "IN",
+  "TN",
+  "MO",
+  "MD"
+ ],
+ "us_welfare_plans": 81335,
+ "counts": {
+  "main_rows": 227233,
+  "welfare_code_rows": 86257,
+  "welfare_plans_kept": 81335,
+  "dropped_pension_and_welfare": 465,
+  "dropped_other_plan_year": 3900,
+  "schedule_a_rows_for_kept_plans": 285594
+ },
+ "prior_counts": {
+  "main_rows": 232307,
+  "welfare_code_rows": 89523,
+  "welfare_plans_kept": 83067,
+  "dropped_pension_and_welfare": 635,
+  "dropped_other_plan_year": 5206,
+  "schedule_a_rows_for_kept_plans": 284962
+ },
+ "files": {
+  "F_5500_2024_Latest.csv": {
+   "bytes": 137289199,
+   "sha256_16": "cadf494ebdfa985c"
+  },
+  "F_5500_2023_Latest.csv": {
+   "bytes": 140721833,
+   "sha256_16": "ba735e0630b76416"
+  },
+  "F_SCH_A_2024_Latest.csv": {
+   "bytes": 118015159,
+   "sha256_16": "5b471a4d52d4e467"
+  },
+  "F_SCH_A_2023_Latest.csv": {
+   "bytes": 118586957,
+   "sha256_16": "88081f868666ee85"
+  }
+ },
+ "source_page": "https://www.dol.gov/agencies/ebsa/about-ebsa/our-activities/public-disclosure/foia/form-5500-datasets"
+}

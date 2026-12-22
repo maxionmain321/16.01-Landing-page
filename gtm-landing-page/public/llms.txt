@@ -51,6 +51,7 @@ Maxionlabs serves independent commercial insurance agencies only (commercial P&C
 - How cold email works for a commercial insurance agency, step by step: the list, separate domains, warmup, volume per inbox, the email, the reply, and CAN-SPAM: https://www.maxionlabs.com/cold-email-commercial-insurance-agency
 <!-- generated:data-hubs -->
 - Trucking insurer and carrier data by state, active carriers, new carriers, liability insurer share and filings that ended last month, from FMCSA open data (hub, CSV per state): https://www.maxionlabs.com/data/trucking
+- Employee benefits plan data by state, health and welfare plans filing a Form 5500, renewal months, Schedule A carriers and broker pay, from Department of Labor data (hub, CSV per state): https://www.maxionlabs.com/data/employee-benefits
 <!-- /generated:data-hubs -->
 
 ## Links
@@ -117,6 +118,11 @@ Each page carries numbers built from FMCSA open data (carriers with operating au
 - Hawaii trucking carriers, who insures them, new carriers and filings that ended: https://www.maxionlabs.com/data/trucking/hi (CSV: https://www.maxionlabs.com/data/trucking/hi.csv)
 - District of Columbia trucking carriers, who insures them, new carriers and filings that ended: https://www.maxionlabs.com/data/trucking/dc (CSV: https://www.maxionlabs.com/data/trucking/dc.csv)
 - All states in one table (CSV): https://www.maxionlabs.com/data/trucking/states.csv
+
+## Employee benefits data by state
+Each page carries numbers built from the Department of Labor Form 5500 bulk files (health and welfare plans filing, plan size, plan year start month, Schedule A carriers, broker commissions and fees), with a CSV of every number on the page.
+- California employee benefits plans, renewal months, carriers and broker pay: https://www.maxionlabs.com/data/employee-benefits/ca (CSV: https://www.maxionlabs.com/data/employee-benefits/ca.csv)
+- All states in one table (CSV): https://www.maxionlabs.com/data/employee-benefits/states.csv
 <!-- /generated:data-sections -->
 
 ## Markdown versions
@@ -232,6 +238,8 @@ Plain Markdown copies of the same pages, generated from the same content at buil
 - https://www.maxionlabs.com/data/trucking/ak.md
 - https://www.maxionlabs.com/data/trucking/hi.md
 - https://www.maxionlabs.com/data/trucking/dc.md
+- https://www.maxionlabs.com/data/employee-benefits.md
+- https://www.maxionlabs.com/data/employee-benefits/ca.md
 <!-- /generated:data-md -->
 
 ## Research
