@@ -122,6 +122,7 @@ Each page carries numbers built from FMCSA open data (carriers with operating au
 ## Employee benefits data by state
 Each page carries numbers built from the Department of Labor Form 5500 bulk files (health and welfare plans filing, plan size, plan year start month, Schedule A carriers, broker commissions and fees), with a CSV of every number on the page.
 - California employee benefits plans, renewal months, carriers and broker pay: https://www.maxionlabs.com/data/employee-benefits/ca (CSV: https://www.maxionlabs.com/data/employee-benefits/ca.csv)
+- Texas employee benefits plans, renewal months, carriers and broker pay: https://www.maxionlabs.com/data/employee-benefits/tx (CSV: https://www.maxionlabs.com/data/employee-benefits/tx.csv)
 - All states in one table (CSV): https://www.maxionlabs.com/data/employee-benefits/states.csv
 <!-- /generated:data-sections -->
 
@@ -240,6 +241,7 @@ Plain Markdown copies of the same pages, generated from the same content at buil
 - https://www.maxionlabs.com/data/trucking/dc.md
 - https://www.maxionlabs.com/data/employee-benefits.md
 - https://www.maxionlabs.com/data/employee-benefits/ca.md
+- https://www.maxionlabs.com/data/employee-benefits/tx.md
 <!-- /generated:data-md -->
 
 ## Research
