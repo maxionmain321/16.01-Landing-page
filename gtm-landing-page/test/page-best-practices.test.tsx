@@ -202,14 +202,10 @@ function nameBigramHits(text: string, hashes: Set<string>): number {
 /** G6 (suite level): every answer page is linked from the BODY of at least one other answer page. */
 export const INBOUND_PENDING_UNTIL = '2026-12-19'
 /**
- * Pages with no body inbound link today (measured 2026-12-08). Fixing one means editing ANOTHER page, and every page with
- * impressions is locked (changes.csv), so the links batch after the last lock on 2026-12-19. Not KNOWN_TODO rows (G7 cap).
- * The exception EXPIRES on INBOUND_PENDING_UNTIL; a page that gains a link must be dropped (stale test).
+ * Pages waived from the body-inbound-link gate until INBOUND_PENDING_UNTIL. Empty since 2026-12-22: the last two got their
+ * links from /insurance-agency-valuation. The waiver expiring with the links still missing halted the drip on 2026-12-20.
  */
-export const INBOUND_PENDING = new Set([
-  '/owner-top-producer-add-outbound',
-  '/commercial-insurance-producer-pay-structure',
-])
+export const INBOUND_PENDING = new Set<string>()
 export function inboundViolations(
   bodyHrefs: Record<string, string[]>,
   pending: Set<string> = new Set(),

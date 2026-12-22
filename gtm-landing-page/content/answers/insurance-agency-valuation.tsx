@@ -33,7 +33,7 @@ import { ValuationCalculator } from '@/components/answer/ValuationCalculator'
  */
 
 export const PUBLISHED = '2026-11-23'
-export const UPDATED = '2026-11-23'
+export const UPDATED = '2026-12-22'
 
 export const PAGE: SitePage = {
   path: '/insurance-agency-valuation',
@@ -163,8 +163,11 @@ export const CONTENT: AnswerPageProps = {
           <ValuationTurnVsAccounts />
           <p>
             So the accounts barely move the number, and the multiple does. I looked for a published figure on how much a
-            year of growth moves the multiple and couldn&apos;t find one. Those 8 accounts also cost producer pay and
-            service, so their real margin is lower than the average. It&apos;s an illustration.
+            year of growth moves the multiple and couldn&apos;t find one. Those 8 accounts also cost{' '}
+            <a href="/commercial-insurance-producer-pay-structure" className={A}>
+              producer pay
+            </a>{' '}
+            and service, so their real margin is lower than the average. It&apos;s an illustration.
           </p>
         </>
       ),
@@ -220,7 +223,11 @@ export const CONTENT: AnswerPageProps = {
           </p>
           <Idea>A successor buys a book that renews on its own, plus proof someone besides you can bring in new business.</Idea>
           <p>
-            If every new account still comes in through your door, the plan has a hole. New business is the part you can
+            If{' '}
+            <a href="/owner-top-producer-add-outbound" className={A}>
+              every new account still comes in through your door
+            </a>
+            , the plan has a hole. New business is the part you can
             start this quarter. The{' '}
             <a href="/hire-producer-or-book-meetings" className={A}>
               producer compensation and hiring page

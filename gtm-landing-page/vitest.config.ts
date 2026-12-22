@@ -5,6 +5,8 @@ import path from 'path'
 export default defineConfig({
   plugins: [react()],
   test: {
+    // whole-page renders pass 5s when the Mac is busy; the 5s default halted the page drip on 2026-12-17
+    testTimeout: 60_000,
     environment: 'jsdom',
     globals: true,
     setupFiles: ['./test/setup.ts'],
