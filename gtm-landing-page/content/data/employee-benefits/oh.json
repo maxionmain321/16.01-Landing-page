@@ -1,0 +1,315 @@
+{
+ "state": "OH",
+ "state_name": "Ohio",
+ "pulled_at": "2026-12-13T16:19:26Z",
+ "plan_year": 2024,
+ "prior_plan_year": 2023,
+ "data_through": "2026-11-24",
+ "rank_by_welfare_plans": 7,
+ "states_ranked": 51,
+ "metrics": {
+  "welfare_plans": {
+   "value": 3475,
+   "health_plans": 2740,
+   "share_of_us_pct": 4.3,
+   "us_total": 81335,
+   "yoy": {
+    "current": 3475,
+    "prior": 3563,
+    "change": -88,
+    "change_pct": -2.5
+   },
+   "prior_datasets": [
+    "F_5500_2023_Latest",
+    "F_SCH_A_2023_Latest"
+   ],
+   "datasets": [
+    "F_5500_2024_Latest"
+   ],
+   "plan_year": 2024,
+   "query": "F_5500_2024_Latest rows with TYPE_WELFARE_BNFT_CODE not empty, TYPE_PENSION_BNFT_CODE empty, FORM_PLAN_YEAR_BEGIN_DATE in 2024, sponsor state OH (mail address, else location)",
+   "pulled_at": "2026-12-13T16:19:26Z",
+   "data_through": "2026-11-24"
+  },
+  "size_bands": {
+   "total": 3475,
+   "bands": [
+    {
+     "band": "under 100",
+     "count": 189,
+     "pct": 5.4
+    },
+    {
+     "band": "100-199",
+     "count": 1308,
+     "pct": 37.6
+    },
+    {
+     "band": "200-499",
+     "count": 972,
+     "pct": 28.0
+    },
+    {
+     "band": "500-999",
+     "count": 378,
+     "pct": 10.9
+    },
+    {
+     "band": "1,000-4,999",
+     "count": 438,
+     "pct": 12.6
+    },
+    {
+     "band": "5,000+",
+     "count": 190,
+     "pct": 5.5
+    },
+    {
+     "band": "not reported",
+     "count": 0,
+     "pct": 0.0
+    }
+   ],
+   "median_participants": 237,
+   "datasets": [
+    "F_5500_2024_Latest"
+   ],
+   "plan_year": 2024,
+   "query": "TOT_PARTCP_BOY_CNT bands over the OH welfare plans",
+   "pulled_at": "2026-12-13T16:19:26Z",
+   "data_through": "2026-11-24"
+  },
+  "renewal_months": {
+   "months": [
+    {
+     "month": 1,
+     "count": 2488,
+     "pct": 71.6
+    },
+    {
+     "month": 2,
+     "count": 46,
+     "pct": 1.3
+    },
+    {
+     "month": 3,
+     "count": 77,
+     "pct": 2.2
+    },
+    {
+     "month": 4,
+     "count": 116,
+     "pct": 3.3
+    },
+    {
+     "month": 5,
+     "count": 94,
+     "pct": 2.7
+    },
+    {
+     "month": 6,
+     "count": 79,
+     "pct": 2.3
+    },
+    {
+     "month": 7,
+     "count": 242,
+     "pct": 7.0
+    },
+    {
+     "month": 8,
+     "count": 78,
+     "pct": 2.2
+    },
+    {
+     "month": 9,
+     "count": 64,
+     "pct": 1.8
+    },
+    {
+     "month": 10,
+     "count": 121,
+     "pct": 3.5
+    },
+    {
+     "month": 11,
+     "count": 43,
+     "pct": 1.2
+    },
+    {
+     "month": 12,
+     "count": 27,
+     "pct": 0.8
+    }
+   ],
+   "total": 3475,
+   "peak_month": 1,
+   "peak_pct": 71.6,
+   "peak_count": 2488,
+   "datasets": [
+    "F_5500_2024_Latest"
+   ],
+   "plan_year": 2024,
+   "query": "month of FORM_PLAN_YEAR_BEGIN_DATE over the OH welfare plans",
+   "pulled_at": "2026-12-13T16:19:26Z",
+   "data_through": "2026-11-24"
+  },
+  "carriers": {
+   "plans_with_schedule_a": 3128,
+   "distinct_carriers": 785,
+   "persons_rows_excluded": 31,
+   "by_plans": [
+    {
+     "carrier": "MetLife (including Metropolitan Life)",
+     "plans": 449,
+     "persons": 1979172
+    },
+    {
+     "carrier": "DELTA DENTAL OF OHIO",
+     "plans": 423,
+     "persons": 696117
+    },
+    {
+     "carrier": "COMMUNITY INSURANCE COMPANY",
+     "plans": 415,
+     "persons": 287596
+    },
+    {
+     "carrier": "VISION SERVICE PLAN",
+     "plans": 363,
+     "persons": 400381
+    },
+    {
+     "carrier": "UnitedHealthcare (all UnitedHealth-named entities)",
+     "plans": 343,
+     "persons": 274187
+    },
+    {
+     "carrier": "THE GUARDIAN LIFE INSURANCE COMPANY OF AMERICA",
+     "plans": 326,
+     "persons": 111131
+    },
+    {
+     "carrier": "THE LINCOLN NATIONAL LIFE INSURANCE COMPANY",
+     "plans": 295,
+     "persons": 263660
+    },
+    {
+     "carrier": "UNITED OF OMAHA LIFE INSURANCE COMPANY",
+     "plans": 273,
+     "persons": 127557
+    },
+    {
+     "carrier": "Unum (including First Unum)",
+     "plans": 237,
+     "persons": 433108
+    },
+    {
+     "carrier": "Cigna (including Connecticut General)",
+     "plans": 233,
+     "persons": 173228
+    }
+   ],
+   "by_persons": [
+    {
+     "carrier": "MetLife (including Metropolitan Life)",
+     "plans": 449,
+     "persons": 1979172
+    },
+    {
+     "carrier": "DELTA DENTAL OF OHIO",
+     "plans": 423,
+     "persons": 696117
+    },
+    {
+     "carrier": "Unum (including First Unum)",
+     "plans": 237,
+     "persons": 433108
+    },
+    {
+     "carrier": "LIFE INSURANCE COMPANY OF NORTH AMERICA",
+     "plans": 177,
+     "persons": 407718
+    },
+    {
+     "carrier": "VISION SERVICE PLAN",
+     "plans": 363,
+     "persons": 400381
+    },
+    {
+     "carrier": "LINCOLN NATIONAL LIFE INSURANCE COMPANY",
+     "plans": 78,
+     "persons": 318927
+    },
+    {
+     "carrier": "EYEMED VISION CARE",
+     "plans": 58,
+     "persons": 315568
+    },
+    {
+     "carrier": "FIDELITY SECURITY LIFE INSURANCE COMPANY",
+     "plans": 117,
+     "persons": 288431
+    },
+    {
+     "carrier": "COMMUNITY INSURANCE COMPANY",
+     "plans": 415,
+     "persons": 287596
+    },
+    {
+     "carrier": "SECURIAN LIFE INSURANCE COMPANY",
+     "plans": 19,
+     "persons": 283464
+    }
+   ],
+   "datasets": [
+    "F_5500_2024_Latest",
+    "F_SCH_A_2024_Latest"
+   ],
+   "plan_year": 2024,
+   "query": "Schedule A rows joined on ACK_ID to the OH welfare plans, exact duplicates dropped; plans = distinct ACK_ID per carrier, persons = sum of INS_PRSN_COVERED_EOY_CNT",
+   "pulled_at": "2026-12-13T16:19:26Z",
+   "data_through": "2026-11-24"
+  },
+  "broker_compensation": {
+   "plans_with_schedule_a": 3128,
+   "plans_reporting": 2872,
+   "share_reporting_pct": 91.8,
+   "excluded_implausible_plans": 1,
+   "total_commissions": 184282766,
+   "total_fees": 64699960,
+   "total": 248982726,
+   "median_per_reporting_plan": 45683,
+   "denominator": "plans with a Schedule A",
+   "prior": {
+    "plans_with_schedule_a": 3190,
+    "total": 254959486,
+    "share_reporting_pct": 91.7
+   },
+   "yoy_total": {
+    "current": 248982726,
+    "prior": 254959486,
+    "change": -5976760,
+    "change_pct": -2.3
+   },
+   "yoy_plans_with_schedule_a": {
+    "current": 3128,
+    "prior": 3190,
+    "change": -62,
+    "change_pct": -1.9
+   },
+   "prior_datasets": [
+    "F_5500_2023_Latest",
+    "F_SCH_A_2023_Latest"
+   ],
+   "datasets": [
+    "F_5500_2024_Latest",
+    "F_SCH_A_2024_Latest"
+   ],
+   "plan_year": 2024,
+   "query": "INS_BROKER_COMM_TOT_AMT + INS_BROKER_FEES_TOT_AMT summed per plan over its Schedule A rows; reporting = sum above zero; median over reporting plans",
+   "pulled_at": "2026-12-13T16:19:26Z",
+   "data_through": "2026-11-24"
+  }
+ }
+}
