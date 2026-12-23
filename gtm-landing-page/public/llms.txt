@@ -125,6 +125,7 @@ Each page carries numbers built from the Department of Labor Form 5500 bulk file
 - Texas employee benefits plans, renewal months, carriers and broker pay: https://www.maxionlabs.com/data/employee-benefits/tx (CSV: https://www.maxionlabs.com/data/employee-benefits/tx.csv)
 - New York employee benefits plans, renewal months, carriers and broker pay: https://www.maxionlabs.com/data/employee-benefits/ny (CSV: https://www.maxionlabs.com/data/employee-benefits/ny.csv)
 - Pennsylvania employee benefits plans, renewal months, carriers and broker pay: https://www.maxionlabs.com/data/employee-benefits/pa (CSV: https://www.maxionlabs.com/data/employee-benefits/pa.csv)
+- Illinois employee benefits plans, renewal months, carriers and broker pay: https://www.maxionlabs.com/data/employee-benefits/il (CSV: https://www.maxionlabs.com/data/employee-benefits/il.csv)
 - All states in one table (CSV): https://www.maxionlabs.com/data/employee-benefits/states.csv
 <!-- /generated:data-sections -->
 
@@ -246,6 +247,7 @@ Plain Markdown copies of the same pages, generated from the same content at buil
 - https://www.maxionlabs.com/data/employee-benefits/tx.md
 - https://www.maxionlabs.com/data/employee-benefits/ny.md
 - https://www.maxionlabs.com/data/employee-benefits/pa.md
+- https://www.maxionlabs.com/data/employee-benefits/il.md
 <!-- /generated:data-md -->
 
 ## Research
