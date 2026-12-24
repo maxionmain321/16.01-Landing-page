@@ -1,0 +1,393 @@
+{
+ "sector": "31-33",
+ "sector_name": "Manufacturing",
+ "sector_slug": "manufacturing",
+ "sector_short": "Manufacturing",
+ "pulled_at": "2026-12-13T16:19:26Z",
+ "plan_year": 2024,
+ "prior_plan_year": 2023,
+ "data_through": "2026-11-24",
+ "rank_by_welfare_plans": 1,
+ "sectors_ranked": 20,
+ "sectors_published": 20,
+ "metrics": {
+  "welfare_plans": {
+   "value": 15349,
+   "health_plans": 12344,
+   "share_of_classified_pct": 18.9,
+   "classified_total": 81181,
+   "us_total": 81335,
+   "yoy": {
+    "current": 15349,
+    "prior": 15956,
+    "change": -607,
+    "change_pct": -3.8
+   },
+   "prior_datasets": [
+    "F_5500_2023_Latest",
+    "F_SCH_A_2023_Latest"
+   ],
+   "datasets": [
+    "F_5500_2024_Latest"
+   ],
+   "plan_year": 2024,
+   "query": "F_5500_2024_Latest welfare plans (welfare code, no pension code, plan year 2024) whose BUSINESS_CODE starts with the NAICS sector 31-33",
+   "pulled_at": "2026-12-13T16:19:26Z",
+   "data_through": "2026-11-24"
+  },
+  "states": {
+   "total": 15349,
+   "states_with_plans": 51,
+   "top": [
+    {
+     "state": "CA",
+     "state_name": "California",
+     "plans": 1344,
+     "share_pct": 8.8
+    },
+    {
+     "state": "PA",
+     "state_name": "Pennsylvania",
+     "plans": 1135,
+     "share_pct": 7.4
+    },
+    {
+     "state": "OH",
+     "state_name": "Ohio",
+     "plans": 1091,
+     "share_pct": 7.1
+    },
+    {
+     "state": "TX",
+     "state_name": "Texas",
+     "plans": 1014,
+     "share_pct": 6.6
+    },
+    {
+     "state": "IL",
+     "state_name": "Illinois",
+     "plans": 914,
+     "share_pct": 6.0
+    },
+    {
+     "state": "MI",
+     "state_name": "Michigan",
+     "plans": 895,
+     "share_pct": 5.8
+    },
+    {
+     "state": "WI",
+     "state_name": "Wisconsin",
+     "plans": 712,
+     "share_pct": 4.6
+    },
+    {
+     "state": "NY",
+     "state_name": "New York",
+     "plans": 560,
+     "share_pct": 3.6
+    },
+    {
+     "state": "NC",
+     "state_name": "North Carolina",
+     "plans": 558,
+     "share_pct": 3.6
+    },
+    {
+     "state": "IN",
+     "state_name": "Indiana",
+     "plans": 511,
+     "share_pct": 3.3
+    }
+   ],
+   "top_share_pct": 56.9,
+   "datasets": [
+    "F_5500_2024_Latest"
+   ],
+   "plan_year": 2024,
+   "query": "sponsor state (mail address, else location) of the sector's welfare plans",
+   "pulled_at": "2026-12-13T16:19:26Z",
+   "data_through": "2026-11-24"
+  },
+  "size_bands": {
+   "total": 15349,
+   "bands": [
+    {
+     "band": "under 100",
+     "count": 776,
+     "pct": 5.1
+    },
+    {
+     "band": "100-199",
+     "count": 5750,
+     "pct": 37.5
+    },
+    {
+     "band": "200-499",
+     "count": 4245,
+     "pct": 27.7
+    },
+    {
+     "band": "500-999",
+     "count": 1735,
+     "pct": 11.3
+    },
+    {
+     "band": "1,000-4,999",
+     "count": 1966,
+     "pct": 12.8
+    },
+    {
+     "band": "5,000+",
+     "count": 877,
+     "pct": 5.7
+    },
+    {
+     "band": "not reported",
+     "count": 0,
+     "pct": 0.0
+    }
+   ],
+   "median_participants": 240,
+   "datasets": [
+    "F_5500_2024_Latest"
+   ],
+   "plan_year": 2024,
+   "query": "TOT_PARTCP_BOY_CNT bands over the sector's welfare plans",
+   "pulled_at": "2026-12-13T16:19:26Z",
+   "data_through": "2026-11-24"
+  },
+  "renewal_months": {
+   "months": [
+    {
+     "month": 1,
+     "count": 10702,
+     "pct": 69.7
+    },
+    {
+     "month": 2,
+     "count": 206,
+     "pct": 1.3
+    },
+    {
+     "month": 3,
+     "count": 361,
+     "pct": 2.4
+    },
+    {
+     "month": 4,
+     "count": 533,
+     "pct": 3.5
+    },
+    {
+     "month": 5,
+     "count": 417,
+     "pct": 2.7
+    },
+    {
+     "month": 6,
+     "count": 458,
+     "pct": 3.0
+    },
+    {
+     "month": 7,
+     "count": 809,
+     "pct": 5.3
+    },
+    {
+     "month": 8,
+     "count": 325,
+     "pct": 2.1
+    },
+    {
+     "month": 9,
+     "count": 372,
+     "pct": 2.4
+    },
+    {
+     "month": 10,
+     "count": 563,
+     "pct": 3.7
+    },
+    {
+     "month": 11,
+     "count": 294,
+     "pct": 1.9
+    },
+    {
+     "month": 12,
+     "count": 309,
+     "pct": 2.0
+    }
+   ],
+   "total": 15349,
+   "peak_month": 1,
+   "peak_pct": 69.7,
+   "peak_count": 10702,
+   "datasets": [
+    "F_5500_2024_Latest"
+   ],
+   "plan_year": 2024,
+   "query": "month of FORM_PLAN_YEAR_BEGIN_DATE over the sector's welfare plans",
+   "pulled_at": "2026-12-13T16:19:26Z",
+   "data_through": "2026-11-24"
+  },
+  "carriers": {
+   "plans_with_schedule_a": 13945,
+   "distinct_carriers": 2299,
+   "persons_rows_excluded": 148,
+   "by_plans": [
+    {
+     "carrier": "MetLife (including Metropolitan Life)",
+     "plans": 2086,
+     "persons": 9199426
+    },
+    {
+     "carrier": "VISION SERVICE PLAN",
+     "plans": 1974,
+     "persons": 2878291
+    },
+    {
+     "carrier": "UNITED OF OMAHA LIFE INSURANCE COMPANY",
+     "plans": 1686,
+     "persons": 902303
+    },
+    {
+     "carrier": "Guardian (The Guardian Life Insurance Company of America)",
+     "plans": 1521,
+     "persons": 480737
+    },
+    {
+     "carrier": "Cigna (including Connecticut General)",
+     "plans": 1465,
+     "persons": 1219956
+    },
+    {
+     "carrier": "UnitedHealthcare (all UnitedHealth-named entities)",
+     "plans": 1441,
+     "persons": 942862
+    },
+    {
+     "carrier": "Unum (including First Unum)",
+     "plans": 1178,
+     "persons": 1471482
+    },
+    {
+     "carrier": "Lincoln National Life Insurance Company",
+     "plans": 1117,
+     "persons": 2222646
+    },
+    {
+     "carrier": "HARTFORD LIFE AND ACCIDENT",
+     "plans": 1003,
+     "persons": 1898281
+    },
+    {
+     "carrier": "KAISER FOUNDATION HEALTH PLAN, INC.",
+     "plans": 951,
+     "persons": 421182
+    }
+   ],
+   "by_persons": [
+    {
+     "carrier": "MetLife (including Metropolitan Life)",
+     "plans": 2086,
+     "persons": 9199426
+    },
+    {
+     "carrier": "VISION SERVICE PLAN",
+     "plans": 1974,
+     "persons": 2878291
+    },
+    {
+     "carrier": "LIFE INSURANCE COMPANY OF NORTH AMERICA",
+     "plans": 949,
+     "persons": 2807206
+    },
+    {
+     "carrier": "Lincoln National Life Insurance Company",
+     "plans": 1117,
+     "persons": 2222646
+    },
+    {
+     "carrier": "Prudential (all Prudential-named entities)",
+     "plans": 449,
+     "persons": 2026594
+    },
+    {
+     "carrier": "HARTFORD LIFE AND ACCIDENT",
+     "plans": 1003,
+     "persons": 1898281
+    },
+    {
+     "carrier": "SECURIAN LIFE INSURANCE COMPANY",
+     "plans": 124,
+     "persons": 1583489
+    },
+    {
+     "carrier": "Unum (including First Unum)",
+     "plans": 1178,
+     "persons": 1471482
+    },
+    {
+     "carrier": "Cigna (including Connecticut General)",
+     "plans": 1465,
+     "persons": 1219956
+    },
+    {
+     "carrier": "RELIASTAR LIFE INSURANCE COMPANY",
+     "plans": 444,
+     "persons": 1192620
+    }
+   ],
+   "datasets": [
+    "F_5500_2024_Latest",
+    "F_SCH_A_2024_Latest"
+   ],
+   "plan_year": 2024,
+   "query": "Schedule A rows joined on ACK_ID to the sector's welfare plans, exact duplicates dropped; plans = distinct ACK_ID per carrier, persons = sum of INS_PRSN_COVERED_EOY_CNT",
+   "pulled_at": "2026-12-13T16:19:26Z",
+   "data_through": "2026-11-24"
+  },
+  "broker_compensation": {
+   "plans_with_schedule_a": 13945,
+   "plans_reporting": 12984,
+   "share_reporting_pct": 93.1,
+   "excluded_implausible_plans": 5,
+   "total_commissions": 1045480557,
+   "total_fees": 307722528,
+   "total": 1353203085,
+   "median_per_reporting_plan": 52747,
+   "denominator": "plans with a Schedule A",
+   "prior": {
+    "plans_with_schedule_a": 14408,
+    "total": 1297926083,
+    "share_reporting_pct": 92.6
+   },
+   "yoy_total": {
+    "current": 1353203085,
+    "prior": 1297926083,
+    "change": 55277002,
+    "change_pct": 4.3
+   },
+   "yoy_plans_with_schedule_a": {
+    "current": 13945,
+    "prior": 14408,
+    "change": -463,
+    "change_pct": -3.2
+   },
+   "prior_datasets": [
+    "F_5500_2023_Latest",
+    "F_SCH_A_2023_Latest"
+   ],
+   "datasets": [
+    "F_5500_2024_Latest",
+    "F_SCH_A_2024_Latest"
+   ],
+   "plan_year": 2024,
+   "query": "INS_BROKER_COMM_TOT_AMT + INS_BROKER_FEES_TOT_AMT summed per plan over its Schedule A rows; reporting = sum above zero; median over reporting plans",
+   "pulled_at": "2026-12-13T16:19:26Z",
+   "data_through": "2026-11-24"
+  }
+ }
+}

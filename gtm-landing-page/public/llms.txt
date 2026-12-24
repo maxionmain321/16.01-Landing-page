@@ -53,6 +53,7 @@ Maxionlabs serves independent commercial insurance agencies only (commercial P&C
 - Trucking insurer and carrier data by state, active carriers, new carriers, liability insurer share and filings that ended last month, from FMCSA open data (hub, CSV per state): https://www.maxionlabs.com/data/trucking
 - Employee benefits plan data by state, health and welfare plans filing a Form 5500, renewal months, Schedule A carriers and broker pay, from Department of Labor data (hub, CSV per state): https://www.maxionlabs.com/data/employee-benefits
 - Benefits carrier data, the insurers ranked by the employee benefits plans they appear on, with their states, plan sizes, renewal months and broker pay, from Department of Labor Form 5500 data (hub, CSV per carrier): https://www.maxionlabs.com/data/benefits-carriers
+- Employee benefits plan data by industry sector, health and welfare plans filing a Form 5500, renewal months, Schedule A carriers, states and broker pay, from Department of Labor data (hub, CSV per sector): https://www.maxionlabs.com/data/employee-benefits/industry
 <!-- /generated:data-hubs -->
 
 ## Links
@@ -138,6 +139,11 @@ Each page carries numbers built from the Department of Labor Form 5500 bulk file
 Each page carries numbers built from the Department of Labor Form 5500 and Schedule A bulk files (plans insured, persons covered, states, plan size, plan year start month, broker commissions and fees), with a CSV of every number on the page.
 - MetLife employee benefits plans, states, renewal months and broker pay: https://www.maxionlabs.com/data/benefits-carriers/metlife (CSV: https://www.maxionlabs.com/data/benefits-carriers/metlife.csv)
 - All carriers in one table (CSV): https://www.maxionlabs.com/data/benefits-carriers/carriers.csv
+
+## Employee benefits data by industry
+Each page carries numbers built from the Department of Labor Form 5500 bulk files for one two digit NAICS sector (plans filing, plan size, plan year start month, Schedule A carriers, states, broker commissions and fees), with a CSV of every number on the page.
+- Manufacturing employee benefits plans, renewal months, carriers and broker pay: https://www.maxionlabs.com/data/employee-benefits/industry/manufacturing (CSV: https://www.maxionlabs.com/data/employee-benefits/industry/manufacturing.csv)
+- All sectors in one table (CSV): https://www.maxionlabs.com/data/employee-benefits/industry/sectors.csv
 <!-- /generated:data-sections -->
 
 ## Markdown versions
@@ -266,6 +272,8 @@ Plain Markdown copies of the same pages, generated from the same content at buil
 - https://www.maxionlabs.com/data/employee-benefits/wy.md
 - https://www.maxionlabs.com/data/benefits-carriers.md
 - https://www.maxionlabs.com/data/benefits-carriers/metlife.md
+- https://www.maxionlabs.com/data/employee-benefits/industry.md
+- https://www.maxionlabs.com/data/employee-benefits/industry/manufacturing.md
 <!-- /generated:data-md -->
 
 ## Research
