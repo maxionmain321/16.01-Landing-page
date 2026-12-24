@@ -1,0 +1,277 @@
+{
+ "state": "WA",
+ "state_name": "Washington",
+ "pulled_at": "2026-12-14T00:18:19Z",
+ "as_of": "2026-12-14",
+ "last_full_month": "2026-11",
+ "board": {
+  "name": "Washington Department of Labor and Industries",
+  "url": "https://data.wa.gov/d/m8qx-ubtq",
+  "noun": "contractor licences",
+  "unit": "licences",
+  "sources": [
+   {
+    "label": "L&I Contractor License Data, General, data.wa.gov dataset m8qx-ubtq",
+    "url": "https://data.wa.gov/d/m8qx-ubtq"
+   },
+   {
+    "label": "L&I Contractor License Data, Bond, dataset bzff-4fmt",
+    "url": "https://data.wa.gov/d/bzff-4fmt"
+   },
+   {
+    "label": "L&I Contractor License Data, Insurance, dataset ciwg-agsx",
+    "url": "https://data.wa.gov/d/ciwg-agsx"
+   }
+  ]
+ },
+ "metrics": {
+  "active": {
+   "value": 76348,
+   "unit": "licences",
+   "classes": [
+    {
+     "label": "Construction contractor, general",
+     "count": 52161,
+     "pct": 68.3
+    },
+    {
+     "label": "Electrical contractor",
+     "count": 5561,
+     "pct": 7.3
+    },
+    {
+     "label": "Construction contractor, painting/wallcovering",
+     "count": 2310,
+     "pct": 3.0
+    },
+    {
+     "label": "Plumbing contractor",
+     "count": 2199,
+     "pct": 2.9
+    },
+    {
+     "label": "Construction contractor, floor covering and counter tops",
+     "count": 1862,
+     "pct": 2.4
+    },
+    {
+     "label": "Construction contractor, landscaping",
+     "count": 1516,
+     "pct": 2.0
+    },
+    {
+     "label": "Construction contractor, tile, ceramic, mosaic, natural and mfg stone",
+     "count": 983,
+     "pct": 1.3
+    },
+    {
+     "label": "Construction contractor, cabinets, millwork and finish carpentry",
+     "count": 859,
+     "pct": 1.1
+    }
+   ],
+   "class_count": 65,
+   "datasets": [
+    "data.wa.gov m8qx-ubtq",
+    "data.wa.gov bzff-4fmt",
+    "data.wa.gov ciwg-agsx"
+   ],
+   "query": "m8qx-ubtq rows with contractorlicensestatus ACTIVE; class = licence type, and the first specialty for construction contractors; bond from bzff-4fmt and insurance from ciwg-agsx on licence number, latest row per licence; the file has no original issue date",
+   "pulled_at": "2026-12-14T00:18:19Z"
+  },
+  "expiring": {
+   "window_days": 90,
+   "total": 7240,
+   "pct_of_active": 9.5,
+   "buckets": [
+    {
+     "label": "0 to 30 days",
+     "count": 1353
+    },
+    {
+     "label": "31 to 60 days",
+     "count": 2740
+    },
+    {
+     "label": "61 to 90 days",
+     "count": 3147
+    }
+   ],
+   "top_classes": [
+    {
+     "label": "Construction contractor, general",
+     "count": 5030
+    },
+    {
+     "label": "Electrical contractor",
+     "count": 462
+    },
+    {
+     "label": "Construction contractor, floor covering and counter tops",
+     "count": 198
+    },
+    {
+     "label": "Construction contractor, painting/wallcovering",
+     "count": 191
+    },
+    {
+     "label": "Construction contractor, landscaping",
+     "count": 152
+    }
+   ],
+   "datasets": [
+    "data.wa.gov m8qx-ubtq",
+    "data.wa.gov bzff-4fmt",
+    "data.wa.gov ciwg-agsx"
+   ],
+   "query": "active records with an expiration date 0 to 90 days after the pull date",
+   "pulled_at": "2026-12-14T00:18:19Z"
+  },
+  "places": {
+   "kind": "city",
+   "distinct": 2074,
+   "reporting": 76344,
+   "top": [
+    {
+     "place": "Seattle",
+     "count": 3769,
+     "pct": 4.9
+    },
+    {
+     "place": "Vancouver",
+     "count": 3090,
+     "pct": 4.0
+    },
+    {
+     "place": "Spokane",
+     "count": 2774,
+     "pct": 3.6
+    },
+    {
+     "place": "Tacoma",
+     "count": 2277,
+     "pct": 3.0
+    },
+    {
+     "place": "Everett",
+     "count": 1917,
+     "pct": 2.5
+    }
+   ],
+   "datasets": [
+    "data.wa.gov m8qx-ubtq",
+    "data.wa.gov bzff-4fmt",
+    "data.wa.gov ciwg-agsx"
+   ],
+   "query": "city on the record",
+   "pulled_at": "2026-12-14T00:18:19Z"
+  },
+  "bond": {
+   "reporting": 75726,
+   "median": 30000,
+   "top": [
+    {
+     "amount": 30000,
+     "count": 53415,
+     "pct": 70.5
+    },
+    {
+     "amount": 15000,
+     "count": 14766,
+     "pct": 19.5
+    },
+    {
+     "amount": 4000,
+     "count": 5255,
+     "pct": 6.9
+    },
+    {
+     "amount": 6000,
+     "count": 2223,
+     "pct": 2.9
+    },
+    {
+     "amount": 12000,
+     "count": 52,
+     "pct": 0.1
+    }
+   ],
+   "datasets": [
+    "data.wa.gov m8qx-ubtq",
+    "data.wa.gov bzff-4fmt",
+    "data.wa.gov ciwg-agsx"
+   ],
+   "query": "bond amount published on the licence, exact amounts",
+   "pulled_at": "2026-12-14T00:18:19Z"
+  },
+  "insurance": {
+   "reporting": 70917,
+   "median": 1000000,
+   "top": [
+    {
+     "amount": 1000000,
+     "count": 62861,
+     "pct": 88.6
+    },
+    {
+     "amount": 2000000,
+     "count": 4677,
+     "pct": 6.6
+    },
+    {
+     "amount": 300000,
+     "count": 1770,
+     "pct": 2.5
+    },
+    {
+     "amount": 500000,
+     "count": 762,
+     "pct": 1.1
+    },
+    {
+     "amount": 5000000,
+     "count": 283,
+     "pct": 0.4
+    }
+   ],
+   "distinct_insurers": 536,
+   "expiring_90d": 16315,
+   "insurers": [
+    {
+     "name": "OHIO SECURITY INS CO",
+     "count": 6347,
+     "pct": 8.9
+    },
+    {
+     "name": "CONTRACTORS BONDING & INSURANC",
+     "count": 6218,
+     "pct": 8.8
+    },
+    {
+     "name": "STATE NATIONAL INS CO INC",
+     "count": 4178,
+     "pct": 5.9
+    },
+    {
+     "name": "CONTINENTAL CAS CO",
+     "count": 2393,
+     "pct": 3.4
+    },
+    {
+     "name": "SCOTTSDALE INS CO",
+     "count": 2373,
+     "pct": 3.3
+    }
+   ],
+   "datasets": [
+    "data.wa.gov m8qx-ubtq",
+    "data.wa.gov bzff-4fmt",
+    "data.wa.gov ciwg-agsx"
+   ],
+   "query": "liability insurance limit, insurer and policy expiration published on the licence (policy expiring within 90 days)",
+   "pulled_at": "2026-12-14T00:18:19Z"
+  }
+ },
+ "rank_by_active": 1,
+ "states_ranked": 6
+}

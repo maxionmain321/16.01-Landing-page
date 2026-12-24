@@ -54,6 +54,7 @@ Maxionlabs serves independent commercial insurance agencies only (commercial P&C
 - Employee benefits plan data by state, health and welfare plans filing a Form 5500, renewal months, Schedule A carriers and broker pay, from Department of Labor data (hub, CSV per state): https://www.maxionlabs.com/data/employee-benefits
 - Benefits carrier data, the insurers ranked by the employee benefits plans they appear on, with their states, plan sizes, renewal months and broker pay, from Department of Labor Form 5500 data (hub, CSV per carrier): https://www.maxionlabs.com/data/benefits-carriers
 - Employee benefits plan data by industry sector, health and welfare plans filing a Form 5500, renewal months, Schedule A carriers, states and broker pay, from Department of Labor data (hub, CSV per sector): https://www.maxionlabs.com/data/employee-benefits/industry
+- Contractor license data by state, active licences by class, licences expiring in 90 days, new licences, bonds and insurance where the board publishes them, from state licensing board files (hub, CSV per state): https://www.maxionlabs.com/data/contractor-licenses
 <!-- /generated:data-hubs -->
 
 ## Links
@@ -144,6 +145,11 @@ Each page carries numbers built from the Department of Labor Form 5500 and Sched
 Each page carries numbers built from the Department of Labor Form 5500 bulk files for one two digit NAICS sector (plans filing, plan size, plan year start month, Schedule A carriers, states, broker commissions and fees), with a CSV of every number on the page.
 - Manufacturing employee benefits plans, renewal months, carriers and broker pay: https://www.maxionlabs.com/data/employee-benefits/industry/manufacturing (CSV: https://www.maxionlabs.com/data/employee-benefits/industry/manufacturing.csv)
 - All sectors in one table (CSV): https://www.maxionlabs.com/data/employee-benefits/industry/sectors.csv
+
+## Contractor license data by state
+Each page carries numbers built from one state licensing board public file (active licences by class, licences expiring in 90 days, new licences by month, bond and insurance where published), with a CSV of every number on the page.
+- Washington contractor licenses by class, expiring and new: https://www.maxionlabs.com/data/contractor-licenses/wa (CSV: https://www.maxionlabs.com/data/contractor-licenses/wa.csv)
+- All states in one table (CSV): https://www.maxionlabs.com/data/contractor-licenses/states.csv
 <!-- /generated:data-sections -->
 
 ## Markdown versions
@@ -274,6 +280,8 @@ Plain Markdown copies of the same pages, generated from the same content at buil
 - https://www.maxionlabs.com/data/benefits-carriers/metlife.md
 - https://www.maxionlabs.com/data/employee-benefits/industry.md
 - https://www.maxionlabs.com/data/employee-benefits/industry/manufacturing.md
+- https://www.maxionlabs.com/data/contractor-licenses.md
+- https://www.maxionlabs.com/data/contractor-licenses/wa.md
 <!-- /generated:data-md -->
 
 ## Research
