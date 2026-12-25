@@ -52,6 +52,7 @@ Maxionlabs serves independent commercial insurance agencies only (commercial P&C
 <!-- generated:data-hubs -->
 - Trucking insurer and carrier data by state, active carriers, new carriers, liability insurer share and filings that ended last month, from FMCSA open data (hub, CSV per state): https://www.maxionlabs.com/data/trucking
 - Employee benefits plan data by state, health and welfare plans filing a Form 5500, renewal months, Schedule A carriers and broker pay, from Department of Labor data (hub, CSV per state): https://www.maxionlabs.com/data/employee-benefits
+- Trucking insurers ranked by carriers on file, states, fleet size, filings that ended last month and carriers won, from FMCSA open data (hub, CSV per insurer): https://www.maxionlabs.com/data/trucking-insurers
 - Benefits carrier data, the insurers ranked by the employee benefits plans they appear on, with their states, plan sizes, renewal months and broker pay, from Department of Labor Form 5500 data (hub, CSV per carrier): https://www.maxionlabs.com/data/benefits-carriers
 - Employee benefits plan data by industry sector, health and welfare plans filing a Form 5500, renewal months, Schedule A carriers, states and broker pay, from Department of Labor data (hub, CSV per sector): https://www.maxionlabs.com/data/employee-benefits/industry
 - Contractor license data by state, active licences by class, licences expiring in 90 days, new licences, bonds and insurance where the board publishes them, from state licensing board files (hub, CSV per state): https://www.maxionlabs.com/data/contractor-licenses
@@ -138,6 +139,11 @@ Each page carries numbers built from the Department of Labor Form 5500 bulk file
 - Colorado employee benefits plans, renewal months, carriers and broker pay: https://www.maxionlabs.com/data/employee-benefits/co (CSV: https://www.maxionlabs.com/data/employee-benefits/co.csv)
 - Wyoming employee benefits plans, renewal months, carriers and broker pay: https://www.maxionlabs.com/data/employee-benefits/wy (CSV: https://www.maxionlabs.com/data/employee-benefits/wy.csv)
 - All states in one table (CSV): https://www.maxionlabs.com/data/employee-benefits/states.csv
+
+## Trucking insurer data
+Each page carries numbers built from FMCSA open data for one liability insurer (carriers insured, top states and share of filings, fleet size mix, filings ended last month and where carriers went, carriers won, filings ended by month), with a CSV of every number on the page.
+- Great West Casualty Co trucking carriers, states, fleet size and filings that ended: https://www.maxionlabs.com/data/trucking-insurers/great-west-casualty-co (CSV: https://www.maxionlabs.com/data/trucking-insurers/great-west-casualty-co.csv)
+- All insurers in one table (CSV): https://www.maxionlabs.com/data/trucking-insurers/insurers.csv
 
 ## Benefits carriers by plans insured
 Each page carries numbers built from the Department of Labor Form 5500 and Schedule A bulk files (plans insured, persons covered, states, plan size, plan year start month, broker commissions and fees), with a CSV of every number on the page.
@@ -282,6 +288,8 @@ Plain Markdown copies of the same pages, generated from the same content at buil
 - https://www.maxionlabs.com/data/employee-benefits/nj.md
 - https://www.maxionlabs.com/data/employee-benefits/co.md
 - https://www.maxionlabs.com/data/employee-benefits/wy.md
+- https://www.maxionlabs.com/data/trucking-insurers.md
+- https://www.maxionlabs.com/data/trucking-insurers/great-west-casualty-co.md
 - https://www.maxionlabs.com/data/benefits-carriers.md
 - https://www.maxionlabs.com/data/benefits-carriers/metlife.md
 - https://www.maxionlabs.com/data/employee-benefits/industry.md

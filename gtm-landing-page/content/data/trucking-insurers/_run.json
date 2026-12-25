@@ -1,0 +1,48 @@
+{
+ "pulled_at": "2026-12-14T00:21:43Z",
+ "last_full_month": "2026-11",
+ "insurers": [
+  "great-west-casualty-co",
+  "united-financial-casualty-company",
+  "geico-marine-insurance-company",
+  "northland-insurance-company",
+  "artisan-truckers-casualty-company",
+  "universal-casualty-risk-retention-group-inc",
+  "canal-insurance-company",
+  "progressive-county-mutual",
+  "progressive-southeastern-insurance-company",
+  "geico-county-mutual-insurance-company",
+  "progressive-northern-insurance-company",
+  "progressive-casualty-insurance-company",
+  "progressive-preferred-insurance-co",
+  "accredited-specialty-insurance-company",
+  "sentry-select-insurance-company",
+  "acuity-a-mutual-insurance-company",
+  "progressive-express-insurance-company",
+  "highlander-specialty-insurance-company",
+  "national-interstate-insurance-company",
+  "ms-transverse-specialty-insurance-company",
+  "progressive",
+  "geico"
+ ],
+ "trend_months": [
+  "2026-07",
+  "2026-08",
+  "2026-09",
+  "2026-10",
+  "2026-11"
+ ],
+ "total_seconds": 9.0,
+ "rows": {
+  "authority_active": 379783,
+  "census_mc_active": 708173,
+  "liability_filings": 174029,
+  "history": 88609
+ },
+ "unmatched_state_carriers": 308,
+ "state_resolver": {
+  "needed": 4683,
+  "resolved": 4374
+ },
+ "us_filings": 165097
+}
