@@ -1,0 +1,315 @@
+{
+ "state": "NC",
+ "state_name": "North Carolina",
+ "pulled_at": "2026-12-13T16:19:26Z",
+ "plan_year": 2024,
+ "prior_plan_year": 2023,
+ "data_through": "2026-11-24",
+ "rank_by_welfare_plans": 12,
+ "states_ranked": 51,
+ "metrics": {
+  "welfare_plans": {
+   "value": 2309,
+   "health_plans": 1836,
+   "share_of_us_pct": 2.8,
+   "us_total": 81335,
+   "yoy": {
+    "current": 2309,
+    "prior": 2331,
+    "change": -22,
+    "change_pct": -0.9
+   },
+   "prior_datasets": [
+    "F_5500_2023_Latest",
+    "F_SCH_A_2023_Latest"
+   ],
+   "datasets": [
+    "F_5500_2024_Latest"
+   ],
+   "plan_year": 2024,
+   "query": "F_5500_2024_Latest rows with TYPE_WELFARE_BNFT_CODE not empty, TYPE_PENSION_BNFT_CODE empty, FORM_PLAN_YEAR_BEGIN_DATE in 2024, sponsor state NC (mail address, else location)",
+   "pulled_at": "2026-12-13T16:19:26Z",
+   "data_through": "2026-11-24"
+  },
+  "size_bands": {
+   "total": 2309,
+   "bands": [
+    {
+     "band": "under 100",
+     "count": 179,
+     "pct": 7.8
+    },
+    {
+     "band": "100-199",
+     "count": 939,
+     "pct": 40.7
+    },
+    {
+     "band": "200-499",
+     "count": 631,
+     "pct": 27.3
+    },
+    {
+     "band": "500-999",
+     "count": 228,
+     "pct": 9.9
+    },
+    {
+     "band": "1,000-4,999",
+     "count": 243,
+     "pct": 10.5
+    },
+    {
+     "band": "5,000+",
+     "count": 89,
+     "pct": 3.9
+    },
+    {
+     "band": "not reported",
+     "count": 0,
+     "pct": 0.0
+    }
+   ],
+   "median_participants": 205,
+   "datasets": [
+    "F_5500_2024_Latest"
+   ],
+   "plan_year": 2024,
+   "query": "TOT_PARTCP_BOY_CNT bands over the NC welfare plans",
+   "pulled_at": "2026-12-13T16:19:26Z",
+   "data_through": "2026-11-24"
+  },
+  "renewal_months": {
+   "months": [
+    {
+     "month": 1,
+     "count": 1229,
+     "pct": 53.2
+    },
+    {
+     "month": 2,
+     "count": 60,
+     "pct": 2.6
+    },
+    {
+     "month": 3,
+     "count": 85,
+     "pct": 3.7
+    },
+    {
+     "month": 4,
+     "count": 104,
+     "pct": 4.5
+    },
+    {
+     "month": 5,
+     "count": 73,
+     "pct": 3.2
+    },
+    {
+     "month": 6,
+     "count": 117,
+     "pct": 5.1
+    },
+    {
+     "month": 7,
+     "count": 169,
+     "pct": 7.3
+    },
+    {
+     "month": 8,
+     "count": 80,
+     "pct": 3.5
+    },
+    {
+     "month": 9,
+     "count": 75,
+     "pct": 3.2
+    },
+    {
+     "month": 10,
+     "count": 145,
+     "pct": 6.3
+    },
+    {
+     "month": 11,
+     "count": 68,
+     "pct": 2.9
+    },
+    {
+     "month": 12,
+     "count": 104,
+     "pct": 4.5
+    }
+   ],
+   "total": 2309,
+   "peak_month": 1,
+   "peak_pct": 53.2,
+   "peak_count": 1229,
+   "datasets": [
+    "F_5500_2024_Latest"
+   ],
+   "plan_year": 2024,
+   "query": "month of FORM_PLAN_YEAR_BEGIN_DATE over the NC welfare plans",
+   "pulled_at": "2026-12-13T16:19:26Z",
+   "data_through": "2026-11-24"
+  },
+  "carriers": {
+   "plans_with_schedule_a": 2133,
+   "distinct_carriers": 493,
+   "persons_rows_excluded": 18,
+   "by_plans": [
+    {
+     "carrier": "MetLife (including Metropolitan Life)",
+     "plans": 323,
+     "persons": 1264095
+    },
+    {
+     "carrier": "BLUE CROSS AND BLUE SHIELD OF NORTH CAROLINA",
+     "plans": 319,
+     "persons": 125513
+    },
+    {
+     "carrier": "Unum (including First Unum)",
+     "plans": 284,
+     "persons": 463725
+    },
+    {
+     "carrier": "HARTFORD LIFE AND ACCIDENT",
+     "plans": 221,
+     "persons": 664486
+    },
+    {
+     "carrier": "Cigna (including Connecticut General)",
+     "plans": 220,
+     "persons": 289603
+    },
+    {
+     "carrier": "DELTA DENTAL OF NORTH CAROLINA",
+     "plans": 200,
+     "persons": 292200
+    },
+    {
+     "carrier": "UNITED OF OMAHA LIFE INSURANCE COMPANY",
+     "plans": 197,
+     "persons": 89589
+    },
+    {
+     "carrier": "UnitedHealthcare (all UnitedHealth-named entities)",
+     "plans": 181,
+     "persons": 167435
+    },
+    {
+     "carrier": "PRINCIPAL LIFE INSURANCE COMPANY",
+     "plans": 176,
+     "persons": 54047
+    },
+    {
+     "carrier": "VISION SERVICE PLAN",
+     "plans": 173,
+     "persons": 416425
+    }
+   ],
+   "by_persons": [
+    {
+     "carrier": "MetLife (including Metropolitan Life)",
+     "plans": 323,
+     "persons": 1264095
+    },
+    {
+     "carrier": "LIFE INSURANCE COMPANY OF NORTH AMERICA",
+     "plans": 113,
+     "persons": 898586
+    },
+    {
+     "carrier": "HARTFORD LIFE AND ACCIDENT",
+     "plans": 221,
+     "persons": 664486
+    },
+    {
+     "carrier": "Unum (including First Unum)",
+     "plans": 284,
+     "persons": 463725
+    },
+    {
+     "carrier": "VISION SERVICE PLAN",
+     "plans": 173,
+     "persons": 416425
+    },
+    {
+     "carrier": "LINCOLN NATIONAL LIFE INSURANCE COMPANY",
+     "plans": 63,
+     "persons": 344899
+    },
+    {
+     "carrier": "Prudential (all Prudential-named entities)",
+     "plans": 69,
+     "persons": 330443
+    },
+    {
+     "carrier": "CURALINC HEALTHCARE",
+     "plans": 1,
+     "persons": 300842
+    },
+    {
+     "carrier": "DELTA DENTAL OF NORTH CAROLINA",
+     "plans": 200,
+     "persons": 292200
+    },
+    {
+     "carrier": "Cigna (including Connecticut General)",
+     "plans": 220,
+     "persons": 289603
+    }
+   ],
+   "datasets": [
+    "F_5500_2024_Latest",
+    "F_SCH_A_2024_Latest"
+   ],
+   "plan_year": 2024,
+   "query": "Schedule A rows joined on ACK_ID to the NC welfare plans, exact duplicates dropped; plans = distinct ACK_ID per carrier, persons = sum of INS_PRSN_COVERED_EOY_CNT",
+   "pulled_at": "2026-12-13T16:19:26Z",
+   "data_through": "2026-11-24"
+  },
+  "broker_compensation": {
+   "plans_with_schedule_a": 2133,
+   "plans_reporting": 2028,
+   "share_reporting_pct": 95.1,
+   "excluded_implausible_plans": 0,
+   "total_commissions": 165853537,
+   "total_fees": 46801935,
+   "total": 212655472,
+   "median_per_reporting_plan": 51160,
+   "denominator": "plans with a Schedule A",
+   "prior": {
+    "plans_with_schedule_a": 2152,
+    "total": 196210714,
+    "share_reporting_pct": 94.6
+   },
+   "yoy_total": {
+    "current": 212655472,
+    "prior": 196210714,
+    "change": 16444758,
+    "change_pct": 8.4
+   },
+   "yoy_plans_with_schedule_a": {
+    "current": 2133,
+    "prior": 2152,
+    "change": -19,
+    "change_pct": -0.9
+   },
+   "prior_datasets": [
+    "F_5500_2023_Latest",
+    "F_SCH_A_2023_Latest"
+   ],
+   "datasets": [
+    "F_5500_2024_Latest",
+    "F_SCH_A_2024_Latest"
+   ],
+   "plan_year": 2024,
+   "query": "INS_BROKER_COMM_TOT_AMT + INS_BROKER_FEES_TOT_AMT summed per plan over its Schedule A rows; reporting = sum above zero; median over reporting plans",
+   "pulled_at": "2026-12-13T16:19:26Z",
+   "data_through": "2026-11-24"
+  }
+ }
+}
