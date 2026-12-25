@@ -1,0 +1,315 @@
+{
+ "state": "CO",
+ "state_name": "Colorado",
+ "pulled_at": "2026-12-13T16:19:26Z",
+ "plan_year": 2024,
+ "prior_plan_year": 2023,
+ "data_through": "2026-11-24",
+ "rank_by_welfare_plans": 21,
+ "states_ranked": 51,
+ "metrics": {
+  "welfare_plans": {
+   "value": 1336,
+   "health_plans": 1138,
+   "share_of_us_pct": 1.6,
+   "us_total": 81335,
+   "yoy": {
+    "current": 1336,
+    "prior": 1385,
+    "change": -49,
+    "change_pct": -3.5
+   },
+   "prior_datasets": [
+    "F_5500_2023_Latest",
+    "F_SCH_A_2023_Latest"
+   ],
+   "datasets": [
+    "F_5500_2024_Latest"
+   ],
+   "plan_year": 2024,
+   "query": "F_5500_2024_Latest rows with TYPE_WELFARE_BNFT_CODE not empty, TYPE_PENSION_BNFT_CODE empty, FORM_PLAN_YEAR_BEGIN_DATE in 2024, sponsor state CO (mail address, else location)",
+   "pulled_at": "2026-12-13T16:19:26Z",
+   "data_through": "2026-11-24"
+  },
+  "size_bands": {
+   "total": 1336,
+   "bands": [
+    {
+     "band": "under 100",
+     "count": 64,
+     "pct": 4.8
+    },
+    {
+     "band": "100-199",
+     "count": 530,
+     "pct": 39.7
+    },
+    {
+     "band": "200-499",
+     "count": 390,
+     "pct": 29.2
+    },
+    {
+     "band": "500-999",
+     "count": 164,
+     "pct": 12.3
+    },
+    {
+     "band": "1,000-4,999",
+     "count": 152,
+     "pct": 11.4
+    },
+    {
+     "band": "5,000+",
+     "count": 36,
+     "pct": 2.7
+    },
+    {
+     "band": "not reported",
+     "count": 0,
+     "pct": 0.0
+    }
+   ],
+   "median_participants": 227,
+   "datasets": [
+    "F_5500_2024_Latest"
+   ],
+   "plan_year": 2024,
+   "query": "TOT_PARTCP_BOY_CNT bands over the CO welfare plans",
+   "pulled_at": "2026-12-13T16:19:26Z",
+   "data_through": "2026-11-24"
+  },
+  "renewal_months": {
+   "months": [
+    {
+     "month": 1,
+     "count": 934,
+     "pct": 69.9
+    },
+    {
+     "month": 2,
+     "count": 7,
+     "pct": 0.5
+    },
+    {
+     "month": 3,
+     "count": 31,
+     "pct": 2.3
+    },
+    {
+     "month": 4,
+     "count": 33,
+     "pct": 2.5
+    },
+    {
+     "month": 5,
+     "count": 41,
+     "pct": 3.1
+    },
+    {
+     "month": 6,
+     "count": 38,
+     "pct": 2.8
+    },
+    {
+     "month": 7,
+     "count": 78,
+     "pct": 5.8
+    },
+    {
+     "month": 8,
+     "count": 41,
+     "pct": 3.1
+    },
+    {
+     "month": 9,
+     "count": 18,
+     "pct": 1.3
+    },
+    {
+     "month": 10,
+     "count": 60,
+     "pct": 4.5
+    },
+    {
+     "month": 11,
+     "count": 35,
+     "pct": 2.6
+    },
+    {
+     "month": 12,
+     "count": 20,
+     "pct": 1.5
+    }
+   ],
+   "total": 1336,
+   "peak_month": 1,
+   "peak_pct": 69.9,
+   "peak_count": 934,
+   "datasets": [
+    "F_5500_2024_Latest"
+   ],
+   "plan_year": 2024,
+   "query": "month of FORM_PLAN_YEAR_BEGIN_DATE over the CO welfare plans",
+   "pulled_at": "2026-12-13T16:19:26Z",
+   "data_through": "2026-11-24"
+  },
+  "carriers": {
+   "plans_with_schedule_a": 1241,
+   "distinct_carriers": 360,
+   "persons_rows_excluded": 4,
+   "by_plans": [
+    {
+     "carrier": "Cigna (including Connecticut General)",
+     "plans": 352,
+     "persons": 240802
+    },
+    {
+     "carrier": "VISION SERVICE PLAN",
+     "plans": 288,
+     "persons": 292637
+    },
+    {
+     "carrier": "UNITED OF OMAHA LIFE INSURANCE COMPANY",
+     "plans": 176,
+     "persons": 57196
+    },
+    {
+     "carrier": "DELTA DENTAL OF COLORADO",
+     "plans": 161,
+     "persons": 120461
+    },
+    {
+     "carrier": "UnitedHealthcare (all UnitedHealth-named entities)",
+     "plans": 155,
+     "persons": 109667
+    },
+    {
+     "carrier": "Unum (including First Unum)",
+     "plans": 136,
+     "persons": 243237
+    },
+    {
+     "carrier": "LIFE INSURANCE COMPANY OF NORTH AMERICA",
+     "plans": 130,
+     "persons": 195708
+    },
+    {
+     "carrier": "MetLife (including Metropolitan Life)",
+     "plans": 122,
+     "persons": 172062
+    },
+    {
+     "carrier": "KAISER FOUNDATION HEALTH PLAN OF COLORADO",
+     "plans": 101,
+     "persons": 30289
+    },
+    {
+     "carrier": "THE LINCOLN NATIONAL LIFE INSURANCE COMPANY",
+     "plans": 100,
+     "persons": 44932
+    }
+   ],
+   "by_persons": [
+    {
+     "carrier": "VISION SERVICE PLAN",
+     "plans": 288,
+     "persons": 292637
+    },
+    {
+     "carrier": "Unum (including First Unum)",
+     "plans": 136,
+     "persons": 243237
+    },
+    {
+     "carrier": "Cigna (including Connecticut General)",
+     "plans": 352,
+     "persons": 240802
+    },
+    {
+     "carrier": "LIFE INSURANCE COMPANY OF NORTH AMERICA",
+     "plans": 130,
+     "persons": 195708
+    },
+    {
+     "carrier": "MetLife (including Metropolitan Life)",
+     "plans": 122,
+     "persons": 172062
+    },
+    {
+     "carrier": "HARTFORD LIFE AND ACCIDENT",
+     "plans": 95,
+     "persons": 155608
+    },
+    {
+     "carrier": "RELIASTAR LIFE INSURANCE COMPANY",
+     "plans": 47,
+     "persons": 125275
+    },
+    {
+     "carrier": "DELTA DENTAL OF COLORADO",
+     "plans": 161,
+     "persons": 120461
+    },
+    {
+     "carrier": "UnitedHealthcare (all UnitedHealth-named entities)",
+     "plans": 155,
+     "persons": 109667
+    },
+    {
+     "carrier": "Prudential (all Prudential-named entities)",
+     "plans": 24,
+     "persons": 91256
+    }
+   ],
+   "datasets": [
+    "F_5500_2024_Latest",
+    "F_SCH_A_2024_Latest"
+   ],
+   "plan_year": 2024,
+   "query": "Schedule A rows joined on ACK_ID to the CO welfare plans, exact duplicates dropped; plans = distinct ACK_ID per carrier, persons = sum of INS_PRSN_COVERED_EOY_CNT",
+   "pulled_at": "2026-12-13T16:19:26Z",
+   "data_through": "2026-11-24"
+  },
+  "broker_compensation": {
+   "plans_with_schedule_a": 1241,
+   "plans_reporting": 1187,
+   "share_reporting_pct": 95.6,
+   "excluded_implausible_plans": 0,
+   "total_commissions": 85503241,
+   "total_fees": 28468815,
+   "total": 113972056,
+   "median_per_reporting_plan": 36182,
+   "denominator": "plans with a Schedule A",
+   "prior": {
+    "plans_with_schedule_a": 1279,
+    "total": 101641442,
+    "share_reporting_pct": 94.5
+   },
+   "yoy_total": {
+    "current": 113972056,
+    "prior": 101641442,
+    "change": 12330614,
+    "change_pct": 12.1
+   },
+   "yoy_plans_with_schedule_a": {
+    "current": 1241,
+    "prior": 1279,
+    "change": -38,
+    "change_pct": -3.0
+   },
+   "prior_datasets": [
+    "F_5500_2023_Latest",
+    "F_SCH_A_2023_Latest"
+   ],
+   "datasets": [
+    "F_5500_2024_Latest",
+    "F_SCH_A_2024_Latest"
+   ],
+   "plan_year": 2024,
+   "query": "INS_BROKER_COMM_TOT_AMT + INS_BROKER_FEES_TOT_AMT summed per plan over its Schedule A rows; reporting = sum above zero; median over reporting plans",
+   "pulled_at": "2026-12-13T16:19:26Z",
+   "data_through": "2026-11-24"
+  }
+ }
+}
