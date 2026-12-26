@@ -1,0 +1,315 @@
+{
+ "state": "WI",
+ "state_name": "Wisconsin",
+ "pulled_at": "2026-12-13T16:19:26Z",
+ "plan_year": 2024,
+ "prior_plan_year": 2023,
+ "data_through": "2026-11-24",
+ "rank_by_welfare_plans": 15,
+ "states_ranked": 51,
+ "metrics": {
+  "welfare_plans": {
+   "value": 2079,
+   "health_plans": 1531,
+   "share_of_us_pct": 2.6,
+   "us_total": 81335,
+   "yoy": {
+    "current": 2079,
+    "prior": 2163,
+    "change": -84,
+    "change_pct": -3.9
+   },
+   "prior_datasets": [
+    "F_5500_2023_Latest",
+    "F_SCH_A_2023_Latest"
+   ],
+   "datasets": [
+    "F_5500_2024_Latest"
+   ],
+   "plan_year": 2024,
+   "query": "F_5500_2024_Latest rows with TYPE_WELFARE_BNFT_CODE not empty, TYPE_PENSION_BNFT_CODE empty, FORM_PLAN_YEAR_BEGIN_DATE in 2024, sponsor state WI (mail address, else location)",
+   "pulled_at": "2026-12-13T16:19:26Z",
+   "data_through": "2026-11-24"
+  },
+  "size_bands": {
+   "total": 2079,
+   "bands": [
+    {
+     "band": "under 100",
+     "count": 61,
+     "pct": 2.9
+    },
+    {
+     "band": "100-199",
+     "count": 855,
+     "pct": 41.1
+    },
+    {
+     "band": "200-499",
+     "count": 637,
+     "pct": 30.6
+    },
+    {
+     "band": "500-999",
+     "count": 238,
+     "pct": 11.4
+    },
+    {
+     "band": "1,000-4,999",
+     "count": 204,
+     "pct": 9.8
+    },
+    {
+     "band": "5,000+",
+     "count": 84,
+     "pct": 4.0
+    },
+    {
+     "band": "not reported",
+     "count": 0,
+     "pct": 0.0
+    }
+   ],
+   "median_participants": 228,
+   "datasets": [
+    "F_5500_2024_Latest"
+   ],
+   "plan_year": 2024,
+   "query": "TOT_PARTCP_BOY_CNT bands over the WI welfare plans",
+   "pulled_at": "2026-12-13T16:19:26Z",
+   "data_through": "2026-11-24"
+  },
+  "renewal_months": {
+   "months": [
+    {
+     "month": 1,
+     "count": 1624,
+     "pct": 78.1
+    },
+    {
+     "month": 2,
+     "count": 18,
+     "pct": 0.9
+    },
+    {
+     "month": 3,
+     "count": 28,
+     "pct": 1.3
+    },
+    {
+     "month": 4,
+     "count": 61,
+     "pct": 2.9
+    },
+    {
+     "month": 5,
+     "count": 34,
+     "pct": 1.6
+    },
+    {
+     "month": 6,
+     "count": 59,
+     "pct": 2.8
+    },
+    {
+     "month": 7,
+     "count": 82,
+     "pct": 3.9
+    },
+    {
+     "month": 8,
+     "count": 21,
+     "pct": 1.0
+    },
+    {
+     "month": 9,
+     "count": 36,
+     "pct": 1.7
+    },
+    {
+     "month": 10,
+     "count": 64,
+     "pct": 3.1
+    },
+    {
+     "month": 11,
+     "count": 24,
+     "pct": 1.2
+    },
+    {
+     "month": 12,
+     "count": 28,
+     "pct": 1.3
+    }
+   ],
+   "total": 2079,
+   "peak_month": 1,
+   "peak_pct": 78.1,
+   "peak_count": 1624,
+   "datasets": [
+    "F_5500_2024_Latest"
+   ],
+   "plan_year": 2024,
+   "query": "month of FORM_PLAN_YEAR_BEGIN_DATE over the WI welfare plans",
+   "pulled_at": "2026-12-13T16:19:26Z",
+   "data_through": "2026-11-24"
+  },
+  "carriers": {
+   "plans_with_schedule_a": 1838,
+   "distinct_carriers": 450,
+   "persons_rows_excluded": 16,
+   "by_plans": [
+    {
+     "carrier": "WYSSTA INSURANCE COMPANY INC",
+     "plans": 459,
+     "persons": 126749
+    },
+    {
+     "carrier": "UnitedHealthcare (all UnitedHealth-named entities)",
+     "plans": 399,
+     "persons": 267493
+    },
+    {
+     "carrier": "DELTA DENTAL OF WISCONSIN",
+     "plans": 371,
+     "persons": 97999
+    },
+    {
+     "carrier": "UNITED OF OMAHA LIFE INSURANCE COMPANY",
+     "plans": 261,
+     "persons": 121191
+    },
+    {
+     "carrier": "Unum (including First Unum)",
+     "plans": 169,
+     "persons": 182446
+    },
+    {
+     "carrier": "VISION SERVICE PLAN",
+     "plans": 162,
+     "persons": 168886
+    },
+    {
+     "carrier": "SUN LIFE ASSURANCE COMPANY OF CANADA",
+     "plans": 160,
+     "persons": 114236
+    },
+    {
+     "carrier": "MetLife (including Metropolitan Life)",
+     "plans": 147,
+     "persons": 319114
+    },
+    {
+     "carrier": "HARTFORD LIFE AND ACCIDENT",
+     "plans": 124,
+     "persons": 179464
+    },
+    {
+     "carrier": "STANDARD INSURANCE COMPANY",
+     "plans": 121,
+     "persons": 134827
+    }
+   ],
+   "by_persons": [
+    {
+     "carrier": "RELIASTAR LIFE INSURANCE COMPANY",
+     "plans": 98,
+     "persons": 352948
+    },
+    {
+     "carrier": "MetLife (including Metropolitan Life)",
+     "plans": 147,
+     "persons": 319114
+    },
+    {
+     "carrier": "UnitedHealthcare (all UnitedHealth-named entities)",
+     "plans": 399,
+     "persons": 267493
+    },
+    {
+     "carrier": "LIFE INSURANCE COMPANY OF NORTH AMERICA",
+     "plans": 99,
+     "persons": 190704
+    },
+    {
+     "carrier": "Unum (including First Unum)",
+     "plans": 169,
+     "persons": 182446
+    },
+    {
+     "carrier": "HARTFORD LIFE AND ACCIDENT",
+     "plans": 124,
+     "persons": 179464
+    },
+    {
+     "carrier": "VISION SERVICE PLAN",
+     "plans": 162,
+     "persons": 168886
+    },
+    {
+     "carrier": "FEDERAL INSURANCE COMPANY",
+     "plans": 18,
+     "persons": 139738
+    },
+    {
+     "carrier": "STANDARD INSURANCE COMPANY",
+     "plans": 121,
+     "persons": 134827
+    },
+    {
+     "carrier": "COMPSYCH",
+     "plans": 11,
+     "persons": 133835
+    }
+   ],
+   "datasets": [
+    "F_5500_2024_Latest",
+    "F_SCH_A_2024_Latest"
+   ],
+   "plan_year": 2024,
+   "query": "Schedule A rows joined on ACK_ID to the WI welfare plans, exact duplicates dropped; plans = distinct ACK_ID per carrier, persons = sum of INS_PRSN_COVERED_EOY_CNT",
+   "pulled_at": "2026-12-13T16:19:26Z",
+   "data_through": "2026-11-24"
+  },
+  "broker_compensation": {
+   "plans_with_schedule_a": 1838,
+   "plans_reporting": 1726,
+   "share_reporting_pct": 93.9,
+   "excluded_implausible_plans": 0,
+   "total_commissions": 89807755,
+   "total_fees": 28328889,
+   "total": 118136644,
+   "median_per_reporting_plan": 33430,
+   "denominator": "plans with a Schedule A",
+   "prior": {
+    "plans_with_schedule_a": 1876,
+    "total": 116721138,
+    "share_reporting_pct": 93.3
+   },
+   "yoy_total": {
+    "current": 118136644,
+    "prior": 116721138,
+    "change": 1415506,
+    "change_pct": 1.2
+   },
+   "yoy_plans_with_schedule_a": {
+    "current": 1838,
+    "prior": 1876,
+    "change": -38,
+    "change_pct": -2.0
+   },
+   "prior_datasets": [
+    "F_5500_2023_Latest",
+    "F_SCH_A_2023_Latest"
+   ],
+   "datasets": [
+    "F_5500_2024_Latest",
+    "F_SCH_A_2024_Latest"
+   ],
+   "plan_year": 2024,
+   "query": "INS_BROKER_COMM_TOT_AMT + INS_BROKER_FEES_TOT_AMT summed per plan over its Schedule A rows; reporting = sum above zero; median over reporting plans",
+   "pulled_at": "2026-12-13T16:19:26Z",
+   "data_through": "2026-11-24"
+  }
+ }
+}
