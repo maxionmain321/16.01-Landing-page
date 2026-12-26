@@ -138,6 +138,7 @@ Each page carries numbers built from the Department of Labor Form 5500 bulk file
 - New Jersey employee benefits plans, renewal months, carriers and broker pay: https://www.maxionlabs.com/data/employee-benefits/nj (CSV: https://www.maxionlabs.com/data/employee-benefits/nj.csv)
 - North Carolina employee benefits plans, renewal months, carriers and broker pay: https://www.maxionlabs.com/data/employee-benefits/nc (CSV: https://www.maxionlabs.com/data/employee-benefits/nc.csv)
 - Virginia employee benefits plans, renewal months, carriers and broker pay: https://www.maxionlabs.com/data/employee-benefits/va (CSV: https://www.maxionlabs.com/data/employee-benefits/va.csv)
+- Minnesota employee benefits plans, renewal months, carriers and broker pay: https://www.maxionlabs.com/data/employee-benefits/mn (CSV: https://www.maxionlabs.com/data/employee-benefits/mn.csv)
 - Colorado employee benefits plans, renewal months, carriers and broker pay: https://www.maxionlabs.com/data/employee-benefits/co (CSV: https://www.maxionlabs.com/data/employee-benefits/co.csv)
 - Wyoming employee benefits plans, renewal months, carriers and broker pay: https://www.maxionlabs.com/data/employee-benefits/wy (CSV: https://www.maxionlabs.com/data/employee-benefits/wy.csv)
 - All states in one table (CSV): https://www.maxionlabs.com/data/employee-benefits/states.csv
@@ -290,6 +291,7 @@ Plain Markdown copies of the same pages, generated from the same content at buil
 - https://www.maxionlabs.com/data/employee-benefits/nj.md
 - https://www.maxionlabs.com/data/employee-benefits/nc.md
 - https://www.maxionlabs.com/data/employee-benefits/va.md
+- https://www.maxionlabs.com/data/employee-benefits/mn.md
 - https://www.maxionlabs.com/data/employee-benefits/co.md
 - https://www.maxionlabs.com/data/employee-benefits/wy.md
 - https://www.maxionlabs.com/data/trucking-insurers.md
